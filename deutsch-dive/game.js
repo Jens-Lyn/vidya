@@ -51,27 +51,14 @@ const PROMPTS = [
     },
   },
   {
-    text: "Wie sagt man „butterfly“ auf Deutsch?",
-    hint: "What is „butterfly“ in German?",
-    answers: { schmetterling: 30 },
-  },
-  {
-    text: "Wie sagt man „toothbrush“ auf Deutsch?",
-    hint: "What is „toothbrush“ in German?",
-    answers: { zahnbuerste: 30 },
-  },
-  {
-    text: "Wie sagt man „junk mail“ auf Deutsch?",
-    hint: "What is „junk mail“ in German?",
-    answers: { werbepost: 60 },
-  },
-  {
-    text: "Nenne ein deutsches Verb mit trennbarem Präfix!",
-    hint: "Name a German separable verb (e.g. einkaufen).",
+    text: "Nenne ein langes deutsches Wort!",
+    hint: "Name a long German word.",
     answers: {
-      einkaufen: 10, aufstehen: 10, anfangen: 10, mitkommen: 15, zurueckkommen: 15,
-      aussehen: 15, zuhoeren: 15, fernsehen: 30, einladen: 15, aufwachen: 15,
-      mitnehmen: 30, weitermachen: 60, vorbeikommen: 60, auseinandernehmen: 100,
+      schmetterling: 15, kuehlschrank: 15, bundesliga: 15, zahnfleisch: 15,
+      umweltschutz: 30, schadenfreude: 30, wortschatz: 30, krankenversicherung: 30,
+      unabhaengigkeit: 30, rindfleischetikettierung: 60, unabhaengigkeitserklaerung: 60,
+      kraftfahrzeughaftpflichtversicherung: 100, donaudampfschifffahrtsgesellschaft: 100,
+      rindfleischetikettierungsueberwachungsaufgabenuebertragungsgesetz: 100,
     },
   },
   {
@@ -112,13 +99,14 @@ const PROMPTS = [
     },
   },
   {
-    text: "Nenne ein deutsches Kompositum (zusammengesetztes Wort)!",
-    hint: "Name a German compound word (e.g. Handschuh).",
+    text: "Nenne eine deutsche Person!",
+    hint: "Name a famous German person.",
     answers: {
-      handschuh: 10, kuehlschrank: 10, zahnarzt: 10, schultasche: 10, bahnhof: 10,
-      krankenhaus: 10, flughafen: 15, sonnenbrille: 15, fahrkarte: 30, regenschirm: 30,
-      gluehbirne: 30, handtuch: 30, staubsauger: 60, krankenwagen: 60, feuerwehr: 85,
-      donaudampfschifffahrtsgesellschaft: 100,
+      goethe: 10, schiller: 10, beethoven: 10, bach: 10, mozart: 10, einstein: 10,
+      kant: 15, merkel: 15, "karl marx": 15, "willy brandt": 30, "friedrich nietzsche": 30,
+      "johann sebastian bach": 30, "angela merkel": 15, "otto von bismarck": 60,
+      "konrad adenauer": 60, "hannah arendt": 60, "sophie scholl": 60, "marlene dietrich": 60,
+      "rosa luxemburg": 85, "hildegard von bingen": 100,
     },
   },
   {
