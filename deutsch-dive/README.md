@@ -1,5 +1,7 @@
 # DeutschDive · der tägliche Tauchgang
 
+By [Jens-Lyn](https://github.com/Jens-Lyn) · [Repository](https://github.com/Jens-Lyn/vidya)
+
 A Krillion.io-style daily word game for learning German: 7 prompts a day,
 25 seconds each, one typed answer in German. The rarer the German word you
 produce, the more points (and the deeper you dive). Daily prompts are seeded
