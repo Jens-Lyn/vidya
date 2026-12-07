@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeutschDive · der tägliche Tauchgang</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>🫧 DeutschDive</h1>
+    <p class="tagline">der tägliche Tauchgang · the daily dive <span id="dive-date"></span></p>
+  </header>
+
+  <section id="screen-start" class="screen">
+    <p class="lead">7 Prompts. 25 Sekunden pro Antwort. Antworte auf <strong>Deutsch</strong> — je seltener dein Wort, desto tiefer tauchst du.</p>
+    <p class="sub">7 prompts. 25 seconds each. Answer in German — the rarer your word, the deeper you dive.</p>
+    <button id="btn-start" class="btn">Tauchgang starten · Start dive</button>
+  </section>
+
+  <section id="screen-game" class="screen hidden">
+    <div class="hud">
+      <span id="hud-round">Prompt 1/7</span>
+      <span id="hud-score">0 Punkte</span>
+    </div>
+    <div class="timer"><div id="timer-fill"></div></div>
+    <div class="card">
+      <p id="prompt-text" class="prompt"></p>
+      <p id="prompt-hint" class="hint"></p>
+      <form id="answer-form" autocomplete="off">
+        <input id="answer-input" type="text" placeholder="Deine Antwort auf Deutsch…" autofocus>
+        <button type="submit" class="btn">Abschicken · Submit</button>
+      </form>
+      <p id="feedback" class="feedback"></p>
+    </div>
+  </section>
+
+  <section id="screen-result" class="screen hidden">
+    <h2 id="result-title">Tauchgang beendet</h2>
+    <p id="result-depth" class="depth"></p>
+    <p id="result-total" class="total"></p>
+    <ul id="result-list" class="results"></ul>
+    <button id="btn-again" class="btn">Nochmal üben · Practice again</button>
+  </section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
