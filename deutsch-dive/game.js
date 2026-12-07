@@ -14,7 +14,6 @@ const TIERS = [
 const PROMPTS = [
   {
     text: "Nenne ein deutsches Tier!",
-    hint: "Name a German animal.",
     answers: {
       hund: 10, katze: 10, fisch: 10, pferd: 10, kuh: 10, schwein: 10, schaf: 10,
       huhn: 10, ente: 10, hase: 10, esel: 15, maus: 15, vogel: 15, fuchs: 15, wolf: 15,
@@ -27,7 +26,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein deutsches Obst!",
-    hint: "Name a German fruit.",
     answers: {
       apfel: 10, banane: 10, birne: 10, orange: 10, apfelsine: 10, pflaume: 10,
       pfirsich: 10, aprikose: 10, melone: 10, zitrone: 10, limette: 10, kirsche: 15,
@@ -40,7 +38,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein deutsches Wort, das mit „B“ beginnt!",
-    hint: "Name a German word starting with B.",
     answers: {
       buch: 10, brot: 10, baum: 10, bett: 10, ball: 10, bier: 10, banane: 10, biene: 10,
       bein: 10, bart: 10, bauch: 10, backe: 10, hut: 10, becher: 10, teller: 10,
@@ -53,7 +50,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein deutsches Wort, das mit „S“ beginnt!",
-    hint: "Name a German word starting with S.",
     answers: {
       strasse: 10, sonne: 10, schule: 10, stuhl: 10, schiff: 10, suppe: 10, salz: 10,
       schuh: 10, see: 10, stadt: 10, stern: 10, stein: 10, socke: 10, sarg: 10, spiel: 10,
@@ -69,7 +65,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein langes deutsches Wort!",
-    hint: "Name a long German word.",
     answers: {
       schmetterling: 15, kuehlschrank: 15, bundesliga: 15, zahnfleisch: 15, zahnbuerste: 15,
       regenschirm: 15, spuelmaschine: 15, waschmaschine: 15, staubsauger: 15, fernseher: 15,
@@ -85,7 +80,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein deutsches Nomen mit dem Artikel „der“!",
-    hint: "Name a German noun with article „der“ — type e.g. „der Tisch“.",
     article: "der",
     answers: {
       "der tisch": 10, "der stuhl": 10, "der hund": 10, "der baum": 10, "der apfel": 10,
@@ -101,7 +95,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein deutsches Nomen mit dem Artikel „die“!",
-    hint: "Name a German noun with article „die“ — type e.g. „die Katze“.",
     article: "die",
     answers: {
       "die katze": 10, "die strasse": 10, "die schule": 10, "die sonne": 10, "die frau": 10,
@@ -117,7 +110,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein deutsches Nomen mit dem Artikel „das“!",
-    hint: "Name a German noun with article „das“ — type e.g. „das Haus“.",
     article: "das",
     answers: {
       "das haus": 10, "das auto": 10, "das buch": 10, "das bett": 10, "das brot": 10,
@@ -134,7 +126,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne eine deutsche Person!",
-    hint: "Name a famous German person.",
     answers: {
       goethe: 10, schiller: 10, beethoven: 10, mozart: 10, bach: 10, einstein: 10, luther: 10,
       roentgen: 10, planck: 10, kepler: 10, kant: 15, merkel: 15, "karl marx": 15,
@@ -150,7 +141,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne eine deutsche Stadt!",
-    hint: "Name a German city.",
     answers: {
       berlin: 10, hamburg: 10, muenchen: 10, koeln: 10, bonn: 10, mainz: 10, essen: 10,
       dortmund: 10, bochum: 10, wuppertal: 10, frankfurt: 15, stuttgart: 15,
@@ -164,7 +154,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein deutsches Gericht!",
-    hint: "Name a German dish.",
     answers: {
       brot: 10, wurst: 10, kaese: 10, pizza: 10, suppe: 10, salat: 10, reis: 10, nudeln: 10,
       kartoffeln: 10, eier: 10, doener: 15, schnitzel: 15, bratwurst: 15, pommes: 15,
@@ -179,7 +168,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein deutsches Verb im Infinitiv!",
-    hint: "Name a German verb in infinitive form.",
     answers: {
       machen: 10, gehen: 10, kommen: 10, essen: 10, trinken: 10, schlafen: 10, lernen: 10,
       arbeiten: 10, sehen: 10, sprechen: 10, fahren: 15, kaufen: 15, lachen: 15, singen: 15,
@@ -193,7 +181,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein deutsches Adjektiv!",
-    hint: "Name a German adjective.",
     answers: {
       gross: 10, klein: 10, schnell: 10, langsam: 10, schoen: 10, gut: 10, neu: 10, alt: 10,
       jung: 10, dick: 10, duenn: 10, stark: 10, schwach: 10, warm: 15, kalt: 15, hell: 15,
@@ -206,7 +193,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein deutsches Wort mit „sch“!",
-    hint: "Name a German word containing „sch“.",
     answers: {
       schule: 10, schiff: 10, schuh: 10, schoen: 15, schokolade: 15, schreiben: 15,
       schrank: 15, schere: 15, schwan: 15, schatten: 15, schmerz: 30, schmetterling: 30,
@@ -219,7 +205,6 @@ const PROMPTS = [
   },
   {
     text: "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!",
-    hint: "Name a German word containing ä, ö or ü (ae/oe/ue also accepted).",
     answers: {
       moegen: 10, koennen: 10, muessen: 10, schoen: 10, wuenschen: 10, gruessen: 10,
       luegen: 10, fliegen: 10, biegen: 10, ziehen: 10, aergern: 15, oel: 15, ueben: 15,
@@ -302,7 +287,6 @@ const el = {
   hudScore: document.getElementById("hud-score"),
   timerFill: document.getElementById("timer-fill"),
   promptText: document.getElementById("prompt-text"),
-  promptHint: document.getElementById("prompt-hint"),
   form: document.getElementById("answer-form"),
   input: document.getElementById("answer-input"),
   feedback: document.getElementById("feedback"),
@@ -332,10 +316,9 @@ function startGame() {
 
 function renderPrompt() {
   const p = state.prompts[state.index];
-  el.hudRound.textContent = "Prompt " + (state.index + 1) + "/" + state.prompts.length;
+  el.hudRound.textContent = "Aufgabe " + (state.index + 1) + "/" + state.prompts.length;
   el.hudScore.textContent = state.score + " Punkte";
   el.promptText.textContent = p.text;
-  el.promptHint.textContent = p.hint;
   el.feedback.textContent = "";
   el.feedback.className = "feedback";
   el.input.value = "";
@@ -455,7 +438,7 @@ function next() {
 function showResults() {
   show(el.result);
   const depth = Math.round((state.score / MAX_TOTAL) * 11000);
-  el.resultTitle.textContent = "Tauchgang beendet · Dive complete";
+  el.resultTitle.textContent = "Tauchgang beendet";
   el.resultDepth.textContent = "Tauchtiefe: " + depth.toLocaleString("de-DE") + " m";
   el.resultTotal.textContent = state.score + " / " + MAX_TOTAL + " Punkte";
   el.resultList.innerHTML = "";
