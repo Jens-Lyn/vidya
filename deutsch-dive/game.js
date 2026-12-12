@@ -36,11 +36,19 @@ function dailyPrompts() {
   const now = new Date();
   const dateStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
   const rng = mulberry32(hashString("deutschdive:" + dateStr));
-  const pool = PROMPTS.slice();
+  const pool = PROMPTS.map((p) => ({ p, w: 1 / Math.sqrt(Object.keys(p.answers).length) }));
   const picked = [];
   while (picked.length < PROMPTS_PER_DAY && pool.length > 0) {
-    const idx = Math.floor(rng() * pool.length);
-    picked.push(pool.splice(idx, 1)[0]);
+    let total = 0;
+    for (const item of pool) total += item.w;
+    let r = rng() * total;
+    let idx = 0;
+    for (; idx < pool.length; idx++) {
+      r -= pool[idx].w;
+      if (r <= 0) break;
+    }
+    if (idx >= pool.length) idx = pool.length - 1;
+    picked.push(pool.splice(idx, 1)[0].p);
   }
   return { prompts: picked, dateStr };
 }
@@ -148,6 +156,36 @@ function lockInput() {
   clearInterval(state.timerId);
 }
 
+function levenshtein(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 99;
+  const n = b.length;
+  const dp = new Array(n + 1);
+  for (let j = 0; j <= n; j++) dp[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    let prev = dp[0];
+    dp[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const tmp = dp[j];
+      dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return dp[n];
+}
+
+function closestAnswer(p, norm) {
+  let best = null;
+  let bestDist = 3;
+  for (const key of Object.keys(p.answers)) {
+    const d = levenshtein(norm, key);
+    if (d < bestDist) {
+      bestDist = d;
+      best = key;
+    }
+  }
+  return best;
+}
+
 function gradeAnswer(raw) {
   const p = state.prompts[state.index];
   const norm = normalize(raw);
@@ -170,7 +208,7 @@ function gradeAnswer(raw) {
     }
     void withArticle;
   }
-  return { points: 0, accepted: null, reason: "unknown" };
+  return { points: 0, accepted: null, reason: "unknown", suggestion: closestAnswer(p, norm) };
 }
 
 function sampleAnswer() {
@@ -206,7 +244,8 @@ function submitAnswer(raw) {
       updateTimerBar();
     }, 100);
   } else {
-    el.feedback.textContent = "Nicht erkannt. Ein gültiges Beispiel: „" + sampleAnswer() + "“";
+    const hint = g.suggestion ? " Vielleicht hast du „" + g.suggestion + "“ gemeint?" : "";
+    el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + sampleAnswer() + "“";
     el.feedback.className = "feedback bad";
     state.results.push({ prompt: p.text, answer: "—", points: 0 });
     setTimeout(next, 1800);
