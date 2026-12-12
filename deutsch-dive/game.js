@@ -102751,7 +102751,7 @@ const PROMPTS = [
       "zwoenitz": 30,}
   },
   {
-    "text": "Nenne ein deutsches Gericht!",
+    "text": "Deutsche Gerichte und Lebensmittel",
     "answers": {
       "brot": 10,
       "wurst": 10,
