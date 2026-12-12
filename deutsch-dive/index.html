@@ -15,7 +15,18 @@
 
   <section id="screen-start" class="screen">
     <p class="lead">7 Aufgaben. 25 Sekunden pro Antwort. Antworte auf <strong>Deutsch</strong> — je seltener dein Wort, desto tiefer tauchst du.</p>
-    <button id="btn-start" class="btn">Tauchgang starten</button>
+    <div class="mode-row">
+      <button id="btn-solo" class="btn">SoloDive</button>
+      <button id="btn-team" class="btn">TeamDive</button>
+    </div>
+    <div id="team-setup" class="hidden">
+      <input id="team-name" type="text" placeholder="Teamname, z. B. Klasse 6A">
+      <button id="btn-team-start" class="btn">TeamDive starten</button>
+    </div>
+    <div id="ranking-start-wrap">
+      <h3>Team-Rangliste</h3>
+      <ol id="ranking-start" class="ranking"></ol>
+    </div>
   </section>
 
   <section id="screen-game" class="screen hidden">
@@ -39,6 +50,10 @@
     <p id="result-depth" class="depth"></p>
     <p id="result-total" class="total"></p>
     <ul id="result-list" class="results"></ul>
+    <div id="ranking-result-wrap" class="hidden">
+      <h3>Team-Rangliste</h3>
+      <ol id="ranking-result" class="ranking"></ol>
+    </div>
     <button id="btn-again" class="btn">Nochmal spielen</button>
   </section>
 </div>

@@ -78,6 +78,8 @@ const state = {
   results: [],
   timerId: null,
   timeLeft: SECONDS_PER_PROMPT,
+  mode: "solo",
+  team: "",
 };
 
 const el = {
@@ -85,7 +87,15 @@ const el = {
   start: document.getElementById("screen-start"),
   game: document.getElementById("screen-game"),
   result: document.getElementById("screen-result"),
-  btnStart: document.getElementById("btn-start"),
+  btnSolo: document.getElementById("btn-solo"),
+  btnTeam: document.getElementById("btn-team"),
+  teamSetup: document.getElementById("team-setup"),
+  teamName: document.getElementById("team-name"),
+  btnTeamStart: document.getElementById("btn-team-start"),
+  rankingStart: document.getElementById("ranking-start"),
+  rankingStartWrap: document.getElementById("ranking-start-wrap"),
+  rankingResultWrap: document.getElementById("ranking-result-wrap"),
+  rankingResult: document.getElementById("ranking-result"),
   btnAgain: document.getElementById("btn-again"),
   hudRound: document.getElementById("hud-round"),
   hudScore: document.getElementById("hud-score"),
@@ -107,13 +117,67 @@ function show(screen) {
   screen.classList.remove("hidden");
 }
 
-function startGame() {
+const RANKING_KEY = "deutschdive:ranking";
+
+function loadRanking() {
+  try {
+    const raw = localStorage.getItem(RANKING_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveTeamScore(team, score, depth, dateStr) {
+  const arr = loadRanking();
+  const existing = arr.find((e) => e.team === team);
+  if (existing) {
+    if (score > existing.score) {
+      existing.score = score;
+      existing.depth = depth;
+      existing.date = dateStr;
+    }
+  } else {
+    arr.push({ team, score, depth, date: dateStr });
+  }
+  arr.sort((a, b) => b.score - a.score);
+  try {
+    localStorage.setItem(RANKING_KEY, JSON.stringify(arr.slice(0, 50)));
+  } catch (e) {}
+  return arr;
+}
+
+function renderRanking(olEl, ranking) {
+  olEl.innerHTML = "";
+  if (ranking.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "Noch keine Team-Ergebnisse.";
+    olEl.appendChild(li);
+    return;
+  }
+  for (const entry of ranking.slice(0, 10)) {
+    const li = document.createElement("li");
+    const name = document.createElement("span");
+    name.textContent = entry.team;
+    const pts = document.createElement("span");
+    pts.className = "pts";
+    pts.textContent = entry.score + " P · " + entry.depth.toLocaleString("de-DE") + " m";
+    li.appendChild(name);
+    li.appendChild(pts);
+    olEl.appendChild(li);
+  }
+}
+
+function startGame(mode, team) {
   const daily = dailyPrompts();
   state.prompts = daily.prompts;
   state.index = 0;
   state.score = 0;
   state.results = [];
-  el.diveDate.textContent = "· Tauchgang " + daily.dateStr;
+  state.mode = mode;
+  state.team = team || "";
+  el.diveDate.textContent = "· Tauchgang " + daily.dateStr + (mode === "team" && team ? " · Team „" + team + "“" : "");
   show(el.game);
   renderPrompt();
 }
@@ -293,14 +357,31 @@ function showResults() {
     li.appendChild(right);
     el.resultList.appendChild(li);
   }
+  if (state.mode === "team" && state.team) {
+    const ranking = saveTeamScore(state.team, state.score, depth, el.diveDate.textContent.replace("· Tauchgang ", ""));
+    el.rankingResultWrap.classList.remove("hidden");
+    renderRanking(el.rankingResult, ranking);
+  } else {
+    el.rankingResultWrap.classList.add("hidden");
+  }
 }
 
-el.btnStart.addEventListener("click", startGame);
+el.btnSolo.addEventListener("click", () => startGame("solo", ""));
+el.btnTeam.addEventListener("click", () => {
+  el.teamSetup.classList.remove("hidden");
+  el.teamName.focus();
+});
+el.btnTeamStart.addEventListener("click", () => {
+  const team = el.teamName.value.trim() || "Team";
+  startGame("team", team);
+});
 el.btnAgain.addEventListener("click", () => {
   state.prompts = PROMPTS.slice();
   state.index = 0;
   state.score = 0;
   state.results = [];
+  state.mode = "solo";
+  state.team = "";
   show(el.game);
   renderPrompt();
 });
@@ -313,6 +394,9 @@ el.form.addEventListener("submit", (e) => {
 (function init() {
   const daily = dailyPrompts();
   el.diveDate.textContent = "· Tauchgang " + daily.dateStr;
+  const ranking = loadRanking();
+  el.rankingStartWrap.classList.toggle("hidden", ranking.length === 0);
+  renderRanking(el.rankingStart, ranking);
 })();
 
 module.exports = { PROMPTS };
