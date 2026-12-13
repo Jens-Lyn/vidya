@@ -166,7 +166,19 @@ function buildKomposita() {
 }
 
 // --- Item 8: Derivations (regular suffixes only; umlaut cases excluded) ---
+function loadDerivationExceptions() {
+  const map = { heit: {}, comparative: {}, superlative: {} };
+  for (const line of readCsvLines("derivation-exceptions.csv")) {
+    const parts = line.split(",");
+    if (parts.length < 3 || parts[0] === "adj") continue;
+    const adj = normalize(parts[0].trim());
+    map[parts[2].trim()] && (map[parts[2].trim()][adj] = parts[1].trim());
+  }
+  return map;
+}
+
 function buildDerivations() {
+  const exc = loadDerivationExceptions();
   const adj = readCsvLines("adjektive.csv").map(normalize).filter((a) => a.length >= 4);
   const verbs = readCsvLines("verben.csv").map(normalize).filter((v) => v.length >= 5);
   const nouns = readCsvLines("substantive.csv").map((l) => {
@@ -179,8 +191,9 @@ function buildDerivations() {
   const seenH = new Set(), seenL = new Set(), seenU = new Set();
   for (const a of adj) {
     if (/e$/.test(a)) continue;
-    const h = a + (/[dt]$/.test(a) ? "keit" : "heit");
-    if (!seenH.has(h)) { seenH.add(h); heit.push({ key: normalize("die " + h), show: "die " + h[0].toUpperCase() + h.slice(1), score: 30 }); }
+    const h = exc.heit[a] || a + (/[dt]$/.test(a) ? "keit" : "heit");
+    const hKey = normalize("die " + h);
+    if (!seenH.has(hKey)) { seenH.add(hKey); heit.push({ key: hKey, show: "die " + h[0].toUpperCase() + h.slice(1), score: 30 }); }
     const l = a + "lich";
     if (!seenL.has(l)) { seenL.add(l); lich.push({ key: l, show: l, score: 30 }); }
   }
@@ -193,17 +206,20 @@ function buildDerivations() {
   return { heit, lich, ung };
 }
 
-// --- Item 9: Komparation (regular -er / am -sten) ---
+// --- Item 9: Komparation (regular -er / am -sten, umlaut via exceptions) ---
 function buildKomparation() {
+  const exc = loadDerivationExceptions();
   const adj = readCsvLines("adjektive.csv").map(normalize).filter((a) => a.length >= 4 && !/e$/.test(a));
   const comp = [];   // comparative
   const sup = [];    // superlative "am Xsten"
   const seenC = new Set(), seenS = new Set();
   for (const a of adj) {
-    const c = a + "er";
-    if (!seenC.has(c) && c.length <= 16) { seenC.add(c); comp.push({ key: c, show: c, score: 30 }); }
-    const s = "am " + a.replace(/(el|er)$/, "$1") + "sten";
-    if (!seenS.has(s) && s.length <= 20) { seenS.add(s); sup.push({ key: normalize(s), show: s, score: 60 }); }
+    const c = exc.comparative[a] || a + "er";
+    const cKey = normalize(c);
+    if (!seenC.has(cKey) && cKey.length <= 16) { seenC.add(cKey); comp.push({ key: cKey, show: c, score: 30 }); }
+    const s = exc.superlative[a] || "am " + a + "sten";
+    const sKey = normalize(s);
+    if (!seenS.has(sKey) && sKey.length <= 20) { seenS.add(sKey); sup.push({ key: sKey, show: s, score: 60 }); }
   }
   return { comp, sup };
 }
