@@ -64,6 +64,10 @@ function normalize(s) {
     .replace(/ü/g, "ue");
 }
 
+function display(s) {
+  return s.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü");
+}
+
 function tierFor(points) {
   for (const t of TIERS) {
     if (points >= t.min) return t.label;
@@ -288,9 +292,9 @@ function submitAnswer(raw) {
   if (g.points > 0) {
     state.score += g.points;
     el.hudScore.textContent = state.score + " Punkte";
-    el.feedback.textContent = "+" + g.points + " Punkte · " + tierFor(g.points) + " · „" + g.accepted + "“";
+    el.feedback.textContent = "+" + g.points + " Punkte · " + tierFor(g.points) + " · „" + display(g.accepted) + "“";
     el.feedback.className = "feedback good";
-    state.results.push({ prompt: p.text, answer: g.accepted, points: g.points });
+    state.results.push({ prompt: p.text, answer: display(g.accepted), points: g.points });
     setTimeout(next, 1400);
   } else if (g.reason === "article") {
     el.feedback.textContent = "Fast! Bitte mit Artikel: „" + p.article + " …“";
@@ -308,8 +312,8 @@ function submitAnswer(raw) {
       updateTimerBar();
     }, 100);
   } else {
-    const hint = g.suggestion ? " Vielleicht hast du „" + g.suggestion + "“ gemeint?" : "";
-    el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + sampleAnswer() + "“";
+    const hint = g.suggestion ? " Vielleicht hast du „" + display(g.suggestion) + "“ gemeint?" : "";
+    el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + display(sampleAnswer()) + "“";
     el.feedback.className = "feedback bad";
     state.results.push({ prompt: p.text, answer: "—", points: 0 });
     setTimeout(next, 1800);
@@ -319,7 +323,7 @@ function submitAnswer(raw) {
 function onTimeout() {
   const p = state.prompts[state.index];
   lockInput();
-  el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + sampleAnswer() + "“";
+  el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + display(sampleAnswer()) + "“";
   el.feedback.className = "feedback bad";
   state.results.push({ prompt: p.text, answer: "⏱", points: 0 });
   setTimeout(next, 1800);
