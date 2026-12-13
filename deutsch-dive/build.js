@@ -38,10 +38,10 @@ const CATEGORIES = [
   { slug: "personen", text: "Nenne eine deutsche Person!", csv: "personen.csv", score: (n) => { const p = n.split(" ").length; if (p >= 4) return n.length > 30 ? 100 : 85; if (p === 3) return n.length > 26 ? 85 : 60; if (n.length <= 14) return 30; if (n.length <= 22) return 60; return 85; } },
   { slug: "staedte", text: "Nenne eine deutsche Stadt!", csv: "staedte.csv", score: (n) => { if (n.includes("-")) return n.length > 18 ? 100 : 85; if (n.length <= 4) return 85; if (n.length > 16) return 85; if (n.length > 8) return 60; return 30; } },
   { slug: "lebensmittel", text: "Deutsche Gerichte und Lebensmittel", csv: "lebensmittel.csv", score: lenBands([[6, 15], [11, 30], [18, 60], [24, 85], [999, 100]]) },
-  { slug: "verben", text: "Nenne ein deutsches Verb im Infinitiv!", csv: "verben.csv", score: lenBands([[5, 30], [12, 60], [16, 85], [999, 100]]) },
+  { slug: "verben", text: "Nenne ein deutsches Verb im Infinitiv!", csv: "verben.csv", score: lenBands([[5, 30], [12, 60], [16, 85], [999, 100]]), generateParticiples: true },
   { slug: "adjektive", text: "Nenne ein deutsches Adjektiv!", csv: "adjektive.csv", score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
   { slug: "sch", text: "Nenne ein deutsches Wort mit „sch“!", csv: "sch.csv", filter: (n) => n.includes("sch"), score: lenBands([[6, 15], [10, 30], [15, 60], [22, 85], [999, 100]]) },
-  { slug: "umlaut", text: "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!", csv: "umlaut.csv", score: lenBands([[5, 10], [7, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
+  { slug: "umlaut", text: "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!", csv: "umlaut.csv", filter: (n) => /ae|oe|ue/.test(n), score: lenBands([[5, 10], [7, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
 ];
 
 // Load existing banks as base so regeneration never loses hand-added entries.
@@ -72,8 +72,27 @@ function loadBase() {
 const base = loadBase();
 fs.mkdirSync(DATA, { recursive: true });
 
+// Duden rules (Die Grammatik, pp. 665-674): weak verbs form Partizip II as
+// ge- + stem + -t (-et after t/d stems); verbs with unstressed prefixes
+// (be-, ver-, er-, ent-, ...) and -ieren verbs get no ge-. Strong verbs
+// need Ablaut and are NOT generated here (handled by runtime stem-match).
+const INSEPARABLE = /^(be|ver|er|ent|emp|zer|miss|durch|über|unter|wider|voll|ge)/;
+function participleOf(inf) {
+  if (inf.endsWith("ieren")) return inf.slice(0, -3) + "t"; // gratulieren -> gratuliert
+  const stem = inf.replace(/(en|n)$/, "");
+  if (stem.length < 3) return null;
+  if (INSEPARABLE.test(inf)) {
+    return stem + (/^(.*[td])$/.test(stem) ? "et" : "t"); // bereisen -> bereist
+  }
+  return "ge" + stem + (/^(.*[td])$/.test(stem) ? "et" : "t"); // schulen -> geschult
+}
+
 let grandTotal = 0;
 const manifest = [];
+const participles = readCsvLines("verben.csv")
+  .map((v) => participleOf(normalize(v)))
+  .filter(Boolean)
+  .map((p) => ({ key: normalize(p), show: p }));
 for (const cat of CATEGORIES) {
   const answers = {};
   const show = {};
@@ -106,6 +125,16 @@ for (const cat of CATEGORIES) {
     answers[key] = cat.score(key);
     show[key] = original;
     added++;
+  }
+  if (cat.filter && cat.slug !== "verben") {
+    for (const p of participles) {
+      if (seen.has(p.key)) continue;
+      if (cat.filter && !cat.filter(p.key)) continue;
+      seen.add(p.key);
+      answers[p.key] = 60;
+      show[p.key] = p.show;
+      added++;
+    }
   }
   const count = Object.keys(answers).length;
   grandTotal += count;
