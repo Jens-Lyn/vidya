@@ -189,6 +189,18 @@ for (const cat of CATEGORIES) {
       added++;
     }
   }
+  if (cat.slug === "umlaut") {
+    for (const p of pluralEntries) {
+      const bare = p.show.replace(/^die /, "");
+      if (!/[äöüß]/i.test(bare)) continue;
+      const key = normalize(bare);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      answers[key] = 30;
+      show[key] = bare;
+      added++;
+    }
+  }
   const count = Object.keys(answers).length;
   grandTotal += count;
   manifest.push({ slug: cat.slug, text: cat.text, count });
