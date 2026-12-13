@@ -78,6 +78,7 @@ function tierFor(points) {
 }
 
 const state = {
+  screen: "start",
   prompts: [],
   index: 0,
   score: 0,
@@ -116,11 +117,12 @@ const el = {
   resultList: document.getElementById("result-list"),
 };
 
-function show(screen) {
-  el.start.classList.add("hidden");
-  el.game.classList.add("hidden");
-  el.result.classList.add("hidden");
-  screen.classList.remove("hidden");
+function render() {
+  el.start.classList.toggle("hidden", state.screen !== "start");
+  el.game.classList.toggle("hidden", state.screen !== "game");
+  el.result.classList.toggle("hidden", state.screen !== "result");
+  if (state.screen === "game") renderPrompt();
+  else if (state.screen === "result") renderResults();
 }
 
 const RANKING_KEY = "deutschdive:ranking";
@@ -184,8 +186,8 @@ function startGame(mode, team) {
   state.mode = mode;
   state.team = team || "";
   el.diveDate.textContent = "· Tauchgang " + daily.dateStr + (mode === "team" && team ? " · Team „" + team + "“" : "");
-  show(el.game);
-  renderPrompt();
+  state.screen = "game";
+  render();
 }
 
 function renderPrompt() {
@@ -201,18 +203,30 @@ function renderPrompt() {
   startTimer();
 }
 
-function startTimer() {
+function stopTimer() {
   clearInterval(state.timerId);
+  state.timerId = null;
+}
+
+function tick() {
+  state.timeLeft -= 0.1;
+  if (state.timeLeft <= 0) {
+    stopTimer();
+    onTimeout();
+  }
+  updateTimerBar();
+}
+
+function startTimer() {
+  stopTimer();
   state.timeLeft = SECONDS_PER_PROMPT;
   updateTimerBar();
-  state.timerId = setInterval(() => {
-    state.timeLeft -= 0.1;
-    if (state.timeLeft <= 0) {
-      clearInterval(state.timerId);
-      onTimeout();
-    }
-    updateTimerBar();
-  }, 100);
+  state.timerId = setInterval(tick, 100);
+}
+
+function resumeTimer() {
+  stopTimer();
+  state.timerId = setInterval(tick, 100);
 }
 
 function updateTimerBar() {
@@ -223,7 +237,7 @@ function updateTimerBar() {
 
 function lockInput() {
   el.input.disabled = true;
-  clearInterval(state.timerId);
+  stopTimer();
 }
 
 function levenshtein(a, b) {
@@ -305,14 +319,7 @@ function submitAnswer(raw) {
     el.input.classList.add("shake");
     setTimeout(() => el.input.classList.remove("shake"), 350);
     el.input.focus();
-    state.timerId = setInterval(() => {
-      state.timeLeft -= 0.1;
-      if (state.timeLeft <= 0) {
-        clearInterval(state.timerId);
-        onTimeout();
-      }
-      updateTimerBar();
-    }, 100);
+    resumeTimer();
   } else {
     const hint = g.suggestion ? " Vielleicht hast du „" + display(g.suggestion) + "“ gemeint?" : "";
     el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + display(sampleAnswer()) + "“";
@@ -334,14 +341,14 @@ function onTimeout() {
 function next() {
   state.index++;
   if (state.index >= state.prompts.length) {
-    showResults();
+    state.screen = "result";
+    render();
   } else {
-    renderPrompt();
+    render();
   }
 }
 
-function showResults() {
-  show(el.result);
+function renderResults() {
   const depth = Math.round((state.score / MAX_TOTAL) * 11000);
   el.resultTitle.textContent = "Tauchgang beendet";
   el.resultDepth.textContent = "Tauchtiefe: " + depth.toLocaleString("de-DE") + " m";
@@ -388,8 +395,8 @@ el.btnAgain.addEventListener("click", () => {
   state.results = [];
   state.mode = "solo";
   state.team = "";
-  show(el.game);
-  renderPrompt();
+  state.screen = "game";
+  render();
 });
 el.form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -404,7 +411,3 @@ el.form.addEventListener("submit", (e) => {
   el.rankingStartWrap.classList.toggle("hidden", ranking.length === 0);
   renderRanking(el.rankingStart, ranking);
 })();
-
-module.exports = { PROMPTS };
-module.exports = { PROMPTS };
-module.exports = { PROMPTS };
