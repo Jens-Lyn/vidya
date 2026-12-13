@@ -1,3 +1,5 @@
+var PROMPTS = window.PROMPTS || [];
+
 const SECONDS_PER_PROMPT = 25;
 const PROMPTS_PER_DAY = 7;
 const MAX_TOTAL = PROMPTS_PER_DAY * 100;
