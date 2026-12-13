@@ -179,7 +179,7 @@ function loadDerivationExceptions() {
 
 function buildDerivations() {
   const exc = loadDerivationExceptions();
-  const adj = readCsvLines("adjektive.csv").map(normalize).filter((a) => a.length >= 4);
+  const adj = readCsvLines("adjektive.csv").map(normalize).filter((a) => a.length >= 3);
   const verbs = readCsvLines("verben.csv").map(normalize).filter((v) => v.length >= 5);
   const nouns = readCsvLines("substantive.csv").map((l) => {
     const parts = l.split(",");
@@ -209,7 +209,7 @@ function buildDerivations() {
 // --- Item 9: Komparation (regular -er / am -sten, umlaut via exceptions) ---
 function buildKomparation() {
   const exc = loadDerivationExceptions();
-  const adj = readCsvLines("adjektive.csv").map(normalize).filter((a) => a.length >= 4 && !/e$/.test(a));
+  const adj = readCsvLines("adjektive.csv").map(normalize).filter((a) => a.length >= 3 && !/e$/.test(a));
   const comp = [];   // comparative
   const sup = [];    // superlative "am Xsten"
   const seenC = new Set(), seenS = new Set();
@@ -283,7 +283,8 @@ for (const cat of CATEGORIES) {
     const old = base.find((p) => p.text === cat.text);
     if (old) {
       Object.assign(answers, old.answers);
-      for (const k of Object.keys(old.answers)) show[k] = reverseUmlaut(k);
+      if (old.show) Object.assign(show, old.show);
+      else for (const k of Object.keys(old.answers)) show[k] = reverseUmlaut(k);
     }
   }
   const seen = new Set(Object.keys(answers));
@@ -342,7 +343,7 @@ for (const cat of CATEGORIES) {
   const gen = GENERATED_BY_SLUG[cat.slug];
   if (gen) {
     for (const e of gen) {
-      if (seen.has(e.key)) continue;
+      if (seen.has(e.key)) { show[e.key] = e.show; continue; }
       seen.add(e.key);
       answers[e.key] = e.score;
       show[e.key] = e.show;
@@ -352,7 +353,7 @@ for (const cat of CATEGORIES) {
   const extra = EXTRA_INTO[cat.slug];
   if (extra) {
     for (const e of extra) {
-      if (seen.has(e.key)) continue;
+      if (seen.has(e.key)) { show[e.key] = e.show; continue; }
       seen.add(e.key);
       answers[e.key] = e.score;
       show[e.key] = e.show;

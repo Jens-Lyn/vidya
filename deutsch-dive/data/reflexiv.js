@@ -30,7 +30,7 @@ window.PROMPTS.push({
       "sich aendern": 30,
   },
   "show": {
-      "sich freuen": "sich freün",
+      "sich freuen": "sich freuen",
       "sich aergern": "sich ärgern",
       "sich interessieren": "sich interessieren",
       "sich verlieben": "sich verlieben",
