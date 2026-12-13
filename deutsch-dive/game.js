@@ -175,6 +175,63 @@ function saveTeamScore(team, score, depth, dateStr) {
   return arr;
 }
 
+function mixColor(a, b, f) {
+  return a.map((v, i) => Math.round(v + (b[i] - v) * f)).join(",");
+}
+
+function updateDepth() {
+  const maxDepth = 11000;
+  const depth = Math.round((state.score / MAX_TOTAL) * maxDepth);
+  const f = Math.min(1, depth / maxDepth);
+  document.body.style.background =
+    "linear-gradient(180deg, rgb(" + mixColor([10, 42, 68], [1, 6, 16], f) + ") 0%, rgb(" + mixColor([4, 18, 31], [1, 4, 10], f) + ") 70%)";
+}
+
+function setupCssBubbles() {
+  const wrap = document.getElementById("bubbles");
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement("span");
+    const size = 6 + Math.random() * 22;
+    s.style.width = s.style.height = size + "px";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.animationDuration = 6 + Math.random() * 10 + "s";
+    s.style.animationDelay = -Math.random() * 12 + "s";
+    wrap.appendChild(s);
+  }
+}
+
+function setupSea() {
+  const canvas = document.getElementById("sea");
+  const ctx = canvas.getContext("2d");
+  let bubbles = [];
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  function spawn() {
+    return { x: Math.random() * canvas.width, y: canvas.height + 20, r: 2 + Math.random() * 5, v: 0.4 + Math.random() * 1.2 };
+  }
+  for (let i = 0; i < 20; i++) bubbles.push(spawn());
+  (function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const target = Math.min(150, 20 + state.score);
+    while (bubbles.length < target) bubbles.push(spawn());
+    if (bubbles.length > target) bubbles.length = target;
+    const speed = 1 + state.score / 100;
+    for (const b of bubbles) {
+      b.y -= b.v * speed;
+      if (b.y < -20) Object.assign(b, spawn());
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(53,195,243,0.25)";
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  })();
+}
+
 function renderRanking(olEl, ranking) {
   olEl.innerHTML = "";
   if (ranking.length === 0) {
@@ -333,6 +390,7 @@ function submitAnswer(raw) {
   lockInput();
   if (g.points > 0) {
     state.score += g.points;
+    updateDepth();
     el.hudScore.textContent = state.score + " Punkte";
     el.feedback.textContent = "+" + g.points + " Punkte · " + tierFor(g.points) + " · „" + showFor(p, g.accepted) + "“";
     el.feedback.className = "feedback good";
@@ -375,6 +433,7 @@ function next() {
 }
 
 function renderResults() {
+  updateDepth();
   const depth = Math.round((state.score / MAX_TOTAL) * 11000);
   el.resultTitle.textContent = "Tauchgang beendet";
   el.resultDepth.textContent = "Tauchtiefe: " + depth.toLocaleString("de-DE") + " m";
@@ -443,4 +502,7 @@ el.form.addEventListener("submit", (e) => {
   el.loadStatus.classList.add("hidden");
   el.btnSolo.disabled = false;
   el.btnTeam.disabled = false;
+  setupCssBubbles();
+  setupSea();
+  updateDepth();
 })();
