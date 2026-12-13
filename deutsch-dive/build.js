@@ -42,6 +42,13 @@ const CATEGORIES = [
   { slug: "adjektive", text: "Nenne ein deutsches Adjektiv!", csv: "adjektive.csv", score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
   { slug: "sch", text: "Nenne ein deutsches Wort mit „sch“!", csv: "sch.csv", filter: (n) => n.includes("sch"), score: lenBands([[6, 15], [10, 30], [15, 60], [22, 85], [999, 100]]) },
   { slug: "umlaut", text: "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!", csv: "umlaut.csv", filter: (n) => /ae|oe|ue/.test(n), score: lenBands([[5, 10], [7, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
+  { slug: "kompositum", text: "Nenne ein zusammengesetztes deutsches Wort (Kompositum)!" },
+  { slug: "steigerung", text: "Nenne eine Steigerungsform eines Adjektivs (Komparativ/Superlativ)!" },
+  { slug: "trennbar", text: "Nenne ein trennbares Verb!" },
+  { slug: "modalverb", text: "Nenne ein deutsches Modalverb!" },
+  { slug: "reflexiv", text: "Nenne ein reflexives Verb (z. B. „sich freuen“)!" },
+  { slug: "verbpraep", text: "Nenne ein Verb mit Präposition (z. B. „warten auf“)!" },
+  { slug: "dativplural", text: "Nenne ein Nomen im Dativ Plural mit -n (z. B. „den Kindern“)!" },
 ];
 
 // Load existing banks as base so regeneration never loses hand-added entries.
@@ -133,6 +140,121 @@ function buildPlurals() {
 let grandTotal = 0;
 const manifest = [];
 const pluralEntries = buildPlurals();
+
+// --- Item 7: Komposita detection (split nouns into two known nouns) ---
+function buildKomposita() {
+  const nouns = readCsvLines("substantive.csv").map((l) => {
+    const parts = l.split(",");
+    return normalize(parts.slice(0, -1).join(",").trim());
+  }).filter((n) => n.length >= 5);
+  const known = new Set(nouns);
+  const out = [];
+  const seenC = new Set();
+  for (const n of nouns) {
+    for (let i = 3; i <= n.length - 3; i++) {
+      const a = n.slice(0, i);
+      const b = n.slice(i);
+      if (known.has(a) && known.has(b) && !seenC.has(n)) {
+        seenC.add(n);
+        out.push({ key: n, show: n, score: n.length <= 12 ? 30 : n.length <= 18 ? 60 : 85 });
+        break;
+      }
+    }
+    if (out.length >= 6000) break;
+  }
+  return out;
+}
+
+// --- Item 8: Derivations (regular suffixes only; umlaut cases excluded) ---
+function buildDerivations() {
+  const adj = readCsvLines("adjektive.csv").map(normalize).filter((a) => a.length >= 4);
+  const verbs = readCsvLines("verben.csv").map(normalize).filter((v) => v.length >= 5);
+  const nouns = readCsvLines("substantive.csv").map((l) => {
+    const parts = l.split(",");
+    return { noun: parts.slice(0, -1).join(",").trim(), art: parts[parts.length - 1].trim().toLowerCase() };
+  });
+  const heit = [];   // die <adj>heit / -keit
+  const lich = [];   // <adj>lich -> adjective bank
+  const ung = [];    // die <verb stem>ung
+  const seenH = new Set(), seenL = new Set(), seenU = new Set();
+  for (const a of adj) {
+    if (/e$/.test(a)) continue;
+    const h = a + (/[dt]$/.test(a) ? "keit" : "heit");
+    if (!seenH.has(h)) { seenH.add(h); heit.push({ key: normalize("die " + h), show: "die " + h[0].toUpperCase() + h.slice(1), score: 30 }); }
+    const l = a + "lich";
+    if (!seenL.has(l)) { seenL.add(l); lich.push({ key: l, show: l, score: 30 }); }
+  }
+  for (const v of verbs) {
+    const stem = v.replace(/(en|n)$/, "");
+    if (stem.length < 4) continue;
+    const u = stem + "ung";
+    if (!seenU.has(u)) { seenU.add(u); ung.push({ key: normalize("die " + u), show: "die " + u[0].toUpperCase() + u.slice(1), score: 30 }); }
+  }
+  return { heit, lich, ung };
+}
+
+// --- Item 9: Komparation (regular -er / am -sten) ---
+function buildKomparation() {
+  const adj = readCsvLines("adjektive.csv").map(normalize).filter((a) => a.length >= 4 && !/e$/.test(a));
+  const comp = [];   // comparative
+  const sup = [];    // superlative "am Xsten"
+  const seenC = new Set(), seenS = new Set();
+  for (const a of adj) {
+    const c = a + "er";
+    if (!seenC.has(c) && c.length <= 16) { seenC.add(c); comp.push({ key: c, show: c, score: 30 }); }
+    const s = "am " + a.replace(/(el|er)$/, "$1") + "sten";
+    if (!seenS.has(s) && s.length <= 20) { seenS.add(s); sup.push({ key: normalize(s), show: s, score: 60 }); }
+  }
+  return { comp, sup };
+}
+
+// --- Item 10: verb subcategories ---
+const MODALVERBEN = ["können", "dürfen", "müssen", "sollen", "wollen", "mögen", "wissen"];
+const REFLEXIV = ["sich freuen", "sich ärgern", "sich interessieren", "sich verlieben", "sich beeilen", "sich entspannen", "sich erinnern", "sich unterhalten", "sich waschen", "sich anziehen", "sich setzen", "sich legen", "sich fühlen", "sich streiten", "sich verlieben", "sich beeilen", "sich beschweren", "sich erkälten", "sich langweilen", "sich schämen", "sich wundern", "sich vorbereiten", "sich duschen", "sich rasieren", "sich kammen", "sich schminken", "sich bewegen", "sich ändern", "sich verlieben"];
+const VERB_PRAEP = ["warten auf", "denken an", "glauben an", "sich interessieren für", "sprechen über", "sprechen mit", "fragen nach", "suchen nach", "sich freuen auf", "sich freuen über", "sich ärgern über", "sich kümmern um", "sich beschweren über", "träumen von", "erzählen von", "erzählen über", "telefonieren mit", "schreiben an", "lesen über", "diskutieren über", "sich unterhalten über", "sich streiten über", "sich verlieben in", "sich verliebt sein in", "achten auf", "achten Sie auf", "achten auf", "sich bedanken für", "bitten um", "danken für", "sich entschuldigen für", "gratulieren zu", "helfen bei", "sich beschäftigen mit", "sich bewerben um", "sich bewerben bei", "teilnehmen an", "zweifeln an", "sich gewöhnen an", "sich erinnern an", "sich vorbereiten auf", "sich konzentrieren auf", "sich verlassen auf", "sich verlieben in"];
+function buildVerbSubcats() {
+  const verbs = readCsvLines("verben.csv").map(normalize);
+  const TRENNPRAEFIX = /^(an|auf|aus|bei|ein|mit|nach|vor|zu|zurück|ab|fort|weiter|her|hin|los|weg|rum|zusammen)/;
+  const trennbar = verbs.filter((v) => TRENNPRAEFIX.test(v) && v.length <= 16).slice(0, 4000)
+    .map((v) => ({ key: v, show: v, score: 30 }));
+  const modal = MODALVERBEN.map((v) => ({ key: normalize(v), show: v, score: 15 }));
+  const reflexiv = REFLEXIV.map((v) => ({ key: normalize(v), show: v, score: 30 }));
+  const praep = VERB_PRAEP.map((v) => ({ key: normalize(v), show: v, score: 30 }));
+  return { trennbar, modal, reflexiv, praep };
+}
+
+// --- Item 11: Dativ-Plural -n (Duden §6.5, p. 720) ---
+function buildDativPlural() {
+  const out = [];
+  const seenD = new Set();
+  for (const p of pluralEntries) {
+    const bare = p.show.replace(/^die /, "");
+    if (/[ns]$/i.test(bare)) continue; // no extra -n after -n/-s
+    const d = bare + "n";
+    const key = normalize("die " + d);
+    if (seenD.has(key)) continue;
+    seenD.add(key);
+    out.push({ key, show: "die " + d, score: 60 });
+  }
+  return out;
+}
+
+const komposita = buildKomposita();
+const deriv = buildDerivations();
+const kompar = buildKomparation();
+const verbcats = buildVerbSubcats();
+const dativPlural = buildDativPlural();
+const GENERATED_BY_SLUG = {
+  kompositum: komposita,
+  steigerung: [...kompar.comp, ...kompar.sup],
+  trennbar: verbcats.trennbar,
+  modalverb: verbcats.modal,
+  reflexiv: verbcats.reflexiv,
+  verbpraep: verbcats.praep,
+  dativplural: dativPlural,
+};
+const EXTRA_INTO = { die: [...deriv.heit, ...deriv.ung], adjektive: deriv.lich };
+console.log("generated: komposita=" + komposita.length + " heit=" + deriv.heit.length + " lich=" + deriv.lich.length + " ung=" + deriv.ung.length + " comp=" + kompar.comp.length + " sup=" + kompar.sup.length + " trennbar=" + verbcats.trennbar.length + " dativPl=" + dativPlural.length);
 const participles = readCsvLines("verben.csv")
   .map((v) => participleOf(normalize(v)))
   .filter(Boolean)
@@ -149,7 +271,7 @@ for (const cat of CATEGORIES) {
     }
   }
   const seen = new Set(Object.keys(answers));
-  for (const line of readCsvLines(cat.csv)) {
+  if (cat.csv) for (const line of readCsvLines(cat.csv)) {
     let key, original;
     if (cat.csvArticle) {
       const parts = line.split(",");
@@ -198,6 +320,26 @@ for (const cat of CATEGORIES) {
       seen.add(key);
       answers[key] = 30;
       show[key] = bare;
+      added++;
+    }
+  }
+  const gen = GENERATED_BY_SLUG[cat.slug];
+  if (gen) {
+    for (const e of gen) {
+      if (seen.has(e.key)) continue;
+      seen.add(e.key);
+      answers[e.key] = e.score;
+      show[e.key] = e.show;
+      added++;
+    }
+  }
+  const extra = EXTRA_INTO[cat.slug];
+  if (extra) {
+    for (const e of extra) {
+      if (seen.has(e.key)) continue;
+      seen.add(e.key);
+      answers[e.key] = e.score;
+      show[e.key] = e.show;
       added++;
     }
   }
