@@ -87,8 +87,52 @@ function participleOf(inf) {
   return "ge" + stem + (/^(.*[td])$/.test(stem) ? "et" : "t"); // schulen -> geschult
 }
 
+// --- Plural generation (Duden pp. 703-712, rules E1-E9 + umlaut) ---
+// Exceptions are curated in src/plural-exceptions.csv (singular,plural).
+// Plural article is always "die" regardless of gender (Duden §1214).
+function loadPluralExceptions() {
+  const map = {};
+  for (const line of readCsvLines("plural-exceptions.csv")) {
+    const parts = line.split(",");
+    if (parts.length < 2) continue;
+    map[normalize(parts[0].trim())] = parts.slice(1).join(",").trim();
+  }
+  return map;
+}
+
+function pluralOf(noun, article, exceptions) {
+  const n = normalize(noun);
+  if (exceptions[n]) return exceptions[n];
+  if (article === "die") return noun.replace(/e$/, "") + "en"; // E2/E4 fem -> -en
+  if (/[aeiou]$/.test(n) && !n.endsWith("e")) return noun + "s"; // E5 -> -s
+  if (n.endsWith("e")) return noun.slice(0, -1) + "en"; // E4 -> -en
+  if (/e(l|n|r)$/.test(n)) return noun.replace(/e(l|n|r)$/, "$1"); // E3 e-deletion
+  return noun + "e"; // E1 default masc/neut -> -e (umlaut cases in exceptions)
+}
+
+function buildPlurals() {
+  const exceptions = loadPluralExceptions();
+  const out = [];
+  const seenP = new Set();
+  for (const line of readCsvLines("substantive.csv")) {
+    const parts = line.split(",");
+    if (parts.length < 2) continue;
+    const noun = parts.slice(0, -1).join(",").trim();
+    const art = parts[parts.length - 1].trim().toLowerCase();
+    if (!["der", "die", "das"].includes(art)) continue;
+    const plural = pluralOf(noun, art, exceptions);
+    const key = normalize("die " + plural);
+    if (seenP.has(key)) continue;
+    seenP.add(key);
+    const score = key.length <= 9 ? 15 : 30;
+    out.push({ key, show: "die " + plural, score });
+  }
+  return out;
+}
+
 let grandTotal = 0;
 const manifest = [];
+const pluralEntries = buildPlurals();
 const participles = readCsvLines("verben.csv")
   .map((v) => participleOf(normalize(v)))
   .filter(Boolean)
@@ -132,6 +176,15 @@ for (const cat of CATEGORIES) {
       if (cat.filter && !cat.filter(p.key)) continue;
       seen.add(p.key);
       answers[p.key] = 60;
+      show[p.key] = p.show;
+      added++;
+    }
+  }
+  if (cat.slug === "die") {
+    for (const p of pluralEntries) {
+      if (seen.has(p.key)) continue;
+      seen.add(p.key);
+      answers[p.key] = p.score;
       show[p.key] = p.show;
       added++;
     }
