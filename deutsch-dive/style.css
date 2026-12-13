@@ -116,3 +116,4 @@ h1 { margin: 0; font-size: 2rem; }
 .ranking .pts { font-weight: 700; color: var(--accent2); white-space: nowrap; }
 #ranking-start-wrap, #ranking-result-wrap { margin-top: 20px; }
 #ranking-start-wrap.hidden, #ranking-result-wrap.hidden { display: none; }
+.muted { color: var(--muted); font-size: 0.9rem; }

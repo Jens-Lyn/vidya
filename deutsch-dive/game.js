@@ -1,4 +1,4 @@
-var PROMPTS = window.PROMPTS || [];
+var PROMPTS = [];
 
 const SECONDS_PER_PROMPT = 25;
 const PROMPTS_PER_DAY = 7;
@@ -34,11 +34,14 @@ function mulberry32(seed) {
   };
 }
 
-function dailyPrompts() {
+function dateString() {
   const now = new Date();
-  const dateStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+}
+
+function pickDailySlugs(manifest, dateStr) {
   const rng = mulberry32(hashString("deutschdive:" + dateStr));
-  const pool = PROMPTS.map((p) => ({ p, w: 1 / Math.sqrt(Object.keys(p.answers).length) }));
+  const pool = manifest.map((m) => ({ slug: m.slug, w: 1 / Math.sqrt(m.count) }));
   const picked = [];
   while (picked.length < PROMPTS_PER_DAY && pool.length > 0) {
     let total = 0;
@@ -50,9 +53,19 @@ function dailyPrompts() {
       if (r <= 0) break;
     }
     if (idx >= pool.length) idx = pool.length - 1;
-    picked.push(pool.splice(idx, 1)[0].p);
+    picked.push(pool.splice(idx, 1)[0].slug);
   }
-  return { prompts: picked, dateStr };
+  return picked;
+}
+
+function loadCategory(slug) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "data/" + slug + ".js";
+    s.onload = resolve;
+    s.onerror = () => reject(new Error("failed to load data/" + slug + ".js"));
+    document.head.appendChild(s);
+  });
 }
 
 function normalize(s) {
@@ -70,6 +83,10 @@ function display(s) {
   return s.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü");
 }
 
+function showFor(p, key) {
+  return (p.show && p.show[key]) || display(key);
+}
+
 function tierFor(points) {
   for (const t of TIERS) {
     if (points >= t.min) return t.label;
@@ -79,6 +96,7 @@ function tierFor(points) {
 
 const state = {
   screen: "start",
+  dateStr: "",
   prompts: [],
   index: 0,
   score: 0,
@@ -104,6 +122,7 @@ const el = {
   rankingResultWrap: document.getElementById("ranking-result-wrap"),
   rankingResult: document.getElementById("ranking-result"),
   btnAgain: document.getElementById("btn-again"),
+  loadStatus: document.getElementById("load-status"),
   hudRound: document.getElementById("hud-round"),
   hudScore: document.getElementById("hud-score"),
   timerFill: document.getElementById("timer-fill"),
@@ -178,14 +197,13 @@ function renderRanking(olEl, ranking) {
 }
 
 function startGame(mode, team) {
-  const daily = dailyPrompts();
-  state.prompts = daily.prompts;
+  state.prompts = PROMPTS.slice();
   state.index = 0;
   state.score = 0;
   state.results = [];
   state.mode = mode;
   state.team = team || "";
-  el.diveDate.textContent = "· Tauchgang " + daily.dateStr + (mode === "team" && team ? " · Team „" + team + "“" : "");
+  el.diveDate.textContent = "· Tauchgang " + state.dateStr + (mode === "team" && team ? " · Team „" + team + "“" : "");
   state.screen = "game";
   render();
 }
@@ -258,9 +276,17 @@ function levenshtein(a, b) {
 }
 
 function closestAnswer(p, norm) {
+  if (!p._idx) {
+    p._idx = {};
+    for (const key of Object.keys(p.answers)) {
+      const f = key[0];
+      (p._idx[f] = p._idx[f] || []).push(key);
+    }
+  }
+  const candidates = p._idx[norm[0]] || Object.keys(p.answers);
   let best = null;
   let bestDist = 3;
-  for (const key of Object.keys(p.answers)) {
+  for (const key of candidates) {
     const d = levenshtein(norm, key);
     if (d < bestDist) {
       bestDist = d;
@@ -308,9 +334,9 @@ function submitAnswer(raw) {
   if (g.points > 0) {
     state.score += g.points;
     el.hudScore.textContent = state.score + " Punkte";
-    el.feedback.textContent = "+" + g.points + " Punkte · " + tierFor(g.points) + " · „" + display(g.accepted) + "“";
+    el.feedback.textContent = "+" + g.points + " Punkte · " + tierFor(g.points) + " · „" + showFor(p, g.accepted) + "“";
     el.feedback.className = "feedback good";
-    state.results.push({ prompt: p.text, answer: display(g.accepted), points: g.points });
+    state.results.push({ prompt: p.text, answer: showFor(p, g.accepted), points: g.points });
     setTimeout(next, 1400);
   } else if (g.reason === "article") {
     el.feedback.textContent = "Fast! Bitte mit Artikel: „" + p.article + " …“";
@@ -321,8 +347,8 @@ function submitAnswer(raw) {
     el.input.focus();
     resumeTimer();
   } else {
-    const hint = g.suggestion ? " Vielleicht hast du „" + display(g.suggestion) + "“ gemeint?" : "";
-    el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + display(sampleAnswer()) + "“";
+    const hint = g.suggestion ? " Vielleicht hast du „" + showFor(p, g.suggestion) + "“ gemeint?" : "";
+    el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + showFor(p, sampleAnswer()) + "“";
     el.feedback.className = "feedback bad";
     state.results.push({ prompt: p.text, answer: "—", points: 0 });
     setTimeout(next, 1800);
@@ -332,7 +358,7 @@ function submitAnswer(raw) {
 function onTimeout() {
   const p = state.prompts[state.index];
   lockInput();
-  el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + display(sampleAnswer()) + "“";
+  el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + showFor(p, sampleAnswer()) + "“";
   el.feedback.className = "feedback bad";
   state.results.push({ prompt: p.text, answer: "⏱", points: 0 });
   setTimeout(next, 1800);
@@ -404,10 +430,17 @@ el.form.addEventListener("submit", (e) => {
   submitAnswer(el.input.value);
 });
 
-(function init() {
-  const daily = dailyPrompts();
-  el.diveDate.textContent = "· Tauchgang " + daily.dateStr;
+(async function init() {
+  state.dateStr = dateString();
+  el.diveDate.textContent = "· Tauchgang " + state.dateStr;
   const ranking = loadRanking();
   el.rankingStartWrap.classList.toggle("hidden", ranking.length === 0);
   renderRanking(el.rankingStart, ranking);
+  const manifest = window.DD_MANIFEST || [];
+  const slugs = pickDailySlugs(manifest, state.dateStr);
+  await Promise.all(slugs.map(loadCategory));
+  PROMPTS = window.PROMPTS || [];
+  el.loadStatus.classList.add("hidden");
+  el.btnSolo.disabled = false;
+  el.btnTeam.disabled = false;
 })();

@@ -19,6 +19,10 @@ function scoreByLength(n, bands) {
   return bands[bands.length - 1][1];
 }
 
+function reverseUmlaut(s) {
+  return s.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü");
+}
+
 // Generic length-based scorer: [maxLen, points] bands, last band = fallback
 const lenBands = (b) => (n) => scoreByLength(n, b);
 
@@ -69,16 +73,21 @@ const base = loadBase();
 fs.mkdirSync(DATA, { recursive: true });
 
 let grandTotal = 0;
+const manifest = [];
 for (const cat of CATEGORIES) {
   const answers = {};
+  const show = {};
   let added = 0;
   if (base) {
     const old = base.find((p) => p.text === cat.text);
-    if (old) Object.assign(answers, old.answers);
+    if (old) {
+      Object.assign(answers, old.answers);
+      for (const k of Object.keys(old.answers)) show[k] = reverseUmlaut(k);
+    }
   }
   const seen = new Set(Object.keys(answers));
   for (const line of readCsvLines(cat.csv)) {
-    let key;
+    let key, original;
     if (cat.csvArticle) {
       const parts = line.split(",");
       if (parts.length < 2) continue;
@@ -86,27 +95,30 @@ for (const cat of CATEGORIES) {
       const art = parts[parts.length - 1].trim().toLowerCase();
       if (art !== cat.article) continue;
       key = normalize(art + " " + noun);
+      original = art + " " + noun;
     } else {
       key = normalize(line);
+      original = line;
     }
     if (!key || seen.has(key)) continue;
     if (cat.filter && !cat.filter(key)) continue;
     seen.add(key);
     answers[key] = cat.score(key);
+    show[key] = original;
     added++;
   }
-  grandTotal += Object.keys(answers).length;
-  const lines = Object.keys(answers).map((k) => '      "' + k + '": ' + answers[k] + ",");
-  const obj = {
-    text: cat.text,
-    ...(cat.article ? { article: cat.article } : {}),
-    answers: null,
-  };
+  const count = Object.keys(answers).length;
+  grandTotal += count;
+  manifest.push({ slug: cat.slug, text: cat.text, count });
+  const answerLines = Object.keys(answers).map((k) => '      "' + k + '": ' + answers[k] + ",");
+  const showLines = Object.keys(show).map((k) => '      "' + k + '": ' + JSON.stringify(show[k]) + ",");
   const out =
     "window.PROMPTS = window.PROMPTS || [];\nwindow.PROMPTS.push({\n  \"text\": " + JSON.stringify(cat.text) + ",\n" +
     (cat.article ? '  "article": "' + cat.article + '",\n' : "") +
-    '  "answers": {\n' + lines.join("\n") + "\n  }\n});\n";
+    '  "answers": {\n' + answerLines.join("\n") + "\n  },\n" +
+    '  "show": {\n' + showLines.join("\n") + "\n  }\n});\n";
   fs.writeFileSync(path.join(DATA, cat.slug + ".js"), out);
-  console.log(cat.slug + ": " + Object.keys(answers).length + " answers (+" + added + " from CSV)");
+  console.log(cat.slug + ": " + count + " answers (+" + added + " from CSV)");
 }
+fs.writeFileSync(path.join(DATA, "manifest.js"), "window.DD_MANIFEST = " + JSON.stringify(manifest) + ";\n");
 console.log("TOTAL: " + grandTotal);
