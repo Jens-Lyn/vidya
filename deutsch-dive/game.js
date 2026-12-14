@@ -39,9 +39,13 @@ function dateString() {
   return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
 }
 
+const SCHNUPPER_SLUGS = new Set(["tiere", "obst", "b", "s", "lang", "der", "die", "das", "personen", "staedte", "lebensmittel", "verben", "adjektive", "sch", "umlaut"]);
+
 function pickDailySlugs(manifest, dateStr) {
   const rng = mulberry32(hashString("deutschdive:" + dateStr));
-  const pool = manifest.map((m) => ({ slug: m.slug, w: 1 / Math.sqrt(m.count) }));
+  const pool = manifest
+    .filter((m) => state.diveMode !== "schnupper" || SCHNUPPER_SLUGS.has(m.slug))
+    .map((m) => ({ slug: m.slug, w: 1 / Math.sqrt(m.count) }));
   const picked = [];
   while (picked.length < PROMPTS_PER_DAY && pool.length > 0) {
     let total = 0;
@@ -97,6 +101,7 @@ function tierFor(points) {
 const state = {
   screen: "start",
   dateStr: "",
+  diveMode: "schnupper",
   prompts: [],
   index: 0,
   score: 0,
@@ -114,6 +119,8 @@ const el = {
   result: document.getElementById("screen-result"),
   btnSolo: document.getElementById("btn-solo"),
   btnTeam: document.getElementById("btn-team"),
+  btnSchnupper: document.getElementById("btn-schnupper"),
+  btnTief: document.getElementById("btn-tief"),
   teamSetup: document.getElementById("team-setup"),
   teamName: document.getElementById("team-name"),
   btnTeamStart: document.getElementById("btn-team-start"),
@@ -260,7 +267,7 @@ function startGame(mode, team) {
   state.results = [];
   state.mode = mode;
   state.team = team || "";
-  el.diveDate.textContent = "· Tauchgang " + state.dateStr + (mode === "team" && team ? " · Team „" + team + "“" : "");
+  el.diveDate.textContent = "· Tauchgang " + state.dateStr + " · " + (state.diveMode === "schnupper" ? "Schnuppertauchen" : "Tieftauchen") + (mode === "team" && team ? " · Team „" + team + "“" : "");
   state.screen = "game";
   render();
 }
@@ -493,6 +500,16 @@ function renderResults() {
 }
 
 el.btnSolo.addEventListener("click", () => startGame("solo", ""));
+el.btnSchnupper.addEventListener("click", () => {
+  state.diveMode = "schnupper";
+  el.btnSchnupper.classList.add("selected");
+  el.btnTief.classList.remove("selected");
+});
+el.btnTief.addEventListener("click", () => {
+  state.diveMode = "tief";
+  el.btnTief.classList.add("selected");
+  el.btnSchnupper.classList.remove("selected");
+});
 el.btnTeam.addEventListener("click", () => {
   el.teamSetup.classList.remove("hidden");
   el.teamName.focus();
