@@ -133,3 +133,17 @@ h1 { margin: 0; font-size: 2rem; }
 }
 body { transition: background 0.6s ease; }
 .mode-btn.selected { background: var(--accent2); outline: 2px solid var(--accent2); }
+header { position: relative; }
+.mute-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  font-size: 1.1rem;
+  padding: 6px 10px;
+  cursor: pointer;
+  color: var(--text);
+}
+.mute-btn:hover { background: #134a75; }

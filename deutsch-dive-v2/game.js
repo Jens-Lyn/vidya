@@ -129,6 +129,7 @@ const el = {
   rankingResultWrap: document.getElementById("ranking-result-wrap"),
   rankingResult: document.getElementById("ranking-result"),
   btnAgain: document.getElementById("btn-again"),
+  btnMute: document.getElementById("btn-mute"),
   loadStatus: document.getElementById("load-status"),
   hudRound: document.getElementById("hud-round"),
   hudScore: document.getElementById("hud-score"),
@@ -269,6 +270,11 @@ function startGame(mode, team) {
   state.team = team || "";
   el.diveDate.textContent = "· Tauchgang " + state.dateStr + " · " + (state.diveMode === "schnupper" ? "Schnuppertauchen" : "Tieftauchen") + (mode === "team" && team ? " · Team „" + team + "“" : "");
   state.screen = "game";
+  if (window.DD && DD.audio) {
+    DD.audio.unlock();
+    DD.audio.sfx.select();
+    DD.audio.startAmbient();
+  }
   render();
 }
 
@@ -295,6 +301,8 @@ function tick() {
   if (state.timeLeft <= 0) {
     stopTimer();
     onTimeout();
+  } else if (state.timeLeft <= 5 && Math.abs(state.timeLeft % 1) < 0.1 && window.DD && DD.audio) {
+    DD.audio.sfx.tick();
   }
   updateTimerBar();
 }
@@ -430,6 +438,10 @@ function submitAnswer(raw) {
     el.feedback.textContent = "+" + g.points + " Punkte · " + tierFor(g.points) + " · „" + showFor(p, g.accepted) + "“";
     el.feedback.className = "feedback good";
     state.results.push({ prompt: p.text, answer: showFor(p, g.accepted), points: g.points });
+    if (window.DD && DD.audio) {
+      DD.audio.sfx.correct(g.points);
+      DD.audio.speak(showFor(p, g.accepted));
+    }
     setTimeout(next, 1400);
   } else if (g.reason === "article") {
     el.feedback.textContent = "Fast! Bitte mit Artikel: „" + p.article + " …“";
@@ -438,12 +450,18 @@ function submitAnswer(raw) {
     el.input.classList.add("shake");
     setTimeout(() => el.input.classList.remove("shake"), 350);
     el.input.focus();
+    if (window.DD && DD.audio) DD.audio.sfx.articleHint();
     resumeTimer();
   } else {
+    const example = sampleAnswer();
     const hint = g.suggestion ? " Vielleicht hast du „" + showFor(p, g.suggestion) + "“ gemeint?" : "";
-    el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + showFor(p, sampleAnswer()) + "“";
+    el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + showFor(p, example) + "“";
     el.feedback.className = "feedback bad";
     state.results.push({ prompt: p.text, answer: "—", points: 0 });
+    if (window.DD && DD.audio) {
+      DD.audio.sfx.wrong();
+      DD.audio.speak(showFor(p, example));
+    }
     setTimeout(next, 1800);
   }
 }
@@ -451,9 +469,14 @@ function submitAnswer(raw) {
 function onTimeout() {
   const p = state.prompts[state.index];
   lockInput();
-  el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + showFor(p, sampleAnswer()) + "“";
+  const example = sampleAnswer();
+  el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + showFor(p, example) + "“";
   el.feedback.className = "feedback bad";
   state.results.push({ prompt: p.text, answer: "⏱", points: 0 });
+  if (window.DD && DD.audio) {
+    DD.audio.sfx.timeout();
+    DD.audio.speak(showFor(p, example));
+  }
   setTimeout(next, 1800);
 }
 
@@ -470,6 +493,10 @@ function next() {
 function renderResults() {
   updateDepth();
   const depth = Math.round((state.score / MAX_TOTAL) * 11000);
+  if (window.DD && DD.audio) {
+    DD.audio.stopAmbient();
+    DD.audio.sfx.fanfare(state.score, MAX_TOTAL);
+  }
   el.resultTitle.textContent = "Tauchgang beendet";
   el.resultDepth.textContent = "Tauchtiefe: " + depth.toLocaleString("de-DE") + " m";
   el.resultTotal.textContent = state.score + " / " + MAX_TOTAL + " Punkte";
@@ -499,18 +526,25 @@ function renderResults() {
   }
 }
 
-el.btnSolo.addEventListener("click", () => startGame("solo", ""));
+function clickSfx() {
+  if (window.DD && DD.audio) DD.audio.sfx.click();
+}
+
+el.btnSolo.addEventListener("click", () => { clickSfx(); startGame("solo", ""); });
 el.btnSchnupper.addEventListener("click", () => {
+  clickSfx();
   state.diveMode = "schnupper";
   el.btnSchnupper.classList.add("selected");
   el.btnTief.classList.remove("selected");
 });
 el.btnTief.addEventListener("click", () => {
+  clickSfx();
   state.diveMode = "tief";
   el.btnTief.classList.add("selected");
   el.btnSchnupper.classList.remove("selected");
 });
 el.btnTeam.addEventListener("click", () => {
+  clickSfx();
   el.teamSetup.classList.remove("hidden");
   el.teamName.focus();
 });
@@ -519,6 +553,7 @@ el.btnTeamStart.addEventListener("click", () => {
   startGame("team", team);
 });
 el.btnAgain.addEventListener("click", () => {
+  clickSfx();
   state.prompts = PROMPTS.slice();
   state.index = 0;
   state.score = 0;
@@ -526,6 +561,11 @@ el.btnAgain.addEventListener("click", () => {
   state.mode = "solo";
   state.team = "";
   state.screen = "game";
+  if (window.DD && DD.audio) {
+    DD.audio.unlock();
+    DD.audio.sfx.select();
+    DD.audio.startAmbient();
+  }
   render();
 });
 el.form.addEventListener("submit", (e) => {
@@ -534,9 +574,24 @@ el.form.addEventListener("submit", (e) => {
   submitAnswer(el.input.value);
 });
 
+function renderMuteBtn() {
+  if (!el.btnMute) return;
+  el.btnMute.textContent = (window.DD && DD.audio && DD.audio.isMuted()) ? "🔇" : "🔊";
+}
+
+if (el.btnMute) {
+  el.btnMute.addEventListener("click", () => {
+    if (!window.DD || !DD.audio) return;
+    DD.audio.unlock();
+    DD.audio.setMuted(!DD.audio.isMuted());
+    renderMuteBtn();
+  });
+}
+
 (async function init() {
   state.dateStr = dateString();
   el.diveDate.textContent = "· Tauchgang " + state.dateStr;
+  renderMuteBtn();
   const ranking = loadRanking();
   el.rankingStartWrap.classList.toggle("hidden", ranking.length === 0);
   renderRanking(el.rankingStart, ranking);
