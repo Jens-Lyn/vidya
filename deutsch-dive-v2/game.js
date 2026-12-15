@@ -13,6 +13,29 @@ const TIERS = [
   { min: 10, label: "Alltäglich" },
 ];
 
+const TIER_COLORS = { 100: "#ffd700", 85: "#c77dff", 60: "#4dabf7", 30: "#69db7c", 15: "#ffa94d", 10: "#ced4da" };
+
+const ZONES = [
+  { max: 200, name: "Sonnenlichtzone" },
+  { max: 1000, name: "Dämmerzone" },
+  { max: 4000, name: "Midnight Zone" },
+  { max: 6000, name: "Abyssalzone" },
+  { max: 11000, name: "Hadopelagial" },
+];
+
+const MAX_DEPTH = 11000;
+
+function tierColor(points) {
+  for (const t of TIERS) {
+    if (points >= t.min) return TIER_COLORS[t.min];
+  }
+  return TIER_COLORS[10];
+}
+
+function currentDepth() {
+  return Math.round((state.score / MAX_TOTAL) * MAX_DEPTH);
+}
+
 
 
 function hashString(str) {
@@ -130,6 +153,10 @@ const el = {
   rankingResult: document.getElementById("ranking-result"),
   btnAgain: document.getElementById("btn-again"),
   btnMute: document.getElementById("btn-mute"),
+  submarine: document.getElementById("submarine"),
+  lightRays: document.getElementById("light-rays"),
+  seaFloor: document.getElementById("sea-floor"),
+  zoneLabels: document.getElementById("zone-labels"),
   loadStatus: document.getElementById("load-status"),
   hudRound: document.getElementById("hud-round"),
   hudScore: document.getElementById("hud-score"),
@@ -188,11 +215,20 @@ function mixColor(a, b, f) {
 }
 
 function updateDepth() {
-  const maxDepth = 11000;
-  const depth = Math.round((state.score / MAX_TOTAL) * maxDepth);
-  const f = Math.min(1, depth / maxDepth);
+  const depth = currentDepth();
+  const f = Math.min(1, depth / MAX_DEPTH);
   document.body.style.background =
     "linear-gradient(180deg, rgb(" + mixColor([10, 42, 68], [1, 6, 16], f) + ") 0%, rgb(" + mixColor([4, 18, 31], [1, 4, 10], f) + ") 70%)";
+  if (el.submarine) el.submarine.style.top = (6 + f * 70) + "vh";
+  if (el.lightRays) el.lightRays.style.opacity = String(1 - f * 0.95);
+  if (el.seaFloor) el.seaFloor.style.opacity = String(Math.max(0, Math.min(1, (f - 0.55) / 0.45)));
+  if (el.zoneLabels) {
+    const labels = el.zoneLabels.children;
+    for (let i = 0; i < ZONES.length; i++) {
+      const inZone = depth <= ZONES[i].max && (i === 0 || depth > ZONES[i - 1].max);
+      labels[i].classList.toggle("active", inZone);
+    }
+  }
 }
 
 function setupCssBubbles() {
@@ -208,10 +244,13 @@ function setupCssBubbles() {
   }
 }
 
+const seaFx = { burst: function () {} };
+
 function setupSea() {
   const canvas = document.getElementById("sea");
   const ctx = canvas.getContext("2d");
   let bubbles = [];
+  let bursts = [];
   function resize() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -222,6 +261,23 @@ function setupSea() {
     return { x: Math.random() * canvas.width, y: canvas.height + 20, r: 2 + Math.random() * 5, v: 0.4 + Math.random() * 1.2 };
   }
   for (let i = 0; i < 20; i++) bubbles.push(spawn());
+  seaFx.burst = function (n) {
+    const sub = el.submarine;
+    const rect = sub ? sub.getBoundingClientRect() : null;
+    const cx = rect ? rect.left + rect.width / 2 : canvas.width - 80;
+    const cy = rect ? rect.top + rect.height / 2 : canvas.height * 0.3;
+    for (let i = 0; i < n; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1.5 + Math.random() * 3;
+      bursts.push({
+        x: cx, y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.5,
+        r: 2 + Math.random() * 5,
+        life: 1,
+      });
+    }
+  };
   (function loop() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const target = Math.min(150, 20 + state.score);
@@ -234,6 +290,18 @@ function setupSea() {
       ctx.beginPath();
       ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(53,195,243,0.25)";
+      ctx.fill();
+    }
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vy -= 0.05;
+      b.life -= 0.02;
+      if (b.life <= 0) { bursts.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(126,240,193," + (0.5 * b.life) + ")";
       ctx.fill();
     }
     requestAnimationFrame(loop);
@@ -285,6 +353,7 @@ function renderPrompt() {
   el.promptText.textContent = p.text;
   el.feedback.textContent = "";
   el.feedback.className = "feedback";
+  el.feedback.style.color = "";
   el.input.value = "";
   el.input.disabled = false;
   el.input.focus();
@@ -437,7 +506,9 @@ function submitAnswer(raw) {
     el.hudScore.textContent = state.score + " Punkte";
     el.feedback.textContent = "+" + g.points + " Punkte · " + tierFor(g.points) + " · „" + showFor(p, g.accepted) + "“";
     el.feedback.className = "feedback good";
+    el.feedback.style.color = tierColor(g.points);
     state.results.push({ prompt: p.text, answer: showFor(p, g.accepted), points: g.points });
+    if (g.points >= 60) seaFx.burst(Math.round(g.points / 10));
     if (window.DD && DD.audio) {
       DD.audio.sfx.correct(g.points);
       DD.audio.speak(showFor(p, g.accepted));
@@ -492,14 +563,21 @@ function next() {
 
 function renderResults() {
   updateDepth();
-  const depth = Math.round((state.score / MAX_TOTAL) * 11000);
+  const depth = currentDepth();
   if (window.DD && DD.audio) {
     DD.audio.stopAmbient();
     DD.audio.sfx.fanfare(state.score, MAX_TOTAL);
   }
   el.resultTitle.textContent = "Tauchgang beendet";
-  el.resultDepth.textContent = "Tauchtiefe: " + depth.toLocaleString("de-DE") + " m";
   el.resultTotal.textContent = state.score + " / " + MAX_TOTAL + " Punkte";
+  const t0 = performance.now();
+  const dur = 1200;
+  (function countUp(t) {
+    const k = Math.min(1, (t - t0) / dur);
+    const eased = 1 - Math.pow(1 - k, 3);
+    el.resultDepth.textContent = "Tauchtiefe: " + Math.round(depth * eased).toLocaleString("de-DE") + " m";
+    if (k < 1) requestAnimationFrame(countUp);
+  })(t0);
   el.resultList.innerHTML = "";
   for (const r of state.results) {
     const li = document.createElement("li");
@@ -602,6 +680,15 @@ if (el.btnMute) {
   el.loadStatus.classList.add("hidden");
   el.btnSolo.disabled = false;
   el.btnTeam.disabled = false;
+  if (el.zoneLabels) {
+    el.zoneLabels.innerHTML = "";
+    for (const z of ZONES) {
+      const d = document.createElement("span");
+      d.className = "zone-label";
+      d.textContent = z.name;
+      el.zoneLabels.appendChild(d);
+    }
+  }
   setupCssBubbles();
   setupSea();
   updateDepth();

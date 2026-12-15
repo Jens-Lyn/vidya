@@ -147,3 +147,55 @@ header { position: relative; }
   color: var(--text);
 }
 .mute-btn:hover { background: #134a75; }
+
+/* --- visual polish: scenery, submarine, zones, transitions --- */
+#light-rays {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: repeating-linear-gradient(105deg,
+    rgba(140, 210, 255, 0.10) 0px, rgba(140, 210, 255, 0.02) 60px,
+    transparent 120px, transparent 200px);
+  mix-blend-mode: screen;
+  transition: opacity 0.8s ease;
+}
+#sea-floor {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 160px;
+  z-index: -2; pointer-events: none; opacity: 0;
+  transition: opacity 1s ease;
+}
+#sea-floor svg { width: 100%; height: 100%; display: block; }
+#submarine {
+  position: fixed; right: 4vw; top: 6vh; z-index: -1;
+  pointer-events: none;
+  transition: top 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 0 12px rgba(53, 195, 243, 0.45));
+  animation: subBob 4s ease-in-out infinite;
+}
+@keyframes subBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+#zone-labels {
+  position: fixed; left: 10px; top: 50%; transform: translateY(-50%);
+  z-index: -1; pointer-events: none; display: flex; flex-direction: column; gap: 6px;
+}
+.zone-label {
+  font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(156, 195, 216, 0.35); background: rgba(14, 51, 85, 0.55);
+  padding: 3px 8px; border-radius: 6px; border-left: 3px solid transparent;
+  transition: all 0.5s ease; white-space: nowrap;
+}
+.zone-label.active {
+  color: var(--accent2); border-left-color: var(--accent2);
+  background: rgba(14, 51, 85, 0.9); text-shadow: 0 0 8px rgba(126, 240, 193, 0.6);
+}
+.screen { animation: screenIn 0.45s ease; }
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.feedback.good { text-shadow: 0 0 10px currentColor; }
+@media (max-width: 700px) {
+  #zone-labels { display: none; }
+  #submarine { right: 2vw; opacity: 0.85; }
+  #submarine svg { width: 64px; }
+}
