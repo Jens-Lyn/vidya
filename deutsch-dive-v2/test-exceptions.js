@@ -1,0 +1,67 @@
+// Test: exception CSVs produce the expected entries in the generated data files.
+// Run: node test-exceptions.js
+const fs = require("fs");
+const path = require("path");
+
+function normalize(s) {
+  return s.toLowerCase().trim().replace(/\s+/g, " ").replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
+}
+
+function readCsv(file) {
+  return fs.readFileSync(path.join(__dirname, "src", file), "utf8").split(/\r?\n/).map((l) => l.replace(/^﻿/, "").trim()).filter(Boolean);
+}
+
+function loadAnswers(slug) {
+  const code = fs.readFileSync(path.join(__dirname, "data", slug + ".js"), "utf8");
+  const sandbox = { window: {} };
+  new Function("window", code)(sandbox.window);
+  return sandbox.window.PROMPTS[0];
+}
+
+let failures = 0;
+function check(cond, msg) {
+  if (cond) console.log("ok  - " + msg);
+  else { failures++; console.error("FAIL - " + msg); }
+}
+
+// 1) plural-exceptions.csv: every plural must exist in the die bank as "die <plural>"
+const die = loadAnswers("die");
+const umlaut = loadAnswers("umlaut");
+for (const line of readCsv("plural-exceptions.csv")) {
+  const parts = line.split(",");
+  const plural = parts.slice(1).join(",").trim();
+  const key = normalize("die " + plural);
+  check(Object.prototype.hasOwnProperty.call(die.answers, key), "plural exception in die bank: die " + plural);
+  if (/[äöüß]/i.test(plural)) {
+    check(Object.prototype.hasOwnProperty.call(umlaut.answers, normalize(plural)), "umlaut plural in umlaut bank: " + plural);
+  }
+}
+
+// 2) derivation-exceptions.csv: format + presence in generated banks
+const steigerung = loadAnswers("steigerung");
+const seen = new Set();
+for (const line of readCsv("derivation-exceptions.csv")) {
+  const parts = line.split(",");
+  if (parts[0] === "adj") continue;
+  check(parts.length === 3, "derivation row has 3 columns: " + line);
+  const [adj, derived, type] = parts.map((p) => p.trim());
+  const id = adj + "|" + type;
+  check(!seen.has(id), "no duplicate derivation exception: " + id);
+  seen.add(id);
+  if (type === "heit") {
+    check(Object.prototype.hasOwnProperty.call(die.answers, normalize("die " + derived)), "heit exception in die bank: die " + derived);
+  } else if (type === "comparative") {
+    check(Object.prototype.hasOwnProperty.call(steigerung.answers, normalize(derived)), "comparative in steigerung bank: " + derived);
+  } else if (type === "superlative") {
+    check(Object.prototype.hasOwnProperty.call(steigerung.answers, normalize(derived)), "superlative in steigerung bank: " + derived);
+  } else {
+    check(false, "unknown exception type: " + type);
+  }
+}
+
+// 3) spot-check known umlaut derivations end to end
+check(die.show[normalize("die Größe")] === "die Größe", "show form keeps umlaut: die Größe");
+check(steigerung.show[normalize("größer")] === "größer", "show form keeps umlaut: größer");
+
+console.log(failures === 0 ? "\nALL TESTS PASSED" : "\n" + failures + " FAILURES");
+process.exit(failures === 0 ? 0 : 1);
