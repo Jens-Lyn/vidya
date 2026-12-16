@@ -2,6 +2,7 @@ window.DD = window.DD || {};
 
 (function () {
   const MUTE_KEY = "deutschdive2:muted";
+  const VOICE_KEY = "deutschdive2:voice";
 
   let ctx = null;
   let master = null;
@@ -175,16 +176,81 @@ window.DD = window.DD || {};
     },
   };
 
+  function isGermanVoice(v) {
+    return !!v && typeof v.lang === "string" && v.lang.toLowerCase().startsWith("de");
+  }
+
   function pickVoice() {
     if (!window.speechSynthesis) return null;
     const voices = speechSynthesis.getVoices();
     if (!voices.length) return null;
+    try {
+      const saved = localStorage.getItem(VOICE_KEY);
+      if (saved) {
+        const v = voices.find((x) => x.voiceURI === saved || x.name === saved);
+        if (v) return v;
+      }
+    } catch (e) {}
     return (
-      voices.find((v) => v.lang === "de-DE" && /female|samantha|zira|anna/i.test(v.name)) ||
+      voices.find((v) => v.lang === "de-DE" && /female|samantha|zira|anna|petra|marlene/i.test(v.name)) ||
       voices.find((v) => v.lang === "de-DE") ||
-      voices.find((v) => v.lang && v.lang.startsWith("de")) ||
+      voices.find((v) => v.lang === "de-AT") ||
+      voices.find((v) => v.lang === "de-CH") ||
+      voices.find((v) => isGermanVoice(v)) ||
       null
     );
+  }
+
+  function listVoices() {
+    if (!window.speechSynthesis) return [];
+    return speechSynthesis.getVoices().map((v) => ({
+      uri: v.voiceURI || v.name,
+      name: v.name,
+      lang: v.lang,
+      german: isGermanVoice(v),
+    }));
+  }
+
+  function setVoice(uri) {
+    try { localStorage.setItem(VOICE_KEY, uri); } catch (e) {}
+    speechVoice = null;
+  }
+
+  function currentVoiceURI() {
+    const v = speechVoice || pickVoice();
+    return v ? (v.voiceURI || v.name) : null;
+  }
+
+  // German -> English-phonetic respelling so a non-German fallback voice
+  // approximates German pronunciation (umlauts, w->v, z->ts, ch->kh, ...).
+  const PHONETIC_RULES = [
+    [/sch/g, "sh"],
+    [/(^|\s)sp/g, "$1shp"],
+    [/(^|\s)st/g, "$1sht"],
+    [/ei/g, "eye"],
+    [/ie/g, "ee"],
+    [/eu/g, "oy"],
+    [/äu/g, "oy"],
+    [/au/g, "ow"],
+    [/qu/g, "kv"],
+    [/ung/g, "oong"],
+    [/ch/g, "kh"],
+    [/ß/g, "ss"],
+    [/ä/g, "eh"],
+    [/ö/g, "er"],
+    [/ü/g, "ew"],
+    [/ck/g, "k"],
+    [/v/g, "f"],
+    [/w/g, "v"],
+    [/z/g, "ts"],
+    [/j/g, "y"],
+    [/([aeiou])e($|\s|[.,!?;:])/g, "$1eh$2"],
+  ];
+
+  function phoneticDE(text) {
+    let s = text.toLowerCase();
+    for (const [re, rep] of PHONETIC_RULES) s = s.replace(re, rep);
+    return s;
   }
 
   function speak(text) {
@@ -192,11 +258,20 @@ window.DD = window.DD || {};
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = "de-DE";
+      if (!speechVoice) speechVoice = pickVoice();
+      const voice = speechVoice;
+      if (voice) {
+        u.voice = voice;
+        u.lang = voice.lang || "de-DE";
+      } else {
+        u.lang = "de-DE";
+      }
       u.rate = 0.85;
       u.pitch = 1.0;
-      if (!speechVoice) speechVoice = pickVoice();
-      if (speechVoice) u.voice = speechVoice;
+      if (!voice || !isGermanVoice(voice)) {
+        u.text = phoneticDE(text);
+        if (!voice) u.lang = "en-US";
+      }
       speechSynthesis.speak(u);
     } catch (e) {}
   }
@@ -221,6 +296,11 @@ window.DD = window.DD || {};
   window.DD.audio = {
     sfx: sfx,
     speak: speak,
+    phoneticDE: phoneticDE,
+    listVoices: listVoices,
+    setVoice: setVoice,
+    currentVoiceURI: currentVoiceURI,
+    isGermanVoice: isGermanVoice,
     startAmbient: startAmbient,
     stopAmbient: stopAmbient,
     setMuted: setMuted,

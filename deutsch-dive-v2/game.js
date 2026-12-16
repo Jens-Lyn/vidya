@@ -164,6 +164,7 @@ const el = {
   rankingResult: document.getElementById("ranking-result"),
   btnAgain: document.getElementById("btn-again"),
   btnMute: document.getElementById("btn-mute"),
+  voiceSelect: document.getElementById("voice-select"),
   btnUeben: document.getElementById("btn-ueben"),
   milestoneCard: document.getElementById("milestone-card"),
   milestoneEmoji: document.getElementById("milestone-emoji"),
@@ -728,6 +729,40 @@ function renderMuteBtn() {
   el.btnMute.textContent = (window.DD && DD.audio && DD.audio.isMuted()) ? "🔇" : "🔊";
 }
 
+function renderVoiceSelect() {
+  if (!el.voiceSelect || !window.DD || !DD.audio) return;
+  const voices = DD.audio.listVoices();
+  if (!voices.length) {
+    el.voiceSelect.classList.add("hidden");
+    return;
+  }
+  el.voiceSelect.classList.remove("hidden");
+  const current = DD.audio.currentVoiceURI();
+  el.voiceSelect.innerHTML = "";
+  for (const v of voices) {
+    const opt = document.createElement("option");
+    opt.value = v.uri;
+    opt.textContent = (v.german ? "🇩🇪 " : "") + v.name + " (" + v.lang + ")";
+    if (v.uri === current) opt.selected = true;
+    el.voiceSelect.appendChild(opt);
+  }
+}
+
+if (el.voiceSelect) {
+  el.voiceSelect.addEventListener("change", () => {
+    if (window.DD && DD.audio) {
+      DD.audio.setVoice(el.voiceSelect.value);
+      DD.audio.speak("Guten Tag!");
+    }
+  });
+}
+
+if (window.speechSynthesis) {
+  speechSynthesis.onvoiceschanged = function () {
+    renderVoiceSelect();
+  };
+}
+
 if (el.btnMute) {
   el.btnMute.addEventListener("click", () => {
     if (!window.DD || !DD.audio) return;
@@ -741,6 +776,7 @@ if (el.btnMute) {
   state.dateStr = dateString();
   el.diveDate.textContent = "· Tauchgang " + state.dateStr;
   renderMuteBtn();
+  renderVoiceSelect();
   const ranking = loadRanking();
   el.rankingStartWrap.classList.toggle("hidden", ranking.length === 0);
   renderRanking(el.rankingStart, ranking);

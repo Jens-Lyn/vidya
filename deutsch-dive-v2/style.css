@@ -147,6 +147,19 @@ header { position: relative; }
   color: var(--text);
 }
 .mute-btn:hover { background: #134a75; }
+.voice-select {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  padding: 4px 6px;
+  max-width: 150px;
+}
+.voice-select.hidden { display: none; }
 
 /* milestone event card */
 #milestone-card {

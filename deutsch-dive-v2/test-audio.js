@@ -88,5 +88,28 @@ DD.audio.setMuted(false);
 assert(DD.audio.isMuted() === false, "unmuted after setMuted(false)");
 DD.audio.stopAmbient();
 
+// --- voice selection + phonetic fallback ---
+assert(DD.audio.phoneticDE("schön") === "shern", "phonetic: schön -> shern, got " + DD.audio.phoneticDE("schön"));
+assert(DD.audio.phoneticDE("Straße") === "shtrasse", "phonetic: Straße -> shtrasse, got " + DD.audio.phoneticDE("Straße"));
+assert(DD.audio.phoneticDE("Danke") === "danke", "phonetic: Danke -> danke, got " + DD.audio.phoneticDE("Danke"));
+assert(DD.audio.phoneticDE("Zug") === "tsug", "phonetic: Zug -> tsug, got " + DD.audio.phoneticDE("Zug"));
+assert(DD.audio.phoneticDE("winken") === "vinken", "phonetic: winken -> vinken, got " + DD.audio.phoneticDE("winken"));
+const voices = DD.audio.listVoices();
+assert(voices.length === 1 && voices[0].german === true && voices[0].lang === "de-DE", "listVoices marks de-DE voice german");
+assert(DD.audio.isGermanVoice({ lang: "de-AT" }) === true, "isGermanVoice de-AT");
+assert(DD.audio.isGermanVoice({ lang: "en-US" }) === false, "isGermanVoice en-US false");
+assert(DD.audio.currentVoiceURI() !== null, "currentVoiceURI returns a voice");
+DD.audio.setVoice("Anna");
+assert(store["deutschdive2:voice"] === "Anna", "voice persisted to localStorage");
+spoken.length = 0;
+DD.audio.speak("der Hund");
+assert(spoken.length === 1, "speak with german voice uses raw text");
+
+// no german voice available -> phonetic fallback with en-US
+global.speechSynthesis.getVoices = () => [{ name: "Daniel", lang: "en-GB", voiceURI: "Daniel" }];
+spoken.length = 0;
+DD.audio.speak("der Hund");
+assert(spoken.length === 1, "speak without german voice still speaks");
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
