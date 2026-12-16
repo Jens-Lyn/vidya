@@ -23,6 +23,33 @@ function reverseUmlaut(s) {
   return s.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü");
 }
 
+// --- Real rarity from actual German word frequencies ---
+// src/freq-de.json maps lowercase word -> zipf (log10 occurrences per billion),
+// derived from the OpenSubtitles 2018 German top-50k list (FrequencyWords,
+// CC BY-SA 4.0) — the same corpus family the `wordfreq` library defaults to.
+const FREQ = JSON.parse(fs.readFileSync(path.join(SRC, "freq-de.json"), "utf8"));
+function freqZipf(n) {
+  const bare = n.replace(/^(der|die|das) /, "");
+  if (FREQ[bare] !== undefined) return FREQ[bare];
+  const uml = reverseUmlaut(bare);
+  if (uml !== bare && FREQ[uml] !== undefined) return FREQ[uml];
+  return null;
+}
+function zipfToPoints(z) {
+  if (z >= 7) return 10;
+  if (z >= 6) return 15;
+  if (z >= 5) return 30;
+  if (z >= 4) return 60;
+  if (z >= 3) return 85;
+  return 100;
+}
+function withFreq(fallback) {
+  return (n) => {
+    const z = freqZipf(n);
+    return z === null ? fallback(n) : zipfToPoints(z);
+  };
+}
+
 // Generic length-based scorer: [maxLen, points] bands, last band = fallback
 const lenBands = (b) => (n) => scoreByLength(n, b);
 
@@ -279,6 +306,7 @@ for (const cat of CATEGORIES) {
   const answers = {};
   const show = {};
   let added = 0;
+  const scoreFn = cat.score ? withFreq(cat.score) : null;
   if (base) {
     const old = base.find((p) => p.text === cat.text);
     if (old) {
@@ -287,7 +315,7 @@ for (const cat of CATEGORIES) {
       else for (const k of Object.keys(old.answers)) show[k] = reverseUmlaut(k);
     }
   }
-  const seen = new Set(Object.keys(answers));
+  const seen = new Set();
   if (cat.csv) for (const line of readCsvLines(cat.csv)) {
     let key, original;
     if (cat.csvArticle) {
@@ -305,7 +333,7 @@ for (const cat of CATEGORIES) {
     if (!key || seen.has(key)) continue;
     if (cat.filter && !cat.filter(key)) continue;
     seen.add(key);
-    answers[key] = cat.score(key);
+    answers[key] = scoreFn ? scoreFn(key) : 30;
     show[key] = original;
     added++;
   }

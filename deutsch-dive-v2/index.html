@@ -55,6 +55,15 @@
   </svg>
 </div>
 <div id="bubbles" aria-hidden="true"></div>
+<div id="milestone-card" class="hidden">
+  <div class="milestone-inner">
+    <div id="milestone-emoji" class="milestone-emoji"></div>
+    <h3 id="milestone-title"></h3>
+    <p id="milestone-zone" class="muted"></p>
+    <p id="milestone-fact"></p>
+    <button id="btn-milestone-continue" class="btn">Weitertauchen ↓</button>
+  </div>
+</div>
 <div id="app">
   <header>
     <h1>🫧 DeutschDive</h1>
@@ -72,6 +81,7 @@
     <div class="mode-row">
       <button id="btn-solo" class="btn" disabled>SoloDive</button>
       <button id="btn-team" class="btn" disabled>TeamDive</button>
+      <button id="btn-ueben" class="btn" disabled>Üben</button>
     </div>
     <div id="team-setup" class="hidden">
       <input id="team-name" type="text" placeholder="Teamname, z. B. Klasse 6A">

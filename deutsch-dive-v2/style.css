@@ -148,6 +148,27 @@ header { position: relative; }
 }
 .mute-btn:hover { background: #134a75; }
 
+/* milestone event card */
+#milestone-card {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(1, 6, 14, 0.72);
+  display: flex; align-items: center; justify-content: center;
+  animation: screenIn 0.35s ease;
+}
+#milestone-card.hidden { display: none; }
+.milestone-inner {
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 18px;
+  padding: 28px 32px;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(53, 195, 243, 0.35);
+}
+.milestone-emoji { font-size: 3.2rem; }
+.milestone-inner h3 { margin: 8px 0 2px; }
+.milestone-inner p { margin: 6px 0; }
+
 /* --- visual polish: scenery, submarine, zones, transitions --- */
 #light-rays {
   position: fixed; inset: 0; z-index: -2; pointer-events: none;

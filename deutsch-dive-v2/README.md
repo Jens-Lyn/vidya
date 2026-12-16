@@ -39,6 +39,18 @@ Add entries to `PROMPTS` in `game.js`. Each prompt:
 Points map to tiers: 10 Alltäglich, 15 Häufig, 30 Gebräuchlich, 60 Selten,
 85 Äußerst selten, 100 1 von einer Krillion.
 
-For large-scale content, rarity can be derived automatically from German word
-frequencies (e.g. the `wordfreq` library's German data) instead of hand-assigned
-points.
+Rarity is derived from real German word frequencies: `build.js` scores each
+word by its zipf frequency in `src/freq-de.json` (OpenSubtitles 2018 German
+top-50k, the corpus family behind the `wordfreq` library), falling back to
+length bands for words outside the list. Re-run `node build.js` after editing
+the CSVs to regenerate `data/*.js`.
+
+## Modes
+
+- **SoloDive / TeamDive** — the daily dive: 7 date-seeded prompts, same for
+  everyone. TeamDive keeps a local leaderboard.
+- **Üben** — practice: 7 random categories every run, no date seed.
+- **Schnuppertauchen / Tieftauchen** — beginner subset (15 categories) vs all 22.
+
+Depth milestones at 1000 m, 4000 m and 10 000 m show a creature/zone card and
+pause the timer until dismissed.

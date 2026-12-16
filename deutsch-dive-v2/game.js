@@ -23,6 +23,12 @@ const ZONES = [
   { max: 11000, name: "Hadopelagial" },
 ];
 
+const MILESTONES = [
+  { depth: 1000, emoji: "🦑", zone: "Midnight Zone (1000–4000 m)", title: "Tiefsee-Anglerfisch", fact: "In der Midnight Zone ist es stockdunkel. Der Tiefsee-Anglerfisch lockt Beute mit einem leuchtenden Köder an." },
+  { depth: 4000, emoji: "🐙", zone: "Abyssalzone (4000–6000 m)", title: "Riesenkalmar", fact: "Erst 2004 gelang es, einen lebenden Riesenkalmar zu filmen. Hier unten jagt er in der Abyssalzone." },
+  { depth: 10000, emoji: "🐌", zone: "Hadopelagial (6000–11000 m)", title: "Marianengraben", fact: "Selbst im tiefsten Graben der Erde leben noch Tiere: Seegurken, Schnecken und der Dumbo-Oktopus." },
+];
+
 const MAX_DEPTH = 11000;
 
 function tierColor(points) {
@@ -133,7 +139,12 @@ const state = {
   timeLeft: SECONDS_PER_PROMPT,
   mode: "solo",
   team: "",
+  ueben: false,
+  shownMilestones: new Set(),
 };
+
+var DAILY_PROMPTS = [];
+var PRACTICE_PROMPTS = [];
 
 const el = {
   diveDate: document.getElementById("dive-date"),
@@ -153,6 +164,13 @@ const el = {
   rankingResult: document.getElementById("ranking-result"),
   btnAgain: document.getElementById("btn-again"),
   btnMute: document.getElementById("btn-mute"),
+  btnUeben: document.getElementById("btn-ueben"),
+  milestoneCard: document.getElementById("milestone-card"),
+  milestoneEmoji: document.getElementById("milestone-emoji"),
+  milestoneTitle: document.getElementById("milestone-title"),
+  milestoneZone: document.getElementById("milestone-zone"),
+  milestoneFact: document.getElementById("milestone-fact"),
+  btnMilestoneContinue: document.getElementById("btn-milestone-continue"),
   submarine: document.getElementById("submarine"),
   lightRays: document.getElementById("light-rays"),
   seaFloor: document.getElementById("sea-floor"),
@@ -175,8 +193,25 @@ function render() {
   el.start.classList.toggle("hidden", state.screen !== "start");
   el.game.classList.toggle("hidden", state.screen !== "game");
   el.result.classList.toggle("hidden", state.screen !== "result");
-  if (state.screen === "game") renderPrompt();
-  else if (state.screen === "result") renderResults();
+  if (state.screen === "game") {
+    if (!maybeShowMilestone()) renderPrompt();
+  } else if (state.screen === "result") renderResults();
+}
+
+function maybeShowMilestone() {
+  const depth = currentDepth();
+  for (const m of MILESTONES) {
+    if (depth >= m.depth && !state.shownMilestones.has(m.depth)) {
+      state.shownMilestones.add(m.depth);
+      el.milestoneEmoji.textContent = m.emoji;
+      el.milestoneTitle.textContent = m.title;
+      el.milestoneZone.textContent = m.zone + " · " + m.depth.toLocaleString("de-DE") + " m";
+      el.milestoneFact.textContent = m.fact;
+      el.milestoneCard.classList.remove("hidden");
+      return true;
+    }
+  }
+  return false;
 }
 
 const RANKING_KEY = "deutschdive2:ranking";
@@ -330,13 +365,16 @@ function renderRanking(olEl, ranking) {
 }
 
 function startGame(mode, team) {
-  state.prompts = PROMPTS.slice();
+  state.prompts = (state.ueben ? PRACTICE_PROMPTS : DAILY_PROMPTS).slice();
   state.index = 0;
   state.score = 0;
   state.results = [];
+  state.shownMilestones = new Set();
   state.mode = mode;
   state.team = team || "";
-  el.diveDate.textContent = "· Tauchgang " + state.dateStr + " · " + (state.diveMode === "schnupper" ? "Schnuppertauchen" : "Tieftauchen") + (mode === "team" && team ? " · Team „" + team + "“" : "");
+  el.diveDate.textContent = state.ueben
+    ? "· Übungs-Tauchgang"
+    : "· Tauchgang " + state.dateStr + " · " + (state.diveMode === "schnupper" ? "Schnuppertauchen" : "Tieftauchen") + (mode === "team" && team ? " · Team „" + team + "“" : "");
   state.screen = "game";
   if (window.DD && DD.audio) {
     DD.audio.unlock();
@@ -344,6 +382,30 @@ function startGame(mode, team) {
     DD.audio.startAmbient();
   }
   render();
+}
+
+async function startUeben() {
+  if (window.DD && DD.audio) {
+    DD.audio.unlock();
+    DD.audio.sfx.select();
+    DD.audio.startAmbient();
+  }
+  el.loadStatus.textContent = "Wortschatz wird geladen …";
+  el.loadStatus.classList.remove("hidden");
+  const manifest = window.DD_MANIFEST || [];
+  const rng = mulberry32((Math.random() * 0xffffffff) >>> 0);
+  const pool = manifest.map((m) => m.slug);
+  const picked = [];
+  while (picked.length < PROMPTS_PER_DAY && pool.length > 0) {
+    picked.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);
+  }
+  window.PROMPTS = [];
+  await Promise.all(picked.map(loadCategory));
+  PRACTICE_PROMPTS = window.PROMPTS || [];
+  PROMPTS = PRACTICE_PROMPTS;
+  el.loadStatus.classList.add("hidden");
+  state.ueben = true;
+  startGame("solo", "");
 }
 
 function renderPrompt() {
@@ -608,7 +670,8 @@ function clickSfx() {
   if (window.DD && DD.audio) DD.audio.sfx.click();
 }
 
-el.btnSolo.addEventListener("click", () => { clickSfx(); startGame("solo", ""); });
+el.btnSolo.addEventListener("click", () => { clickSfx(); state.ueben = false; startGame("solo", ""); });
+el.btnUeben.addEventListener("click", () => { clickSfx(); startUeben(); });
 el.btnSchnupper.addEventListener("click", () => {
   clickSfx();
   state.diveMode = "schnupper";
@@ -628,17 +691,25 @@ el.btnTeam.addEventListener("click", () => {
 });
 el.btnTeamStart.addEventListener("click", () => {
   const team = el.teamName.value.trim() || "Team";
+  state.ueben = false;
   startGame("team", team);
+});
+el.btnMilestoneContinue.addEventListener("click", () => {
+  clickSfx();
+  el.milestoneCard.classList.add("hidden");
+  render();
 });
 el.btnAgain.addEventListener("click", () => {
   clickSfx();
-  state.prompts = PROMPTS.slice();
+  state.prompts = state.prompts.slice();
   state.index = 0;
   state.score = 0;
   state.results = [];
+  state.shownMilestones = new Set();
   state.mode = "solo";
   state.team = "";
   state.screen = "game";
+  el.diveDate.textContent = state.ueben ? "· Übungs-Tauchgang" : "· Tauchgang " + state.dateStr;
   if (window.DD && DD.audio) {
     DD.audio.unlock();
     DD.audio.sfx.select();
@@ -677,9 +748,11 @@ if (el.btnMute) {
   const slugs = pickDailySlugs(manifest, state.dateStr);
   await Promise.all(slugs.map(loadCategory));
   PROMPTS = window.PROMPTS || [];
+  DAILY_PROMPTS = PROMPTS.slice();
   el.loadStatus.classList.add("hidden");
   el.btnSolo.disabled = false;
   el.btnTeam.disabled = false;
+  el.btnUeben.disabled = false;
   if (el.zoneLabels) {
     el.zoneLabels.innerHTML = "";
     for (const z of ZONES) {
