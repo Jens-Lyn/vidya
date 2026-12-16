@@ -50,7 +50,21 @@ the CSVs to regenerate `data/*.js`.
 - **SoloDive / TeamDive** — the daily dive: 7 date-seeded prompts, same for
   everyone. TeamDive keeps a local leaderboard.
 - **Üben** — practice: 7 random categories every run, no date seed.
+- **Wettbewerb** — local two-player race on the same daily seed: players
+  alternate prompts; higher score wins, tie broken by faster total answer time.
 - **Schnuppertauchen / Tieftauchen** — beginner subset (15 categories) vs all 22.
 
 Depth milestones at 1000 m, 4000 m and 10 000 m show a creature/zone card and
 pause the timer until dismissed.
+
+## Tiefstand (word vault)
+
+The 🫧 Tiefstand button on every prompt opens the vault: all ≥85-point answers
+from every category (baked into `data/vault.js` at build time, identical for
+all players) plus your own accepted rare answers (≥60 points, saved in
+localStorage). The timer keeps running while the vault is open.
+
+## Class report export
+
+"Bericht exportieren" on the results screen downloads a JSON report (score,
+depth, per-prompt answers, team ranking) and copies it to the clipboard.

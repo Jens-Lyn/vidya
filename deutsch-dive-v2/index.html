@@ -64,6 +64,15 @@
     <button id="btn-milestone-continue" class="btn">Weitertauchen ↓</button>
   </div>
 </div>
+<div id="vault-card" class="hidden">
+  <div class="vault-inner">
+    <h3>🫧 Tiefstand — seltene Wörter</h3>
+    <p class="muted">Alle ≥85-Punkte-Wörter aus dem Spiel plus deine eigenen Funde.</p>
+    <div id="vault-personal"></div>
+    <div id="vault-list"></div>
+    <button id="btn-vault-close" class="btn">Schließen</button>
+  </div>
+</div>
 <div id="app">
   <header>
     <h1>🫧 DeutschDive</h1>
@@ -83,6 +92,7 @@
       <button id="btn-solo" class="btn" disabled>SoloDive</button>
       <button id="btn-team" class="btn" disabled>TeamDive</button>
       <button id="btn-ueben" class="btn" disabled>Üben</button>
+      <button id="btn-race" class="btn" disabled>Wettbewerb</button>
     </div>
     <div id="team-setup" class="hidden">
       <input id="team-name" type="text" placeholder="Teamname, z. B. Klasse 6A">
@@ -97,6 +107,7 @@
   <section id="screen-game" class="screen hidden">
     <div class="hud">
       <span id="hud-round">Aufgabe 1/7</span>
+      <span id="hud-player"></span>
       <span id="hud-score">0 Punkte</span>
     </div>
     <div class="timer"><div id="timer-fill"></div></div>
@@ -106,6 +117,9 @@
         <input id="answer-input" type="text" placeholder="Deine Antwort…" autofocus>
         <button type="submit" class="btn">Abschicken</button>
       </form>
+      <div class="card-actions">
+        <button id="btn-vault" class="btn btn-small" type="button">🫧 Tiefstand</button>
+      </div>
       <p id="feedback" class="feedback"></p>
     </div>
   </section>
@@ -120,9 +134,12 @@
       <ol id="ranking-result" class="ranking"></ol>
     </div>
     <button id="btn-again" class="btn">Nochmal spielen</button>
+    <button id="btn-export" class="btn btn-small">📋 Bericht exportieren</button>
+    <p id="export-status" class="muted"></p>
   </section>
 </div>
 <script src="data/manifest.js"></script>
+<script src="data/vault.js"></script>
 <script src="audio.js"></script>
 <script src="game.js"></script>
 </body>

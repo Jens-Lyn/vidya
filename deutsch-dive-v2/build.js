@@ -167,6 +167,7 @@ function buildPlurals() {
 let grandTotal = 0;
 const manifest = [];
 const pluralEntries = buildPlurals();
+const vault = [];
 
 // --- Item 7: Komposita detection (split nouns into two known nouns) ---
 function buildKomposita() {
@@ -391,6 +392,11 @@ for (const cat of CATEGORIES) {
   const count = Object.keys(answers).length;
   grandTotal += count;
   manifest.push({ slug: cat.slug, text: cat.text, count });
+  const vaultEntries = Object.keys(answers)
+    .filter((k) => answers[k] >= 85)
+    .slice(0, 300)
+    .map((k) => [show[k] || reverseUmlaut(k), answers[k]]);
+  if (vaultEntries.length > 0) vault.push({ prompt: cat.text, entries: vaultEntries });
   const answerLines = Object.keys(answers).map((k) => '      "' + k + '": ' + answers[k] + ",");
   const showLines = Object.keys(show).map((k) => '      "' + k + '": ' + JSON.stringify(show[k]) + ",");
   const out =
@@ -402,4 +408,5 @@ for (const cat of CATEGORIES) {
   console.log(cat.slug + ": " + count + " answers (+" + added + " from CSV)");
 }
 fs.writeFileSync(path.join(DATA, "manifest.js"), "window.DD_MANIFEST = " + JSON.stringify(manifest) + ";\n");
-console.log("TOTAL: " + grandTotal);
+fs.writeFileSync(path.join(DATA, "vault.js"), "window.DD_VAULT = " + JSON.stringify(vault) + ";\n");
+console.log("TOTAL: " + grandTotal + " · vault categories: " + vault.length + " · vault entries: " + vault.reduce((n, v) => n + v.entries.length, 0));

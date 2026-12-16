@@ -141,7 +141,79 @@ const state = {
   team: "",
   ueben: false,
   shownMilestones: new Set(),
+  race: null,
 };
+
+const VAULT_KEY = "deutschdive2:vault";
+
+function loadPersonalVault() {
+  try {
+    const raw = localStorage.getItem(VAULT_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function addToPersonalVault(show, points, prompt) {
+  if (points < 60) return;
+  const arr = loadPersonalVault();
+  if (!arr.some((e) => e.word === show)) {
+    arr.push({ word: show, points: points, prompt: prompt, date: state.dateStr });
+    try { localStorage.setItem(VAULT_KEY, JSON.stringify(arr.slice(-200))); } catch (e) {}
+  }
+}
+
+function renderVault() {
+  const own = loadPersonalVault();
+  const ownWords = new Set(own.map((e) => e.word));
+  el.vaultPersonal.innerHTML = "";
+  if (own.length > 0) {
+    const g = document.createElement("div");
+    g.className = "vault-group";
+    const h = document.createElement("h4");
+    h.textContent = "Deine Funde (" + own.length + ")";
+    const wrap = document.createElement("div");
+    wrap.className = "vault-words";
+    for (const e of own.slice().reverse()) {
+      const c = document.createElement("span");
+      c.className = "vault-chip own";
+      c.textContent = e.word;
+      const p = document.createElement("span");
+      p.className = "pts";
+      p.textContent = "+" + e.points;
+      c.appendChild(p);
+      wrap.appendChild(c);
+    }
+    g.appendChild(h);
+    g.appendChild(wrap);
+    el.vaultPersonal.appendChild(g);
+  }
+  el.vaultList.innerHTML = "";
+  const vault = window.DD_VAULT || [];
+  for (const group of vault) {
+    const g = document.createElement("div");
+    g.className = "vault-group";
+    const h = document.createElement("h4");
+    h.textContent = group.prompt;
+    const wrap = document.createElement("div");
+    wrap.className = "vault-words";
+    for (const [word, pts] of group.entries) {
+      const c = document.createElement("span");
+      c.className = "vault-chip" + (ownWords.has(word) ? " own" : "");
+      c.textContent = word;
+      const p = document.createElement("span");
+      p.className = "pts";
+      p.textContent = "+" + pts;
+      c.appendChild(p);
+      wrap.appendChild(c);
+    }
+    g.appendChild(h);
+    g.appendChild(wrap);
+    el.vaultList.appendChild(g);
+  }
+}
 
 var DAILY_PROMPTS = [];
 var PRACTICE_PROMPTS = [];
@@ -166,6 +238,15 @@ const el = {
   btnMute: document.getElementById("btn-mute"),
   voiceSelect: document.getElementById("voice-select"),
   btnUeben: document.getElementById("btn-ueben"),
+  btnRace: document.getElementById("btn-race"),
+  btnVault: document.getElementById("btn-vault"),
+  vaultCard: document.getElementById("vault-card"),
+  vaultPersonal: document.getElementById("vault-personal"),
+  vaultList: document.getElementById("vault-list"),
+  btnVaultClose: document.getElementById("btn-vault-close"),
+  btnExport: document.getElementById("btn-export"),
+  exportStatus: document.getElementById("export-status"),
+  hudPlayer: document.getElementById("hud-player"),
   milestoneCard: document.getElementById("milestone-card"),
   milestoneEmoji: document.getElementById("milestone-emoji"),
   milestoneTitle: document.getElementById("milestone-title"),
@@ -373,9 +454,12 @@ function startGame(mode, team) {
   state.shownMilestones = new Set();
   state.mode = mode;
   state.team = team || "";
+  state.race = mode === "race" ? [{ name: "Spieler 1", score: 0, time: 0 }, { name: "Spieler 2", score: 0, time: 0 }] : null;
   el.diveDate.textContent = state.ueben
     ? "· Übungs-Tauchgang"
-    : "· Tauchgang " + state.dateStr + " · " + (state.diveMode === "schnupper" ? "Schnuppertauchen" : "Tieftauchen") + (mode === "team" && team ? " · Team „" + team + "“" : "");
+    : mode === "race"
+      ? "· Wettbewerb " + state.dateStr
+      : "· Tauchgang " + state.dateStr + " · " + (state.diveMode === "schnupper" ? "Schnuppertauchen" : "Tieftauchen") + (mode === "team" && team ? " · Team „" + team + "“" : "");
   state.screen = "game";
   if (window.DD && DD.audio) {
     DD.audio.unlock();
@@ -413,6 +497,7 @@ function renderPrompt() {
   const p = state.prompts[state.index];
   el.hudRound.textContent = "Aufgabe " + (state.index + 1) + "/" + state.prompts.length;
   el.hudScore.textContent = state.score + " Punkte";
+  el.hudPlayer.textContent = state.race ? "🎯 " + state.race[state.index % 2].name : "";
   el.promptText.textContent = p.text;
   el.feedback.textContent = "";
   el.feedback.className = "feedback";
@@ -459,6 +544,10 @@ function updateTimerBar() {
 
 function lockInput() {
   el.input.disabled = true;
+  if (state.race) {
+    const pl = state.race[state.index % 2];
+    pl.time += Math.max(0, SECONDS_PER_PROMPT - state.timeLeft);
+  }
   stopTimer();
 }
 
@@ -565,6 +654,8 @@ function submitAnswer(raw) {
   lockInput();
   if (g.points > 0) {
     state.score += g.points;
+    if (state.race) state.race[state.index % 2].score += g.points;
+    addToPersonalVault(showFor(p, g.accepted), g.points, p.text);
     updateDepth();
     el.hudScore.textContent = state.score + " Punkte";
     el.feedback.textContent = "+" + g.points + " Punkte · " + tierFor(g.points) + " · „" + showFor(p, g.accepted) + "“";
@@ -632,7 +723,16 @@ function renderResults() {
     DD.audio.sfx.fanfare(state.score, MAX_TOTAL);
   }
   el.resultTitle.textContent = "Tauchgang beendet";
-  el.resultTotal.textContent = state.score + " / " + MAX_TOTAL + " Punkte";
+  if (state.race) {
+    const [a, b] = state.race;
+    const winner = a.score !== b.score
+      ? (a.score > b.score ? a : b)
+      : (a.time <= b.time ? a : b);
+    el.resultTitle.textContent = "🏆 " + winner.name + " gewinnt den Wettbewerb!";
+    el.resultTotal.textContent = a.name + ": " + a.score + " P · " + a.time.toFixed(1) + " s   —   " + b.name + ": " + b.score + " P · " + b.time.toFixed(1) + " s";
+  } else {
+    el.resultTotal.textContent = state.score + " / " + MAX_TOTAL + " Punkte";
+  }
   const t0 = performance.now();
   const dur = 1200;
   (function countUp(t) {
@@ -673,6 +773,7 @@ function clickSfx() {
 
 el.btnSolo.addEventListener("click", () => { clickSfx(); state.ueben = false; startGame("solo", ""); });
 el.btnUeben.addEventListener("click", () => { clickSfx(); startUeben(); });
+el.btnRace.addEventListener("click", () => { clickSfx(); state.ueben = false; startGame("race", ""); });
 el.btnSchnupper.addEventListener("click", () => {
   clickSfx();
   state.diveMode = "schnupper";
@@ -700,6 +801,53 @@ el.btnMilestoneContinue.addEventListener("click", () => {
   el.milestoneCard.classList.add("hidden");
   render();
 });
+el.btnVault.addEventListener("click", () => {
+  clickSfx();
+  renderVault();
+  el.vaultCard.classList.remove("hidden");
+});
+el.btnVaultClose.addEventListener("click", () => {
+  clickSfx();
+  el.vaultCard.classList.add("hidden");
+});
+
+function buildReport() {
+  return {
+    game: "DeutschDive",
+    version: 2,
+    date: state.dateStr,
+    mode: state.mode,
+    team: state.team || null,
+    diveMode: state.diveMode,
+    score: state.score,
+    maxScore: MAX_TOTAL,
+    depthM: currentDepth(),
+    race: state.race ? state.race.map((p) => ({ name: p.name, score: p.score, totalTimeS: Math.round(p.time * 10) / 10 })) : null,
+    results: state.results,
+    ranking: loadRanking(),
+  };
+}
+
+el.btnExport.addEventListener("click", async () => {
+  const report = buildReport();
+  const json = JSON.stringify(report, null, 2);
+  el.exportStatus.textContent = "Bericht wird erstellt …";
+  let ok = false;
+  try {
+    const blob = new Blob([json], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "deutschdive-bericht-" + state.dateStr + ".json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    ok = true;
+  } catch (e) {}
+  try {
+    await navigator.clipboard.writeText(json);
+    ok = true;
+  } catch (e) {}
+  el.exportStatus.textContent = ok ? "Bericht exportiert (Download + Zwischenablage)." : "Export fehlgeschlagen.";
+});
 el.btnAgain.addEventListener("click", () => {
   clickSfx();
   state.prompts = state.prompts.slice();
@@ -709,6 +857,7 @@ el.btnAgain.addEventListener("click", () => {
   state.shownMilestones = new Set();
   state.mode = "solo";
   state.team = "";
+  state.race = null;
   state.screen = "game";
   el.diveDate.textContent = state.ueben ? "· Übungs-Tauchgang" : "· Tauchgang " + state.dateStr;
   if (window.DD && DD.audio) {
@@ -789,6 +938,7 @@ if (el.btnMute) {
   el.btnSolo.disabled = false;
   el.btnTeam.disabled = false;
   el.btnUeben.disabled = false;
+  el.btnRace.disabled = false;
   if (el.zoneLabels) {
     el.zoneLabels.innerHTML = "";
     for (const z of ZONES) {
