@@ -23,6 +23,12 @@ function reverseUmlaut(s) {
   return s.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü");
 }
 
+// Display form derivable from the key alone: reverse umlaut folding, and
+// capitalize the noun after an article (German noun capitalization).
+function displayForm(k) {
+  return reverseUmlaut(k).replace(/^(der|die|das) (.)/, (m, a, c) => a + " " + c.toUpperCase());
+}
+
 // --- Real rarity from actual German word frequencies ---
 // src/freq-de.json maps lowercase word -> zipf (log10 occurrences per billion),
 // derived from the OpenSubtitles 2018 German top-50k list (FrequencyWords,
@@ -80,17 +86,30 @@ const CATEGORIES = [
 
 // Load existing banks as base so regeneration never loses hand-added entries.
 // Base = data/*.js if present, else legacy data.js.
+function parsePack(p) {
+  if (p.pack && !p.answers) {
+    p.answers = {};
+    for (const pair of p.pack.split("|")) {
+      const i = pair.lastIndexOf(":");
+      if (i > 0) p.answers[pair.slice(0, i)] = parseInt(pair.slice(i + 1), 10);
+    }
+    delete p.pack;
+  }
+}
+
 function loadBase() {
   const dataDir = path.join(__dirname, "data");
   if (fs.existsSync(dataDir)) {
-    const files = fs.readdirSync(dataDir).filter((f) => f.endsWith(".js"));
+    const files = fs.readdirSync(dataDir).filter((f) => f.endsWith(".js") && f !== "vault.js" && f !== "manifest.js");
     if (files.length > 0) {
       const sandbox = { window: {} };
       for (const f of files) {
         const code = fs.readFileSync(path.join(dataDir, f), "utf8");
         new Function("window", code)(sandbox.window);
       }
-      return sandbox.window.PROMPTS || null;
+      const list = sandbox.window.PROMPTS || null;
+      if (list) for (const p of list) parsePack(p);
+      return list;
     }
   }
   const oldData = path.join(__dirname, "data.js");
@@ -397,15 +416,20 @@ for (const cat of CATEGORIES) {
     .slice(0, 300)
     .map((k) => [show[k] || reverseUmlaut(k), answers[k]]);
   if (vaultEntries.length > 0) vault.push({ prompt: cat.text, entries: vaultEntries });
-  const answerLines = Object.keys(answers).map((k) => '      "' + k + '": ' + answers[k] + ",");
-  const showLines = Object.keys(show).map((k) => '      "' + k + '": ' + JSON.stringify(show[k]) + ",");
-  const out =
-    "window.PROMPTS = window.PROMPTS || [];\nwindow.PROMPTS.push({\n  \"text\": " + JSON.stringify(cat.text) + ",\n" +
-    (cat.article ? '  "article": "' + cat.article + '",\n' : "") +
-    '  "answers": {\n' + answerLines.join("\n") + "\n  },\n" +
-    '  "show": {\n' + showLines.join("\n") + "\n  }\n});\n";
+  // Compact format: one packed "key:points|…" string; `show` only for keys
+  // whose display form differs from reverseUmlaut(key) (e.g. capitalization).
+  const pack = Object.keys(answers).map((k) => k + ":" + answers[k]).join("|");
+  const showObj = {};
+  for (const k of Object.keys(show)) {
+    if (show[k] !== displayForm(k)) showObj[k] = show[k];
+  }
+  const obj = { text: cat.text };
+  if (cat.article) obj.article = cat.article;
+  obj.pack = pack;
+  if (Object.keys(showObj).length > 0) obj.show = showObj;
+  const out = "window.PROMPTS=window.PROMPTS||[];window.PROMPTS.push(" + JSON.stringify(obj) + ");\n";
   fs.writeFileSync(path.join(DATA, cat.slug + ".js"), out);
-  console.log(cat.slug + ": " + count + " answers (+" + added + " from CSV)");
+  console.log(cat.slug + ": " + count + " answers (+" + added + " from CSV, show exceptions: " + Object.keys(showObj).length + ")");
 }
 fs.writeFileSync(path.join(DATA, "manifest.js"), "window.DD_MANIFEST = " + JSON.stringify(manifest) + ";\n");
 fs.writeFileSync(path.join(DATA, "vault.js"), "window.DD_VAULT = " + JSON.stringify(vault) + ";\n");

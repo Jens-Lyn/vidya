@@ -101,6 +101,19 @@ function loadCategory(slug) {
   });
 }
 
+function parsePacks(list) {
+  for (const p of list) {
+    if (p.pack && !p.answers) {
+      p.answers = {};
+      for (const pair of p.pack.split("|")) {
+        const i = pair.lastIndexOf(":");
+        if (i > 0) p.answers[pair.slice(0, i)] = parseInt(pair.slice(i + 1), 10);
+      }
+      delete p.pack;
+    }
+  }
+}
+
 function normalize(s) {
   return s
     .toLowerCase()
@@ -113,7 +126,11 @@ function normalize(s) {
 }
 
 function display(s) {
-  return s.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü");
+  return s
+    .replace(/ae/g, "ä")
+    .replace(/oe/g, "ö")
+    .replace(/ue/g, "ü")
+    .replace(/^(der|die|das) (.)/, (m, a, c) => a + " " + c.toUpperCase());
 }
 
 function showFor(p, key) {
@@ -487,6 +504,7 @@ async function startUeben() {
   window.PROMPTS = [];
   await Promise.all(picked.map(loadCategory));
   PRACTICE_PROMPTS = window.PROMPTS || [];
+  parsePacks(PRACTICE_PROMPTS);
   PROMPTS = PRACTICE_PROMPTS;
   el.loadStatus.classList.add("hidden");
   state.ueben = true;
@@ -801,8 +819,11 @@ el.btnMilestoneContinue.addEventListener("click", () => {
   el.milestoneCard.classList.add("hidden");
   render();
 });
-el.btnVault.addEventListener("click", () => {
+el.btnVault.addEventListener("click", async () => {
   clickSfx();
+  if (!window.DD_VAULT) {
+    try { await loadCategory("vault"); } catch (e) {}
+  }
   renderVault();
   el.vaultCard.classList.remove("hidden");
 });
@@ -933,6 +954,7 @@ if (el.btnMute) {
   const slugs = pickDailySlugs(manifest, state.dateStr);
   await Promise.all(slugs.map(loadCategory));
   PROMPTS = window.PROMPTS || [];
+  parsePacks(PROMPTS);
   DAILY_PROMPTS = PROMPTS.slice();
   el.loadStatus.classList.add("hidden");
   el.btnSolo.disabled = false;

@@ -11,11 +11,32 @@ function readCsv(file) {
   return fs.readFileSync(path.join(__dirname, "src", file), "utf8").split(/\r?\n/).map((l) => l.replace(/^﻿/, "").trim()).filter(Boolean);
 }
 
+function reverseUmlaut(s) {
+  return s.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü");
+}
+
+function displayForm(k) {
+  return reverseUmlaut(k).replace(/^(der|die|das) (.)/, (m, a, c) => a + " " + c.toUpperCase());
+}
+
 function loadAnswers(slug) {
   const code = fs.readFileSync(path.join(__dirname, "data", slug + ".js"), "utf8");
   const sandbox = { window: {} };
   new Function("window", code)(sandbox.window);
-  return sandbox.window.PROMPTS[0];
+  const p = sandbox.window.PROMPTS[0];
+  if (p.pack && !p.answers) {
+    p.answers = {};
+    for (const pair of p.pack.split("|")) {
+      const i = pair.lastIndexOf(":");
+      if (i > 0) p.answers[pair.slice(0, i)] = parseInt(pair.slice(i + 1), 10);
+    }
+    delete p.pack;
+  }
+  return p;
+}
+
+function showFor(p, key) {
+  return (p.show && p.show[key]) || displayForm(key);
 }
 
 let failures = 0;
@@ -60,8 +81,8 @@ for (const line of readCsv("derivation-exceptions.csv")) {
 }
 
 // 3) spot-check known umlaut derivations end to end
-check(die.show[normalize("die Größe")] === "die Größe", "show form keeps umlaut: die Größe");
-check(steigerung.show[normalize("größer")] === "größer", "show form keeps umlaut: größer");
+check(showFor(die, normalize("die Größe")) === "die Größe", "show form keeps umlaut: die Größe");
+check(showFor(steigerung, normalize("größer")) === "größer", "show form keeps umlaut: größer");
 
 console.log(failures === 0 ? "\nALL TESTS PASSED" : "\n" + failures + " FAILURES");
 process.exit(failures === 0 ? 0 : 1);
