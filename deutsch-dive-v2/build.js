@@ -62,9 +62,9 @@ const lenBands = (b) => (n) => scoreByLength(n, b);
 const CATEGORIES = [
   { slug: "tiere", text: "Nenne ein deutsches Tier!", csv: "tiere.csv", score: lenBands([[5, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
   { slug: "obst", text: "Nenne ein deutsches Obst!", csv: "obst.csv", score: lenBands([[6, 15], [11, 30], [18, 60], [24, 85], [999, 100]]) },
-  { slug: "b", text: "Nenne ein deutsches Wort, das mit „B“ beginnt!", csv: "b.csv", filter: (n) => n.startsWith("b"), score: lenBands([[4, 10], [6, 15], [10, 30], [15, 60], [20, 85], [999, 100]]) },
-  { slug: "s", text: "Nenne ein deutsches Wort, das mit „S“ beginnt!", csv: "s.csv", filter: (n) => n.startsWith("s"), score: lenBands([[4, 10], [6, 15], [10, 30], [15, 60], [20, 85], [999, 100]]) },
-  { slug: "lang", text: "Nenne ein langes Wort (länger als 15 Buchstaben)", csv: "lang.csv", filter: (n) => n.length > 15, score: lenBands([[20, 60], [25, 85], [999, 100]]) },
+  { slug: "b", text: "Nenne ein deutsches Wort, das mit „B“ beginnt!", master: true, filter: (n) => n.startsWith("b"), score: lenBands([[4, 10], [6, 15], [10, 30], [15, 60], [20, 85], [999, 100]]) },
+  { slug: "s", text: "Nenne ein deutsches Wort, das mit „S“ beginnt!", master: true, filter: (n) => n.startsWith("s"), score: lenBands([[4, 10], [6, 15], [10, 30], [15, 60], [20, 85], [999, 100]]) },
+  { slug: "lang", text: "Nenne ein langes Wort (länger als 15 Buchstaben)", master: true, filter: (n) => n.length > 15, score: lenBands([[20, 60], [25, 85], [999, 100]]) },
   { slug: "der", text: "Nenne ein deutsches Nomen mit dem Artikel „der“!", article: "der", csv: "substantive.csv", csvArticle: true, score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
   { slug: "die", text: "Nenne ein deutsches Nomen mit dem Artikel „die“!", article: "die", csv: "substantive.csv", csvArticle: true, score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
   { slug: "das", text: "Nenne ein deutsches Nomen mit dem Artikel „das“!", article: "das", csv: "substantive.csv", csvArticle: true, score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
@@ -73,8 +73,8 @@ const CATEGORIES = [
   { slug: "lebensmittel", text: "Deutsche Gerichte und Lebensmittel", csv: "lebensmittel.csv", score: lenBands([[6, 15], [11, 30], [18, 60], [24, 85], [999, 100]]) },
   { slug: "verben", text: "Nenne ein deutsches Verb im Infinitiv!", csv: "verben.csv", score: lenBands([[5, 30], [12, 60], [16, 85], [999, 100]]), generateParticiples: true },
   { slug: "adjektive", text: "Nenne ein deutsches Adjektiv!", csv: "adjektive.csv", score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
-  { slug: "sch", text: "Nenne ein deutsches Wort mit „sch“!", csv: "sch.csv", filter: (n) => n.includes("sch"), score: lenBands([[6, 15], [10, 30], [15, 60], [22, 85], [999, 100]]) },
-  { slug: "umlaut", text: "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!", csv: "umlaut.csv", filter: (n) => /ae|oe|ue/.test(n), score: lenBands([[5, 10], [7, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
+  { slug: "sch", text: "Nenne ein deutsches Wort mit „sch“!", master: true, filter: (n) => n.includes("sch"), score: lenBands([[6, 15], [10, 30], [15, 60], [22, 85], [999, 100]]) },
+  { slug: "umlaut", text: "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!", master: true, filter: (n) => /ae|oe|ue/.test(n), score: lenBands([[5, 10], [7, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
   { slug: "kompositum", text: "Nenne ein zusammengesetztes deutsches Wort (Kompositum)!" },
   { slug: "steigerung", text: "Nenne eine Steigerungsform eines Adjektivs (Komparativ/Superlativ)!" },
   { slug: "trennbar", text: "Nenne ein trennbares Verb!" },
@@ -302,6 +302,72 @@ function buildDativPlural() {
   return out;
 }
 
+// --- Master wordlist: union of every word source, used to derive the
+// letter/umlaut/sch/long-word categories so one noun lands in 5 banks ---
+function buildMaster() {
+  const set = new Set();
+  const addBare = (f) => {
+    for (const l of readCsvLines(f)) {
+      const n = normalize(l);
+      if (n) set.add(n);
+    }
+  };
+  for (const f of ["verben.csv", "adjektive.csv", "tiere.csv", "obst.csv", "personen.csv", "staedte.csv", "lebensmittel.csv", "b.csv", "s.csv", "sch.csv", "umlaut.csv", "lang.csv"]) {
+    try { addBare(f); } catch (e) {}
+  }
+  for (const l of readCsvLines("substantive.csv")) {
+    const parts = l.split(",");
+    if (parts.length < 2) continue;
+    const n = normalize(parts.slice(0, -1).join(",").trim());
+    if (n) set.add(n);
+  }
+  return [...set];
+}
+
+// --- Agent nouns (der Lehrer <- lehren) and diminutives (das Hündchen) ---
+function freqScoreOr(key, fallback) {
+  const z = freqZipf(key);
+  return z === null ? fallback : zipfToPoints(z);
+}
+function buildAgentNouns() {
+  const out = [];
+  const seen = new Set();
+  for (const v of readCsvLines("verben.csv").map(normalize)) {
+    const stem = v.replace(/(en|n)$/, "");
+    if (stem.length < 3) continue;
+    const noun = stem + "er";
+    const key = normalize("der " + noun);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ key, show: displayForm(key), score: freqScoreOr(key, 30) });
+    if (out.length >= 5000) break;
+  }
+  return out;
+}
+function buildDiminutives() {
+  const out = [];
+  const seen = new Set();
+  for (const l of readCsvLines("substantive.csv")) {
+    const parts = l.split(",");
+    if (parts.length < 2) continue;
+    const noun = normalize(parts.slice(0, -1).join(",").trim());
+    if (noun.length < 3 || noun.length > 18) continue;
+    const suffixes = /l$|er$/.test(noun) ? ["chen", "lein"] : ["chen"];
+    for (const suf of suffixes) {
+      const key = normalize("das " + noun + suf);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ key, show: displayForm(key), score: freqScoreOr(key, 30) });
+    }
+    if (out.length >= 8000) break;
+  }
+  return out;
+}
+
+const masterList = buildMaster();
+const agentNouns = buildAgentNouns();
+const diminutives = buildDiminutives();
+console.log("master=" + masterList.length + " agentNouns=" + agentNouns.length + " diminutives=" + diminutives.length);
 const komposita = buildKomposita();
 const deriv = buildDerivations();
 const kompar = buildKomparation();
@@ -316,7 +382,7 @@ const GENERATED_BY_SLUG = {
   verbpraep: verbcats.praep,
   dativplural: dativPlural,
 };
-const EXTRA_INTO = { die: [...deriv.heit, ...deriv.ung], adjektive: deriv.lich };
+const EXTRA_INTO = { die: [...deriv.heit, ...deriv.ung], adjektive: deriv.lich, der: agentNouns, das: diminutives };
 console.log("generated: komposita=" + komposita.length + " heit=" + deriv.heit.length + " lich=" + deriv.lich.length + " ung=" + deriv.ung.length + " comp=" + kompar.comp.length + " sup=" + kompar.sup.length + " trennbar=" + verbcats.trennbar.length + " dativPl=" + dativPlural.length);
 const participles = readCsvLines("verben.csv")
   .map((v) => participleOf(normalize(v)))
@@ -336,8 +402,16 @@ for (const cat of CATEGORIES) {
     }
   }
   const seen = new Set();
-  if (cat.csv) for (const line of readCsvLines(cat.csv)) {
-    let key, original;
+  if (cat.master) {
+    for (const key of masterList) {
+      if (seen.has(key)) continue;
+      if (cat.filter && !cat.filter(key)) continue;
+      seen.add(key);
+      answers[key] = scoreFn ? scoreFn(key) : 30;
+      show[key] = key;
+      added++;
+    }
+  } else if (cat.csv) for (const line of readCsvLines(cat.csv)) {    let key, original;
     if (cat.csvArticle) {
       const parts = line.split(",");
       if (parts.length < 2) continue;
