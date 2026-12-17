@@ -45,11 +45,11 @@ function freqZipf(n) {
   return null;
 }
 function zipfToPoints(z) {
-  if (z >= 7) return 10;
-  if (z >= 6) return 15;
-  if (z >= 5) return 30;
-  if (z >= 4) return 60;
-  if (z >= 3) return 85;
+  if (z >= 6.5) return 10;
+  if (z >= 5.5) return 15;
+  if (z >= 4.5) return 30;
+  if (z >= 3.75) return 60;
+  if (z >= 2.75) return 85;
   return 100;
 }
 function withFreq(fallback) {
@@ -182,7 +182,7 @@ function buildPlurals() {
     const key = normalize("die " + plural);
     if (seenP.has(key)) continue;
     seenP.add(key);
-    const score = key.length <= 9 ? 15 : 30;
+    const score = freqScoreOr(key, key.length <= 9 ? 15 : 30);
     out.push({ key, show: "die " + plural, score });
   }
   return out;
@@ -207,7 +207,7 @@ function buildKomposita() {
       const b = n.slice(i);
       if (known.has(a) && known.has(b) && !seenC.has(n)) {
         seenC.add(n);
-        out.push({ key: n, show: n, score: n.length <= 12 ? 30 : n.length <= 18 ? 60 : 85 });
+        out.push({ key: n, show: n, score: freqScoreOr(n, n.length <= 12 ? 30 : n.length <= 18 ? 60 : 85) });
         break;
       }
     }
@@ -244,15 +244,15 @@ function buildDerivations() {
     if (/e$/.test(a)) continue;
     const h = exc.heit[a] || a + (/[dt]$/.test(a) ? "keit" : "heit");
     const hKey = normalize("die " + h);
-    if (!seenH.has(hKey)) { seenH.add(hKey); heit.push({ key: hKey, show: "die " + h[0].toUpperCase() + h.slice(1), score: 30 }); }
+    if (!seenH.has(hKey)) { seenH.add(hKey); heit.push({ key: hKey, show: "die " + h[0].toUpperCase() + h.slice(1), score: freqScoreOr(hKey, 30) }); }
     const l = a + "lich";
-    if (!seenL.has(l)) { seenL.add(l); lich.push({ key: l, show: l, score: 30 }); }
+    if (!seenL.has(l)) { seenL.add(l); lich.push({ key: l, show: l, score: freqScoreOr(l, 30) }); }
   }
   for (const v of verbs) {
     const stem = v.replace(/(en|n)$/, "");
     if (stem.length < 4) continue;
     const u = stem + "ung";
-    if (!seenU.has(u)) { seenU.add(u); ung.push({ key: normalize("die " + u), show: "die " + u[0].toUpperCase() + u.slice(1), score: 30 }); }
+    if (!seenU.has(u)) { seenU.add(u); ung.push({ key: normalize("die " + u), show: "die " + u[0].toUpperCase() + u.slice(1), score: freqScoreOr(normalize("die " + u), 30) }); }
   }
   return { heit, lich, ung };
 }
@@ -267,10 +267,10 @@ function buildKomparation() {
   for (const a of adj) {
     const c = exc.comparative[a] || a + "er";
     const cKey = normalize(c);
-    if (!seenC.has(cKey) && cKey.length <= 16) { seenC.add(cKey); comp.push({ key: cKey, show: c, score: 30 }); }
+    if (!seenC.has(cKey) && cKey.length <= 16) { seenC.add(cKey); comp.push({ key: cKey, show: c, score: freqScoreOr(cKey, 30) }); }
     const s = exc.superlative[a] || "am " + a + "sten";
     const sKey = normalize(s);
-    if (!seenS.has(sKey) && sKey.length <= 20) { seenS.add(sKey); sup.push({ key: sKey, show: s, score: 60 }); }
+    if (!seenS.has(sKey) && sKey.length <= 20) { seenS.add(sKey); sup.push({ key: sKey, show: s, score: freqScoreOr(sKey, 60) }); }
   }
   return { comp, sup };
 }
@@ -283,10 +283,10 @@ function buildVerbSubcats() {
   const verbs = readCsvLines("verben.csv").map(normalize);
   const TRENNPRAEFIX = /^(an|auf|aus|bei|ein|mit|nach|vor|zu|zurück|ab|fort|weiter|her|hin|los|weg|rum|zusammen)/;
   const trennbar = verbs.filter((v) => TRENNPRAEFIX.test(v) && v.length <= 16).slice(0, 4000)
-    .map((v) => ({ key: v, show: v, score: 30 }));
-  const modal = MODALVERBEN.map((v) => ({ key: normalize(v), show: v, score: 15 }));
-  const reflexiv = REFLEXIV.map((v) => ({ key: normalize(v), show: v, score: 30 }));
-  const praep = VERB_PRAEP.map((v) => ({ key: normalize(v), show: v, score: 30 }));
+    .map((v) => ({ key: v, show: v, score: freqScoreOr(v, 30) }));
+  const modal = MODALVERBEN.map((v) => ({ key: normalize(v), show: v, score: freqScoreOr(normalize(v), 15) }));
+  const reflexiv = REFLEXIV.map((v) => ({ key: normalize(v), show: v, score: freqScoreOr(normalize(v), 30) }));
+  const praep = VERB_PRAEP.map((v) => ({ key: normalize(v), show: v, score: freqScoreOr(normalize(v), 30) }));
   return { trennbar, modal, reflexiv, praep };
 }
 
@@ -301,7 +301,7 @@ function buildDativPlural() {
     const key = normalize("die " + d);
     if (seenD.has(key)) continue;
     seenD.add(key);
-    out.push({ key, show: "die " + d, score: 60 });
+    out.push({ key, show: "die " + d, score: freqScoreOr(key, 60) });
   }
   return out;
 }
@@ -330,6 +330,8 @@ function buildMaster() {
 
 // --- Agent nouns (der Lehrer <- lehren) and diminutives (das Hündchen) ---
 function freqScoreOr(key, fallback) {
+  const bare = key.replace(/^(der|die|das) /, "");
+  if (COMMON.has(bare) || COMMON.has(reverseUmlaut(bare))) return 10;
   const z = freqZipf(key);
   return z === null ? fallback : zipfToPoints(z);
 }
@@ -489,6 +491,8 @@ for (const cat of CATEGORIES) {
   const count = Object.keys(answers).length;
   grandTotal += count;
   manifest.push({ slug: cat.slug, text: cat.text, count });
+  // Rescore everything (incl. preserved base entries) so stale scores never survive
+  if (scoreFn) for (const k of Object.keys(answers)) answers[k] = scoreFn(k);
   // Compact format: one packed "key:points|…" string; `show` only for keys
   // whose display form differs from reverseUmlaut(key) (e.g. capitalization).
   const pack = Object.keys(answers).map((k) => k + ":" + answers[k]).join("|");

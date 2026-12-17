@@ -1,1 +1,1 @@
-window.PROMPTS=window.PROMPTS||[];window.PROMPTS.push({"text":"Nenne ein deutsches Modalverb!","pack":"koennen:15|duerfen:15|muessen:15|sollen:15|wollen:15|moegen:15|wissen:15"});
+window.PROMPTS=window.PROMPTS||[];window.PROMPTS.push({"text":"Nenne ein deutsches Modalverb!","pack":"koennen:10|duerfen:10|muessen:10|sollen:10|wollen:10|moegen:10|wissen:10"});
