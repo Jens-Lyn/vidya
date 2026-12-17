@@ -29,29 +29,32 @@
 </div>
 <div id="zone-labels" aria-hidden="true"></div>
 <div id="submarine" aria-hidden="true">
-  <svg viewBox="0 0 240 84" width="120">
-    <!-- stern rudders -->
-    <path d="M14,44 L4,36 L4,68 L14,60 Z" fill="#23282e"/>
-    <!-- hull -->
-    <path d="M14,52 Q14,40 44,37 L176,37 Q226,40 234,52 Q226,64 176,67 L44,67 Q14,64 14,52 Z" fill="#2f353b"/>
-    <!-- deck highlight -->
-    <path d="M20,45 Q60,39 120,38 L200,40 Q222,43 230,50 L228,53 Q200,46 120,44 L48,46 Q28,48 22,50 Z" fill="#454c54"/>
-    <!-- conning tower -->
-    <path d="M96,37 L96,20 Q96,13 104,13 L130,13 Q138,13 138,20 L138,37 Z" fill="#2f353b"/>
-    <!-- bridge wings / railing -->
-    <rect x="88" y="22" width="58" height="4" rx="2" fill="#3d444c"/>
-    <!-- periscope -->
-    <rect x="112" y="2" width="5" height="12" fill="#1c2126"/>
-    <!-- deck gun forward of the tower -->
-    <path d="M150,37 L150,29 L158,29 L158,37 Z" fill="#23282e"/>
-    <path d="M153,29 L176,23 L178,27 L154,32 Z" fill="#1c2126"/>
+  <svg viewBox="0 0 240 90" width="120">
+    <!-- stern rudders + planes (VIIC profile) -->
+    <path d="M16,46 L5,38 L5,72 L16,62 Z" fill="#1c2126"/>
+    <!-- hull: short, fat cigar with blunt rounded bow -->
+    <path d="M16,54 Q16,42 48,39 L168,39 Q218,42 230,54 Q218,66 168,69 L48,69 Q16,66 16,54 Z" fill="#33393f"/>
+    <!-- flat deck line -->
+    <path d="M24,47 Q70,41 130,40 L210,43 Q224,46 229,52 L227,55 Q210,49 130,47 L52,49 Q32,50 26,53 Z" fill="#454c54"/>
+    <!-- conning tower: compact, sloped leading edge, rounded top (VIIC) -->
+    <path d="M100,39 L106,20 Q108,13 118,13 L134,13 Q142,13 143,21 L145,39 Z" fill="#33393f"/>
+    <!-- bridge / wintergarten railing -->
+    <rect x="94" y="22" width="58" height="4" rx="2" fill="#454c54"/>
+    <!-- periscopes + snorkel -->
+    <rect x="114" y="2" width="5" height="12" fill="#1c2126"/>
+    <rect x="124" y="5" width="4" height="9" fill="#1c2126"/>
+    <!-- deck gun on raised platform ahead of the tower -->
+    <rect x="152" y="31" width="12" height="8" rx="2" fill="#23282e"/>
+    <path d="M157,31 L182,24 L184,28 L159,34 Z" fill="#1c2126"/>
+    <!-- retractable bow planes -->
+    <path d="M196,44 L214,40 L214,45 L198,48 Z" fill="#23282e"/>
     <!-- tower number -->
-    <text x="117" y="31" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#e8e8e8" text-anchor="middle">U-96</text>
+    <text x="122" y="32" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#e8e8e8" text-anchor="middle">U-96</text>
     <!-- portholes -->
-    <circle cx="60" cy="52" r="3" fill="#9fd8ef" opacity="0.8"/>
-    <circle cx="84" cy="52" r="3" fill="#9fd8ef" opacity="0.8"/>
-    <circle cx="180" cy="52" r="3" fill="#9fd8ef" opacity="0.8"/>
-    <circle cx="204" cy="52" r="3" fill="#9fd8ef" opacity="0.8"/>
+    <circle cx="60" cy="54" r="3" fill="#9fd8ef" opacity="0.8"/>
+    <circle cx="82" cy="54" r="3" fill="#9fd8ef" opacity="0.8"/>
+    <circle cx="180" cy="54" r="3" fill="#9fd8ef" opacity="0.8"/>
+    <circle cx="204" cy="54" r="3" fill="#9fd8ef" opacity="0.8"/>
   </svg>
 </div>
 <div id="bubbles" aria-hidden="true"></div>
