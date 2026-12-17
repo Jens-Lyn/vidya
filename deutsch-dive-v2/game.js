@@ -18,13 +18,13 @@ const TIER_COLORS = { 100: "#ffd700", 85: "#c77dff", 60: "#4dabf7", 30: "#69db7c
 const ZONES = [
   { max: 200, name: "Sonnenlichtzone" },
   { max: 1000, name: "Dämmerzone" },
-  { max: 4000, name: "Midnight Zone" },
+  { max: 4000, name: "Mitternachtzone" },
   { max: 6000, name: "Abyssalzone" },
   { max: 11000, name: "Hadopelagial" },
 ];
 
 const MILESTONES = [
-  { depth: 1000, emoji: "🦑", zone: "Midnight Zone (1000–4000 m)", title: "Tiefsee-Anglerfisch", fact: "In der Midnight Zone ist es stockdunkel. Der Tiefsee-Anglerfisch lockt Beute mit einem leuchtenden Köder an." },
+  { depth: 1000, emoji: "🦑", zone: "Mitternachtzone (1000–4000 m)", title: "Tiefsee-Anglerfisch", fact: "In der Mitternachtzone ist es stockdunkel. Der Tiefsee-Anglerfisch lockt Beute mit einem leuchtenden Köder an." },
   { depth: 4000, emoji: "🐙", zone: "Abyssalzone (4000–6000 m)", title: "Riesenkalmar", fact: "Erst 2004 gelang es, einen lebenden Riesenkalmar zu filmen. Hier unten jagt er in der Abyssalzone." },
   { depth: 10000, emoji: "🐌", zone: "Hadopelagial (6000–11000 m)", title: "Marianengraben", fact: "Selbst im tiefsten Graben der Erde leben noch Tiere: Seegurken, Schnecken und der Dumbo-Oktopus." },
 ];
@@ -174,7 +174,7 @@ function loadPersonalVault() {
 }
 
 function addToPersonalVault(show, points, prompt) {
-  if (points < 60) return;
+  if (points <= 60) return;
   const arr = loadPersonalVault();
   if (!arr.some((e) => e.word === show)) {
     arr.push({ word: show, points: points, prompt: prompt, date: state.dateStr });
@@ -184,52 +184,33 @@ function addToPersonalVault(show, points, prompt) {
 
 function renderVault() {
   const own = loadPersonalVault();
-  const ownWords = new Set(own.map((e) => e.word));
-  el.vaultPersonal.innerHTML = "";
-  if (own.length > 0) {
-    const g = document.createElement("div");
-    g.className = "vault-group";
-    const h = document.createElement("h4");
-    h.textContent = "Deine Funde (" + own.length + ")";
-    const wrap = document.createElement("div");
-    wrap.className = "vault-words";
-    for (const e of own.slice().reverse()) {
-      const c = document.createElement("span");
-      c.className = "vault-chip own";
-      c.textContent = e.word;
-      const p = document.createElement("span");
-      p.className = "pts";
-      p.textContent = "+" + e.points;
-      c.appendChild(p);
-      wrap.appendChild(c);
-    }
-    g.appendChild(h);
-    g.appendChild(wrap);
-    el.vaultPersonal.appendChild(g);
-  }
   el.vaultList.innerHTML = "";
-  const vault = window.DD_VAULT || [];
-  for (const group of vault) {
-    const g = document.createElement("div");
-    g.className = "vault-group";
-    const h = document.createElement("h4");
-    h.textContent = group.prompt;
-    const wrap = document.createElement("div");
-    wrap.className = "vault-words";
-    for (const [word, pts] of group.entries) {
-      const c = document.createElement("span");
-      c.className = "vault-chip" + (ownWords.has(word) ? " own" : "");
-      c.textContent = word;
-      const p = document.createElement("span");
-      p.className = "pts";
-      p.textContent = "+" + pts;
-      c.appendChild(p);
-      wrap.appendChild(c);
-    }
-    g.appendChild(h);
-    g.appendChild(wrap);
-    el.vaultList.appendChild(g);
+  if (own.length === 0) {
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = "Noch keine eigenen seltenen Wörter. Ab 85 Punkten landet eine Antwort hier.";
+    el.vaultList.appendChild(p);
+    return;
   }
+  const g = document.createElement("div");
+  g.className = "vault-group";
+  const h = document.createElement("h4");
+  h.textContent = "Deine Funde (" + own.length + ")";
+  const wrap = document.createElement("div");
+  wrap.className = "vault-words";
+  for (const e of own.slice().reverse()) {
+    const c = document.createElement("span");
+    c.className = "vault-chip own";
+    c.textContent = e.word;
+    const p = document.createElement("span");
+    p.className = "pts";
+    p.textContent = "+" + e.points;
+    c.appendChild(p);
+    wrap.appendChild(c);
+  }
+  g.appendChild(h);
+  g.appendChild(wrap);
+  el.vaultList.appendChild(g);
 }
 
 var DAILY_PROMPTS = [];
@@ -258,7 +239,6 @@ const el = {
   btnRace: document.getElementById("btn-race"),
   btnVault: document.getElementById("btn-vault"),
   vaultCard: document.getElementById("vault-card"),
-  vaultPersonal: document.getElementById("vault-personal"),
   vaultList: document.getElementById("vault-list"),
   btnVaultClose: document.getElementById("btn-vault-close"),
   btnExport: document.getElementById("btn-export"),
@@ -819,11 +799,8 @@ el.btnMilestoneContinue.addEventListener("click", () => {
   el.milestoneCard.classList.add("hidden");
   render();
 });
-el.btnVault.addEventListener("click", async () => {
+el.btnVault.addEventListener("click", () => {
   clickSfx();
-  if (!window.DD_VAULT) {
-    try { await loadCategory("vault"); } catch (e) {}
-  }
   renderVault();
   el.vaultCard.classList.remove("hidden");
 });

@@ -35,7 +35,6 @@ window.PROMPTS.push({"text":"…","pack":"hund:30|katze:60|…","show":{"irregul
 - `pack` — all `key:points` pairs joined by `|`, parsed once at load.
 - `show` — only keys whose display form differs from the derivable form
   (reverse umlaut folding + capitalize after der/die/das).
-- `data/vault.js` is lazy-loaded on first Tiefstand open.
 
 Points map to tiers: 10 Alltäglich, 15 Häufig, 30 Gebräuchlich, 60 Selten,
 85 Äußerst selten, 100 1 von einer Krillion.
@@ -60,10 +59,9 @@ pause the timer until dismissed.
 
 ## Tiefstand (word vault)
 
-The 🫧 Tiefstand button on every prompt opens the vault: all ≥85-point answers
-from every category (baked into `data/vault.js` at build time, identical for
-all players) plus your own accepted rare answers (≥60 points, saved in
-localStorage). The timer keeps running while the vault is open.
+The 🫧 Tiefstand button on every prompt opens your personal vault: every answer
+you entered that scored **more than 60 points** (85/100), saved in localStorage.
+The timer keeps running while the vault is open.
 
 ## Class report export
 

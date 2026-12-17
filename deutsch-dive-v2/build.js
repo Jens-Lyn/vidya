@@ -34,6 +34,9 @@ function displayForm(k) {
 // derived from the OpenSubtitles 2018 German top-50k list (FrequencyWords,
 // CC BY-SA 4.0) — the same corpus family the `wordfreq` library defaults to.
 const FREQ = JSON.parse(fs.readFileSync(path.join(SRC, "freq-de.json"), "utf8"));
+// Curated ultra-common words (subtitle corpus undercounts spoken/food words
+// like "döner"): force them to the lowest tier regardless of corpus zipf.
+const COMMON = new Set(readCsvLines("common-words.csv").map(normalize));
 function freqZipf(n) {
   const bare = n.replace(/^(der|die|das) /, "");
   if (FREQ[bare] !== undefined) return FREQ[bare];
@@ -51,6 +54,8 @@ function zipfToPoints(z) {
 }
 function withFreq(fallback) {
   return (n) => {
+    const bare = n.replace(/^(der|die|das) /, "");
+    if (COMMON.has(bare) || COMMON.has(reverseUmlaut(bare))) return 10;
     const z = freqZipf(n);
     return z === null ? fallback(n) : zipfToPoints(z);
   };
@@ -186,7 +191,6 @@ function buildPlurals() {
 let grandTotal = 0;
 const manifest = [];
 const pluralEntries = buildPlurals();
-const vault = [];
 
 // --- Item 7: Komposita detection (split nouns into two known nouns) ---
 function buildKomposita() {
@@ -485,11 +489,6 @@ for (const cat of CATEGORIES) {
   const count = Object.keys(answers).length;
   grandTotal += count;
   manifest.push({ slug: cat.slug, text: cat.text, count });
-  const vaultEntries = Object.keys(answers)
-    .filter((k) => answers[k] >= 85)
-    .slice(0, 300)
-    .map((k) => [show[k] || reverseUmlaut(k), answers[k]]);
-  if (vaultEntries.length > 0) vault.push({ prompt: cat.text, entries: vaultEntries });
   // Compact format: one packed "key:points|…" string; `show` only for keys
   // whose display form differs from reverseUmlaut(key) (e.g. capitalization).
   const pack = Object.keys(answers).map((k) => k + ":" + answers[k]).join("|");
@@ -506,5 +505,4 @@ for (const cat of CATEGORIES) {
   console.log(cat.slug + ": " + count + " answers (+" + added + " from CSV, show exceptions: " + Object.keys(showObj).length + ")");
 }
 fs.writeFileSync(path.join(DATA, "manifest.js"), "window.DD_MANIFEST = " + JSON.stringify(manifest) + ";\n");
-fs.writeFileSync(path.join(DATA, "vault.js"), "window.DD_VAULT = " + JSON.stringify(vault) + ";\n");
-console.log("TOTAL: " + grandTotal + " · vault categories: " + vault.length + " · vault entries: " + vault.reduce((n, v) => n + v.entries.length, 0));
+console.log("TOTAL: " + grandTotal);
