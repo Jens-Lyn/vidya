@@ -39,10 +39,9 @@ const FREQ = JSON.parse(fs.readFileSync(path.join(SRC, "freq-de.json"), "utf8"))
 const COMMON = new Set(readCsvLines("common-words.csv").map(normalize));
 function freqZipf(n) {
   const bare = n.replace(/^(der|die|das) /, "");
-  if (FREQ[bare] !== undefined) return FREQ[bare];
   const uml = reverseUmlaut(bare);
-  if (uml !== bare && FREQ[uml] !== undefined) return FREQ[uml];
-  return null;
+  const zs = [FREQ[bare], uml !== bare ? FREQ[uml] : undefined].filter((z) => z !== undefined);
+  return zs.length ? Math.max(...zs) : null;
 }
 function zipfToPoints(z) {
   if (z >= 6.5) return 10;
@@ -454,7 +453,44 @@ const GENERATED_BY_SLUG = {
   verbpraep: verbcats.praep,
   dativplural: dativPlural,
 };
-const EXTRA_INTO = { die: [...deriv.heit, ...deriv.ung], adjektive: deriv.lich, der: agentNouns, das: diminutives };
+// --- Adjective declension ( Deklination): base + common endings,
+// comparative -er, superlative -st- / am ..sten (with umlaut where usual) ---
+const ADJ_ENDINGS = ["", "e", "en", "er", "es", "em"];
+function umlautStem(s) {
+  return s.replace(/a([^aeiouy]|$)/g, "ä$1").replace(/o([^aeiouy]|$)/g, "ö$1").replace(/u([^aeiouy]|$)/g, "ü$1");
+}
+// Suppletive comparative/superlative stems (gut -> besser/best, ...)
+const SUPPLETIVE = { gut: ["besser", "best"], viel: ["mehr", "meist"], gern: ["lieber", "liebst"], hoch: ["hoeher", "hoechst"], nah: ["naeher", "naechst"] };
+function buildAdjectiveForms() {
+  const out = [];
+  const seen = new Set();
+  const adjectives = readCsvLines("adjektive.csv")
+    .map(normalize)
+    .filter((a) => a && a.length <= 12)
+    .map((a) => ({ a, z: freqZipf(a) }))
+    .sort((x, y) => (y.z === null ? -1 : y.z) - (x.z === null ? -1 : x.z))
+    .slice(0, 2500)
+    .map((x) => x.a);
+  const push = (form) => {
+    const key = normalize(form);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    out.push({ key, show: reverseUmlaut(key), score: freqScoreOr(key, 30) });
+  };
+  for (const a of adjectives) {
+    for (const e of ADJ_ENDINGS) push(a + e);
+    const supp = SUPPLETIVE[a];
+    const comp = supp ? supp[0] : umlautStem(a) + "er";
+    const sup = supp ? supp[1] : umlautStem(a) + "st";
+    for (const e of ADJ_ENDINGS) { push(comp + e); push(sup + e); }
+    push("am " + sup + "en");
+  }
+  return out;
+}
+
+const adjectiveForms = buildAdjectiveForms();
+
+const EXTRA_INTO = { die: [...deriv.heit, ...deriv.ung], adjektive: [...deriv.lich, ...adjectiveForms], der: agentNouns, das: diminutives };
 console.log("generated: komposita=" + komposita.length + " heit=" + deriv.heit.length + " lich=" + deriv.lich.length + " ung=" + deriv.ung.length + " comp=" + kompar.comp.length + " sup=" + kompar.sup.length + " trennbar=" + verbcats.trennbar.length + " dativPl=" + dativPlural.length);
 const participles = readCsvLines("verben.csv")
   .map((v) => participleOf(normalize(v)))
