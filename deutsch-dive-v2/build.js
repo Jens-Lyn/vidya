@@ -57,7 +57,7 @@ function withFreq(fallback) {
     const bare = n.replace(/^(der|die|das) /, "");
     if (COMMON.has(bare) || COMMON.has(reverseUmlaut(bare))) return 10;
     const z = freqZipf(n);
-    return z === null ? fallback(n) : zipfToPoints(z);
+    return z === null ? fallback(bare) : zipfToPoints(z);
   };
 }
 
@@ -333,7 +333,7 @@ function freqScoreOr(key, fallback) {
   const bare = key.replace(/^(der|die|das) /, "");
   if (COMMON.has(bare) || COMMON.has(reverseUmlaut(bare))) return 10;
   const z = freqZipf(key);
-  return z === null ? fallback : zipfToPoints(z);
+  return z === null ? (typeof fallback === "function" ? fallback(bare) : fallback) : zipfToPoints(z);
 }
 function buildAgentNouns() {
   const out = [];
