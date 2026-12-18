@@ -1,0 +1,553 @@
+var PROMPTS = [];
+
+const SECONDS_PER_PROMPT = 25;
+const PROMPTS_PER_DAY = 7;
+const MAX_TOTAL = PROMPTS_PER_DAY * 100;
+
+const TIERS = [
+  { min: 100, label: "1 von einer Krillion" },
+  { min: 85, label: "Äußerst selten" },
+  { min: 60, label: "Selten" },
+  { min: 30, label: "Gebräuchlich" },
+  { min: 15, label: "Häufig" },
+  { min: 10, label: "Alltäglich" },
+];
+
+
+
+function hashString(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function dateString() {
+  const now = new Date();
+  return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+}
+
+const SCHNUPPER_SLUGS = new Set(["tiere", "obst", "b", "s", "lang", "der", "die", "das", "personen", "staedte", "lebensmittel", "verben", "adjektive", "sch", "umlaut"]);
+
+function pickDailySlugs(manifest, dateStr) {
+  const rng = mulberry32(hashString("deutschdive:" + dateStr));
+  const pool = manifest
+    .filter((m) => state.diveMode !== "schnupper" || SCHNUPPER_SLUGS.has(m.slug))
+    .map((m) => ({ slug: m.slug, w: 1 / Math.sqrt(m.count) }));
+  const picked = [];
+  while (picked.length < PROMPTS_PER_DAY && pool.length > 0) {
+    let total = 0;
+    for (const item of pool) total += item.w;
+    let r = rng() * total;
+    let idx = 0;
+    for (; idx < pool.length; idx++) {
+      r -= pool[idx].w;
+      if (r <= 0) break;
+    }
+    if (idx >= pool.length) idx = pool.length - 1;
+    picked.push(pool.splice(idx, 1)[0].slug);
+  }
+  return picked;
+}
+
+function loadCategory(slug) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "data/" + slug + ".js";
+    s.onload = resolve;
+    s.onerror = () => reject(new Error("failed to load data/" + slug + ".js"));
+    document.head.appendChild(s);
+  });
+}
+
+function normalize(s) {
+  return s
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, " ")
+    .replace(/ß/g, "ss")
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue");
+}
+
+function display(s) {
+  return s.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü");
+}
+
+function showFor(p, key) {
+  return (p.show && p.show[key]) || display(key);
+}
+
+function tierFor(points) {
+  for (const t of TIERS) {
+    if (points >= t.min) return t.label;
+  }
+  return "";
+}
+
+const state = {
+  screen: "start",
+  dateStr: "",
+  diveMode: "schnupper",
+  prompts: [],
+  index: 0,
+  score: 0,
+  results: [],
+  timerId: null,
+  timeLeft: SECONDS_PER_PROMPT,
+  mode: "solo",
+  team: "",
+};
+
+const el = {
+  diveDate: document.getElementById("dive-date"),
+  start: document.getElementById("screen-start"),
+  game: document.getElementById("screen-game"),
+  result: document.getElementById("screen-result"),
+  btnSolo: document.getElementById("btn-solo"),
+  btnTeam: document.getElementById("btn-team"),
+  btnSchnupper: document.getElementById("btn-schnupper"),
+  btnTief: document.getElementById("btn-tief"),
+  teamSetup: document.getElementById("team-setup"),
+  teamName: document.getElementById("team-name"),
+  btnTeamStart: document.getElementById("btn-team-start"),
+  rankingStart: document.getElementById("ranking-start"),
+  rankingStartWrap: document.getElementById("ranking-start-wrap"),
+  rankingResultWrap: document.getElementById("ranking-result-wrap"),
+  rankingResult: document.getElementById("ranking-result"),
+  btnAgain: document.getElementById("btn-again"),
+  loadStatus: document.getElementById("load-status"),
+  hudRound: document.getElementById("hud-round"),
+  hudScore: document.getElementById("hud-score"),
+  timerFill: document.getElementById("timer-fill"),
+  promptText: document.getElementById("prompt-text"),
+  form: document.getElementById("answer-form"),
+  input: document.getElementById("answer-input"),
+  feedback: document.getElementById("feedback"),
+  resultTitle: document.getElementById("result-title"),
+  resultDepth: document.getElementById("result-depth"),
+  resultTotal: document.getElementById("result-total"),
+  resultList: document.getElementById("result-list"),
+};
+
+function render() {
+  el.start.classList.toggle("hidden", state.screen !== "start");
+  el.game.classList.toggle("hidden", state.screen !== "game");
+  el.result.classList.toggle("hidden", state.screen !== "result");
+  if (state.screen === "game") renderPrompt();
+  else if (state.screen === "result") renderResults();
+}
+
+const RANKING_KEY = "deutschdive:ranking";
+
+function loadRanking() {
+  try {
+    const raw = localStorage.getItem(RANKING_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveTeamScore(team, score, depth, dateStr) {
+  const arr = loadRanking();
+  const existing = arr.find((e) => e.team === team);
+  if (existing) {
+    if (score > existing.score) {
+      existing.score = score;
+      existing.depth = depth;
+      existing.date = dateStr;
+    }
+  } else {
+    arr.push({ team, score, depth, date: dateStr });
+  }
+  arr.sort((a, b) => b.score - a.score);
+  try {
+    localStorage.setItem(RANKING_KEY, JSON.stringify(arr.slice(0, 50)));
+  } catch (e) {}
+  return arr;
+}
+
+function mixColor(a, b, f) {
+  return a.map((v, i) => Math.round(v + (b[i] - v) * f)).join(",");
+}
+
+function updateDepth() {
+  const maxDepth = 11000;
+  const depth = Math.round((state.score / MAX_TOTAL) * maxDepth);
+  const f = Math.min(1, depth / maxDepth);
+  document.body.style.background =
+    "linear-gradient(180deg, rgb(" + mixColor([10, 42, 68], [1, 6, 16], f) + ") 0%, rgb(" + mixColor([4, 18, 31], [1, 4, 10], f) + ") 70%)";
+}
+
+function setupCssBubbles() {
+  const wrap = document.getElementById("bubbles");
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement("span");
+    const size = 6 + Math.random() * 22;
+    s.style.width = s.style.height = size + "px";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.animationDuration = 6 + Math.random() * 10 + "s";
+    s.style.animationDelay = -Math.random() * 12 + "s";
+    wrap.appendChild(s);
+  }
+}
+
+function setupSea() {
+  const canvas = document.getElementById("sea");
+  const ctx = canvas.getContext("2d");
+  let bubbles = [];
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  function spawn() {
+    return { x: Math.random() * canvas.width, y: canvas.height + 20, r: 2 + Math.random() * 5, v: 0.4 + Math.random() * 1.2 };
+  }
+  for (let i = 0; i < 20; i++) bubbles.push(spawn());
+  (function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const target = Math.min(150, 20 + state.score);
+    while (bubbles.length < target) bubbles.push(spawn());
+    if (bubbles.length > target) bubbles.length = target;
+    const speed = 1 + state.score / 100;
+    for (const b of bubbles) {
+      b.y -= b.v * speed;
+      if (b.y < -20) Object.assign(b, spawn());
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(53,195,243,0.25)";
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  })();
+}
+
+function renderRanking(olEl, ranking) {
+  olEl.innerHTML = "";
+  if (ranking.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "Noch keine Team-Ergebnisse.";
+    olEl.appendChild(li);
+    return;
+  }
+  for (const entry of ranking.slice(0, 10)) {
+    const li = document.createElement("li");
+    const name = document.createElement("span");
+    name.textContent = entry.team;
+    const pts = document.createElement("span");
+    pts.className = "pts";
+    pts.textContent = entry.score + " P · " + entry.depth.toLocaleString("de-DE") + " m";
+    li.appendChild(name);
+    li.appendChild(pts);
+    olEl.appendChild(li);
+  }
+}
+
+function startGame(mode, team) {
+  state.prompts = PROMPTS.slice();
+  state.index = 0;
+  state.score = 0;
+  state.results = [];
+  state.mode = mode;
+  state.team = team || "";
+  el.diveDate.textContent = "· Tauchgang " + state.dateStr + " · " + (state.diveMode === "schnupper" ? "Schnuppertauchen" : "Tieftauchen") + (mode === "team" && team ? " · Team „" + team + "“" : "");
+  state.screen = "game";
+  render();
+}
+
+function renderPrompt() {
+  const p = state.prompts[state.index];
+  el.hudRound.textContent = "Aufgabe " + (state.index + 1) + "/" + state.prompts.length;
+  el.hudScore.textContent = state.score + " Punkte";
+  el.promptText.textContent = p.text;
+  el.feedback.textContent = "";
+  el.feedback.className = "feedback";
+  el.input.value = "";
+  el.input.disabled = false;
+  el.input.focus();
+  startTimer();
+}
+
+function stopTimer() {
+  clearInterval(state.timerId);
+  state.timerId = null;
+}
+
+function tick() {
+  state.timeLeft -= 0.1;
+  if (state.timeLeft <= 0) {
+    stopTimer();
+    onTimeout();
+  }
+  updateTimerBar();
+}
+
+function startTimer() {
+  stopTimer();
+  state.timeLeft = SECONDS_PER_PROMPT;
+  updateTimerBar();
+  state.timerId = setInterval(tick, 100);
+}
+
+function resumeTimer() {
+  stopTimer();
+  state.timerId = setInterval(tick, 100);
+}
+
+function updateTimerBar() {
+  const pct = Math.max(0, (state.timeLeft / SECONDS_PER_PROMPT) * 100);
+  el.timerFill.style.width = pct + "%";
+  el.timerFill.classList.toggle("low", pct < 25);
+}
+
+function lockInput() {
+  el.input.disabled = true;
+  stopTimer();
+}
+
+function levenshtein(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 99;
+  const n = b.length;
+  const dp = new Array(n + 1);
+  for (let j = 0; j <= n; j++) dp[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    let prev = dp[0];
+    dp[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const tmp = dp[j];
+      dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return dp[n];
+}
+
+function stemMatch(p, norm) {
+  if (!p._idx) {
+    p._idx = {};
+    for (const key of Object.keys(p.answers)) {
+      const f = key[0];
+      (p._idx[f] = p._idx[f] || []).push(key);
+    }
+  }
+  const cands = [];
+  if (norm.startsWith("ge") && norm.length > 6) cands.push(norm.slice(2));
+  for (const suf of ["test", "tet", "ten", "te", "st", "et", "en", "t", "e"]) {
+    if (norm.endsWith(suf) && norm.length - suf.length >= 4) cands.push(norm.slice(0, -suf.length));
+  }
+  cands.push(norm);
+  for (const c of cands) {
+    if (c.length < 4) continue;
+    const bucket = p._idx[c[0]] || [];
+    for (const key of bucket) {
+      if (key.length >= 4 && (key === c || key.startsWith(c) || c.startsWith(key))) return key;
+    }
+  }
+  return null;
+}
+
+function closestAnswer(p, norm) {
+  if (!p._idx) {
+    p._idx = {};
+    for (const key of Object.keys(p.answers)) {
+      const f = key[0];
+      (p._idx[f] = p._idx[f] || []).push(key);
+    }
+  }
+  const candidates = p._idx[norm[0]] || Object.keys(p.answers);
+  let best = null;
+  let bestDist = 3;
+  for (const key of candidates) {
+    const d = levenshtein(norm, key);
+    if (d < bestDist) {
+      bestDist = d;
+      best = key;
+    }
+  }
+  return best;
+}
+
+function gradeAnswer(raw) {
+  const p = state.prompts[state.index];
+  const norm = normalize(raw);
+  if (!norm) return { points: 0, accepted: null, reason: "empty" };
+  if (Object.prototype.hasOwnProperty.call(p.answers, norm)) {
+    return { points: p.answers[norm], accepted: norm };
+  }
+  if (p.article) {
+    const bare = p.answers;
+    for (const key of Object.keys(bare)) {
+      if (key.endsWith(" " + norm) || key === p.article + " " + norm) {
+        return { points: 0, accepted: null, reason: "article" };
+      }
+    }
+    const withArticle = p.article + " " + norm;
+    for (const key of Object.keys(bare)) {
+      if (key.endsWith(" " + norm)) {
+        return { points: 0, accepted: null, reason: "article" };
+      }
+    }
+    void withArticle;
+  }
+  if (!p.article) {
+    const stem = stemMatch(p, norm);
+    if (stem) return { points: p.answers[stem], accepted: norm, stem: stem };
+  }
+  return { points: 0, accepted: null, reason: "unknown", suggestion: closestAnswer(p, norm) };
+}
+
+function sampleAnswer() {
+  const p = state.prompts[state.index];
+  const keys = Object.keys(p.answers);
+  return keys[Math.floor(Math.random() * keys.length)];
+}
+
+function submitAnswer(raw) {
+  const p = state.prompts[state.index];
+  const g = gradeAnswer(raw);
+  lockInput();
+  if (g.points > 0) {
+    state.score += g.points;
+    updateDepth();
+    el.hudScore.textContent = state.score + " Punkte";
+    el.feedback.textContent = "+" + g.points + " Punkte · " + tierFor(g.points) + " · „" + showFor(p, g.accepted) + "“";
+    el.feedback.className = "feedback good";
+    state.results.push({ prompt: p.text, answer: showFor(p, g.accepted), points: g.points });
+    setTimeout(next, 1400);
+  } else if (g.reason === "article") {
+    el.feedback.textContent = "Fast! Bitte mit Artikel: „" + p.article + " …“";
+    el.feedback.className = "feedback bad";
+    el.input.disabled = false;
+    el.input.classList.add("shake");
+    setTimeout(() => el.input.classList.remove("shake"), 350);
+    el.input.focus();
+    resumeTimer();
+  } else {
+    const hint = g.suggestion ? " Vielleicht hast du „" + showFor(p, g.suggestion) + "“ gemeint?" : "";
+    el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + showFor(p, sampleAnswer()) + "“";
+    el.feedback.className = "feedback bad";
+    state.results.push({ prompt: p.text, answer: "—", points: 0 });
+    setTimeout(next, 1800);
+  }
+}
+
+function onTimeout() {
+  const p = state.prompts[state.index];
+  lockInput();
+  el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + showFor(p, sampleAnswer()) + "“";
+  el.feedback.className = "feedback bad";
+  state.results.push({ prompt: p.text, answer: "⏱", points: 0 });
+  setTimeout(next, 1800);
+}
+
+function next() {
+  state.index++;
+  if (state.index >= state.prompts.length) {
+    state.screen = "result";
+    render();
+  } else {
+    render();
+  }
+}
+
+function renderResults() {
+  updateDepth();
+  const depth = Math.round((state.score / MAX_TOTAL) * 11000);
+  el.resultTitle.textContent = "Tauchgang beendet";
+  el.resultDepth.textContent = "Tauchtiefe: " + depth.toLocaleString("de-DE") + " m";
+  el.resultTotal.textContent = state.score + " / " + MAX_TOTAL + " Punkte";
+  el.resultList.innerHTML = "";
+  for (const r of state.results) {
+    const li = document.createElement("li");
+    const left = document.createElement("span");
+    const tier = r.points > 0 ? " · " + tierFor(r.points) : "";
+    left.textContent = r.prompt + " → " + r.answer;
+    const right = document.createElement("span");
+    right.className = "pts";
+    right.textContent = "+" + r.points;
+    const tierSpan = document.createElement("span");
+    tierSpan.className = "tier";
+    tierSpan.textContent = tier;
+    right.appendChild(tierSpan);
+    li.appendChild(left);
+    li.appendChild(right);
+    el.resultList.appendChild(li);
+  }
+  if (state.mode === "team" && state.team) {
+    const ranking = saveTeamScore(state.team, state.score, depth, el.diveDate.textContent.replace("· Tauchgang ", ""));
+    el.rankingResultWrap.classList.remove("hidden");
+    renderRanking(el.rankingResult, ranking);
+  } else {
+    el.rankingResultWrap.classList.add("hidden");
+  }
+}
+
+el.btnSolo.addEventListener("click", () => startGame("solo", ""));
+el.btnSchnupper.addEventListener("click", () => {
+  state.diveMode = "schnupper";
+  el.btnSchnupper.classList.add("selected");
+  el.btnTief.classList.remove("selected");
+});
+el.btnTief.addEventListener("click", () => {
+  state.diveMode = "tief";
+  el.btnTief.classList.add("selected");
+  el.btnSchnupper.classList.remove("selected");
+});
+el.btnTeam.addEventListener("click", () => {
+  el.teamSetup.classList.remove("hidden");
+  el.teamName.focus();
+});
+el.btnTeamStart.addEventListener("click", () => {
+  const team = el.teamName.value.trim() || "Team";
+  startGame("team", team);
+});
+el.btnAgain.addEventListener("click", () => {
+  state.prompts = PROMPTS.slice();
+  state.index = 0;
+  state.score = 0;
+  state.results = [];
+  state.mode = "solo";
+  state.team = "";
+  state.screen = "game";
+  render();
+});
+el.form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (el.input.disabled) return;
+  submitAnswer(el.input.value);
+});
+
+(async function init() {
+  state.dateStr = dateString();
+  el.diveDate.textContent = "· Tauchgang " + state.dateStr;
+  const ranking = loadRanking();
+  el.rankingStartWrap.classList.toggle("hidden", ranking.length === 0);
+  renderRanking(el.rankingStart, ranking);
+  const manifest = window.DD_MANIFEST || [];
+  const slugs = pickDailySlugs(manifest, state.dateStr);
+  await Promise.all(slugs.map(loadCategory));
+  PROMPTS = window.PROMPTS || [];
+  el.loadStatus.classList.add("hidden");
+  el.btnSolo.disabled = false;
+  el.btnTeam.disabled = false;
+  setupCssBubbles();
+  setupSea();
+  updateDepth();
+})();

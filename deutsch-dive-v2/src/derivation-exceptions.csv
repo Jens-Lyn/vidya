@@ -1,0 +1,30 @@
+adj,derived,type
+groß,Größe,heit
+alt,Alter,heit
+jung,Jugend,heit
+schön,Schönheit,heit
+lang,Länge,heit
+hoch,Höhe,heit
+nah,Nähe,heit
+kalt,Kälte,heit
+warm,Wärme,heit
+stark,Stärke,heit
+breit,Breite,heit
+tief,Tiefe,heit
+alt,älter,comparative
+jung,jünger,comparative
+schnell,schneller,comparative
+lang,länger,comparative
+kurz,kürzer,comparative
+teuer,teurer,comparative
+kalt,kälter,comparative
+warm,wärmer,comparative
+stark,stärker,comparative
+groß,größer,comparative
+nah,näher,comparative
+hoch,höher,comparative
+alt,am ältesten,superlative
+groß,am größten,superlative
+schön,am schönsten,superlative
+schnell,am schnellsten,superlative
+lang,am längsten,superlative

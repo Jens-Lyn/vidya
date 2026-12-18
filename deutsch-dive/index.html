@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeutschDive · der tägliche Tauchgang</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sea"></canvas>
+<div id="bubbles" aria-hidden="true"></div>
+<div id="app">
+  <header>
+    <h1>🫧 DeutschDive</h1>
+    <p class="tagline">der tägliche Tauchgang <span id="dive-date"></span></p>
+  </header>
+
+  <section id="screen-start" class="screen">
+    <p class="lead">7 Aufgaben. 25 Sekunden pro Antwort. Antworte auf <strong>Deutsch</strong> — je seltener dein Wort, desto tiefer tauchst du.</p>
+    <p id="load-status" class="muted">Wortschatz wird geladen …</p>
+    <div class="mode-row" id="dive-mode-row">
+      <button id="btn-schnupper" class="btn mode-btn selected">Schnuppertauchen</button>
+      <button id="btn-tief" class="btn mode-btn">Tieftauchen</button>
+    </div>
+    <div class="mode-row">
+      <button id="btn-solo" class="btn" disabled>SoloDive</button>
+      <button id="btn-team" class="btn" disabled>TeamDive</button>
+    </div>
+    <div id="team-setup" class="hidden">
+      <input id="team-name" type="text" placeholder="Teamname, z. B. Klasse 6A">
+      <button id="btn-team-start" class="btn">TeamDive starten</button>
+    </div>
+    <div id="ranking-start-wrap">
+      <h3>Team-Rangliste</h3>
+      <ol id="ranking-start" class="ranking"></ol>
+    </div>
+  </section>
+
+  <section id="screen-game" class="screen hidden">
+    <div class="hud">
+      <span id="hud-round">Aufgabe 1/7</span>
+      <span id="hud-score">0 Punkte</span>
+    </div>
+    <div class="timer"><div id="timer-fill"></div></div>
+    <div class="card">
+      <p id="prompt-text" class="prompt"></p>
+      <form id="answer-form" autocomplete="off">
+        <input id="answer-input" type="text" placeholder="Deine Antwort…" autofocus>
+        <button type="submit" class="btn">Abschicken</button>
+      </form>
+      <p id="feedback" class="feedback"></p>
+    </div>
+  </section>
+
+  <section id="screen-result" class="screen hidden">
+    <h2 id="result-title">Tauchgang beendet</h2>
+    <p id="result-depth" class="depth"></p>
+    <p id="result-total" class="total"></p>
+    <ul id="result-list" class="results"></ul>
+    <div id="ranking-result-wrap" class="hidden">
+      <h3>Team-Rangliste</h3>
+      <ol id="ranking-result" class="ranking"></ol>
+    </div>
+    <button id="btn-again" class="btn">Nochmal spielen</button>
+  </section>
+</div>
+<script src="data/manifest.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
