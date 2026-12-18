@@ -64,17 +64,17 @@ function withFreq(fallback) {
 const lenBands = (b) => (n) => scoreByLength(n, b);
 
 const CATEGORIES = [
-  { slug: "tiere", text: "Nenne ein deutsches Tier!", csv: "tiere.csv", score: lenBands([[5, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
-  { slug: "obst", text: "Nenne ein deutsches Obst!", csv: "obst.csv", score: lenBands([[6, 15], [11, 30], [18, 60], [24, 85], [999, 100]]) },
+  { slug: "tiere", text: "Nenne ein deutsches Tier!", caps: true, csv: "tiere.csv", score: lenBands([[5, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
+  { slug: "obst", text: "Nenne ein deutsches Obst!", caps: true, csv: "obst.csv", score: lenBands([[6, 15], [11, 30], [18, 60], [24, 85], [999, 100]]) },
   { slug: "b", text: "Nenne ein deutsches Wort, das mit „B“ beginnt!", master: true, filter: (n) => n.startsWith("b"), score: lenBands([[4, 10], [6, 15], [10, 30], [15, 60], [20, 85], [999, 100]]) },
   { slug: "s", text: "Nenne ein deutsches Wort, das mit „S“ beginnt!", master: true, filter: (n) => n.startsWith("s"), score: lenBands([[4, 10], [6, 15], [10, 30], [15, 60], [20, 85], [999, 100]]) },
-  { slug: "lang", text: "Nenne ein langes Wort (länger als 15 Buchstaben)", master: true, filter: (n) => n.length > 15, score: lenBands([[20, 60], [25, 85], [999, 100]]) },
+  { slug: "lang", text: "Nenne ein langes Wort (länger als 15 Buchstaben)", caps: true, master: true, filter: (n) => n.length > 15, score: lenBands([[20, 60], [25, 85], [999, 100]]) },
   { slug: "der", text: "Nenne ein deutsches Nomen mit dem Artikel „der“!", article: "der", csv: "substantive.csv", csvArticle: true, score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
   { slug: "die", text: "Nenne ein deutsches Nomen mit dem Artikel „die“!", article: "die", csv: "substantive.csv", csvArticle: true, score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
   { slug: "das", text: "Nenne ein deutsches Nomen mit dem Artikel „das“!", article: "das", csv: "substantive.csv", csvArticle: true, score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
-  { slug: "personen", text: "Nenne eine deutsche Person!", csv: "personen.csv", score: (n) => { const p = n.split(" ").length; if (p >= 4) return n.length > 30 ? 100 : 85; if (p === 3) return n.length > 26 ? 85 : 60; if (n.length <= 14) return 30; if (n.length <= 22) return 60; return 85; } },
-  { slug: "staedte", text: "Nenne eine deutsche Stadt!", csv: "staedte.csv", score: (n) => { if (n.includes("-")) return n.length > 18 ? 100 : 85; if (n.length <= 4) return 85; if (n.length > 16) return 85; if (n.length > 8) return 60; return 30; } },
-  { slug: "lebensmittel", text: "Deutsche Gerichte und Lebensmittel", csv: "lebensmittel.csv", score: lenBands([[6, 15], [11, 30], [18, 60], [24, 85], [999, 100]]) },
+  { slug: "personen", text: "Nenne eine deutsche Person!", caps: true, csv: "personen.csv", score: (n) => { const p = n.split(" ").length; if (p >= 4) return n.length > 30 ? 100 : 85; if (p === 3) return n.length > 26 ? 85 : 60; if (n.length <= 14) return 30; if (n.length <= 22) return 60; return 85; } },
+  { slug: "staedte", text: "Nenne eine deutsche Stadt!", caps: true, csv: "staedte.csv", score: (n) => { if (n.includes("-")) return n.length > 18 ? 100 : 85; if (n.length <= 4) return 85; if (n.length > 16) return 85; if (n.length > 8) return 60; return 30; } },
+  { slug: "lebensmittel", text: "Deutsche Gerichte und Lebensmittel", caps: true, csv: "lebensmittel.csv", score: lenBands([[6, 15], [11, 30], [18, 60], [24, 85], [999, 100]]) },
   { slug: "verben", text: "Nenne ein deutsches Verb im Infinitiv!", csv: "verben.csv", score: lenBands([[5, 30], [12, 60], [16, 85], [999, 100]]), generateParticiples: true },
   { slug: "adjektive", text: "Nenne ein deutsches Adjektiv!", csv: "adjektive.csv", score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
   { slug: "sch", text: "Nenne ein deutsches Wort mit „sch“!", master: true, filter: (n) => n.includes("sch"), score: lenBands([[6, 15], [10, 30], [15, 60], [22, 85], [999, 100]]) },
@@ -600,9 +600,12 @@ for (const cat of CATEGORIES) {
   const pack = Object.keys(answers).map((k) => k + ":" + answers[k]).join("|");
   const showObj = {};
   for (const k of Object.keys(show)) {
-    if (show[k] !== displayForm(k)) showObj[k] = show[k];
+    // skip entries that are just the normalized key — display() derives the
+    // proper umlaut/capitalized form from the key itself
+    if (show[k] !== displayForm(k) && show[k] !== k) showObj[k] = show[k];
   }
   const obj = { text: cat.text };
+  if (cat.caps) obj.caps = true;
   if (cat.article) obj.article = cat.article;
   obj.pack = pack;
   if (Object.keys(showObj).length > 0) obj.show = showObj;

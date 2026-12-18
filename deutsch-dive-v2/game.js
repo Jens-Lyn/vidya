@@ -145,7 +145,9 @@ function display(s) {
 }
 
 function showFor(p, key) {
-  return (p.show && p.show[key]) || display(key);
+  let s = (p.show && p.show[key]) || display(key);
+  if (p.caps) s = s.replace(/(^|\s)([a-zäöüß])/g, (m, pre, c) => pre + c.toUpperCase());
+  return s;
 }
 
 function tierFor(points) {
