@@ -111,6 +111,17 @@ function parsePacks(list) {
       }
       delete p.pack;
     }
+    if (p.compounds) {
+      p.answers = p.answers || {};
+      for (const [head, cl] of Object.entries(p.compounds)) {
+        for (const part of cl.split(",")) {
+          const i = part.indexOf(":");
+          const j = part.lastIndexOf(":");
+          if (i > 0 && j > i) p.answers[head + part.slice(0, i) + part.slice(i + 1, j)] = parseInt(part.slice(j + 1), 10);
+        }
+      }
+      delete p.compounds;
+    }
   }
 }
 

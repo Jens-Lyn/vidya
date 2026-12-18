@@ -100,6 +100,17 @@ function parsePack(p) {
     }
     delete p.pack;
   }
+  if (p.compounds) {
+    p.answers = p.answers || {};
+    for (const [head, list] of Object.entries(p.compounds)) {
+      for (const part of list.split(",")) {
+        const i = part.indexOf(":");
+        const j = part.lastIndexOf(":");
+        if (i > 0 && j > i) p.answers[head + part.slice(0, i) + part.slice(i + 1, j)] = parseInt(part.slice(j + 1), 10);
+      }
+    }
+    delete p.compounds;
+  }
 }
 
 function loadBase() {
@@ -373,7 +384,62 @@ function buildDiminutives() {
 const masterList = buildMaster();
 const agentNouns = buildAgentNouns();
 const diminutives = buildDiminutives();
-console.log("master=" + masterList.length + " agentNouns=" + agentNouns.length + " diminutives=" + diminutives.length);
+
+// --- Compound nouns (Duden Komposition): modifier + Fugen-s/es + head ---
+// Heads are curated productive nouns; modifiers come from the master list
+// (most frequent first). Stored stem-compressed: {head: "fugen:mod:pts,..."}
+// and expanded at load time to keep data files small.
+const COMPOUND_HEADS = [
+  ["Sicherheit", "die"], ["Verkehr", "der"], ["Umwelt", "die"], ["Klima", "das"],
+  ["Gesundheit", "die"], ["Bildung", "die"], ["Versicherung", "die"], ["Verwaltung", "die"],
+  ["Arbeit", "die"], ["Wohnung", "die"], ["Straße", "die"], ["Schule", "die"],
+  ["Universität", "die"], ["Regierung", "die"], ["Polizei", "die"], ["Feuerwehr", "die"],
+  ["Landwirtschaft", "die"], ["Industrie", "die"], ["Technik", "die"], ["Wirtschaft", "die"],
+  ["Kultur", "die"], ["Sport", "der"], ["Tourismus", "der"], ["Handel", "der"],
+  ["Bank", "die"], ["Recht", "das"], ["Gesetz", "das"], ["Vertrag", "der"],
+  ["Gericht", "das"], ["Medizin", "die"], ["Forschung", "die"], ["Technologie", "die"],
+  ["Unterricht", "der"], ["Militär", "das"], ["Energie", "die"], ["Wasser", "das"],
+  ["Luft", "die"], ["Haus", "das"],
+];
+function fugenFor(mod) {
+  return /s$|ss$|x$|z$/.test(mod) ? "es" : "s";
+}
+function buildCompounds() {
+  const nounSet = new Set();
+  for (const l of readCsvLines("substantive.csv")) {
+    const parts = l.split(",");
+    if (parts.length < 2) continue;
+    const n = normalize(parts.slice(0, -1).join(",").trim());
+    if (n) nounSet.add(n);
+  }
+  const mods = [...nounSet]
+    .filter((w) => w.length >= 4 && w.length <= 12)
+    .map((w) => ({ w, z: freqZipf(w) }))
+    .sort((a, b) => (b.z === null ? -1 : b.z) - (a.z === null ? -1 : a.z))
+    .slice(0, 250)
+    .map((m) => m.w);
+  const out = {};
+  for (const [headRaw, article] of COMPOUND_HEADS) {
+    const h = normalize(headRaw);
+    const hz = freqZipf(h);
+    const parts = [];
+    for (const m of mods) {
+      if (m === h) continue;
+      const fugen = fugenFor(m);
+      const comp = h + fugen + m;
+      if (comp.length <= 15) continue;
+      const pts = hz === null
+        ? (comp.length <= 20 ? 60 : comp.length <= 26 ? 85 : 100)
+        : zipfToPoints(hz - 1); // compound one rarity band above its head
+      parts.push(fugen + ":" + m + ":" + pts);
+      if (parts.length >= 200) break;
+    }
+    if (parts.length > 0) out[article + " " + h] = parts.join(",");
+  }
+  return out;
+}
+const compounds = buildCompounds();
+console.log("master=" + masterList.length + " agentNouns=" + agentNouns.length + " diminutives=" + diminutives.length + " compoundHeads=" + Object.keys(compounds).length);
 const komposita = buildKomposita();
 const deriv = buildDerivations();
 const kompar = buildKomparation();
@@ -504,6 +570,14 @@ for (const cat of CATEGORIES) {
   if (cat.article) obj.article = cat.article;
   obj.pack = pack;
   if (Object.keys(showObj).length > 0) obj.show = showObj;
+  if (cat.slug === "lang" || cat.article) {
+    const compField = {};
+    for (const [k, v] of Object.entries(compounds)) {
+      if (cat.slug === "lang") compField[k.replace(/^(der|die|das) /, "")] = v;
+      else if (k.startsWith(cat.article + " ")) compField[k] = v;
+    }
+    if (Object.keys(compField).length > 0) obj.compounds = compField;
+  }
   const out = "window.PROMPTS=window.PROMPTS||[];window.PROMPTS.push(" + JSON.stringify(obj) + ");\n";
   fs.writeFileSync(path.join(DATA, cat.slug + ".js"), out);
   console.log(cat.slug + ": " + count + " answers (+" + added + " from CSV, show exceptions: " + Object.keys(showObj).length + ")");
