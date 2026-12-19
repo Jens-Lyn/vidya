@@ -11,9 +11,24 @@ Open `index.html` in any modern browser. No server, no dependencies.
 
 ## Files
 
-- `index.html` — screens (start / game / results)
-- `style.css` — deep-sea theme
+- `index.html` — screens (start / game / results) and dive console
+- `style.css` — pixel-art metal console theme and responsive layout
+- `graphics.js` — original U-96 sprite, pixel ocean, minimap, and answer effects
 - `game.js` — prompt bank, daily seeding, timer, scoring, answer validation
+- `test-graphics.js` — headless canvas and DOM smoke tests
+
+## Pixel-art dive console
+
+The presentation uses original, code-drawn pixel assets inspired by the compact
+sprites and metal interfaces of early-1990s strategy games. The 96×36 U-96
+sprite retains its Type VIIC identity and descends inside a dedicated sonar
+viewport. A low-resolution canvas renders the ocean, zone-specific creatures,
+particles, and answer bursts with nearest-neighbor scaling. The sidebar
+includes a live depth gauge, minimap, and zone indicator. No image assets, fonts, or runtime dependencies are downloaded.
+
+Animation runs at a restrained 12 fps. `prefers-reduced-motion` disables the
+animation loop and CSS transitions while preserving depth and feedback frames.
+Run `node test-graphics.js` for the headless graphics checks.
 
 ## Answer validation
 
@@ -54,12 +69,12 @@ the CSVs to regenerate `data/*.js`.
   alternate prompts; higher score wins, tie broken by faster total answer time.
 - **Schnuppertauchen / Tieftauchen** — beginner subset (15 categories) vs all 22.
 
-Depth milestones at 1000 m, 4000 m and 10 000 m show a creature/zone card and
-pause the timer until dismissed.
+Depth milestones at 1000 m, 4000 m and 10 000 m show a numbered milestone card
+and pause the timer until dismissed.
 
 ## Tiefstand (word vault)
 
-The 🫧 Tiefstand button on every prompt opens your personal vault: every answer
+The Tiefstand button on every prompt opens your personal vault: every answer
 you entered that scored **more than 60 points** (85/100), saved in localStorage.
 The timer keeps running while the vault is open.
 

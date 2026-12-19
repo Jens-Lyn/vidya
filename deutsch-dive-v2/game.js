@@ -24,9 +24,9 @@ const ZONES = [
 ];
 
 const MILESTONES = [
-  { depth: 1000, emoji: "🦑", zone: "Mitternachtzone (1000–4000 m)", title: "Tiefsee-Anglerfisch", fact: "In der Mitternachtzone ist es stockdunkel. Der Tiefsee-Anglerfisch lockt Beute mit einem leuchtenden Köder an." },
-  { depth: 4000, emoji: "🐙", zone: "Abyssalzone (4000–6000 m)", title: "Riesenkalmar", fact: "Erst 2004 gelang es, einen lebenden Riesenkalmar zu filmen. Hier unten jagt er in der Abyssalzone." },
-  { depth: 10000, emoji: "🐌", zone: "Hadopelagial (6000–11000 m)", title: "Marianengraben", fact: "Selbst im tiefsten Graben der Erde leben noch Tiere: Seegurken, Schnecken und der Dumbo-Oktopus." },
+  { depth: 1000, code: "01", zone: "Mitternachtzone (1000–4000 m)", title: "Tiefsee-Anglerfisch", fact: "In der Mitternachtzone ist es stockdunkel. Der Tiefsee-Anglerfisch lockt Beute mit einem leuchtenden Köder an." },
+  { depth: 4000, code: "02", zone: "Abyssalzone (4000–6000 m)", title: "Riesenkalmar", fact: "Erst 2004 gelang es, einen lebenden Riesenkalmar zu filmen. Hier unten jagt er in der Abyssalzone." },
+  { depth: 10000, code: "03", zone: "Hadopelagial (6000–11000 m)", title: "Marianengraben", fact: "Selbst im tiefsten Graben der Erde leben noch Tiere: Seegurken, Schnecken und der Dumbo-Oktopus." },
 ];
 
 const MAX_DEPTH = 11000;
@@ -256,14 +256,19 @@ const el = {
   exportStatus: document.getElementById("export-status"),
   hudPlayer: document.getElementById("hud-player"),
   milestoneCard: document.getElementById("milestone-card"),
-  milestoneEmoji: document.getElementById("milestone-emoji"),
+  milestoneCode: document.getElementById("milestone-code"),
   milestoneTitle: document.getElementById("milestone-title"),
   milestoneZone: document.getElementById("milestone-zone"),
   milestoneFact: document.getElementById("milestone-fact"),
   btnMilestoneContinue: document.getElementById("btn-milestone-continue"),
   submarine: document.getElementById("submarine"),
-  lightRays: document.getElementById("light-rays"),
-  seaFloor: document.getElementById("sea-floor"),
+  depthReadout: document.getElementById("depth-readout"),
+  depthMarker: document.getElementById("depth-marker"),
+  depthGauge: document.getElementById("depth-gauge"),
+  currentZone: document.getElementById("current-zone"),
+  minimap: document.getElementById("minimap"),
+  minimapDepth: document.getElementById("minimap-depth"),
+  consoleStatus: document.getElementById("console-status"),
   zoneLabels: document.getElementById("zone-labels"),
   loadStatus: document.getElementById("load-status"),
   hudRound: document.getElementById("hud-round"),
@@ -283,6 +288,11 @@ function render() {
   el.start.classList.toggle("hidden", state.screen !== "start");
   el.game.classList.toggle("hidden", state.screen !== "game");
   el.result.classList.toggle("hidden", state.screen !== "result");
+  el.consoleStatus.textContent = state.screen === "game"
+    ? "Tauchgang aktiv"
+    : state.screen === "result"
+      ? "Tauchgang beendet"
+      : "System bereit";
   if (state.screen === "game") {
     if (!maybeShowMilestone()) renderPrompt();
   } else if (state.screen === "result") renderResults();
@@ -293,7 +303,7 @@ function maybeShowMilestone() {
   for (const m of MILESTONES) {
     if (depth >= m.depth && !state.shownMilestones.has(m.depth)) {
       state.shownMilestones.add(m.depth);
-      el.milestoneEmoji.textContent = m.emoji;
+      el.milestoneCode.textContent = m.code;
       el.milestoneTitle.textContent = m.title;
       el.milestoneZone.textContent = m.zone + " · " + m.depth.toLocaleString("de-DE") + " m";
       el.milestoneFact.textContent = m.fact;
@@ -342,95 +352,41 @@ function mixColor(a, b, f) {
 function updateDepth() {
   const depth = currentDepth();
   const f = Math.min(1, depth / MAX_DEPTH);
+  const foundZone = ZONES.findIndex((zone) => depth <= zone.max);
+  const zoneIndex = foundZone === -1 ? ZONES.length - 1 : foundZone;
+  const depthLabel = depth.toLocaleString("de-DE") + " M";
   document.body.style.background =
-    "linear-gradient(180deg, rgb(" + mixColor([10, 42, 68], [1, 6, 16], f) + ") 0%, rgb(" + mixColor([4, 18, 31], [1, 4, 10], f) + ") 70%)";
-  if (el.submarine) el.submarine.style.top = (6 + f * 70) + "vh";
-  if (el.lightRays) el.lightRays.style.opacity = String(1 - f * 0.95);
-  if (el.seaFloor) el.seaFloor.style.opacity = String(Math.max(0, Math.min(1, (f - 0.55) / 0.45)));
+    "linear-gradient(180deg, rgb(" + mixColor([22, 75, 93], [1, 3, 7], f) + ") 0%, rgb(" + mixColor([8, 35, 55], [1, 3, 7], f) + ") 75%)";
+  document.body.dataset.zone = String(zoneIndex);
+  if (el.submarine) el.submarine.style.top = (6 + f * 68) + "%";
+  if (el.depthReadout) el.depthReadout.textContent = depthLabel;
+  if (el.depthMarker) el.depthMarker.style.top = (f * 100) + "%";
+  if (el.depthGauge) el.depthGauge.setAttribute("aria-label", "Tauchtiefe " + depthLabel);
+  if (el.currentZone) el.currentZone.textContent = ZONES[zoneIndex].name.toUpperCase();
+  if (el.minimapDepth) el.minimapDepth.textContent = depthLabel;
+  if (el.minimap) el.minimap.setAttribute("aria-label", "Tauchkarte: U-96 auf " + depthLabel);
   if (el.zoneLabels) {
     const labels = el.zoneLabels.children;
     for (let i = 0; i < ZONES.length; i++) {
-      const inZone = depth <= ZONES[i].max && (i === 0 || depth > ZONES[i - 1].max);
-      labels[i].classList.toggle("active", inZone);
+      if (labels[i]) labels[i].classList.toggle("active", i === zoneIndex);
     }
   }
+  if (window.DD && DD.graphics) DD.graphics.setDepth(depth, MAX_DEPTH);
 }
 
-function setupCssBubbles() {
-  const wrap = document.getElementById("bubbles");
-  for (let i = 0; i < 12; i++) {
-    const s = document.createElement("span");
-    const size = 6 + Math.random() * 22;
-    s.style.width = s.style.height = size + "px";
-    s.style.left = Math.random() * 100 + "%";
-    s.style.animationDuration = 6 + Math.random() * 10 + "s";
-    s.style.animationDelay = -Math.random() * 12 + "s";
-    wrap.appendChild(s);
-  }
-}
-
-const seaFx = { burst: function () {} };
+const seaFx = {
+  burst: function (n) {
+    if (window.DD && DD.graphics) DD.graphics.burst(n, el.submarine);
+  },
+};
 
 function setupSea() {
-  const canvas = document.getElementById("sea");
-  const ctx = canvas.getContext("2d");
-  let bubbles = [];
-  let bursts = [];
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener("resize", resize);
-  function spawn() {
-    return { x: Math.random() * canvas.width, y: canvas.height + 20, r: 2 + Math.random() * 5, v: 0.4 + Math.random() * 1.2 };
-  }
-  for (let i = 0; i < 20; i++) bubbles.push(spawn());
-  seaFx.burst = function (n) {
-    const sub = el.submarine;
-    const rect = sub ? sub.getBoundingClientRect() : null;
-    const cx = rect ? rect.left + rect.width / 2 : canvas.width - 80;
-    const cy = rect ? rect.top + rect.height / 2 : canvas.height * 0.3;
-    for (let i = 0; i < n; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 1.5 + Math.random() * 3;
-      bursts.push({
-        x: cx, y: cy,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.5,
-        r: 2 + Math.random() * 5,
-        life: 1,
-      });
-    }
-  };
-  (function loop() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const target = Math.min(150, 20 + state.score);
-    while (bubbles.length < target) bubbles.push(spawn());
-    if (bubbles.length > target) bubbles.length = target;
-    const speed = 1 + state.score / 100;
-    for (const b of bubbles) {
-      b.y -= b.v * speed;
-      if (b.y < -20) Object.assign(b, spawn());
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(53,195,243,0.25)";
-      ctx.fill();
-    }
-    for (let i = bursts.length - 1; i >= 0; i--) {
-      const b = bursts[i];
-      b.x += b.vx;
-      b.y += b.vy;
-      b.vy -= 0.05;
-      b.life -= 0.02;
-      if (b.life <= 0) { bursts.splice(i, 1); continue; }
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(126,240,193," + (0.5 * b.life) + ")";
-      ctx.fill();
-    }
-    requestAnimationFrame(loop);
-  })();
+  if (!window.DD || !DD.graphics) return;
+  DD.graphics.init({
+    sea: document.getElementById("sea"),
+    submarine: document.getElementById("submarine-sprite"),
+    minimap: document.getElementById("minimap"),
+  });
 }
 
 function renderRanking(olEl, ranking) {
@@ -474,6 +430,7 @@ function startGame(mode, team) {
     DD.audio.sfx.select();
     DD.audio.startAmbient();
   }
+  updateDepth();
   render();
 }
 
@@ -506,7 +463,7 @@ function renderPrompt() {
   const p = state.prompts[state.index];
   el.hudRound.textContent = "Aufgabe " + (state.index + 1) + "/" + state.prompts.length;
   el.hudScore.textContent = state.score + " Punkte";
-  el.hudPlayer.textContent = state.race ? "🎯 " + state.race[state.index % 2].name : "";
+  el.hudPlayer.textContent = state.race ? "> " + state.race[state.index % 2].name : "";
   el.promptText.textContent = p.text;
   el.feedback.textContent = "";
   el.feedback.className = "feedback";
@@ -706,7 +663,7 @@ function onTimeout() {
   const example = sampleAnswer();
   el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + showFor(p, example) + "“";
   el.feedback.className = "feedback bad";
-  state.results.push({ prompt: p.text, answer: "⏱", points: 0 });
+  state.results.push({ prompt: p.text, answer: "ZEIT", points: 0 });
   if (window.DD && DD.audio) {
     DD.audio.sfx.timeout();
     DD.audio.speak(showFor(p, example));
@@ -737,7 +694,7 @@ function renderResults() {
     const winner = a.score !== b.score
       ? (a.score > b.score ? a : b)
       : (a.time <= b.time ? a : b);
-    el.resultTitle.textContent = "🏆 " + winner.name + " gewinnt den Wettbewerb!";
+    el.resultTitle.textContent = winner.name + " gewinnt den Wettbewerb!";
     el.resultTotal.textContent = a.name + ": " + a.score + " P · " + a.time.toFixed(1) + " s   —   " + b.name + ": " + b.score + " P · " + b.time.toFixed(1) + " s";
   } else {
     el.resultTotal.textContent = state.score + " / " + MAX_TOTAL + " Punkte";
@@ -874,6 +831,7 @@ el.btnAgain.addEventListener("click", () => {
     DD.audio.sfx.select();
     DD.audio.startAmbient();
   }
+  updateDepth();
   render();
 });
 el.form.addEventListener("submit", (e) => {
@@ -884,7 +842,7 @@ el.form.addEventListener("submit", (e) => {
 
 function renderMuteBtn() {
   if (!el.btnMute) return;
-  el.btnMute.textContent = (window.DD && DD.audio && DD.audio.isMuted()) ? "🔇" : "🔊";
+  el.btnMute.textContent = (window.DD && DD.audio && DD.audio.isMuted()) ? "TON: AUS" : "TON: AN";
 }
 
 function renderVoiceSelect() {
@@ -900,7 +858,7 @@ function renderVoiceSelect() {
   for (const v of voices) {
     const opt = document.createElement("option");
     opt.value = v.uri;
-    opt.textContent = (v.german ? "🇩🇪 " : "") + v.name + " (" + v.lang + ")";
+    opt.textContent = (v.german ? "DE // " : "") + v.name + " (" + v.lang + ")";
     if (v.uri === current) opt.selected = true;
     el.voiceSelect.appendChild(opt);
   }
@@ -935,6 +893,8 @@ if (el.btnMute) {
   el.diveDate.textContent = "· Tauchgang " + state.dateStr;
   renderMuteBtn();
   renderVoiceSelect();
+  setupSea();
+  updateDepth();
   const ranking = loadRanking();
   el.rankingStartWrap.classList.toggle("hidden", ranking.length === 0);
   renderRanking(el.rankingStart, ranking);
@@ -958,7 +918,5 @@ if (el.btnMute) {
       el.zoneLabels.appendChild(d);
     }
   }
-  setupCssBubbles();
-  setupSea();
   updateDepth();
 })();

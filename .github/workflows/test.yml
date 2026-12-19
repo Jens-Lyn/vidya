@@ -19,9 +19,12 @@ jobs:
           node --check deutsch-dive/game.js
           node --check deutsch-dive-v2/game.js
           node --check deutsch-dive-v2/audio.js
+          node --check deutsch-dive-v2/graphics.js
           node --check deutsch-dive-v2/build.js
       - name: Audio smoke test
         run: node deutsch-dive-v2/test-audio.js
+      - name: Graphics smoke test
+        run: node deutsch-dive-v2/test-graphics.js
       - name: Exception tests (v1)
         run: node deutsch-dive/test-exceptions.js
       - name: Exception tests (v2)
