@@ -20,9 +20,10 @@ Open `index.html` in any modern browser. No server, no dependencies.
 ## Pixel-art dive console
 
 The presentation uses original, code-drawn pixel assets inspired by the compact
-sprites and metal interfaces of early-1990s strategy games. The 96×36 Type IX
-sprite uses the references’ long, low hull, compact tower, twin masts, paired
-deck guns, and rust-brown lower hull inside a dedicated sonar viewport. A
+sprites and metal interfaces of early-1990s strategy games. The 192×72 Type IX
+sprite uses the references’ blunt bow, tapered twin-shaft stern, stepped tower,
+flat railed deck, paired guns, and rust-brown lower hull inside a dedicated
+sonar viewport. A
 low-resolution canvas renders the ocean, zone-specific creatures, particles,
 and answer bursts with nearest-neighbor scaling. The sidebar includes a live
 depth gauge, minimap, and zone indicator. No image assets, fonts, or runtime

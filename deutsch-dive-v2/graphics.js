@@ -213,14 +213,15 @@ window.DD.graphics = (function () {
     }
   }
 
-  function drawPixelText(ctx, text, x, y, color) {
+  function drawPixelText(ctx, text, x, y, color, scale) {
+    const size = scale || 1;
     ctx.fillStyle = color;
     for (let i = 0; i < text.length; i++) {
       const glyph = FONT[text[i]];
       if (!glyph) continue;
       for (let row = 0; row < glyph.length; row++) {
         for (let col = 0; col < glyph[row].length; col++) {
-          if (glyph[row][col] === "1") ctx.fillRect(x + i * 4 + col, y + row, 1, 1);
+          if (glyph[row][col] === "1") ctx.fillRect(x + (i * 4 + col) * size, y + row * size, size, size);
         }
       }
     }
@@ -241,71 +242,122 @@ window.DD.graphics = (function () {
     };
     function rect(x, y, w, h, color) {
       ctx.fillStyle = colors[color] || color;
-      ctx.fillRect(x, y, w, h);
+      ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
     }
-    ctx.clearRect(0, 0, 96, 36);
+    function line(x0, y0, x1, y1, color, thickness) {
+      const size = thickness || 1;
+      const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+      for (let i = 0; i <= steps; i++) {
+        const t = steps === 0 ? 0 : i / steps;
+        rect(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, size, size, color);
+      }
+    }
+    function curve(x0, y0, cx, cy, x1, y1, color, thickness) {
+      const size = thickness || 1;
+      for (let i = 0; i <= 48; i++) {
+        const t = i / 48;
+        const u = 1 - t;
+        rect(u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1, size, size, color);
+      }
+    }
+    function boundary(points, y) {
+      for (let i = 0; i < points.length - 1; i++) {
+        const a = points[i];
+        const b = points[i + 1];
+        if (y >= a[0] && y <= b[0]) {
+          const t = (y - a[0]) / (b[0] - a[0]);
+          return Math.round(a[1] + (b[1] - a[1]) * t);
+        }
+      }
+      return points[points.length - 1][1];
+    }
+    ctx.clearRect(0, 0, 192, 72);
     if (frame % 2 === 0) {
-      rect(1, 17, 2, 8, "mid");
-      rect(0, 20, 5, 1, "light");
+      rect(6, 28, 2, 10, "mid");
+      rect(4, 32, 8, 2, "light");
+      rect(6, 46, 2, 10, "mid");
+      rect(4, 50, 8, 2, "light");
     } else {
-      rect(2, 16, 1, 10, "mid");
-      rect(0, 18, 5, 1, "light");
-      rect(0, 23, 5, 1, "light");
+      rect(8, 26, 2, 14, "mid");
+      rect(4, 30, 8, 2, "light");
+      rect(4, 38, 8, 2, "light");
+      rect(8, 44, 2, 14, "mid");
+      rect(4, 46, 8, 2, "light");
+      rect(4, 56, 8, 2, "light");
     }
-    rect(7, 20, 2, 8, "outline");
-    rect(8, 25, 5, 2, "outline");
-    rect(8, 21, 1, 5, "mid");
-    rect(10, 17, 11, 1, "outline");
-    rect(8, 15, 7, 1, "mid");
-    const hull = [
-      [20, 13, 62], [12, 14, 73], [7, 15, 81], [4, 16, 87],
-      [3, 17, 90], [3, 18, 92], [4, 19, 90], [5, 20, 86],
-      [7, 21, 81], [10, 22, 74], [14, 23, 66], [20, 24, 54],
-      [28, 25, 40], [36, 26, 26],
-    ];
-    for (const [x, y, w] of hull) rect(x, y, w, 1, "outline");
-    const hullFill = [
-      [20, 13, 62, "deck"], [21, 14, 60, "deck"], [13, 15, 70, "light"],
-      [8, 16, 78, "light"], [5, 17, 85, "light"], [4, 18, 89, "mid"],
-      [5, 19, 87, "dark"], [6, 20, 83, "lower"], [8, 21, 77, "lower"],
-      [11, 22, 71, "lower"], [15, 23, 63, "lower"], [21, 24, 51, "lowerDark"],
-      [29, 25, 37, "lowerDark"],
-    ];
-    for (const [x, y, w, color] of hullFill) rect(x, y, w, 1, color);
-    rect(95, 18, 1, 1, "mid");
-    rect(14, 12, 25, 1, "mid");
-    rect(63, 12, 25, 1, "mid");
-    for (const x of [16, 24, 32, 40, 65, 73, 81]) rect(x, 11, 1, 2, "dark");
-    for (const x of [12, 20, 28, 36, 44, 52, 60, 68, 76, 84]) rect(x, 16, 3, 1, "outline");
-    rect(44, 5, 14, 9, "outline");
-    rect(46, 3, 10, 2, "outline");
-    rect(45, 6, 12, 7, "mid");
-    rect(47, 4, 8, 1, "light");
-    rect(46, 7, 3, 5, "dark");
-    rect(53, 6, 3, 3, "light");
-    rect(42, 13, 18, 2, "outline");
-    rect(43, 13, 16, 1, "mid");
-    rect(48, 0, 1, 5, "outline");
-    rect(49, 0, 3, 1, "mid");
-    rect(54, 1, 1, 4, "outline");
-    rect(54, 1, 3, 1, "mid");
-    rect(41, 6, 1, 7, "mid");
-    rect(60, 6, 1, 7, "mid");
-    rect(41, 6, 20, 1, "light");
-    rect(47, 8, 9, 5, "dark");
-    drawPixelText(ctx, "IX", 48, 8, colors.white);
-    rect(24, 12, 9, 2, "outline");
-    rect(25, 12, 7, 1, "mid");
-    rect(27, 10, 3, 2, "mid");
-    rect(20, 9, 8, 1, "outline");
-    rect(19, 8, 1, 2, "outline");
-    rect(66, 12, 10, 2, "outline");
-    rect(67, 12, 8, 1, "mid");
-    rect(69, 10, 4, 2, "mid");
-    rect(72, 9, 11, 1, "outline");
-    rect(82, 8, 1, 2, "outline");
-    rect(79, 20, 13, 1, "outline");
-    rect(86, 18, 6, 2, "mid");
+    rect(8, 36, 16, 2, "mid");
+    rect(8, 46, 20, 2, "dark");
+    rect(18, 32, 4, 22, "outline");
+    rect(20, 52, 10, 4, "outline");
+    rect(20, 34, 2, 16, "mid");
+    rect(10, 30, 16, 2, "outline");
+    rect(10, 54, 18, 2, "outline");
+    const bowLeft = [[14, 178], [18, 172], [22, 164], [26, 148]];
+    const bowRight = [[14, 186], [18, 190], [22, 192], [26, 192]];
+    for (let y = 14; y < 26; y++) {
+      const left = boundary(bowLeft, y);
+      const right = boundary(bowRight, y);
+      rect(left, y, right - left, 1, "outline");
+      if (y > 14) rect(left + 2, y, right - left - 4, 1, y < 20 ? "deck" : "light");
+    }
+    const leftPoints = [[26, 36], [30, 28], [34, 22], [38, 20], [42, 22], [46, 28], [50, 38], [54, 52], [58, 80]];
+    const rightPoints = [[26, 192], [30, 192], [34, 192], [38, 192], [42, 192], [46, 188], [50, 180], [54, 164], [58, 112]];
+    for (let y = 26; y <= 58; y++) {
+      const left = boundary(leftPoints, y);
+      const right = boundary(rightPoints, y);
+      rect(left, y, right - left, 1, "outline");
+      if (y === 26 || y === 58) continue;
+      let color = "lowerDark";
+      if (y < 30) color = "deck";
+      else if (y < 36) color = "light";
+      else if (y < 40) color = "mid";
+      else if (y === 40) color = "dark";
+      else if (y < 50) color = "lower";
+      rect(left + 2, y, right - left - 4, 1, color);
+    }
+    for (const x of [28, 42, 56, 70, 84, 98, 112, 126, 140, 154]) rect(x, 32, 5, 2, "outline");
+    line(36, 26, 148, 26, "outline", 4);
+    curve(148, 26, 166, 26, 182, 14, "outline", 4);
+    line(36, 26, 148, 26, "deck", 2);
+    curve(148, 26, 166, 26, 182, 14, "deck", 2);
+    for (const [x, w] of [[38, 12], [76, 6], [114, 10], [152, 12]]) {
+      line(x, 22, x + w, 22, "mid", 1);
+      for (let px = x; px <= x + w; px += 6) rect(px, 22, 1, 5, "dark");
+    }
+    rect(172, 32, 12, 8, "deck");
+    rect(175, 34, 6, 4, "outline");
+    rect(172, 42, 12, 8, "deck");
+    rect(175, 44, 6, 4, "outline");
+    rect(80, 22, 32, 8, "outline");
+    rect(84, 14, 24, 10, "outline");
+    rect(88, 8, 16, 8, "outline");
+    rect(92, 5, 8, 4, "outline");
+    rect(82, 24, 28, 4, "mid");
+    rect(86, 16, 20, 6, "mid");
+    rect(90, 10, 12, 4, "light");
+    rect(94, 6, 4, 2, "deck");
+    rect(86, 18, 6, 8, "dark");
+    rect(102, 16, 6, 4, "light");
+    rect(76, 28, 40, 3, "outline");
+    rect(98, 1, 2, 5, "light");
+    rect(108, 1, 2, 7, "light");
+    rect(78, 18, 2, 10, "mid");
+    rect(112, 18, 2, 10, "mid");
+    rect(78, 18, 36, 2, "light");
+    rect(90, 18, 20, 12, "dark");
+    drawPixelText(ctx, "IX", 92, 19, colors.white, 2);
+    rect(52, 24, 22, 4, "outline");
+    rect(54, 24, 18, 2, "mid");
+    rect(60, 19, 6, 5, "mid");
+    line(62, 20, 42, 16, "outline", 2);
+    rect(40, 14, 2, 4, "outline");
+    rect(126, 24, 24, 4, "outline");
+    rect(128, 24, 20, 2, "mid");
+    rect(134, 19, 7, 5, "mid");
+    line(138, 20, 162, 15, "outline", 2);
+    rect(162, 13, 2, 4, "outline");
+    rect(160, 52, 24, 2, "outline");
+    rect(176, 48, 12, 4, "mid");
   }
 
   function drawMinimap() {
