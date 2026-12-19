@@ -22,8 +22,10 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `graphics.js` — Type IX submarine + battle cruiser sprites, pixel ocean/sea, minimaps, answer effects
 - `game.js` — prompt bank, daily seeding, timer, scoring (both curves), answer validation, mode switching
 - `entry-pipeline.js` — aggregation, entity resolution, cleaning, rarity, and tiering
-- `pipeline-cli.js` — runs the pipeline from JSON source snapshots and review files
+- `pipeline-plan.js` — dry-run impact reports and validation gates between stages
+- `pipeline-cli.js` — plans or runs the pipeline from JSON source snapshots and review files
 - `src/entry-reviews.json` — reviewed aliases, exclusions, rarity decisions, and gems for the game build
+- `test-pipeline-plan.js` — dry-run, stage-gate, ambiguity, and no-write tests
 - `test-pipeline.js` — pipeline, CLI, generated-data, and alias-scoring tests
 - `test-graphics.js` — headless canvas and DOM smoke tests (dive + cruise)
 
@@ -111,6 +113,52 @@ rarity, and gem decisions through `src/entry-reviews.json`.
 5. **Tiering** — an approved gem names one cleaned canonical entry and a
    reviewer. It receives 100 points and `method: "manual-gem"`; no gem is
    selected automatically.
+
+### Safe dry-run planning
+
+`pipeline-plan.js` runs the same five stages behind independent validation
+gates. A failure stops all later stages and raises `PipelineValidationError`
+with the stage, structured issues, and completed gate results:
+
+1. **Aggregation:** valid candidates, provenance, and conflicting source IDs.
+2. **Merging:** unique canonical keys, valid alias targets, and alias collisions.
+3. **Cleaning:** safe accepted keys and no accepted/rejected overlap.
+4. **Rarity:** valid points, finite frequencies, and verified approvals.
+5. **Tiering:** at most one approved 100-point manual gem.
+
+The report separates new and existing entries, duplicate groups, new aliases,
+proposed multi-form merges, ambiguous possible merges, rarity changes,
+rejections, and warnings. Ambiguous plural matches are quarantined in
+`ambiguousMerges`; they are not applied.
+Every report has `applyApproved: false` and `gameBankWrites: "none"`.
+
+Use `existingEntries` to compare canonical keys, points, and aliases, or
+`existingAnswers` for a simple key-to-points object:
+
+```json
+{
+  "existingAnswers": { "fisch": 30, "schwertwal": 60 }
+}
+```
+
+Print a complete report to stdout without creating files:
+
+```sh
+node pipeline-cli.js plan path/to/config.json
+```
+
+Or explicitly choose one report file:
+
+```sh
+node pipeline-cli.js plan path/to/config.json reports/tiere-plan.json
+```
+
+Planning ignores the config's `output` and `reviewOutput` fields. The second
+form writes only the named report; neither form modifies a game bank. Reports
+must use `.json`, cannot overwrite the config or source files, and cannot be
+placed inside `src/` or `data/`. The existing `run` command and legacy
+`node pipeline-cli.js <config.json>` behavior are unchanged. Run `node test-pipeline-plan.js` for gate, ambiguity, CLI, and
+no-write verification.
 
 ### Run from source snapshots
 

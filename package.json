@@ -4,6 +4,7 @@
   "description": "Krillion-style daily German vocabulary game (no runtime dependencies)",
   "scripts": {
     "build": "node deutsch-dive-v2/build.js",
-    "test": "node deutsch-dive-v2/test-pipeline.js && node deutsch-dive-v2/test-audio.js && node deutsch-dive-v2/test-exceptions.js && node deutsch-dive-v2/test-graphics.js"
+    "pipeline:plan": "node deutsch-dive-v2/pipeline-cli.js plan",
+    "test": "node deutsch-dive-v2/test-pipeline-plan.js && node deutsch-dive-v2/test-pipeline.js && node deutsch-dive-v2/test-audio.js && node deutsch-dive-v2/test-exceptions.js && node deutsch-dive-v2/test-graphics.js"
   }
 }

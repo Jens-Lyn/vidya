@@ -21,7 +21,10 @@ jobs:
           node --check deutsch-dive-v2/graphics.js
           node --check deutsch-dive-v2/build.js
           node --check deutsch-dive-v2/entry-pipeline.js
+          node --check deutsch-dive-v2/pipeline-plan.js
           node --check deutsch-dive-v2/pipeline-cli.js
+      - name: Pipeline dry-run test
+        run: node deutsch-dive-v2/test-pipeline-plan.js
       - name: Entry pipeline test
         run: node deutsch-dive-v2/test-pipeline.js
       - name: Audio smoke test
