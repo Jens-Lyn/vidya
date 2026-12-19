@@ -32,13 +32,14 @@ function makeNode() {
     type: "", buffer: null, loop: false,
   };
 }
+let oscillatorCount = 0;
 global.AudioContext = function () {
   this.state = "running";
   this.currentTime = 0;
   this.sampleRate = 44100;
   this.destination = makeNode();
   this.createGain = () => makeNode();
-  this.createOscillator = () => makeNode();
+  this.createOscillator = () => { oscillatorCount++; return makeNode(); };
   this.createBiquadFilter = () => makeNode();
   this.createBufferSource = () => makeNode();
   this.createBuffer = (ch, len, sr) => ({ getChannelData: () => new Float32Array(len) });
@@ -54,6 +55,9 @@ global.speechSynthesis = {
 };
 global.SpeechSynthesisUtterance = function (text) { this.text = text; this.lang = ""; this.rate = 1; this.pitch = 1; this.voice = null; };
 
+const saveCode = fs.readFileSync(path.join(__dirname, "save.js"), "utf8");
+new Function("window", "module", saveCode)(global, undefined);
+
 // --- load audio.js ---
 const code = fs.readFileSync(path.join(__dirname, "audio.js"), "utf8");
 new Function("window", "localStorage", "speechSynthesis", "SpeechSynthesisUtterance", "AudioContext", code)(
@@ -62,6 +66,8 @@ new Function("window", "localStorage", "speechSynthesis", "SpeechSynthesisUttera
 
 assert(typeof DD.audio === "object", "DD.audio exists");
 assert(typeof DD.audio.sfx.correct === "function", "sfx.correct exists");
+assert(typeof DD.audio.sfx.gem === "function", "sfx.gem exists");
+assert(typeof DD.audio.sfx.milestone === "function", "sfx.milestone exists");
 assert(DD.audio.isMuted() === false, "starts unmuted");
 
 DD.audio.unlock();
@@ -70,6 +76,8 @@ DD.audio.sfx.click();
 DD.audio.sfx.select();
 DD.audio.sfx.correct(100);
 DD.audio.sfx.correct(10);
+DD.audio.sfx.gem();
+DD.audio.sfx.milestone();
 DD.audio.sfx.wrong();
 DD.audio.sfx.articleHint();
 DD.audio.sfx.timeout();
@@ -80,10 +88,13 @@ assert(spoken.length === 1 && spoken[0] === "der Hund", "speak pronounces text")
 
 DD.audio.setMuted(true);
 assert(DD.audio.isMuted() === true, "muted after setMuted(true)");
-assert(store["deutschdive2:muted"] === "1", "mute persisted to localStorage");
+assert(DD.save.get().settings.muted === true, "mute persisted to the versioned save");
 DD.audio.speak("der Hund");
 assert(spoken.length === 1, "no speech while muted");
-DD.audio.sfx.correct(60); // should not throw while muted
+const mutedOscillators = oscillatorCount;
+DD.audio.sfx.correct(60);
+DD.audio.sfx.gem();
+assert(oscillatorCount === mutedOscillators, "muted effects create no oscillators");
 DD.audio.setMuted(false);
 assert(DD.audio.isMuted() === false, "unmuted after setMuted(false)");
 DD.audio.stopAmbient();
@@ -100,7 +111,7 @@ assert(DD.audio.isGermanVoice({ lang: "de-AT" }) === true, "isGermanVoice de-AT"
 assert(DD.audio.isGermanVoice({ lang: "en-US" }) === false, "isGermanVoice en-US false");
 assert(DD.audio.currentVoiceURI() !== null, "currentVoiceURI returns a voice");
 DD.audio.setVoice("Anna");
-assert(store["deutschdive2:voice"] === "Anna", "voice persisted to localStorage");
+assert(DD.save.get().settings.voice === "Anna", "voice persisted to the versioned save");
 spoken.length = 0;
 DD.audio.speak("der Hund");
 assert(spoken.length === 1, "speak with german voice uses raw text");
@@ -110,6 +121,10 @@ global.speechSynthesis.getVoices = () => [{ name: "Daniel", lang: "en-GB", voice
 spoken.length = 0;
 DD.audio.speak("der Hund");
 assert(spoken.length === 1, "speak without german voice still speaks");
+DD.save.update((data) => { data.settings.muted = true; });
+DD.audio.syncSettings();
+assert(DD.audio.isMuted() === true, "audio synchronizes imported mute settings");
+DD.audio.setMuted(false);
 
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

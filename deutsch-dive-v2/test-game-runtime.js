@@ -1,0 +1,256 @@
+const assert = require("assert/strict");
+const fs = require("fs");
+const path = require("path");
+const core = require("./game-core");
+const save = require("./save");
+
+function classList() {
+  const values = new Set();
+  return {
+    add(...names) { names.forEach((name) => values.add(name)); },
+    remove(...names) { names.forEach((name) => values.delete(name)); },
+    contains(name) { return values.has(name); },
+    toggle(name, force) {
+      const enabled = force === undefined ? !values.has(name) : Boolean(force);
+      if (enabled) values.add(name);
+      else values.delete(name);
+      return enabled;
+    },
+  };
+}
+
+function element(tag, id) {
+  const listeners = {};
+  const attributes = {};
+  const stub = {
+    tagName: tag.toUpperCase(),
+    id: id || "",
+    children: [],
+    style: {},
+    dataset: {},
+    classList: classList(),
+    className: "",
+    textContent: "",
+    value: "",
+    disabled: false,
+    files: [],
+    offsetWidth: 100,
+    listeners,
+    attributes,
+    set innerHTML(value) { this._innerHTML = value; this.children = []; },
+    get innerHTML() { return this._innerHTML || ""; },
+    appendChild(child) { this.children.push(child); child.parentNode = this; return child; },
+    setAttribute(name, value) { attributes[name] = String(value); },
+    getAttribute(name) { return attributes[name] === undefined ? null : attributes[name]; },
+    addEventListener(type, handler) { (listeners[type] = listeners[type] || []).push(handler); },
+    async dispatch(type, event) {
+      const results = [];
+      for (const handler of listeners[type] || []) results.push(await handler(event || { preventDefault() {}, key: "" }));
+      return results;
+    },
+    click() { return this.dispatch("click", { preventDefault() {} }); },
+    focus() {},
+    getBoundingClientRect() { return { left: 0, top: 0, width: 192, height: 72 }; },
+  };
+  return stub;
+}
+
+async function createRuntime() {
+  const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+  const elements = Object.fromEntries(ids.map((id) => [id, element("div", id)]));
+  const selectors = new Map();
+  const document = {
+    body: element("body", "body"),
+    head: element("head", "head"),
+    title: "",
+    getElementById(id) { return elements[id] || null; },
+    querySelector(selector) {
+      if (!selectors.has(selector)) {
+        const stub = element("div", selector);
+        if (selector === ".gauge-ticks") stub.children = Array.from({ length: 6 }, () => element("span"));
+        selectors.set(selector, stub);
+      }
+      return selectors.get(selector);
+    },
+    createElement(tag) {
+      const stub = element(tag);
+      if (tag === "a") {
+        stub.click = () => { runtime.downloads.push({ href: stub.href, download: stub.download }); };
+      }
+      return stub;
+    },
+  };
+  const storage = save.memoryStorage();
+  const saveStore = save.createSaveStore(storage, { now: () => "2026-01-01T00:00:00.000Z" });
+  const bursts = [];
+  const audioCalls = [];
+  let muted = false;
+  const audio = {
+    sfx: new Proxy({}, { get: (target, name) => (...args) => audioCalls.push([name, ...args]) }),
+    unlock() {},
+    startAmbient() {},
+    stopAmbient() {},
+    speak() {},
+    listVoices() { return []; },
+    currentVoiceURI() { return null; },
+    setVoice() {},
+    setMuted(value) { muted = Boolean(value); saveStore.update((data) => { data.settings.muted = muted; }); },
+    syncSettings() { muted = saveStore.get().settings.muted; audioCalls.push(["syncSettings"]); },
+    isMuted() { return muted; },
+  };
+  const graphics = {
+    init() { return true; },
+    setMode() {},
+    setDepth() {},
+    getSpriteName() { return "Type IX"; },
+    cycleSprite() { return "Gato-class"; },
+    burst(count, target, options) { bursts.push({ count, options }); },
+    stop() {},
+  };
+  const timeouts = [];
+  const window = {
+    DD: { core, save: saveStore, audio, graphics },
+    innerWidth: 1280,
+    innerHeight: 720,
+    matchMedia: () => ({ matches: true }),
+    confirm: () => true,
+    requestAnimationFrame: () => 1,
+    cancelAnimationFrame() {},
+    addEventListener() {},
+    removeEventListener() {},
+  };
+  const runtime = {
+    window,
+    document,
+    elements,
+    saveStore,
+    storage,
+    bursts,
+    audioCalls,
+    timeouts,
+    downloads: [],
+    clipboard: [],
+  };
+  document.head.appendChild = (script) => {
+    if (script.tagName === "SCRIPT" && script.src) {
+      const file = path.join(__dirname, script.src);
+      new Function("window", fs.readFileSync(file, "utf8"))(window);
+      script.onload();
+    }
+    return script;
+  };
+  new Function("window", fs.readFileSync(path.join(__dirname, "data", "manifest.js"), "utf8"))(window);
+  const localStorage = {
+    getItem: (key) => storage.getItem(key),
+    setItem: (key, value) => storage.setItem(key, value),
+  };
+  const navigator = { clipboard: { writeText: async (text) => { runtime.clipboard.push(text); } } };
+  class BlobStub {
+    constructor(parts, options) { this.parts = parts; this.type = options.type; }
+  }
+  const URLStub = { createObjectURL: () => "blob:test", revokeObjectURL() {} };
+  const setTimeoutStub = (handler, delay) => { timeouts.push({ handler, delay }); return timeouts.length; };
+  const setIntervalStub = () => 1;
+  const clearIntervalStub = () => {};
+  const performanceStub = { now: () => 0 };
+  let gameCode = fs.readFileSync(path.join(__dirname, "game.js"), "utf8");
+  gameCode = gameCode.replace("(async function init() {", "window.__initPromise = (async function init() {");
+  gameCode += "\n;window.__test = { state, el, startGame, submitAnswer, toggleGameMode, renderResults, saveTeamScore, rankingForMode, loadRanking, renderMuteBtn, showFor };";
+  new Function(
+    "window", "document", "localStorage", "navigator", "Blob", "URL", "DD",
+    "setTimeout", "setInterval", "clearInterval", "performance", "requestAnimationFrame",
+    gameCode
+  )(
+    window, document, localStorage, navigator, BlobStub, URLStub, window.DD,
+    setTimeoutStub, setIntervalStub, clearIntervalStub, performanceStub, window.requestAnimationFrame
+  );
+  await window.__initPromise;
+  runtime.test = window.__test;
+  runtime.runTimeout = (delay) => {
+    const index = timeouts.findIndex((item) => item.delay === delay);
+    assert.ok(index >= 0, "missing timeout " + delay);
+    timeouts.splice(index, 1)[0].handler();
+  };
+  return runtime;
+}
+
+(async () => {
+  const runtime = await createRuntime();
+  const { test, elements, saveStore, bursts, storage } = runtime;
+  assert.equal(test.state.screen, "start");
+  assert.equal(test.state.prompts.length, 0);
+  assert.equal(elements["btn-solo"].disabled, false);
+  assert.equal(elements["btn-team"].disabled, false);
+  assert.equal(elements["btn-ueben"].disabled, false);
+  assert.equal(elements["btn-race"].disabled, false);
+  assert.ok(storage.getItem(save.SAVE_KEY));
+  assert.equal(test.showFor({ caps: true, show: { achim: "Achim von Arnim" } }, "achim"), "Achim von Arnim");
+  assert.equal(test.showFor({ caps: true }, "bad muenstereifel"), "Bad Münstereifel");
+
+  test.startGame("solo", "");
+  assert.equal(test.state.screen, "game");
+  assert.equal(test.state.prompts.length, core.PROMPTS_PER_DAY);
+  const prompt = test.state.prompts[0];
+  const answer = Object.keys(prompt.answers).sort((a, b) => prompt.answers[b] - prompt.answers[a])[0];
+  const expectedPoints = prompt.answers[answer];
+  test.submitAnswer(answer);
+  assert.equal(test.state.score, expectedPoints);
+  assert.equal(test.state.results.length, 1);
+  assert.equal(test.state.results[0].points, expectedPoints);
+  assert.ok(bursts.some((burst) => burst.options && burst.options.color));
+  if (expectedPoints >= core.VAULT_MINIMUM_POINTS.dive) assert.equal(saveStore.get().vault.length, 1);
+  runtime.runTimeout(1400);
+  assert.equal(test.state.index, 1);
+
+  test.submitAnswer("not-a-valid-german-answer");
+  assert.equal(test.state.results.length, 2);
+  assert.equal(test.state.results[1].points, 0);
+  assert.ok(bursts.some((burst) => burst.options && burst.options.shape === "glitch"));
+
+  test.toggleGameMode();
+  assert.equal(test.state.gameMode, "cruise");
+  assert.equal(test.state.screen, "start");
+  assert.equal(saveStore.get().settings.gameMode, "cruise");
+  assert.equal(runtime.document.body.dataset.gameMode, "cruise");
+
+  await elements["btn-mute"].click();
+  assert.equal(elements["btn-mute"].getAttribute("aria-pressed"), "true");
+  assert.equal(saveStore.get().settings.muted, true);
+
+  await elements["btn-save-export"].click();
+  assert.equal(runtime.downloads.length, 1);
+  assert.ok(runtime.downloads[0].download.includes("deutschdive-spielstand"));
+  assert.equal(elements["save-status"].textContent, "Spielstand exportiert.");
+
+  const imported = save.createEnvelope({
+    settings: { gameMode: "dive", diveMode: "tief", muted: false, voice: null },
+    vault: saveStore.get().vault,
+    ranking: saveStore.get().ranking,
+  }, () => "2026-01-02T00:00:00.000Z");
+  elements["save-import-file"].files = [{ text: async () => JSON.stringify(imported) }];
+  await elements["save-import-file"].dispatch("change");
+  assert.equal(test.state.gameMode, "dive");
+  assert.equal(test.state.diveMode, "tief");
+  assert.equal(saveStore.get().settings.diveMode, "tief");
+  assert.equal(saveStore.get().settings.muted, false);
+  assert.ok(runtime.audioCalls.some((call) => call[0] === "syncSettings"));
+
+  test.state.screen = "result";
+  test.state.score = 300;
+  test.state.mode = "solo";
+  test.renderResults();
+  assert.ok(elements["result-depth"].textContent.includes("4.714") || elements["result-depth"].textContent.includes("4714"));
+
+  test.saveTeamScore("Team", 100, 1000, "2026-01-01");
+  assert.equal(test.rankingForMode(test.loadRanking()).length, 1);
+  test.toggleGameMode();
+  test.saveTeamScore("Team", 200, 2000, "2026-01-02");
+  assert.equal(test.loadRanking().length, 2);
+  assert.equal(test.rankingForMode(test.loadRanking())[0].gameMode, "cruise");
+
+  console.log("Game controller initialization, answers, effects, modes, and save UI tests passed");
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

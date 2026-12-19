@@ -1,0 +1,3778 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-19T23:01:15.409Z",
+  "dataChangesApplied": false,
+  "summary": {
+    "categories": 22,
+    "answers": 519650,
+    "aliases": 2,
+    "tiers": {
+      "10": 1095,
+      "15": 7769,
+      "30": 97234,
+      "60": 301247,
+      "85": 101124,
+      "100": 11181
+    },
+    "unknownFrequency": 480197,
+    "unknownPercent": 92.41,
+    "validationErrors": 0,
+    "validationWarnings": 0,
+    "contentReviewFindings": 63,
+    "sourceConflicts": 12,
+    "quarantinedSourceConflicts": 12,
+    "uniqueKeysAcrossCategories": 466092,
+    "sharedKeysAcrossCategories": 42603,
+    "scoreConflictKeysAcrossCategories": 20697
+  },
+  "validation": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "issues": [],
+    "samplesTruncated": false
+  },
+  "categories": [
+    {
+      "slug": "tiere",
+      "text": "Nenne ein deutsches Tier!",
+      "count": 971,
+      "aliases": 2,
+      "tiers": {
+        "10": 2,
+        "15": 34,
+        "30": 419,
+        "60": 288,
+        "85": 197,
+        "100": 31
+      },
+      "unknownFrequency": 714,
+      "unknownPercent": 73.53,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 51.73,
+      "cruiseAverage": 45.14,
+      "sharedKeys": 434,
+      "scoreConflictKeys": 52
+    },
+    {
+      "slug": "obst",
+      "text": "Nenne ein deutsches Obst!",
+      "count": 315,
+      "aliases": 0,
+      "tiers": {
+        "10": 40,
+        "15": 31,
+        "30": 158,
+        "60": 62,
+        "85": 17,
+        "100": 7
+      },
+      "unknownFrequency": 268,
+      "unknownPercent": 85.08,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 36.41,
+      "cruiseAverage": 59.84,
+      "sharedKeys": 88,
+      "scoreConflictKeys": 15
+    },
+    {
+      "slug": "b",
+      "text": "Nenne ein deutsches Wort, das mit „B“ beginnt!",
+      "count": 9312,
+      "aliases": 0,
+      "tiers": {
+        "10": 81,
+        "15": 476,
+        "30": 3397,
+        "60": 3209,
+        "85": 1810,
+        "100": 339
+      },
+      "unknownFrequency": 7700,
+      "unknownPercent": 82.69,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 52.64,
+      "cruiseAverage": 44.88,
+      "sharedKeys": 5533,
+      "scoreConflictKeys": 2438
+    },
+    {
+      "slug": "s",
+      "text": "Nenne ein deutsches Wort, das mit „S“ beginnt!",
+      "count": 15215,
+      "aliases": 0,
+      "tiers": {
+        "10": 99,
+        "15": 492,
+        "30": 4388,
+        "60": 6761,
+        "85": 2915,
+        "100": 560
+      },
+      "unknownFrequency": 12967,
+      "unknownPercent": 85.23,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 55.83,
+      "cruiseAverage": 42.52,
+      "sharedKeys": 9531,
+      "scoreConflictKeys": 3018
+    },
+    {
+      "slug": "lang",
+      "text": "Nenne ein langes Wort (länger als 15 Buchstaben)",
+      "count": 20945,
+      "aliases": 0,
+      "tiers": {
+        "10": 0,
+        "15": 0,
+        "30": 1,
+        "60": 18108,
+        "85": 2501,
+        "100": 335
+      },
+      "unknownFrequency": 20472,
+      "unknownPercent": 97.74,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 63.62,
+      "cruiseAverage": 37.13,
+      "sharedKeys": 11114,
+      "scoreConflictKeys": 9178
+    },
+    {
+      "slug": "der",
+      "text": "Nenne ein deutsches Nomen mit dem Artikel „der“!",
+      "count": 35967,
+      "aliases": 0,
+      "tiers": {
+        "10": 40,
+        "15": 891,
+        "30": 9337,
+        "60": 17886,
+        "85": 6907,
+        "100": 906
+      },
+      "unknownFrequency": 30725,
+      "unknownPercent": 85.43,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 56.85,
+      "cruiseAverage": 41.65,
+      "sharedKeys": 0,
+      "scoreConflictKeys": 0
+    },
+    {
+      "slug": "die",
+      "text": "Nenne ein deutsches Nomen mit dem Artikel „die“!",
+      "count": 162384,
+      "aliases": 0,
+      "tiers": {
+        "10": 81,
+        "15": 3140,
+        "30": 26655,
+        "60": 88646,
+        "85": 40529,
+        "100": 3333
+      },
+      "unknownFrequency": 154500,
+      "unknownPercent": 95.14,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 61.24,
+      "cruiseAverage": 38.48,
+      "sharedKeys": 0,
+      "scoreConflictKeys": 0
+    },
+    {
+      "slug": "das",
+      "text": "Nenne ein deutsches Nomen mit dem Artikel „das“!",
+      "count": 25690,
+      "aliases": 0,
+      "tiers": {
+        "10": 49,
+        "15": 469,
+        "30": 4945,
+        "60": 12739,
+        "85": 7000,
+        "100": 488
+      },
+      "unknownFrequency": 22965,
+      "unknownPercent": 89.39,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 60.88,
+      "cruiseAverage": 38.67,
+      "sharedKeys": 0,
+      "scoreConflictKeys": 0
+    },
+    {
+      "slug": "personen",
+      "text": "Nenne eine deutsche Person!",
+      "count": 2959,
+      "aliases": 0,
+      "tiers": {
+        "10": 26,
+        "15": 0,
+        "30": 1768,
+        "60": 1084,
+        "85": 74,
+        "100": 7
+      },
+      "unknownFrequency": 2907,
+      "unknownPercent": 98.24,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 42.36,
+      "cruiseAverage": 51.91,
+      "sharedKeys": 1143,
+      "scoreConflictKeys": 582
+    },
+    {
+      "slug": "staedte",
+      "text": "Nenne eine deutsche Stadt!",
+      "count": 9510,
+      "aliases": 0,
+      "tiers": {
+        "10": 12,
+        "15": 6,
+        "30": 3244,
+        "60": 5225,
+        "85": 899,
+        "100": 124
+      },
+      "unknownFrequency": 9225,
+      "unknownPercent": 97,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 52.56,
+      "cruiseAverage": 44.64,
+      "sharedKeys": 3884,
+      "scoreConflictKeys": 2161
+    },
+    {
+      "slug": "lebensmittel",
+      "text": "Deutsche Gerichte und Lebensmittel",
+      "count": 1173,
+      "aliases": 0,
+      "tiers": {
+        "10": 42,
+        "15": 51,
+        "30": 493,
+        "60": 374,
+        "85": 171,
+        "100": 42
+      },
+      "unknownFrequency": 890,
+      "unknownPercent": 75.87,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 48.72,
+      "cruiseAverage": 48.3,
+      "sharedKeys": 572,
+      "scoreConflictKeys": 126
+    },
+    {
+      "slug": "verben",
+      "text": "Nenne ein deutsches Verb im Infinitiv!",
+      "count": 14221,
+      "aliases": 0,
+      "tiers": {
+        "10": 30,
+        "15": 16,
+        "30": 309,
+        "60": 8682,
+        "85": 4488,
+        "100": 696
+      },
+      "unknownFrequency": 10380,
+      "unknownPercent": 72.99,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 69.04,
+      "cruiseAverage": 32.83,
+      "sharedKeys": 8257,
+      "scoreConflictKeys": 5407
+    },
+    {
+      "slug": "adjektive",
+      "text": "Nenne ein deutsches Adjektiv!",
+      "count": 85036,
+      "aliases": 0,
+      "tiers": {
+        "10": 13,
+        "15": 303,
+        "30": 12161,
+        "60": 57096,
+        "85": 14252,
+        "100": 1211
+      },
+      "unknownFrequency": 79133,
+      "unknownPercent": 93.06,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 60.3,
+      "cruiseAverage": 39.23,
+      "sharedKeys": 12939,
+      "scoreConflictKeys": 4670
+    },
+    {
+      "slug": "sch",
+      "text": "Nenne ein deutsches Wort mit „sch“!",
+      "count": 20477,
+      "aliases": 0,
+      "tiers": {
+        "10": 18,
+        "15": 97,
+        "30": 3462,
+        "60": 10444,
+        "85": 5682,
+        "100": 774
+      },
+      "unknownFrequency": 18093,
+      "unknownPercent": 88.36,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 63.12,
+      "cruiseAverage": 36.94,
+      "sharedKeys": 16041,
+      "scoreConflictKeys": 6399
+    },
+    {
+      "slug": "umlaut",
+      "text": "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!",
+      "count": 39006,
+      "aliases": 0,
+      "tiers": {
+        "10": 548,
+        "15": 1753,
+        "30": 8506,
+        "60": 14910,
+        "85": 11404,
+        "100": 1885
+      },
+      "unknownFrequency": 35652,
+      "unknownPercent": 91.4,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 59.98,
+      "cruiseAverage": 39.7,
+      "sharedKeys": 15243,
+      "scoreConflictKeys": 7566
+    },
+    {
+      "slug": "kompositum",
+      "text": "Nenne ein zusammengesetztes deutsches Wort (Kompositum)!",
+      "count": 6002,
+      "aliases": 0,
+      "tiers": {
+        "10": 3,
+        "15": 0,
+        "30": 2131,
+        "60": 3147,
+        "85": 635,
+        "100": 86
+      },
+      "unknownFrequency": 5680,
+      "unknownPercent": 94.64,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 52.54,
+      "cruiseAverage": 44.59,
+      "sharedKeys": 3345,
+      "scoreConflictKeys": 1557
+    },
+    {
+      "slug": "steigerung",
+      "text": "Nenne eine Steigerungsform eines Adjektivs (Komparativ/Superlativ)!",
+      "count": 25145,
+      "aliases": 0,
+      "tiers": {
+        "10": 0,
+        "15": 2,
+        "30": 12502,
+        "60": 12034,
+        "85": 485,
+        "100": 122
+      },
+      "unknownFrequency": 24429,
+      "unknownPercent": 97.15,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 45.76,
+      "cruiseAverage": 49.42,
+      "sharedKeys": 4020,
+      "scoreConflictKeys": 2136
+    },
+    {
+      "slug": "trennbar",
+      "text": "Nenne ein trennbares Verb!",
+      "count": 4000,
+      "aliases": 0,
+      "tiers": {
+        "10": 1,
+        "15": 0,
+        "30": 3206,
+        "60": 124,
+        "85": 546,
+        "100": 123
+      },
+      "unknownFrequency": 3186,
+      "unknownPercent": 79.65,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 40.59,
+      "cruiseAverage": 52.39,
+      "sharedKeys": 4000,
+      "scoreConflictKeys": 3186
+    },
+    {
+      "slug": "modalverb",
+      "text": "Nenne ein deutsches Modalverb!",
+      "count": 7,
+      "aliases": 0,
+      "tiers": {
+        "10": 7,
+        "15": 0,
+        "30": 0,
+        "60": 0,
+        "85": 0,
+        "100": 0
+      },
+      "unknownFrequency": 0,
+      "unknownPercent": 0,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 10,
+      "cruiseAverage": 100,
+      "sharedKeys": 7,
+      "scoreConflictKeys": 0
+    },
+    {
+      "slug": "reflexiv",
+      "text": "Nenne ein reflexives Verb (z. B. „sich freuen“)!",
+      "count": 26,
+      "aliases": 0,
+      "tiers": {
+        "10": 0,
+        "15": 0,
+        "30": 26,
+        "60": 0,
+        "85": 0,
+        "100": 0
+      },
+      "unknownFrequency": 26,
+      "unknownPercent": 100,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 30,
+      "cruiseAverage": 60,
+      "sharedKeys": 10,
+      "scoreConflictKeys": 10
+    },
+    {
+      "slug": "verbpraep",
+      "text": "Nenne ein Verb mit Präposition (z. B. „warten auf“)!",
+      "count": 41,
+      "aliases": 0,
+      "tiers": {
+        "10": 0,
+        "15": 0,
+        "30": 41,
+        "60": 0,
+        "85": 0,
+        "100": 0
+      },
+      "unknownFrequency": 41,
+      "unknownPercent": 100,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 30,
+      "cruiseAverage": 60,
+      "sharedKeys": 0,
+      "scoreConflictKeys": 0
+    },
+    {
+      "slug": "dativplural",
+      "text": "Nenne ein Nomen im Dativ Plural mit -n (z. B. „den Kindern“)!",
+      "count": 41248,
+      "aliases": 0,
+      "tiers": {
+        "10": 3,
+        "15": 8,
+        "30": 85,
+        "60": 40428,
+        "85": 612,
+        "100": 112
+      },
+      "unknownFrequency": 40244,
+      "unknownPercent": 97.57,
+      "frequentHigh": 0,
+      "commonMismatch": 0,
+      "filterViolations": 0,
+      "diveAverage": 60.41,
+      "cruiseAverage": 39.68,
+      "sharedKeys": 0,
+      "scoreConflictKeys": 0
+    }
+  ],
+  "crossCategory": {
+    "summary": {
+      "uniqueKeys": 466092,
+      "sharedKeys": 42603,
+      "scoreConflictKeys": 20697,
+      "maxCategoriesForOneKey": 5
+    },
+    "largestGroups": [
+      {
+        "key": "baden-wuerttembergisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "baden-württembergisch"
+      },
+      {
+        "key": "baenkelsaengerisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "bänkelsängerisch"
+      },
+      {
+        "key": "balkenueberschrift",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Balkenüberschrift"
+      },
+      {
+        "key": "baseballschlaeger",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 85,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 85
+        },
+        "display": "Baseballschläger"
+      },
+      {
+        "key": "beiseiteschaffen",
+        "categories": [
+          "b",
+          "lang",
+          "verben",
+          "sch",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "verben": 85,
+          "sch": 85,
+          "trennbar": 30
+        },
+        "display": "beiseiteschaffen"
+      },
+      {
+        "key": "beiseiteschieben",
+        "categories": [
+          "b",
+          "lang",
+          "verben",
+          "sch",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "verben": 85,
+          "sch": 85,
+          "trennbar": 30
+        },
+        "display": "beiseiteschieben"
+      },
+      {
+        "key": "berufspaedagogisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "berufspädagogisch"
+      },
+      {
+        "key": "beschaeftigungslos",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "beschäftigungslos"
+      },
+      {
+        "key": "beschlussfaehigkeit",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Beschlussfähigkeit"
+      },
+      {
+        "key": "beschlussunfaehig",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "beschlussunfähig"
+      },
+      {
+        "key": "beschuetzerinstinkt",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Beschützerinstinkt"
+      },
+      {
+        "key": "beschwerdefuehrer",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Beschwerdeführer"
+      },
+      {
+        "key": "beschwerdefuehrerin",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Beschwerdeführerin"
+      },
+      {
+        "key": "bevoelkerungspolitisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 100,
+          "lang": 85,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 100
+        },
+        "display": "bevölkerungspolitisch"
+      },
+      {
+        "key": "bevoelkerungsstatistisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 100,
+          "lang": 85,
+          "adjektive": 100,
+          "sch": 100,
+          "umlaut": 100
+        },
+        "display": "bevölkerungsstatistisch"
+      },
+      {
+        "key": "bilderstuermerisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "bilderstürmerisch"
+      },
+      {
+        "key": "bischofsheim in der rhoen",
+        "categories": [
+          "b",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 100,
+          "lang": 85,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 100
+        },
+        "display": "Bischofsheim in der Rhön"
+      },
+      {
+        "key": "blauschimmelkaese",
+        "categories": [
+          "b",
+          "lang",
+          "lebensmittel",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "lebensmittel": 60,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Blauschimmelkäse"
+      },
+      {
+        "key": "blumengeschmueckt",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "blumengeschmückt"
+      },
+      {
+        "key": "blumenkohlroeschen",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Blumenkohlröschen"
+      },
+      {
+        "key": "blutschaenderisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "blutschänderisch"
+      },
+      {
+        "key": "boergerende-rethwisch",
+        "categories": [
+          "b",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "staedte": 100,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Börgerende-Rethwisch"
+      },
+      {
+        "key": "buendnerfleisch",
+        "categories": [
+          "b",
+          "lebensmittel",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 60,
+          "lebensmittel": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "kompositum": 60
+        },
+        "display": "Bündnerfleisch"
+      },
+      {
+        "key": "buergerschaftlich",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "bürgerschaftlich"
+      },
+      {
+        "key": "buerogemeinschaft",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Bürogemeinschaft"
+      },
+      {
+        "key": "buschwindroeschen",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Buschwindröschen"
+      },
+      {
+        "key": "haengebauchschwein",
+        "categories": [
+          "tiere",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "tiere": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Hängebauchschwein"
+      },
+      {
+        "key": "schaffenskraeftig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schaffenskräftig"
+      },
+      {
+        "key": "schallverstaerkend",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schallverstärkend"
+      },
+      {
+        "key": "scheibchenfoermig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "scheibchenförmig"
+      },
+      {
+        "key": "scheinselbstaendig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "scheinselbständig"
+      },
+      {
+        "key": "scheinselbststaendig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "scheinselbstständig"
+      },
+      {
+        "key": "schicksalsglaeubig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schicksalsgläubig"
+      },
+      {
+        "key": "schicksalstraechtig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schicksalsträchtig"
+      },
+      {
+        "key": "schlagzeilentraechtig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schlagzeilenträchtig"
+      },
+      {
+        "key": "schlossboeckelheim",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 60,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schloßböckelheim"
+      },
+      {
+        "key": "schnellstmoeglich",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 85,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schnellstmöglich"
+      },
+      {
+        "key": "schoenau am koenigssee",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schönau am Königssee"
+      },
+      {
+        "key": "schoenau an der brend",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schönau an der Brend"
+      },
+      {
+        "key": "schoenau im schwarzwald",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schönau im Schwarzwald"
+      },
+      {
+        "key": "schoenbrunn im steigerwald",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "staedte": 85,
+          "sch": 100,
+          "umlaut": 100
+        },
+        "display": "Schönbrunn im Steigerwald"
+      },
+      {
+        "key": "schoeneiche bei berlin",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schöneiche bei Berlin"
+      },
+      {
+        "key": "schoenen",
+        "categories": [
+          "s",
+          "verben",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 30,
+          "verben": 30,
+          "adjektive": 30,
+          "sch": 30,
+          "umlaut": 30
+        },
+        "display": "schönen"
+      },
+      {
+        "key": "schoenenberg-kuebelberg",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 100,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schönenberg-Kübelberg"
+      },
+      {
+        "key": "schoenwald im schwarzwald",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 100
+        },
+        "display": "Schönwald im Schwarzwald"
+      },
+      {
+        "key": "schoenwalde am bungsberg",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 100
+        },
+        "display": "Schönwalde am Bungsberg"
+      },
+      {
+        "key": "schonungsbeduerftig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schonungsbedürftig"
+      },
+      {
+        "key": "schraegen",
+        "categories": [
+          "s",
+          "verben",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "verben": 85,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schrägen"
+      },
+      {
+        "key": "schrumpfbestaendig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schrumpfbeständig"
+      },
+      {
+        "key": "schuelp bei nortorf",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 60,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schülp bei Nortorf"
+      }
+    ],
+    "scoreConflicts": [
+      {
+        "key": "baden-wuerttembergisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "baden-württembergisch"
+      },
+      {
+        "key": "baenkelsaengerisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "bänkelsängerisch"
+      },
+      {
+        "key": "balkenueberschrift",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Balkenüberschrift"
+      },
+      {
+        "key": "beiseiteschaffen",
+        "categories": [
+          "b",
+          "lang",
+          "verben",
+          "sch",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "verben": 85,
+          "sch": 85,
+          "trennbar": 30
+        },
+        "display": "beiseiteschaffen"
+      },
+      {
+        "key": "beiseiteschieben",
+        "categories": [
+          "b",
+          "lang",
+          "verben",
+          "sch",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "verben": 85,
+          "sch": 85,
+          "trennbar": 30
+        },
+        "display": "beiseiteschieben"
+      },
+      {
+        "key": "berufspaedagogisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "berufspädagogisch"
+      },
+      {
+        "key": "beschaeftigungslos",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "beschäftigungslos"
+      },
+      {
+        "key": "beschlussfaehigkeit",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Beschlussfähigkeit"
+      },
+      {
+        "key": "beschlussunfaehig",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "beschlussunfähig"
+      },
+      {
+        "key": "beschuetzerinstinkt",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Beschützerinstinkt"
+      },
+      {
+        "key": "beschwerdefuehrer",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Beschwerdeführer"
+      },
+      {
+        "key": "beschwerdefuehrerin",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Beschwerdeführerin"
+      },
+      {
+        "key": "bevoelkerungspolitisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 100,
+          "lang": 85,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 100
+        },
+        "display": "bevölkerungspolitisch"
+      },
+      {
+        "key": "bevoelkerungsstatistisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 100,
+          "lang": 85,
+          "adjektive": 100,
+          "sch": 100,
+          "umlaut": 100
+        },
+        "display": "bevölkerungsstatistisch"
+      },
+      {
+        "key": "bilderstuermerisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "bilderstürmerisch"
+      },
+      {
+        "key": "bischofsheim in der rhoen",
+        "categories": [
+          "b",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 100,
+          "lang": 85,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 100
+        },
+        "display": "Bischofsheim in der Rhön"
+      },
+      {
+        "key": "blauschimmelkaese",
+        "categories": [
+          "b",
+          "lang",
+          "lebensmittel",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "lebensmittel": 60,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Blauschimmelkäse"
+      },
+      {
+        "key": "blumengeschmueckt",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "blumengeschmückt"
+      },
+      {
+        "key": "blumenkohlroeschen",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Blumenkohlröschen"
+      },
+      {
+        "key": "blutschaenderisch",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "blutschänderisch"
+      },
+      {
+        "key": "boergerende-rethwisch",
+        "categories": [
+          "b",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "staedte": 100,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Börgerende-Rethwisch"
+      },
+      {
+        "key": "buergerschaftlich",
+        "categories": [
+          "b",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "bürgerschaftlich"
+      },
+      {
+        "key": "buerogemeinschaft",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Bürogemeinschaft"
+      },
+      {
+        "key": "buschwindroeschen",
+        "categories": [
+          "b",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "b": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Buschwindröschen"
+      },
+      {
+        "key": "haengebauchschwein",
+        "categories": [
+          "tiere",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "tiere": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Hängebauchschwein"
+      },
+      {
+        "key": "schaffenskraeftig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schaffenskräftig"
+      },
+      {
+        "key": "schallverstaerkend",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schallverstärkend"
+      },
+      {
+        "key": "scheibchenfoermig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "scheibchenförmig"
+      },
+      {
+        "key": "scheinselbstaendig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "scheinselbständig"
+      },
+      {
+        "key": "scheinselbststaendig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "scheinselbstständig"
+      },
+      {
+        "key": "schicksalsglaeubig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schicksalsgläubig"
+      },
+      {
+        "key": "schicksalstraechtig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schicksalsträchtig"
+      },
+      {
+        "key": "schlagzeilentraechtig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schlagzeilenträchtig"
+      },
+      {
+        "key": "schlossboeckelheim",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 60,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schloßböckelheim"
+      },
+      {
+        "key": "schoenau am koenigssee",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schönau am Königssee"
+      },
+      {
+        "key": "schoenau an der brend",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schönau an der Brend"
+      },
+      {
+        "key": "schoenau im schwarzwald",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schönau im Schwarzwald"
+      },
+      {
+        "key": "schoenbrunn im steigerwald",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "staedte": 85,
+          "sch": 100,
+          "umlaut": 100
+        },
+        "display": "Schönbrunn im Steigerwald"
+      },
+      {
+        "key": "schoeneiche bei berlin",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schöneiche bei Berlin"
+      },
+      {
+        "key": "schoenenberg-kuebelberg",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 100,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schönenberg-Kübelberg"
+      },
+      {
+        "key": "schoenwald im schwarzwald",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 100
+        },
+        "display": "Schönwald im Schwarzwald"
+      },
+      {
+        "key": "schoenwalde am bungsberg",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 100
+        },
+        "display": "Schönwalde am Bungsberg"
+      },
+      {
+        "key": "schonungsbeduerftig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schonungsbedürftig"
+      },
+      {
+        "key": "schrumpfbestaendig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schrumpfbeständig"
+      },
+      {
+        "key": "schuelp bei nortorf",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 60,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schülp bei Nortorf"
+      },
+      {
+        "key": "schuelp bei rendsburg",
+        "categories": [
+          "s",
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Schülp bei Rendsburg"
+      },
+      {
+        "key": "schweissueberstroemt",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schweißüberströmt"
+      },
+      {
+        "key": "schwerpunktmaessig",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "schwerpunktmäßig"
+      },
+      {
+        "key": "selbstmoerderisch",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "selbstmörderisch"
+      },
+      {
+        "key": "selbstquaelerisch",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "selbstquälerisch"
+      },
+      {
+        "key": "selbstzerstoererisch",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "selbstzerstörerisch"
+      },
+      {
+        "key": "sonderpaedagogisch",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "sonderpädagogisch"
+      },
+      {
+        "key": "sozialpaedagogisch",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "sozialpädagogisch"
+      },
+      {
+        "key": "spuelmaschinenfest",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "spülmaschinenfest"
+      },
+      {
+        "key": "staedteplanerisch",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "städteplanerisch"
+      },
+      {
+        "key": "strafverschaerfend",
+        "categories": [
+          "s",
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "strafverschärfend"
+      },
+      {
+        "key": "suessen",
+        "categories": [
+          "s",
+          "staedte",
+          "verben",
+          "adjektive",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "s": 15,
+          "staedte": 30,
+          "verben": 30,
+          "adjektive": 15,
+          "umlaut": 10
+        },
+        "display": "süßen"
+      },
+      {
+        "key": "abboeschen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "abböschen"
+      },
+      {
+        "key": "abfaelschen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "abfälschen"
+      },
+      {
+        "key": "abgraetschen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "abgrätschen"
+      },
+      {
+        "key": "abloeschen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "ablöschen"
+      },
+      {
+        "key": "abschaelen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "abschälen"
+      },
+      {
+        "key": "abschaeumen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "abschäumen"
+      },
+      {
+        "key": "abschlaemmen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "abschlämmen"
+      },
+      {
+        "key": "abschlusserklaerung",
+        "categories": [
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Abschlusserklärung"
+      },
+      {
+        "key": "abschmaelzen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "abschmälzen"
+      },
+      {
+        "key": "abschmuecken",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "abschmücken"
+      },
+      {
+        "key": "abschnueren",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "abschnüren"
+      },
+      {
+        "key": "abschoepfen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "abschöpfen"
+      },
+      {
+        "key": "abschraegen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "abschrägen"
+      },
+      {
+        "key": "abschuerfen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "abschürfen"
+      },
+      {
+        "key": "abschuetten",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "abschütten"
+      },
+      {
+        "key": "abschwaechen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "abschwächen"
+      },
+      {
+        "key": "abschwoeren",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "abschwören"
+      },
+      {
+        "key": "aktivbuergerschaft",
+        "categories": [
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Aktivbürgerschaft"
+      },
+      {
+        "key": "altmaerkische hoehe",
+        "categories": [
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "lang": 60,
+          "staedte": 60,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Altmärkische Höhe"
+      },
+      {
+        "key": "altmaerkische wische",
+        "categories": [
+          "lang",
+          "staedte",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "lang": 60,
+          "staedte": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "Altmärkische Wische"
+      },
+      {
+        "key": "anschlussmoeglichkeit",
+        "categories": [
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 85
+        },
+        "display": "Anschlussmöglichkeit"
+      },
+      {
+        "key": "anschueren",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "anschüren"
+      },
+      {
+        "key": "anschwaermen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "anschwärmen"
+      },
+      {
+        "key": "antaeuschen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "antäuschen"
+      },
+      {
+        "key": "aufhuebschen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "aufhübschen"
+      },
+      {
+        "key": "aufschaeumen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "aufschäumen"
+      },
+      {
+        "key": "aufschlaemmen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "aufschlämmen"
+      },
+      {
+        "key": "aufschluerfen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "aufschlürfen"
+      },
+      {
+        "key": "aufschluesseln",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 85,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "aufschlüsseln"
+      },
+      {
+        "key": "aufschnueren",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "aufschnüren"
+      },
+      {
+        "key": "aufschuerfen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "aufschürfen"
+      },
+      {
+        "key": "aufschuetteln",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "aufschütteln"
+      },
+      {
+        "key": "aufschuetten",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "aufschütten"
+      },
+      {
+        "key": "ausfallbuergschaft",
+        "categories": [
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Ausfallbürgschaft"
+      },
+      {
+        "key": "ausfuhrueberschuss",
+        "categories": [
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Ausfuhrüberschuss"
+      },
+      {
+        "key": "ausschaelen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 30,
+          "umlaut": 30,
+          "trennbar": 30
+        },
+        "display": "ausschälen"
+      },
+      {
+        "key": "ausschaeumen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "ausschäumen"
+      },
+      {
+        "key": "ausschluepfen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "ausschlüpfen"
+      },
+      {
+        "key": "ausschluerfen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "ausschlürfen"
+      },
+      {
+        "key": "ausschmuecken",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "ausschmücken"
+      },
+      {
+        "key": "ausschnaeuzen",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "ausschnäuzen"
+      },
+      {
+        "key": "ausschnueffeln",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 85,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "ausschnüffeln"
+      },
+      {
+        "key": "ausschuetteln",
+        "categories": [
+          "verben",
+          "sch",
+          "umlaut",
+          "trennbar"
+        ],
+        "pointsByCategory": {
+          "verben": 60,
+          "sch": 60,
+          "umlaut": 60,
+          "trennbar": 30
+        },
+        "display": "ausschütteln"
+      }
+    ],
+    "samplesTruncated": true
+  },
+  "sourceConflicts": [
+    {
+      "key": "bosseln",
+      "file": "verben.csv",
+      "variants": [
+        "bosseln",
+        "boßeln"
+      ],
+      "requiredExclusions": [
+        "bosseln"
+      ],
+      "quarantined": true
+    },
+    {
+      "key": "das ross",
+      "file": "substantive.csv",
+      "variants": [
+        "das ross",
+        "das roß"
+      ],
+      "requiredExclusions": [
+        "das ross",
+        "ross"
+      ],
+      "quarantined": true
+    },
+    {
+      "key": "die vermassung",
+      "file": "substantive.csv",
+      "variants": [
+        "die vermassung",
+        "die vermaßung"
+      ],
+      "requiredExclusions": [
+        "die vermassung",
+        "vermassung"
+      ],
+      "quarantined": true
+    },
+    {
+      "key": "fusseln",
+      "file": "verben.csv",
+      "variants": [
+        "fusseln",
+        "fußeln"
+      ],
+      "requiredExclusions": [
+        "fusseln"
+      ],
+      "quarantined": true
+    },
+    {
+      "key": "loessig",
+      "file": "adjektive.csv",
+      "variants": [
+        "lössig",
+        "lößig"
+      ],
+      "requiredExclusions": [
+        "loessig"
+      ],
+      "quarantined": true
+    },
+    {
+      "key": "loessig",
+      "file": "umlaut.csv",
+      "variants": [
+        "lössig",
+        "lößig"
+      ],
+      "requiredExclusions": [
+        "loessig"
+      ],
+      "quarantined": true
+    },
+    {
+      "key": "schoss",
+      "file": "s.csv",
+      "variants": [
+        "schoss",
+        "schoß"
+      ],
+      "requiredExclusions": [
+        "schoss"
+      ],
+      "quarantined": true
+    },
+    {
+      "key": "schoss",
+      "file": "sch.csv",
+      "variants": [
+        "schoss",
+        "schoß"
+      ],
+      "requiredExclusions": [
+        "schoss"
+      ],
+      "quarantined": true
+    },
+    {
+      "key": "spassen",
+      "file": "verben.csv",
+      "variants": [
+        "spassen",
+        "spaßen"
+      ],
+      "requiredExclusions": [
+        "spassen"
+      ],
+      "quarantined": true
+    },
+    {
+      "key": "vermassen",
+      "file": "lang.csv",
+      "variants": [
+        "vermassen",
+        "vermaßen"
+      ],
+      "requiredExclusions": [
+        "vermassen"
+      ],
+      "quarantined": true
+    },
+    {
+      "key": "vermassen",
+      "file": "verben.csv",
+      "variants": [
+        "vermassen",
+        "vermaßen"
+      ],
+      "requiredExclusions": [
+        "vermassen"
+      ],
+      "quarantined": true
+    },
+    {
+      "key": "vermassung",
+      "file": "lang.csv",
+      "variants": [
+        "vermassung",
+        "vermaßung"
+      ],
+      "requiredExclusions": [
+        "vermassung"
+      ],
+      "quarantined": true
+    }
+  ],
+  "contentReview": {
+    "total": 63,
+    "counts": {
+      "frequency-coverage": 11,
+      "umlaut-boundary": 49,
+      "single-tier": 3
+    },
+    "findings": [
+      {
+        "code": "frequency-coverage",
+        "slug": "lang",
+        "message": "At least 90% of answers have no direct corpus frequency",
+        "details": {
+          "unknownPercent": 97.74
+        }
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die homoeopathe",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Homöopathe"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die homoeopathien",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Homöopathien"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die homoeopathinen",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Homöopathinen"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die homoeostasen",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Homöostasen"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die klimaaenderungen",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Klimaänderungen"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die makrooekonomien",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Makroökonomien"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die mikrooekonomien",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mikroökonomien"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die maeandr",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mäandr"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die maeanderbande",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mäanderbande"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die neuuebersetzungen",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Neuübersetzungen"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die palaearktisen",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Paläarktisen"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die phaeaken",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Phäaken"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die phaeakinen",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Phäakinen"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die praeambelen",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Präambelen"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die radiooekologien",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Radioökologien"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die homoeomorphheit",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Homöomorphheit"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die homoeopathischheit",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Homöopathischheit"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die homoeopolarheit",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Homöopolarheit"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die homoeostatischheit",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Homöostatischheit"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die homoeothermheit",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Homöothermheit"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die makrooekonomischheit",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Makroökonomischheit"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die maeandrischheit",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mäandrischheit"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die soziooekonomischheit",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Sozioökonomischheit"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die maeanderung",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mäanderung"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die maeandrierung",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mäandrierung"
+      },
+      {
+        "code": "frequency-coverage",
+        "slug": "die",
+        "message": "At least 90% of answers have no direct corpus frequency",
+        "details": {
+          "unknownPercent": 95.14
+        }
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "das",
+        "key": "das aramaeachen",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: das Aramäachen"
+      },
+      {
+        "code": "frequency-coverage",
+        "slug": "personen",
+        "message": "At least 90% of answers have no direct corpus frequency",
+        "details": {
+          "unknownPercent": 98.24
+        }
+      },
+      {
+        "code": "frequency-coverage",
+        "slug": "staedte",
+        "message": "At least 90% of answers have no direct corpus frequency",
+        "details": {
+          "unknownPercent": 97
+        }
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "adjektive",
+        "key": "homoeomorphlich",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöomorphlich"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "adjektive",
+        "key": "homoeopathischlich",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöopathischlich"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "adjektive",
+        "key": "homoeopolarlich",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöopolarlich"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "adjektive",
+        "key": "homoeostatischlich",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöostatischlich"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "adjektive",
+        "key": "homoeothermlich",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöothermlich"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "adjektive",
+        "key": "makrooekonomischlich",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: makroökonomischlich"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "adjektive",
+        "key": "maeandrischlich",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: mäandrischlich"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "adjektive",
+        "key": "soziooekonomischlich",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: sozioökonomischlich"
+      },
+      {
+        "code": "frequency-coverage",
+        "slug": "adjektive",
+        "message": "At least 90% of answers have no direct corpus frequency",
+        "details": {
+          "unknownPercent": 93.06
+        }
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "umlaut",
+        "key": "gemaeandert",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: gemäandert"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "umlaut",
+        "key": "maeandriet",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: mäandriet"
+      },
+      {
+        "code": "frequency-coverage",
+        "slug": "umlaut",
+        "message": "At least 90% of answers have no direct corpus frequency",
+        "details": {
+          "unknownPercent": 91.4
+        }
+      },
+      {
+        "code": "frequency-coverage",
+        "slug": "kompositum",
+        "message": "At least 90% of answers have no direct corpus frequency",
+        "details": {
+          "unknownPercent": 94.64
+        }
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "steigerung",
+        "key": "homoeomorpher",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöomorpher"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "steigerung",
+        "key": "homoeopathischer",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöopathischer"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "steigerung",
+        "key": "homoeopolarer",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöopolarer"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "steigerung",
+        "key": "homoeostatischer",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöostatischer"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "steigerung",
+        "key": "homoeothermer",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöothermer"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "steigerung",
+        "key": "maeandrischer",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: mäandrischer"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "steigerung",
+        "key": "am homoeomorphsten",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: am homöomorphsten"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "steigerung",
+        "key": "am homoeopolarsten",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: am homöopolarsten"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "steigerung",
+        "key": "am homoeothermsten",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: am homöothermsten"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "steigerung",
+        "key": "am maeandrischsten",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: am mäandrischsten"
+      },
+      {
+        "code": "frequency-coverage",
+        "slug": "steigerung",
+        "message": "At least 90% of answers have no direct corpus frequency",
+        "details": {
+          "unknownPercent": 97.15
+        }
+      },
+      {
+        "code": "single-tier",
+        "slug": "modalverb",
+        "message": "Every answer occupies one point tier"
+      },
+      {
+        "code": "frequency-coverage",
+        "slug": "reflexiv",
+        "message": "At least 90% of answers have no direct corpus frequency",
+        "details": {
+          "unknownPercent": 100
+        }
+      },
+      {
+        "code": "single-tier",
+        "slug": "reflexiv",
+        "message": "Every answer occupies one point tier"
+      },
+      {
+        "code": "frequency-coverage",
+        "slug": "verbpraep",
+        "message": "At least 90% of answers have no direct corpus frequency",
+        "details": {
+          "unknownPercent": 100
+        }
+      },
+      {
+        "code": "single-tier",
+        "slug": "verbpraep",
+        "message": "Every answer occupies one point tier"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "dativplural",
+        "key": "den homoeopathen",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: den Homöopathen"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "dativplural",
+        "key": "den maeandrn",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: den Mäandrn"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "dativplural",
+        "key": "den maeanderbanden",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: den Mäanderbanden"
+      },
+      {
+        "code": "frequency-coverage",
+        "slug": "dativplural",
+        "message": "At least 90% of answers have no direct corpus frequency",
+        "details": {
+          "unknownPercent": 97.57
+        }
+      }
+    ],
+    "samplesTruncated": false
+  },
+  "modes": {
+    "cruiseCurve": {
+      "10": 100,
+      "15": 80,
+      "30": 60,
+      "60": 40,
+      "85": 20,
+      "100": 10
+    },
+    "beginnerSlugs": [
+      "tiere",
+      "obst",
+      "b",
+      "s",
+      "lang",
+      "der",
+      "die",
+      "das",
+      "personen",
+      "staedte",
+      "lebensmittel",
+      "verben",
+      "adjektive",
+      "sch",
+      "umlaut"
+    ],
+    "deepSlugs": [
+      "kompositum",
+      "steigerung",
+      "trennbar",
+      "modalverb",
+      "reflexiv",
+      "verbpraep",
+      "dativplural"
+    ],
+    "vaultMinimumPoints": {
+      "dive": 85,
+      "cruise": 80
+    },
+    "sharedGrading": [
+      "solo",
+      "team",
+      "ueben",
+      "wettbewerb"
+    ]
+  },
+  "notes": [
+    "Cross-category overlap is expected because master-word categories intentionally reuse answers.",
+    "Score conflicts across categories are review candidates, not automatic duplicates or errors.",
+    "Corpus coverage and linguistic findings require human review; this audit applies no content decisions.",
+    "Existing people entries are legacy content and are not re-approved by this audit."
+  ]
+}

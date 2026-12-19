@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { normalize } = require("./entry-pipeline");
-const { bareKey, displayBare, letterLength, hasActualUmlaut } = require("./scoring");
+const { bareKey, displayBare, letterLength, hasActualUmlaut, showFor } = require("./scoring");
 
 const ROOT = __dirname;
 const FREQ = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "freq-de.json"), "utf8"));
@@ -80,7 +80,7 @@ function approvedKeys(slug, aliases) {
 }
 
 function displayFor(prompt, key) {
-  return prompt.show && typeof prompt.show[key] === "string" ? prompt.show[key] : reverseUmlaut(key);
+  return showFor(prompt, key);
 }
 
 function filterViolation(slug, key, display) {
@@ -154,18 +154,13 @@ function auditCategory(slug, cruiseCurve) {
 }
 
 function modeAudit(manifest) {
-  const gameSource = fs.readFileSync(path.join(ROOT, "game.js"), "utf8");
-  const curveSource = gameSource.slice(gameSource.indexOf("const CRUISE_CURVE"), gameSource.indexOf("const CRUISE_TIERS"));
-  const cruiseCurve = new Function(curveSource + "; return CRUISE_CURVE;")();
-  const slugSource = gameSource.slice(gameSource.indexOf("const SCHNUPPER_SLUGS"), gameSource.indexOf("function eligibleManifest"));
-  const beginner = [...new Function(slugSource + "; return SCHNUPPER_SLUGS;")()];
-  const vaultSource = gameSource.slice(gameSource.indexOf("function vaultMinimumPoints"), gameSource.indexOf("function addToPersonalVault"));
-  const vaultMinimum = (gameMode) => new Function("state", vaultSource + "; return vaultMinimumPoints;")({ gameMode })();
+  const core = require("./game-core");
+  const beginner = [...core.SCHNUPPER_SLUGS];
   return {
-    cruiseCurve,
+    cruiseCurve: { ...core.CRUISE_CURVE },
     beginnerSlugs: beginner,
     deepSlugs: manifest.map((entry) => entry.slug).filter((slug) => !beginner.includes(slug)),
-    vaultMinimumPoints: { dive: vaultMinimum("dive"), cruise: vaultMinimum("cruise") },
+    vaultMinimumPoints: { ...core.VAULT_MINIMUM_POINTS },
     sharedGrading: ["solo", "team", "ueben", "wettbewerb"],
   };
 }

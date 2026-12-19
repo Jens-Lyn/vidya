@@ -1,0 +1,3490 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-19T23:03:48.512Z",
+  "seed": 424242,
+  "roundsPerScenario": 1000,
+  "startDate": "2026-01-01",
+  "scenariosRun": 32,
+  "totalRounds": 32000,
+  "totalAnswers": 224000,
+  "profiles": {
+    "random": {
+      "knowledge": 1,
+      "diveWeights": {
+        "10": 1,
+        "15": 1,
+        "30": 1,
+        "60": 1,
+        "85": 1,
+        "100": 1
+      },
+      "cruiseWeights": {
+        "10": 1,
+        "15": 1,
+        "30": 1,
+        "60": 1,
+        "85": 1,
+        "100": 1
+      }
+    },
+    "casual": {
+      "knowledge": 0.65,
+      "diveWeights": {
+        "10": 12,
+        "15": 8,
+        "30": 4,
+        "60": 2,
+        "85": 1,
+        "100": 0.5
+      },
+      "cruiseWeights": {
+        "10": 12,
+        "15": 8,
+        "30": 4,
+        "60": 2,
+        "85": 1,
+        "100": 0.5
+      }
+    },
+    "strategic": {
+      "knowledge": 0.85,
+      "diveWeights": {
+        "10": 0.5,
+        "15": 1,
+        "30": 2,
+        "60": 4,
+        "85": 8,
+        "100": 12
+      },
+      "cruiseWeights": {
+        "10": 12,
+        "15": 8,
+        "30": 4,
+        "60": 2,
+        "85": 1,
+        "100": 0.5
+      }
+    },
+    "expert": {
+      "knowledge": 0.95,
+      "diveWeights": {
+        "10": 0.25,
+        "15": 0.5,
+        "30": 1,
+        "60": 3,
+        "85": 8,
+        "100": 16
+      },
+      "cruiseWeights": {
+        "10": 16,
+        "15": 12,
+        "30": 6,
+        "60": 3,
+        "85": 1,
+        "100": 0.25
+      }
+    }
+  },
+  "assumptions": [
+    "Weighted answer sampling is a player-model assumption, not measured human behavior or a learning forecast.",
+    "The knowledge value is the probability that a sampled answer is produced successfully; other answers score zero.",
+    "Daily category draws depend on startDate and the live date seed; the simulation seed controls answer sampling and practice category draws.",
+    "Daily and practice category selection, Dive/Cruise scoring, progress, and milestone thresholds use the live game-core module.",
+    "Category-specific answer points are preserved; cross-category score differences are not flattened.",
+    "Answer timing is not modeled, so the simulator makes no claims about response-time balance."
+  ],
+  "scenarios": [
+    {
+      "schedule": "daily",
+      "diveMode": "schnupper",
+      "gameMode": "dive",
+      "profile": "random",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 364.36,
+      "medianScore": 365,
+      "p10Score": 295,
+      "p90Score": 440,
+      "minScore": 190,
+      "maxScore": 550,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5725.66,
+      "medianProgress": 5736,
+      "p90Progress": 6914,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 100,
+        "4000": 98,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 85.6,
+        "obst": 95.2,
+        "b": 45.5,
+        "s": 43.6,
+        "lang": 33.6,
+        "der": 30.2,
+        "die": 13.3,
+        "das": 33.1,
+        "personen": 69.9,
+        "staedte": 47.3,
+        "lebensmittel": 84.6,
+        "verben": 38.3,
+        "adjektive": 18.9,
+        "sch": 33.9,
+        "umlaut": 27,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 192,
+          "percent": 2.74
+        },
+        "15": {
+          "count": 213,
+          "percent": 3.04
+        },
+        "30": {
+          "count": 2424,
+          "percent": 34.63
+        },
+        "60": {
+          "count": 2835,
+          "percent": 40.5
+        },
+        "85": {
+          "count": 1145,
+          "percent": 16.36
+        },
+        "100": {
+          "count": 191,
+          "percent": 2.73
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 192,
+          "percent": 2.74
+        },
+        "15": {
+          "count": 213,
+          "percent": 3.04
+        },
+        "30": {
+          "count": 2424,
+          "percent": 34.63
+        },
+        "60": {
+          "count": 2835,
+          "percent": 40.5
+        },
+        "85": {
+          "count": 1145,
+          "percent": 16.36
+        },
+        "100": {
+          "count": 191,
+          "percent": 2.73
+        }
+      },
+      "knowledgeAssumption": 1
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "schnupper",
+      "gameMode": "dive",
+      "profile": "casual",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 187.49,
+      "medianScore": 185,
+      "p10Score": 100,
+      "p90Score": 270,
+      "minScore": 0,
+      "maxScore": 455,
+      "zeroScoreRounds": 0.1,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0.1,
+      "averageProgress": 2946.26,
+      "medianProgress": 2907,
+      "p90Progress": 4243,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 97.3,
+        "4000": 15.4,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 85.6,
+        "obst": 95.2,
+        "b": 45.5,
+        "s": 43.6,
+        "lang": 33.6,
+        "der": 30.2,
+        "die": 13.3,
+        "das": 33.1,
+        "personen": 69.9,
+        "staedte": 47.3,
+        "lebensmittel": 84.6,
+        "verben": 38.3,
+        "adjektive": 18.9,
+        "sch": 33.9,
+        "umlaut": 27,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 475,
+          "percent": 6.79
+        },
+        "15": {
+          "count": 551,
+          "percent": 7.87
+        },
+        "30": {
+          "count": 3173,
+          "percent": 45.33
+        },
+        "60": {
+          "count": 2267,
+          "percent": 32.39
+        },
+        "85": {
+          "count": 487,
+          "percent": 6.96
+        },
+        "100": {
+          "count": 47,
+          "percent": 0.67
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 305,
+          "percent": 4.36
+        },
+        "15": {
+          "count": 348,
+          "percent": 4.97
+        },
+        "30": {
+          "count": 2074,
+          "percent": 29.63
+        },
+        "60": {
+          "count": 1453,
+          "percent": 20.76
+        },
+        "85": {
+          "count": 312,
+          "percent": 4.46
+        },
+        "100": {
+          "count": 33,
+          "percent": 0.47
+        },
+        "miss": {
+          "count": 2475,
+          "percent": 35.36
+        }
+      },
+      "knowledgeAssumption": 0.65
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "schnupper",
+      "gameMode": "dive",
+      "profile": "strategic",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 386.4,
+      "medianScore": 385,
+      "p10Score": 275,
+      "p90Score": 490.5,
+      "minScore": 90,
+      "maxScore": 610,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 6072.07,
+      "medianProgress": 6050,
+      "p90Progress": 7707.9,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 100,
+        "4000": 93.7,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 85.6,
+        "obst": 95.2,
+        "b": 45.5,
+        "s": 43.6,
+        "lang": 33.6,
+        "der": 30.2,
+        "die": 13.3,
+        "das": 33.1,
+        "personen": 69.9,
+        "staedte": 47.3,
+        "lebensmittel": 84.6,
+        "verben": 38.3,
+        "adjektive": 18.9,
+        "sch": 33.9,
+        "umlaut": 27,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 22,
+          "percent": 0.31
+        },
+        "15": {
+          "count": 71,
+          "percent": 1.01
+        },
+        "30": {
+          "count": 1332,
+          "percent": 19.03
+        },
+        "60": {
+          "count": 2861,
+          "percent": 40.87
+        },
+        "85": {
+          "count": 2091,
+          "percent": 29.87
+        },
+        "100": {
+          "count": 623,
+          "percent": 8.9
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 18,
+          "percent": 0.26
+        },
+        "15": {
+          "count": 64,
+          "percent": 0.91
+        },
+        "30": {
+          "count": 1142,
+          "percent": 16.31
+        },
+        "60": {
+          "count": 2443,
+          "percent": 34.9
+        },
+        "85": {
+          "count": 1765,
+          "percent": 25.21
+        },
+        "100": {
+          "count": 544,
+          "percent": 7.77
+        },
+        "miss": {
+          "count": 1024,
+          "percent": 14.63
+        }
+      },
+      "knowledgeAssumption": 0.85
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "schnupper",
+      "gameMode": "dive",
+      "profile": "expert",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 460.18,
+      "medianScore": 465,
+      "p10Score": 375,
+      "p90Score": 550,
+      "minScore": 190,
+      "maxScore": 630,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0.1,
+      "averageProgress": 7231.39,
+      "medianProgress": 7307,
+      "p90Progress": 8643,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 100,
+        "4000": 99.2,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 85.6,
+        "obst": 95.2,
+        "b": 45.5,
+        "s": 43.6,
+        "lang": 33.6,
+        "der": 30.2,
+        "die": 13.3,
+        "das": 33.1,
+        "personen": 69.9,
+        "staedte": 47.3,
+        "lebensmittel": 84.6,
+        "verben": 38.3,
+        "adjektive": 18.9,
+        "sch": 33.9,
+        "umlaut": 27,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 25,
+          "percent": 0.36
+        },
+        "15": {
+          "count": 53,
+          "percent": 0.76
+        },
+        "30": {
+          "count": 905,
+          "percent": 12.93
+        },
+        "60": {
+          "count": 2696,
+          "percent": 38.51
+        },
+        "85": {
+          "count": 2427,
+          "percent": 34.67
+        },
+        "100": {
+          "count": 894,
+          "percent": 12.77
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 23,
+          "percent": 0.33
+        },
+        "15": {
+          "count": 53,
+          "percent": 0.76
+        },
+        "30": {
+          "count": 871,
+          "percent": 12.44
+        },
+        "60": {
+          "count": 2551,
+          "percent": 36.44
+        },
+        "85": {
+          "count": 2289,
+          "percent": 32.7
+        },
+        "100": {
+          "count": 854,
+          "percent": 12.2
+        },
+        "miss": {
+          "count": 359,
+          "percent": 5.13
+        }
+      },
+      "knowledgeAssumption": 0.95
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "schnupper",
+      "gameMode": "cruise",
+      "profile": "random",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 319,
+      "medianScore": 320,
+      "p10Score": 260,
+      "p90Score": 380,
+      "minScore": 200,
+      "maxScore": 480,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5468.6,
+      "medianProgress": 5486,
+      "p90Progress": 6514,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 100,
+        "6500": 13.2,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 85.6,
+        "obst": 95.2,
+        "b": 45.5,
+        "s": 43.6,
+        "lang": 33.6,
+        "der": 30.2,
+        "die": 13.3,
+        "das": 33.1,
+        "personen": 69.9,
+        "staedte": 47.3,
+        "lebensmittel": 84.6,
+        "verben": 38.3,
+        "adjektive": 18.9,
+        "sch": 33.9,
+        "umlaut": 27,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 153,
+          "percent": 2.19
+        },
+        "15": {
+          "count": 230,
+          "percent": 3.29
+        },
+        "30": {
+          "count": 2425,
+          "percent": 34.64
+        },
+        "60": {
+          "count": 2896,
+          "percent": 41.37
+        },
+        "85": {
+          "count": 1100,
+          "percent": 15.71
+        },
+        "100": {
+          "count": 196,
+          "percent": 2.8
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 196,
+          "percent": 2.8
+        },
+        "20": {
+          "count": 1100,
+          "percent": 15.71
+        },
+        "40": {
+          "count": 2896,
+          "percent": 41.37
+        },
+        "60": {
+          "count": 2425,
+          "percent": 34.64
+        },
+        "80": {
+          "count": 230,
+          "percent": 3.29
+        },
+        "100": {
+          "count": 153,
+          "percent": 2.19
+        }
+      },
+      "knowledgeAssumption": 1
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "schnupper",
+      "gameMode": "cruise",
+      "profile": "casual",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 248.96,
+      "medianScore": 245,
+      "p10Score": 140,
+      "p90Score": 340,
+      "minScore": 0,
+      "maxScore": 460,
+      "zeroScoreRounds": 0.1,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 4267.89,
+      "medianProgress": 4200,
+      "p90Progress": 5829,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 96,
+        "6500": 5.8,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 85.6,
+        "obst": 95.2,
+        "b": 45.5,
+        "s": 43.6,
+        "lang": 33.6,
+        "der": 30.2,
+        "die": 13.3,
+        "das": 33.1,
+        "personen": 69.9,
+        "staedte": 47.3,
+        "lebensmittel": 84.6,
+        "verben": 38.3,
+        "adjektive": 18.9,
+        "sch": 33.9,
+        "umlaut": 27,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 456,
+          "percent": 6.51
+        },
+        "15": {
+          "count": 540,
+          "percent": 7.71
+        },
+        "30": {
+          "count": 3163,
+          "percent": 45.19
+        },
+        "60": {
+          "count": 2364,
+          "percent": 33.77
+        },
+        "85": {
+          "count": 443,
+          "percent": 6.33
+        },
+        "100": {
+          "count": 34,
+          "percent": 0.49
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 20,
+          "percent": 0.29
+        },
+        "20": {
+          "count": 272,
+          "percent": 3.89
+        },
+        "40": {
+          "count": 1590,
+          "percent": 22.71
+        },
+        "60": {
+          "count": 2025,
+          "percent": 28.93
+        },
+        "80": {
+          "count": 354,
+          "percent": 5.06
+        },
+        "100": {
+          "count": 299,
+          "percent": 4.27
+        },
+        "miss": {
+          "count": 2440,
+          "percent": 34.86
+        }
+      },
+      "knowledgeAssumption": 0.65
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "schnupper",
+      "gameMode": "cruise",
+      "profile": "strategic",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 329.43,
+      "medianScore": 340,
+      "p10Score": 240,
+      "p90Score": 420,
+      "minScore": 60,
+      "maxScore": 500,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5647.36,
+      "medianProgress": 5829,
+      "p90Progress": 7200,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 99.7,
+        "6500": 27.3,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 85.6,
+        "obst": 95.2,
+        "b": 45.5,
+        "s": 43.6,
+        "lang": 33.6,
+        "der": 30.2,
+        "die": 13.3,
+        "das": 33.1,
+        "personen": 69.9,
+        "staedte": 47.3,
+        "lebensmittel": 84.6,
+        "verben": 38.3,
+        "adjektive": 18.9,
+        "sch": 33.9,
+        "umlaut": 27,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 511,
+          "percent": 7.3
+        },
+        "15": {
+          "count": 533,
+          "percent": 7.61
+        },
+        "30": {
+          "count": 3101,
+          "percent": 44.3
+        },
+        "60": {
+          "count": 2358,
+          "percent": 33.69
+        },
+        "85": {
+          "count": 471,
+          "percent": 6.73
+        },
+        "100": {
+          "count": 26,
+          "percent": 0.37
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 23,
+          "percent": 0.33
+        },
+        "20": {
+          "count": 423,
+          "percent": 6.04
+        },
+        "40": {
+          "count": 2016,
+          "percent": 28.8
+        },
+        "60": {
+          "count": 2654,
+          "percent": 37.91
+        },
+        "80": {
+          "count": 457,
+          "percent": 6.53
+        },
+        "100": {
+          "count": 443,
+          "percent": 6.33
+        },
+        "miss": {
+          "count": 984,
+          "percent": 14.06
+        }
+      },
+      "knowledgeAssumption": 0.85
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "schnupper",
+      "gameMode": "cruise",
+      "profile": "expert",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 368.44,
+      "medianScore": 360,
+      "p10Score": 300,
+      "p90Score": 440,
+      "minScore": 180,
+      "maxScore": 560,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 6316.1,
+      "medianProgress": 6171,
+      "p90Progress": 7543,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 100,
+        "6500": 49.3,
+        "9500": 0.1
+      },
+      "categoryAppearanceRates": {
+        "tiere": 85.6,
+        "obst": 95.2,
+        "b": 45.5,
+        "s": 43.6,
+        "lang": 33.6,
+        "der": 30.2,
+        "die": 13.3,
+        "das": 33.1,
+        "personen": 69.9,
+        "staedte": 47.3,
+        "lebensmittel": 84.6,
+        "verben": 38.3,
+        "adjektive": 18.9,
+        "sch": 33.9,
+        "umlaut": 27,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 481,
+          "percent": 6.87
+        },
+        "15": {
+          "count": 548,
+          "percent": 7.83
+        },
+        "30": {
+          "count": 3164,
+          "percent": 45.2
+        },
+        "60": {
+          "count": 2454,
+          "percent": 35.06
+        },
+        "85": {
+          "count": 341,
+          "percent": 4.87
+        },
+        "100": {
+          "count": 12,
+          "percent": 0.17
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 12,
+          "percent": 0.17
+        },
+        "20": {
+          "count": 321,
+          "percent": 4.59
+        },
+        "40": {
+          "count": 2323,
+          "percent": 33.19
+        },
+        "60": {
+          "count": 3016,
+          "percent": 43.09
+        },
+        "80": {
+          "count": 529,
+          "percent": 7.56
+        },
+        "100": {
+          "count": 457,
+          "percent": 6.53
+        },
+        "miss": {
+          "count": 342,
+          "percent": 4.89
+        }
+      },
+      "knowledgeAssumption": 0.95
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "tief",
+      "gameMode": "dive",
+      "profile": "random",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 271.62,
+      "medianScore": 275,
+      "p10Score": 220,
+      "p90Score": 330,
+      "minScore": 155,
+      "maxScore": 445,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 4268.25,
+      "medianProgress": 4321,
+      "p90Progress": 5186,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 100,
+        "4000": 60.8,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 48.9,
+        "obst": 69.9,
+        "b": 17.4,
+        "s": 15.2,
+        "lang": 12.9,
+        "der": 10.5,
+        "die": 5.2,
+        "das": 12,
+        "personen": 32.2,
+        "staedte": 21.7,
+        "lebensmittel": 45.7,
+        "verben": 15.2,
+        "adjektive": 7.4,
+        "sch": 10.7,
+        "umlaut": 9.3,
+        "kompositum": 22.7,
+        "steigerung": 14,
+        "trennbar": 28.1,
+        "modalverb": 99.7,
+        "reflexiv": 96.3,
+        "verbpraep": 94.9,
+        "dativplural": 10.1
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 1109,
+          "percent": 15.84
+        },
+        "15": {
+          "count": 131,
+          "percent": 1.87
+        },
+        "30": {
+          "count": 3522,
+          "percent": 50.31
+        },
+        "60": {
+          "count": 1555,
+          "percent": 22.21
+        },
+        "85": {
+          "count": 580,
+          "percent": 8.29
+        },
+        "100": {
+          "count": 103,
+          "percent": 1.47
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 1109,
+          "percent": 15.84
+        },
+        "15": {
+          "count": 131,
+          "percent": 1.87
+        },
+        "30": {
+          "count": 3522,
+          "percent": 50.31
+        },
+        "60": {
+          "count": 1555,
+          "percent": 22.21
+        },
+        "85": {
+          "count": 580,
+          "percent": 8.29
+        },
+        "100": {
+          "count": 103,
+          "percent": 1.47
+        }
+      },
+      "knowledgeAssumption": 1
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "tief",
+      "gameMode": "dive",
+      "profile": "casual",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 149.21,
+      "medianScore": 145,
+      "p10Score": 85,
+      "p90Score": 220,
+      "minScore": 20,
+      "maxScore": 330,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0.1,
+      "averageProgress": 2344.64,
+      "medianProgress": 2279,
+      "p90Progress": 3457,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 95.8,
+        "4000": 2.7,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 48.9,
+        "obst": 69.9,
+        "b": 17.4,
+        "s": 15.2,
+        "lang": 12.9,
+        "der": 10.5,
+        "die": 5.2,
+        "das": 12,
+        "personen": 32.2,
+        "staedte": 21.7,
+        "lebensmittel": 45.7,
+        "verben": 15.2,
+        "adjektive": 7.4,
+        "sch": 10.7,
+        "umlaut": 9.3,
+        "kompositum": 22.7,
+        "steigerung": 14,
+        "trennbar": 28.1,
+        "modalverb": 99.7,
+        "reflexiv": 96.3,
+        "verbpraep": 94.9,
+        "dativplural": 10.1
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 1289,
+          "percent": 18.41
+        },
+        "15": {
+          "count": 281,
+          "percent": 4.01
+        },
+        "30": {
+          "count": 3977,
+          "percent": 56.81
+        },
+        "60": {
+          "count": 1206,
+          "percent": 17.23
+        },
+        "85": {
+          "count": 228,
+          "percent": 3.26
+        },
+        "100": {
+          "count": 19,
+          "percent": 0.27
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 866,
+          "percent": 12.37
+        },
+        "15": {
+          "count": 177,
+          "percent": 2.53
+        },
+        "30": {
+          "count": 2599,
+          "percent": 37.13
+        },
+        "60": {
+          "count": 773,
+          "percent": 11.04
+        },
+        "85": {
+          "count": 144,
+          "percent": 2.06
+        },
+        "100": {
+          "count": 13,
+          "percent": 0.19
+        },
+        "miss": {
+          "count": 2428,
+          "percent": 34.69
+        }
+      },
+      "knowledgeAssumption": 0.65
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "tief",
+      "gameMode": "dive",
+      "profile": "strategic",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 276.16,
+      "medianScore": 275,
+      "p10Score": 190,
+      "p90Score": 360,
+      "minScore": 30,
+      "maxScore": 455,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 4339.66,
+      "medianProgress": 4321,
+      "p90Progress": 5657,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 99.9,
+        "4000": 62,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 48.9,
+        "obst": 69.9,
+        "b": 17.4,
+        "s": 15.2,
+        "lang": 12.9,
+        "der": 10.5,
+        "die": 5.2,
+        "das": 12,
+        "personen": 32.2,
+        "staedte": 21.7,
+        "lebensmittel": 45.7,
+        "verben": 15.2,
+        "adjektive": 7.4,
+        "sch": 10.7,
+        "umlaut": 9.3,
+        "kompositum": 22.7,
+        "steigerung": 14,
+        "trennbar": 28.1,
+        "modalverb": 99.7,
+        "reflexiv": 96.3,
+        "verbpraep": 94.9,
+        "dativplural": 10.1
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 1020,
+          "percent": 14.57
+        },
+        "15": {
+          "count": 31,
+          "percent": 0.44
+        },
+        "30": {
+          "count": 2884,
+          "percent": 41.2
+        },
+        "60": {
+          "count": 1632,
+          "percent": 23.31
+        },
+        "85": {
+          "count": 1111,
+          "percent": 15.87
+        },
+        "100": {
+          "count": 322,
+          "percent": 4.6
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 862,
+          "percent": 12.31
+        },
+        "15": {
+          "count": 26,
+          "percent": 0.37
+        },
+        "30": {
+          "count": 2484,
+          "percent": 35.49
+        },
+        "60": {
+          "count": 1405,
+          "percent": 20.07
+        },
+        "85": {
+          "count": 958,
+          "percent": 13.69
+        },
+        "100": {
+          "count": 269,
+          "percent": 3.84
+        },
+        "miss": {
+          "count": 996,
+          "percent": 14.23
+        }
+      },
+      "knowledgeAssumption": 0.85
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "tief",
+      "gameMode": "dive",
+      "profile": "expert",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 330.73,
+      "medianScore": 335,
+      "p10Score": 250,
+      "p90Score": 400,
+      "minScore": 70,
+      "maxScore": 510,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5197.18,
+      "medianProgress": 5264,
+      "p90Progress": 6286,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 100,
+        "4000": 89.3,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 48.9,
+        "obst": 69.9,
+        "b": 17.4,
+        "s": 15.2,
+        "lang": 12.9,
+        "der": 10.5,
+        "die": 5.2,
+        "das": 12,
+        "personen": 32.2,
+        "staedte": 21.7,
+        "lebensmittel": 45.7,
+        "verben": 15.2,
+        "adjektive": 7.4,
+        "sch": 10.7,
+        "umlaut": 9.3,
+        "kompositum": 22.7,
+        "steigerung": 14,
+        "trennbar": 28.1,
+        "modalverb": 99.7,
+        "reflexiv": 96.3,
+        "verbpraep": 94.9,
+        "dativplural": 10.1
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 1008,
+          "percent": 14.4
+        },
+        "15": {
+          "count": 21,
+          "percent": 0.3
+        },
+        "30": {
+          "count": 2548,
+          "percent": 36.4
+        },
+        "60": {
+          "count": 1551,
+          "percent": 22.16
+        },
+        "85": {
+          "count": 1319,
+          "percent": 18.84
+        },
+        "100": {
+          "count": 553,
+          "percent": 7.9
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 959,
+          "percent": 13.7
+        },
+        "15": {
+          "count": 20,
+          "percent": 0.29
+        },
+        "30": {
+          "count": 2438,
+          "percent": 34.83
+        },
+        "60": {
+          "count": 1471,
+          "percent": 21.01
+        },
+        "85": {
+          "count": 1264,
+          "percent": 18.06
+        },
+        "100": {
+          "count": 520,
+          "percent": 7.43
+        },
+        "miss": {
+          "count": 328,
+          "percent": 4.69
+        }
+      },
+      "knowledgeAssumption": 0.95
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "tief",
+      "gameMode": "cruise",
+      "profile": "random",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 406.87,
+      "medianScore": 400,
+      "p10Score": 360,
+      "p90Score": 460,
+      "minScore": 290,
+      "maxScore": 520,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 6974.9,
+      "medianProgress": 6857,
+      "p90Progress": 7886,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 100,
+        "6500": 84.8,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 48.9,
+        "obst": 69.9,
+        "b": 17.4,
+        "s": 15.2,
+        "lang": 12.9,
+        "der": 10.5,
+        "die": 5.2,
+        "das": 12,
+        "personen": 32.2,
+        "staedte": 21.7,
+        "lebensmittel": 45.7,
+        "verben": 15.2,
+        "adjektive": 7.4,
+        "sch": 10.7,
+        "umlaut": 9.3,
+        "kompositum": 22.7,
+        "steigerung": 14,
+        "trennbar": 28.1,
+        "modalverb": 99.7,
+        "reflexiv": 96.3,
+        "verbpraep": 94.9,
+        "dativplural": 10.1
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 1094,
+          "percent": 15.63
+        },
+        "15": {
+          "count": 112,
+          "percent": 1.6
+        },
+        "30": {
+          "count": 3564,
+          "percent": 50.91
+        },
+        "60": {
+          "count": 1555,
+          "percent": 22.21
+        },
+        "85": {
+          "count": 572,
+          "percent": 8.17
+        },
+        "100": {
+          "count": 103,
+          "percent": 1.47
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 103,
+          "percent": 1.47
+        },
+        "20": {
+          "count": 572,
+          "percent": 8.17
+        },
+        "40": {
+          "count": 1555,
+          "percent": 22.21
+        },
+        "60": {
+          "count": 3564,
+          "percent": 50.91
+        },
+        "80": {
+          "count": 112,
+          "percent": 1.6
+        },
+        "100": {
+          "count": 1094,
+          "percent": 15.63
+        }
+      },
+      "knowledgeAssumption": 1
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "tief",
+      "gameMode": "cruise",
+      "profile": "casual",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 290.53,
+      "medianScore": 300,
+      "p10Score": 180,
+      "p90Score": 400,
+      "minScore": 40,
+      "maxScore": 520,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 4980.51,
+      "medianProgress": 5143,
+      "p90Progress": 6857,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 98.1,
+        "6500": 18.5,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 48.9,
+        "obst": 69.9,
+        "b": 17.4,
+        "s": 15.2,
+        "lang": 12.9,
+        "der": 10.5,
+        "die": 5.2,
+        "das": 12,
+        "personen": 32.2,
+        "staedte": 21.7,
+        "lebensmittel": 45.7,
+        "verben": 15.2,
+        "adjektive": 7.4,
+        "sch": 10.7,
+        "umlaut": 9.3,
+        "kompositum": 22.7,
+        "steigerung": 14,
+        "trennbar": 28.1,
+        "modalverb": 99.7,
+        "reflexiv": 96.3,
+        "verbpraep": 94.9,
+        "dativplural": 10.1
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 1288,
+          "percent": 18.4
+        },
+        "15": {
+          "count": 290,
+          "percent": 4.14
+        },
+        "30": {
+          "count": 3966,
+          "percent": 56.66
+        },
+        "60": {
+          "count": 1222,
+          "percent": 17.46
+        },
+        "85": {
+          "count": 220,
+          "percent": 3.14
+        },
+        "100": {
+          "count": 14,
+          "percent": 0.2
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 11,
+          "percent": 0.16
+        },
+        "20": {
+          "count": 147,
+          "percent": 2.1
+        },
+        "40": {
+          "count": 795,
+          "percent": 11.36
+        },
+        "60": {
+          "count": 2597,
+          "percent": 37.1
+        },
+        "80": {
+          "count": 167,
+          "percent": 2.39
+        },
+        "100": {
+          "count": 865,
+          "percent": 12.36
+        },
+        "miss": {
+          "count": 2418,
+          "percent": 34.54
+        }
+      },
+      "knowledgeAssumption": 0.65
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "tief",
+      "gameMode": "cruise",
+      "profile": "strategic",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 376.58,
+      "medianScore": 380,
+      "p10Score": 280,
+      "p90Score": 460,
+      "minScore": 120,
+      "maxScore": 540,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0.1,
+      "averageProgress": 6455.65,
+      "medianProgress": 6514,
+      "p90Progress": 7886,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 100,
+        "6500": 57.4,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 48.9,
+        "obst": 69.9,
+        "b": 17.4,
+        "s": 15.2,
+        "lang": 12.9,
+        "der": 10.5,
+        "die": 5.2,
+        "das": 12,
+        "personen": 32.2,
+        "staedte": 21.7,
+        "lebensmittel": 45.7,
+        "verben": 15.2,
+        "adjektive": 7.4,
+        "sch": 10.7,
+        "umlaut": 9.3,
+        "kompositum": 22.7,
+        "steigerung": 14,
+        "trennbar": 28.1,
+        "modalverb": 99.7,
+        "reflexiv": 96.3,
+        "verbpraep": 94.9,
+        "dativplural": 10.1
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 1306,
+          "percent": 18.66
+        },
+        "15": {
+          "count": 274,
+          "percent": 3.91
+        },
+        "30": {
+          "count": 3949,
+          "percent": 56.41
+        },
+        "60": {
+          "count": 1239,
+          "percent": 17.7
+        },
+        "85": {
+          "count": 212,
+          "percent": 3.03
+        },
+        "100": {
+          "count": 20,
+          "percent": 0.29
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 18,
+          "percent": 0.26
+        },
+        "20": {
+          "count": 179,
+          "percent": 2.56
+        },
+        "40": {
+          "count": 1043,
+          "percent": 14.9
+        },
+        "60": {
+          "count": 3356,
+          "percent": 47.94
+        },
+        "80": {
+          "count": 228,
+          "percent": 3.26
+        },
+        "100": {
+          "count": 1115,
+          "percent": 15.93
+        },
+        "miss": {
+          "count": 1061,
+          "percent": 15.16
+        }
+      },
+      "knowledgeAssumption": 0.85
+    },
+    {
+      "schedule": "daily",
+      "diveMode": "tief",
+      "gameMode": "cruise",
+      "profile": "expert",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 424.5,
+      "medianScore": 440,
+      "p10Score": 360,
+      "p90Score": 480,
+      "minScore": 190,
+      "maxScore": 560,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 7277.19,
+      "medianProgress": 7543,
+      "p90Progress": 8229,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 100,
+        "6500": 87.7,
+        "9500": 0.2
+      },
+      "categoryAppearanceRates": {
+        "tiere": 48.9,
+        "obst": 69.9,
+        "b": 17.4,
+        "s": 15.2,
+        "lang": 12.9,
+        "der": 10.5,
+        "die": 5.2,
+        "das": 12,
+        "personen": 32.2,
+        "staedte": 21.7,
+        "lebensmittel": 45.7,
+        "verben": 15.2,
+        "adjektive": 7.4,
+        "sch": 10.7,
+        "umlaut": 9.3,
+        "kompositum": 22.7,
+        "steigerung": 14,
+        "trennbar": 28.1,
+        "modalverb": 99.7,
+        "reflexiv": 96.3,
+        "verbpraep": 94.9,
+        "dativplural": 10.1
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 1310,
+          "percent": 18.71
+        },
+        "15": {
+          "count": 292,
+          "percent": 4.17
+        },
+        "30": {
+          "count": 4003,
+          "percent": 57.19
+        },
+        "60": {
+          "count": 1246,
+          "percent": 17.8
+        },
+        "85": {
+          "count": 142,
+          "percent": 2.03
+        },
+        "100": {
+          "count": 7,
+          "percent": 0.1
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 6,
+          "percent": 0.09
+        },
+        "20": {
+          "count": 136,
+          "percent": 1.94
+        },
+        "40": {
+          "count": 1197,
+          "percent": 17.1
+        },
+        "60": {
+          "count": 3790,
+          "percent": 54.14
+        },
+        "80": {
+          "count": 268,
+          "percent": 3.83
+        },
+        "100": {
+          "count": 1250,
+          "percent": 17.86
+        },
+        "miss": {
+          "count": 353,
+          "percent": 5.04
+        }
+      },
+      "knowledgeAssumption": 0.95
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "schnupper",
+      "gameMode": "dive",
+      "profile": "random",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 389.34,
+      "medianScore": 390,
+      "p10Score": 315,
+      "p90Score": 460,
+      "minScore": 225,
+      "maxScore": 550,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 6118.21,
+      "medianProgress": 6129,
+      "p90Progress": 7229,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 100,
+        "4000": 99.3,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 45.9,
+        "obst": 49.3,
+        "b": 49,
+        "s": 45.5,
+        "lang": 45.8,
+        "der": 49.3,
+        "die": 47.1,
+        "das": 43.7,
+        "personen": 46.2,
+        "staedte": 45.8,
+        "lebensmittel": 48.7,
+        "verben": 48.1,
+        "adjektive": 44.6,
+        "sch": 44.8,
+        "umlaut": 46.2,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 109,
+          "percent": 1.56
+        },
+        "15": {
+          "count": 192,
+          "percent": 2.74
+        },
+        "30": {
+          "count": 1896,
+          "percent": 27.09
+        },
+        "60": {
+          "count": 3310,
+          "percent": 47.29
+        },
+        "85": {
+          "count": 1294,
+          "percent": 18.49
+        },
+        "100": {
+          "count": 199,
+          "percent": 2.84
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 109,
+          "percent": 1.56
+        },
+        "15": {
+          "count": 192,
+          "percent": 2.74
+        },
+        "30": {
+          "count": 1896,
+          "percent": 27.09
+        },
+        "60": {
+          "count": 3310,
+          "percent": 47.29
+        },
+        "85": {
+          "count": 1294,
+          "percent": 18.49
+        },
+        "100": {
+          "count": 199,
+          "percent": 2.84
+        }
+      },
+      "knowledgeAssumption": 1
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "schnupper",
+      "gameMode": "dive",
+      "profile": "casual",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 204.38,
+      "medianScore": 205,
+      "p10Score": 120,
+      "p90Score": 295.5,
+      "minScore": 0,
+      "maxScore": 440,
+      "zeroScoreRounds": 0.1,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 3211.63,
+      "medianProgress": 3221,
+      "p90Progress": 4643.8,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 97.1,
+        "4000": 25.2,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 45.9,
+        "obst": 49.3,
+        "b": 49,
+        "s": 45.5,
+        "lang": 45.8,
+        "der": 49.3,
+        "die": 47.1,
+        "das": 43.7,
+        "personen": 46.2,
+        "staedte": 45.8,
+        "lebensmittel": 48.7,
+        "verben": 48.1,
+        "adjektive": 44.6,
+        "sch": 44.8,
+        "umlaut": 46.2,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 318,
+          "percent": 4.54
+        },
+        "15": {
+          "count": 426,
+          "percent": 6.09
+        },
+        "30": {
+          "count": 2736,
+          "percent": 39.09
+        },
+        "60": {
+          "count": 2919,
+          "percent": 41.7
+        },
+        "85": {
+          "count": 552,
+          "percent": 7.89
+        },
+        "100": {
+          "count": 49,
+          "percent": 0.7
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 228,
+          "percent": 3.26
+        },
+        "15": {
+          "count": 273,
+          "percent": 3.9
+        },
+        "30": {
+          "count": 1797,
+          "percent": 25.67
+        },
+        "60": {
+          "count": 1850,
+          "percent": 26.43
+        },
+        "85": {
+          "count": 354,
+          "percent": 5.06
+        },
+        "100": {
+          "count": 30,
+          "percent": 0.43
+        },
+        "miss": {
+          "count": 2468,
+          "percent": 35.26
+        }
+      },
+      "knowledgeAssumption": 0.65
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "schnupper",
+      "gameMode": "dive",
+      "profile": "strategic",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 392.44,
+      "medianScore": 395,
+      "p10Score": 290,
+      "p90Score": 495,
+      "minScore": 115,
+      "maxScore": 590,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 6167.01,
+      "medianProgress": 6207,
+      "p90Progress": 7779,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 100,
+        "4000": 95.1,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 45.9,
+        "obst": 49.3,
+        "b": 49,
+        "s": 45.5,
+        "lang": 45.8,
+        "der": 49.3,
+        "die": 47.1,
+        "das": 43.7,
+        "personen": 46.2,
+        "staedte": 45.8,
+        "lebensmittel": 48.7,
+        "verben": 48.1,
+        "adjektive": 44.6,
+        "sch": 44.8,
+        "umlaut": 46.2,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 15,
+          "percent": 0.21
+        },
+        "15": {
+          "count": 53,
+          "percent": 0.76
+        },
+        "30": {
+          "count": 1047,
+          "percent": 14.96
+        },
+        "60": {
+          "count": 3043,
+          "percent": 43.47
+        },
+        "85": {
+          "count": 2278,
+          "percent": 32.54
+        },
+        "100": {
+          "count": 564,
+          "percent": 8.06
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 14,
+          "percent": 0.2
+        },
+        "15": {
+          "count": 49,
+          "percent": 0.7
+        },
+        "30": {
+          "count": 884,
+          "percent": 12.63
+        },
+        "60": {
+          "count": 2575,
+          "percent": 36.79
+        },
+        "85": {
+          "count": 1910,
+          "percent": 27.29
+        },
+        "100": {
+          "count": 482,
+          "percent": 6.89
+        },
+        "miss": {
+          "count": 1086,
+          "percent": 15.51
+        }
+      },
+      "knowledgeAssumption": 0.85
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "schnupper",
+      "gameMode": "dive",
+      "profile": "expert",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 471.88,
+      "medianScore": 475,
+      "p10Score": 390,
+      "p90Score": 550,
+      "minScore": 205,
+      "maxScore": 655,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 7415.25,
+      "medianProgress": 7464,
+      "p90Progress": 8643,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 100,
+        "4000": 99.8,
+        "10000": 0.3
+      },
+      "categoryAppearanceRates": {
+        "tiere": 45.9,
+        "obst": 49.3,
+        "b": 49,
+        "s": 45.5,
+        "lang": 45.8,
+        "der": 49.3,
+        "die": 47.1,
+        "das": 43.7,
+        "personen": 46.2,
+        "staedte": 45.8,
+        "lebensmittel": 48.7,
+        "verben": 48.1,
+        "adjektive": 44.6,
+        "sch": 44.8,
+        "umlaut": 46.2,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 19,
+          "percent": 0.27
+        },
+        "15": {
+          "count": 43,
+          "percent": 0.61
+        },
+        "30": {
+          "count": 688,
+          "percent": 9.83
+        },
+        "60": {
+          "count": 2771,
+          "percent": 39.59
+        },
+        "85": {
+          "count": 2642,
+          "percent": 37.74
+        },
+        "100": {
+          "count": 837,
+          "percent": 11.96
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 18,
+          "percent": 0.26
+        },
+        "15": {
+          "count": 41,
+          "percent": 0.59
+        },
+        "30": {
+          "count": 653,
+          "percent": 9.33
+        },
+        "60": {
+          "count": 2630,
+          "percent": 37.57
+        },
+        "85": {
+          "count": 2507,
+          "percent": 35.81
+        },
+        "100": {
+          "count": 806,
+          "percent": 11.51
+        },
+        "miss": {
+          "count": 345,
+          "percent": 4.93
+        }
+      },
+      "knowledgeAssumption": 0.95
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "schnupper",
+      "gameMode": "cruise",
+      "profile": "random",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 299.83,
+      "medianScore": 300,
+      "p10Score": 240,
+      "p90Score": 360,
+      "minScore": 160,
+      "maxScore": 480,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5139.99,
+      "medianProgress": 5143,
+      "p90Progress": 6171,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 100,
+        "6500": 5.6,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 45.9,
+        "obst": 49.3,
+        "b": 49,
+        "s": 45.5,
+        "lang": 45.8,
+        "der": 49.3,
+        "die": 47.1,
+        "das": 43.7,
+        "personen": 46.2,
+        "staedte": 45.8,
+        "lebensmittel": 48.7,
+        "verben": 48.1,
+        "adjektive": 44.6,
+        "sch": 44.8,
+        "umlaut": 46.2,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 104,
+          "percent": 1.49
+        },
+        "15": {
+          "count": 163,
+          "percent": 2.33
+        },
+        "30": {
+          "count": 1931,
+          "percent": 27.59
+        },
+        "60": {
+          "count": 3319,
+          "percent": 47.41
+        },
+        "85": {
+          "count": 1294,
+          "percent": 18.49
+        },
+        "100": {
+          "count": 189,
+          "percent": 2.7
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 189,
+          "percent": 2.7
+        },
+        "20": {
+          "count": 1294,
+          "percent": 18.49
+        },
+        "40": {
+          "count": 3319,
+          "percent": 47.41
+        },
+        "60": {
+          "count": 1931,
+          "percent": 27.59
+        },
+        "80": {
+          "count": 163,
+          "percent": 2.33
+        },
+        "100": {
+          "count": 104,
+          "percent": 1.49
+        }
+      },
+      "knowledgeAssumption": 1
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "schnupper",
+      "gameMode": "cruise",
+      "profile": "casual",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 234.7,
+      "medianScore": 240,
+      "p10Score": 140,
+      "p90Score": 340,
+      "minScore": 20,
+      "maxScore": 460,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 4023.42,
+      "medianProgress": 4114,
+      "p90Progress": 5829,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 94.7,
+        "6500": 4.3,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 45.9,
+        "obst": 49.3,
+        "b": 49,
+        "s": 45.5,
+        "lang": 45.8,
+        "der": 49.3,
+        "die": 47.1,
+        "das": 43.7,
+        "personen": 46.2,
+        "staedte": 45.8,
+        "lebensmittel": 48.7,
+        "verben": 48.1,
+        "adjektive": 44.6,
+        "sch": 44.8,
+        "umlaut": 46.2,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 325,
+          "percent": 4.64
+        },
+        "15": {
+          "count": 465,
+          "percent": 6.64
+        },
+        "30": {
+          "count": 2781,
+          "percent": 39.73
+        },
+        "60": {
+          "count": 2885,
+          "percent": 41.21
+        },
+        "85": {
+          "count": 509,
+          "percent": 7.27
+        },
+        "100": {
+          "count": 35,
+          "percent": 0.5
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 24,
+          "percent": 0.34
+        },
+        "20": {
+          "count": 345,
+          "percent": 4.93
+        },
+        "40": {
+          "count": 1839,
+          "percent": 26.27
+        },
+        "60": {
+          "count": 1774,
+          "percent": 25.34
+        },
+        "80": {
+          "count": 302,
+          "percent": 4.31
+        },
+        "100": {
+          "count": 234,
+          "percent": 3.34
+        },
+        "miss": {
+          "count": 2482,
+          "percent": 35.46
+        }
+      },
+      "knowledgeAssumption": 0.65
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "schnupper",
+      "gameMode": "cruise",
+      "profile": "strategic",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 304.25,
+      "medianScore": 300,
+      "p10Score": 220,
+      "p90Score": 380,
+      "minScore": 100,
+      "maxScore": 500,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5215.71,
+      "medianProgress": 5143,
+      "p90Progress": 6514,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 99.9,
+        "6500": 14.5,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 45.9,
+        "obst": 49.3,
+        "b": 49,
+        "s": 45.5,
+        "lang": 45.8,
+        "der": 49.3,
+        "die": 47.1,
+        "das": 43.7,
+        "personen": 46.2,
+        "staedte": 45.8,
+        "lebensmittel": 48.7,
+        "verben": 48.1,
+        "adjektive": 44.6,
+        "sch": 44.8,
+        "umlaut": 46.2,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 315,
+          "percent": 4.5
+        },
+        "15": {
+          "count": 464,
+          "percent": 6.63
+        },
+        "30": {
+          "count": 2697,
+          "percent": 38.53
+        },
+        "60": {
+          "count": 2872,
+          "percent": 41.03
+        },
+        "85": {
+          "count": 614,
+          "percent": 8.77
+        },
+        "100": {
+          "count": 38,
+          "percent": 0.54
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 33,
+          "percent": 0.47
+        },
+        "20": {
+          "count": 521,
+          "percent": 7.44
+        },
+        "40": {
+          "count": 2470,
+          "percent": 35.29
+        },
+        "60": {
+          "count": 2294,
+          "percent": 32.77
+        },
+        "80": {
+          "count": 387,
+          "percent": 5.53
+        },
+        "100": {
+          "count": 261,
+          "percent": 3.73
+        },
+        "miss": {
+          "count": 1034,
+          "percent": 14.77
+        }
+      },
+      "knowledgeAssumption": 0.85
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "schnupper",
+      "gameMode": "cruise",
+      "profile": "expert",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 348.81,
+      "medianScore": 340,
+      "p10Score": 280,
+      "p90Score": 420,
+      "minScore": 200,
+      "maxScore": 520,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5979.61,
+      "medianProgress": 5829,
+      "p90Progress": 7200,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 100,
+        "6500": 34.1,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 45.9,
+        "obst": 49.3,
+        "b": 49,
+        "s": 45.5,
+        "lang": 45.8,
+        "der": 49.3,
+        "die": 47.1,
+        "das": 43.7,
+        "personen": 46.2,
+        "staedte": 45.8,
+        "lebensmittel": 48.7,
+        "verben": 48.1,
+        "adjektive": 44.6,
+        "sch": 44.8,
+        "umlaut": 46.2,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 301,
+          "percent": 4.3
+        },
+        "15": {
+          "count": 493,
+          "percent": 7.04
+        },
+        "30": {
+          "count": 2803,
+          "percent": 40.04
+        },
+        "60": {
+          "count": 3021,
+          "percent": 43.16
+        },
+        "85": {
+          "count": 373,
+          "percent": 5.33
+        },
+        "100": {
+          "count": 9,
+          "percent": 0.13
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 9,
+          "percent": 0.13
+        },
+        "20": {
+          "count": 354,
+          "percent": 5.06
+        },
+        "40": {
+          "count": 2865,
+          "percent": 40.93
+        },
+        "60": {
+          "count": 2679,
+          "percent": 38.27
+        },
+        "80": {
+          "count": 475,
+          "percent": 6.79
+        },
+        "100": {
+          "count": 283,
+          "percent": 4.04
+        },
+        "miss": {
+          "count": 335,
+          "percent": 4.79
+        }
+      },
+      "knowledgeAssumption": 0.95
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "tief",
+      "gameMode": "dive",
+      "profile": "random",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 350.69,
+      "medianScore": 355,
+      "p10Score": 280,
+      "p90Score": 425,
+      "minScore": 175,
+      "maxScore": 520,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5510.84,
+      "medianProgress": 5579,
+      "p90Progress": 6679,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 100,
+        "4000": 95.6,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 33.7,
+        "obst": 33.9,
+        "b": 31.6,
+        "s": 29.7,
+        "lang": 29.7,
+        "der": 33.1,
+        "die": 29.8,
+        "das": 31.6,
+        "personen": 32.9,
+        "staedte": 32.5,
+        "lebensmittel": 34,
+        "verben": 33.1,
+        "adjektive": 31.6,
+        "sch": 30.7,
+        "umlaut": 29.2,
+        "kompositum": 32.3,
+        "steigerung": 31,
+        "trennbar": 34.1,
+        "modalverb": 29.7,
+        "reflexiv": 33.7,
+        "verbpraep": 31.6,
+        "dativplural": 30.5
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 366,
+          "percent": 5.23
+        },
+        "15": {
+          "count": 133,
+          "percent": 1.9
+        },
+        "30": {
+          "count": 2502,
+          "percent": 35.74
+        },
+        "60": {
+          "count": 2881,
+          "percent": 41.16
+        },
+        "85": {
+          "count": 979,
+          "percent": 13.99
+        },
+        "100": {
+          "count": 139,
+          "percent": 1.99
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 366,
+          "percent": 5.23
+        },
+        "15": {
+          "count": 133,
+          "percent": 1.9
+        },
+        "30": {
+          "count": 2502,
+          "percent": 35.74
+        },
+        "60": {
+          "count": 2881,
+          "percent": 41.16
+        },
+        "85": {
+          "count": 979,
+          "percent": 13.99
+        },
+        "100": {
+          "count": 139,
+          "percent": 1.99
+        }
+      },
+      "knowledgeAssumption": 1
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "tief",
+      "gameMode": "dive",
+      "profile": "casual",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 192.14,
+      "medianScore": 190,
+      "p10Score": 100,
+      "p90Score": 285,
+      "minScore": 15,
+      "maxScore": 385,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 3019.34,
+      "medianProgress": 2986,
+      "p90Progress": 4479,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 97.3,
+        "4000": 18.8,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 33.7,
+        "obst": 33.9,
+        "b": 31.6,
+        "s": 29.7,
+        "lang": 29.7,
+        "der": 33.1,
+        "die": 29.8,
+        "das": 31.6,
+        "personen": 32.9,
+        "staedte": 32.5,
+        "lebensmittel": 34,
+        "verben": 33.1,
+        "adjektive": 31.6,
+        "sch": 30.7,
+        "umlaut": 29.2,
+        "kompositum": 32.3,
+        "steigerung": 31,
+        "trennbar": 34.1,
+        "modalverb": 29.7,
+        "reflexiv": 33.7,
+        "verbpraep": 31.6,
+        "dativplural": 30.5
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 512,
+          "percent": 7.31
+        },
+        "15": {
+          "count": 312,
+          "percent": 4.46
+        },
+        "30": {
+          "count": 3222,
+          "percent": 46.03
+        },
+        "60": {
+          "count": 2466,
+          "percent": 35.23
+        },
+        "85": {
+          "count": 449,
+          "percent": 6.41
+        },
+        "100": {
+          "count": 39,
+          "percent": 0.56
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 328,
+          "percent": 4.69
+        },
+        "15": {
+          "count": 197,
+          "percent": 2.81
+        },
+        "30": {
+          "count": 2037,
+          "percent": 29.1
+        },
+        "60": {
+          "count": 1623,
+          "percent": 23.19
+        },
+        "85": {
+          "count": 299,
+          "percent": 4.27
+        },
+        "100": {
+          "count": 20,
+          "percent": 0.29
+        },
+        "miss": {
+          "count": 2496,
+          "percent": 35.66
+        }
+      },
+      "knowledgeAssumption": 0.65
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "tief",
+      "gameMode": "dive",
+      "profile": "strategic",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 350.83,
+      "medianScore": 355,
+      "p10Score": 245,
+      "p90Score": 450,
+      "minScore": 120,
+      "maxScore": 545,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5513.12,
+      "medianProgress": 5579,
+      "p90Progress": 7071,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 100,
+        "4000": 89,
+        "10000": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 33.7,
+        "obst": 33.9,
+        "b": 31.6,
+        "s": 29.7,
+        "lang": 29.7,
+        "der": 33.1,
+        "die": 29.8,
+        "das": 31.6,
+        "personen": 32.9,
+        "staedte": 32.5,
+        "lebensmittel": 34,
+        "verben": 33.1,
+        "adjektive": 31.6,
+        "sch": 30.7,
+        "umlaut": 29.2,
+        "kompositum": 32.3,
+        "steigerung": 31,
+        "trennbar": 34.1,
+        "modalverb": 29.7,
+        "reflexiv": 33.7,
+        "verbpraep": 31.6,
+        "dativplural": 30.5
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 308,
+          "percent": 4.4
+        },
+        "15": {
+          "count": 40,
+          "percent": 0.57
+        },
+        "30": {
+          "count": 1717,
+          "percent": 24.53
+        },
+        "60": {
+          "count": 2740,
+          "percent": 39.14
+        },
+        "85": {
+          "count": 1779,
+          "percent": 25.41
+        },
+        "100": {
+          "count": 416,
+          "percent": 5.94
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 250,
+          "percent": 3.57
+        },
+        "15": {
+          "count": 34,
+          "percent": 0.49
+        },
+        "30": {
+          "count": 1460,
+          "percent": 20.86
+        },
+        "60": {
+          "count": 2311,
+          "percent": 33.01
+        },
+        "85": {
+          "count": 1529,
+          "percent": 21.84
+        },
+        "100": {
+          "count": 354,
+          "percent": 5.06
+        },
+        "miss": {
+          "count": 1062,
+          "percent": 15.17
+        }
+      },
+      "knowledgeAssumption": 0.85
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "tief",
+      "gameMode": "dive",
+      "profile": "expert",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 422.44,
+      "medianScore": 420,
+      "p10Score": 330,
+      "p90Score": 510,
+      "minScore": 215,
+      "maxScore": 640,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 6638.43,
+      "medianProgress": 6600,
+      "p90Progress": 8014,
+      "progressUnit": "m",
+      "milestoneRates": {
+        "1000": 100,
+        "4000": 98.8,
+        "10000": 0.1
+      },
+      "categoryAppearanceRates": {
+        "tiere": 33.7,
+        "obst": 33.9,
+        "b": 31.6,
+        "s": 29.7,
+        "lang": 29.7,
+        "der": 33.1,
+        "die": 29.8,
+        "das": 31.6,
+        "personen": 32.9,
+        "staedte": 32.5,
+        "lebensmittel": 34,
+        "verben": 33.1,
+        "adjektive": 31.6,
+        "sch": 30.7,
+        "umlaut": 29.2,
+        "kompositum": 32.3,
+        "steigerung": 31,
+        "trennbar": 34.1,
+        "modalverb": 29.7,
+        "reflexiv": 33.7,
+        "verbpraep": 31.6,
+        "dativplural": 30.5
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 303,
+          "percent": 4.33
+        },
+        "15": {
+          "count": 16,
+          "percent": 0.23
+        },
+        "30": {
+          "count": 1345,
+          "percent": 19.21
+        },
+        "60": {
+          "count": 2515,
+          "percent": 35.93
+        },
+        "85": {
+          "count": 2142,
+          "percent": 30.6
+        },
+        "100": {
+          "count": 679,
+          "percent": 9.7
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 289,
+          "percent": 4.13
+        },
+        "15": {
+          "count": 14,
+          "percent": 0.2
+        },
+        "30": {
+          "count": 1274,
+          "percent": 18.2
+        },
+        "60": {
+          "count": 2394,
+          "percent": 34.2
+        },
+        "85": {
+          "count": 2041,
+          "percent": 29.16
+        },
+        "100": {
+          "count": 640,
+          "percent": 9.14
+        },
+        "miss": {
+          "count": 348,
+          "percent": 4.97
+        }
+      },
+      "knowledgeAssumption": 0.95
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "tief",
+      "gameMode": "cruise",
+      "profile": "random",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 333.87,
+      "medianScore": 340,
+      "p10Score": 280,
+      "p90Score": 400,
+      "minScore": 180,
+      "maxScore": 480,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5723.5,
+      "medianProgress": 5829,
+      "p90Progress": 6857,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 100,
+        "6500": 21.4,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 33.7,
+        "obst": 33.9,
+        "b": 31.6,
+        "s": 29.7,
+        "lang": 29.7,
+        "der": 33.1,
+        "die": 29.8,
+        "das": 31.6,
+        "personen": 32.9,
+        "staedte": 32.5,
+        "lebensmittel": 34,
+        "verben": 33.1,
+        "adjektive": 31.6,
+        "sch": 30.7,
+        "umlaut": 29.2,
+        "kompositum": 32.3,
+        "steigerung": 31,
+        "trennbar": 34.1,
+        "modalverb": 29.7,
+        "reflexiv": 33.7,
+        "verbpraep": 31.6,
+        "dativplural": 30.5
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 366,
+          "percent": 5.23
+        },
+        "15": {
+          "count": 124,
+          "percent": 1.77
+        },
+        "30": {
+          "count": 2523,
+          "percent": 36.04
+        },
+        "60": {
+          "count": 2888,
+          "percent": 41.26
+        },
+        "85": {
+          "count": 946,
+          "percent": 13.51
+        },
+        "100": {
+          "count": 153,
+          "percent": 2.19
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 153,
+          "percent": 2.19
+        },
+        "20": {
+          "count": 946,
+          "percent": 13.51
+        },
+        "40": {
+          "count": 2888,
+          "percent": 41.26
+        },
+        "60": {
+          "count": 2523,
+          "percent": 36.04
+        },
+        "80": {
+          "count": 124,
+          "percent": 1.77
+        },
+        "100": {
+          "count": 366,
+          "percent": 5.23
+        }
+      },
+      "knowledgeAssumption": 1
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "tief",
+      "gameMode": "cruise",
+      "profile": "casual",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 245.44,
+      "medianScore": 240,
+      "p10Score": 140,
+      "p90Score": 360,
+      "minScore": 40,
+      "maxScore": 460,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 4207.55,
+      "medianProgress": 4114,
+      "p90Progress": 6171,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 95.5,
+        "6500": 6.4,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 33.7,
+        "obst": 33.9,
+        "b": 31.6,
+        "s": 29.7,
+        "lang": 29.7,
+        "der": 33.1,
+        "die": 29.8,
+        "das": 31.6,
+        "personen": 32.9,
+        "staedte": 32.5,
+        "lebensmittel": 34,
+        "verben": 33.1,
+        "adjektive": 31.6,
+        "sch": 30.7,
+        "umlaut": 29.2,
+        "kompositum": 32.3,
+        "steigerung": 31,
+        "trennbar": 34.1,
+        "modalverb": 29.7,
+        "reflexiv": 33.7,
+        "verbpraep": 31.6,
+        "dativplural": 30.5
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 524,
+          "percent": 7.49
+        },
+        "15": {
+          "count": 350,
+          "percent": 5
+        },
+        "30": {
+          "count": 3182,
+          "percent": 45.46
+        },
+        "60": {
+          "count": 2519,
+          "percent": 35.99
+        },
+        "85": {
+          "count": 398,
+          "percent": 5.69
+        },
+        "100": {
+          "count": 27,
+          "percent": 0.39
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 16,
+          "percent": 0.23
+        },
+        "20": {
+          "count": 266,
+          "percent": 3.8
+        },
+        "40": {
+          "count": 1625,
+          "percent": 23.21
+        },
+        "60": {
+          "count": 2045,
+          "percent": 29.21
+        },
+        "80": {
+          "count": 227,
+          "percent": 3.24
+        },
+        "100": {
+          "count": 341,
+          "percent": 4.87
+        },
+        "miss": {
+          "count": 2480,
+          "percent": 35.43
+        }
+      },
+      "knowledgeAssumption": 0.65
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "tief",
+      "gameMode": "cruise",
+      "profile": "strategic",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 325,
+      "medianScore": 320,
+      "p10Score": 240,
+      "p90Score": 400,
+      "minScore": 100,
+      "maxScore": 480,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5571.44,
+      "medianProgress": 5486,
+      "p90Progress": 6857,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 99.7,
+        "6500": 23.7,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 33.7,
+        "obst": 33.9,
+        "b": 31.6,
+        "s": 29.7,
+        "lang": 29.7,
+        "der": 33.1,
+        "die": 29.8,
+        "das": 31.6,
+        "personen": 32.9,
+        "staedte": 32.5,
+        "lebensmittel": 34,
+        "verben": 33.1,
+        "adjektive": 31.6,
+        "sch": 30.7,
+        "umlaut": 29.2,
+        "kompositum": 32.3,
+        "steigerung": 31,
+        "trennbar": 34.1,
+        "modalverb": 29.7,
+        "reflexiv": 33.7,
+        "verbpraep": 31.6,
+        "dativplural": 30.5
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 518,
+          "percent": 7.4
+        },
+        "15": {
+          "count": 321,
+          "percent": 4.59
+        },
+        "30": {
+          "count": 3277,
+          "percent": 46.81
+        },
+        "60": {
+          "count": 2459,
+          "percent": 35.13
+        },
+        "85": {
+          "count": 404,
+          "percent": 5.77
+        },
+        "100": {
+          "count": 21,
+          "percent": 0.3
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 20,
+          "percent": 0.29
+        },
+        "20": {
+          "count": 341,
+          "percent": 4.87
+        },
+        "40": {
+          "count": 2108,
+          "percent": 30.11
+        },
+        "60": {
+          "count": 2791,
+          "percent": 39.87
+        },
+        "80": {
+          "count": 280,
+          "percent": 4
+        },
+        "100": {
+          "count": 438,
+          "percent": 6.26
+        },
+        "miss": {
+          "count": 1022,
+          "percent": 14.6
+        }
+      },
+      "knowledgeAssumption": 0.85
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "tief",
+      "gameMode": "cruise",
+      "profile": "expert",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 366.05,
+      "medianScore": 360,
+      "p10Score": 300,
+      "p90Score": 440,
+      "minScore": 180,
+      "maxScore": 520,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 6275.14,
+      "medianProgress": 6171,
+      "p90Progress": 7543,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 100,
+        "6500": 47.2,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 33.7,
+        "obst": 33.9,
+        "b": 31.6,
+        "s": 29.7,
+        "lang": 29.7,
+        "der": 33.1,
+        "die": 29.8,
+        "das": 31.6,
+        "personen": 32.9,
+        "staedte": 32.5,
+        "lebensmittel": 34,
+        "verben": 33.1,
+        "adjektive": 31.6,
+        "sch": 30.7,
+        "umlaut": 29.2,
+        "kompositum": 32.3,
+        "steigerung": 31,
+        "trennbar": 34.1,
+        "modalverb": 29.7,
+        "reflexiv": 33.7,
+        "verbpraep": 31.6,
+        "dativplural": 30.5
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 502,
+          "percent": 7.17
+        },
+        "15": {
+          "count": 313,
+          "percent": 4.47
+        },
+        "30": {
+          "count": 3374,
+          "percent": 48.2
+        },
+        "60": {
+          "count": 2537,
+          "percent": 36.24
+        },
+        "85": {
+          "count": 264,
+          "percent": 3.77
+        },
+        "100": {
+          "count": 10,
+          "percent": 0.14
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 9,
+          "percent": 0.13
+        },
+        "20": {
+          "count": 251,
+          "percent": 3.59
+        },
+        "40": {
+          "count": 2415,
+          "percent": 34.5
+        },
+        "60": {
+          "count": 3213,
+          "percent": 45.9
+        },
+        "80": {
+          "count": 297,
+          "percent": 4.24
+        },
+        "100": {
+          "count": 478,
+          "percent": 6.83
+        },
+        "miss": {
+          "count": 337,
+          "percent": 4.81
+        }
+      },
+      "knowledgeAssumption": 0.95
+    }
+  ]
+}

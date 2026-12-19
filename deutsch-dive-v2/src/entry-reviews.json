@@ -5,7 +5,22 @@
       "Killerwal": "Schwertwal"
     }
   },
-  "exclude": {},
+  "excludeAll": [
+    "loessig",
+    "bosseln",
+    "fusseln",
+    "spassen",
+    "vermassen",
+    "vermassung",
+    "die vermassung",
+    "schoss",
+    "ross",
+    "das ross"
+  ],
+  "exclude": {
+    "verben": ["sich"],
+    "verbpraep": ["achten Sie auf"]
+  },
   "rarity": {},
   "gems": {}
 }
