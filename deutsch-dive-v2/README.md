@@ -21,6 +21,10 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `style.css` — pixel-art metal console theme, cruise variant, responsive layout
 - `graphics.js` — Type IX submarine + battle cruiser sprites, pixel ocean/sea, minimaps, answer effects
 - `game.js` — prompt bank, daily seeding, timer, scoring (both curves), answer validation, mode switching
+- `entry-pipeline.js` — aggregation, entity resolution, cleaning, rarity, and tiering
+- `pipeline-cli.js` — runs the pipeline from JSON source snapshots and review files
+- `src/entry-reviews.json` — reviewed aliases, exclusions, rarity decisions, and gems for the game build
+- `test-pipeline.js` — pipeline, CLI, generated-data, and alias-scoring tests
 - `test-graphics.js` — headless canvas and DOM smoke tests (dive + cruise)
 
 ## Pixel-art console
@@ -48,6 +52,9 @@ Run `node test-graphics.js` for the headless graphics checks.
   both match.
 - Article prompts (`der/die/das`) require the article in the answer; a bare
   noun gets a hint instead of points.
+- Reviewed aliases resolve to one canonical answer, inherit its points, and are
+  displayed as that canonical answer. For example, `Orca` and `Killerwal` both
+  resolve to `Schwertwal`.
 
 ## Data format
 
@@ -58,7 +65,12 @@ pushes one prompt in a compact single-line format:
 window.PROMPTS.push({"text":"…","pack":"hund:30|katze:60|…","show":{"irregular":"Form"}});
 ```
 
-- `pack` — all `key:points` pairs joined by `|`, parsed once at load.
+- `pack` — all canonical `key:points` pairs joined by `|`, parsed once at load.
+- `aliasPack` — optional `alias:canonicalKey` pairs; aliases are not duplicate
+  entries in `pack`.
+- `compounds` — compressed compound entries, synchronized with `pack` so
+  load-time expansion cannot restore stale scores or excluded answers.
+- `gem` — optional canonical key of the single approved Krillion gem.
 - `show` — only keys whose display form differs from the derivable form
   (reverse umlaut folding + capitalize after der/die/das).
 
@@ -69,7 +81,115 @@ Rarity is derived from real German word frequencies: `build.js` scores each
 word by its zipf frequency in `src/freq-de.json` (OpenSubtitles 2018 German
 top-50k, the corpus family behind the `wordfreq` library), falling back to
 length bands for words outside the list. Re-run `node build.js` after editing
-the CSVs to regenerate `data/*.js`.
+the CSVs and `src/entry-reviews.json` to regenerate `data/*.js`.
+
+## Entry pipeline
+
+`entry-pipeline.js` implements the five content stages without runtime or
+package dependencies. It is intended for adding new prompts and for auditing
+existing ones; the current game build adopts its reviewed alias, exclusion,
+rarity, and gem decisions through `src/entry-reviews.json`.
+
+1. **Aggregation** — source adapters return noisy candidate rows. A row can be
+   a string or an object with `value`, `id`/`sourceId`, and optional `canonical`
+   or `aliasOf` fields. Source name and row ID remain in the output provenance.
+2. **Merging** — answer keys fold case, whitespace, German umlauts, and `ß`.
+   Entity comparison also folds other Unicode diacritics. Exact duplicates,
+   configured aliases, explicit plural maps, and unambiguous automatic plural
+   matches resolve to one canonical entry. Ambiguous or missing targets are
+   not silently guessed; configured missing targets and alias cycles fail the
+   build.
+3. **Cleaning** — empty values, URLs, disambiguation pages, list/category
+   headers, unsafe pack delimiters, explicit exclusions, and entries outside a
+   programmatic `filter(entry)` are rejected with a reason. Optional
+   `obscureBelow` prunes entries below a zipf threshold; it also prunes unknown
+   frequencies, so use it only when the corpus covers the domain.
+4. **Rarity** — corpus zipf scores use the same six point bands as the game.
+   A common-word list and a domain-specific fallback are supported. LLM
+   proposals remain pending until a reviewer approves them; approval requires
+   `reviewer`, `proposedBy: "llm"` or `"manual"`, and `points` or `tier`.
+5. **Tiering** — an approved gem names one cleaned canonical entry and a
+   reviewer. It receives 100 points and `method: "manual-gem"`; no gem is
+   selected automatically.
+
+### Run from source snapshots
+
+Fetch Wikipedia, Wikidata, dictionary, or other source data with a separate
+adapter and save each as a JSON array, or as `{"entries":[...]}`. The CLI reads
+those snapshots; it does not make network requests or call an LLM itself.
+Paths in the config are relative to the config file.
+
+```json
+{
+  "sources": [
+    { "name": "wikipedia", "file": "raw/tiere-wikipedia.json" },
+    { "name": "wikidata", "file": "raw/tiere-wikidata.json" }
+  ],
+  "aliases": { "Orca": "Schwertwal", "Killerwal": "Schwertwal" },
+  "plurals": { "Fische": "Fisch" },
+  "exclude": ["Fisch (Begriffsklärung)"],
+  "frequencyFile": "src/freq-de.json",
+  "commonFile": "src/common-words.csv",
+  "reviewsFile": "raw/tiere-llm-proposals.json",
+  "reviews": {
+    "schwertwal": {
+      "status": "approved",
+      "proposedBy": "llm",
+      "points": 85,
+      "reviewer": "your-name",
+      "note": "Corpus undercounts this answer"
+    }
+  },
+  "gem": {
+    "status": "approved",
+    "key": "Schwertwal",
+    "reviewer": "your-name"
+  },
+  "output": "build/tiere.json",
+  "reviewOutput": "build/tiere-review-queue.json"
+}
+```
+
+Run `node pipeline-cli.js path/to/config.json`. The output contains canonical
+entries, aliases, source provenance, rarity decisions, rejected entries with
+reasons, and per-stage counts. `reviewOutput` is optional and contains unknown
+or already pending entries with `suggestedPoints`; an LLM can fill `points`,
+then a human sets `status: "approved"` and `reviewer`. `reviewsFile` is useful
+for importing those proposals, while `reviews` can hold the manual decision
+that overrides them.
+
+### Review the existing game banks
+
+`src/entry-reviews.json` has four per-category maps:
+
+```json
+{
+  "aliases": { "tiere": { "Orca": "Schwertwal" } },
+  "exclude": { "tiere": ["unwanted-entry"] },
+  "rarity": {
+    "tiere": {
+      "schwertwal": {
+        "status": "approved",
+        "proposedBy": "manual",
+        "points": 85,
+        "reviewer": "your-name"
+      }
+    }
+  },
+  "gems": {
+    "tiere": {
+      "status": "approved",
+      "key": "schwertwal",
+      "reviewer": "your-name"
+    }
+  }
+}
+```
+
+Pending decisions do not change the banks. Approved decisions are applied after
+mechanical scoring, and an approved gem is applied last. Run `node build.js`,
+then `node test-pipeline.js` to verify the module, CLI, generated data, and
+actual game alias grader.
 
 ## Modes
 

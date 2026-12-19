@@ -1,0 +1,11 @@
+{
+  "aliases": {
+    "tiere": {
+      "Orca": "Schwertwal",
+      "Killerwal": "Schwertwal"
+    }
+  },
+  "exclude": {},
+  "rarity": {},
+  "gems": {}
+}

@@ -174,6 +174,14 @@ function parsePacks(list) {
       }
       delete p.pack;
     }
+    if (p.aliasPack) {
+      p.aliases = p.aliases || {};
+      for (const pair of p.aliasPack.split("|")) {
+        const i = pair.lastIndexOf(":");
+        if (i > 0) p.aliases[pair.slice(0, i)] = pair.slice(i + 1);
+      }
+      delete p.aliasPack;
+    }
     if (p.compounds) {
       p.answers = p.answers || {};
       for (const [head, cl] of Object.entries(p.compounds)) {
@@ -760,8 +768,11 @@ function gradeAnswer(raw) {
   const norm = normalize(raw);
   const curve = state.gameMode === "cruise" ? cruisePoints : (x) => x;
   if (!norm) return { points: 0, accepted: null, reason: "empty" };
-  if (Object.prototype.hasOwnProperty.call(p.answers, norm)) {
-    return { points: curve(p.answers[norm]), accepted: norm };
+  const answerKey = p.aliases && Object.prototype.hasOwnProperty.call(p.aliases, norm) ? p.aliases[norm] : norm;
+  if (Object.prototype.hasOwnProperty.call(p.answers, answerKey)) {
+    const result = { points: curve(p.answers[answerKey]), accepted: answerKey };
+    if (answerKey !== norm) result.alias = norm;
+    return result;
   }
   if (p.article) {
     const bare = p.answers;

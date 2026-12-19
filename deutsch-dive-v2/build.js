@@ -2,13 +2,12 @@
 // answer banks (so hand-added entries are preserved). Run: node build.js
 const fs = require("fs");
 const path = require("path");
+const { applyAliasMap, approvedGemKey, normalize, reviewedPoints } = require("./entry-pipeline");
 
 const SRC = path.join(__dirname, "src");
 const DATA = path.join(__dirname, "data");
-
-function normalize(s) {
-  return s.toLowerCase().trim().replace(/\s+/g, " ").replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
-}
+const REVIEW_FILE = path.join(SRC, "entry-reviews.json");
+const ENTRY_REVIEWS = fs.existsSync(REVIEW_FILE) ? JSON.parse(fs.readFileSync(REVIEW_FILE, "utf8")) : {};
 
 function readCsvLines(file) {
   return fs.readFileSync(path.join(SRC, file), "utf8").split(/\r?\n/).map((l) => l.replace(/^﻿/, "").trim()).filter(Boolean);
@@ -98,6 +97,14 @@ function parsePack(p) {
       if (i > 0) p.answers[pair.slice(0, i)] = parseInt(pair.slice(i + 1), 10);
     }
     delete p.pack;
+  }
+  if (p.aliasPack) {
+    p.aliases = p.aliases || {};
+    for (const pair of p.aliasPack.split("|")) {
+      const i = pair.lastIndexOf(":");
+      if (i > 0) p.aliases[pair.slice(0, i)] = pair.slice(i + 1);
+    }
+    delete p.aliasPack;
   }
   if (p.compounds) {
     p.answers = p.answers || {};
@@ -507,7 +514,8 @@ const participles = readCsvLines("verben.csv")
   .filter(Boolean)
   .map((p) => ({ key: normalize(p), show: p }));
 for (const cat of CATEGORIES) {
-  const answers = {};
+  let answers = {};
+  let aliases = {};
   const show = {};
   let added = 0;
   const scoreFn = cat.score ? withFreq(cat.score) : null;
@@ -515,6 +523,7 @@ for (const cat of CATEGORIES) {
     const old = base.find((p) => p.text === cat.text);
     if (old) {
       Object.assign(answers, old.answers);
+      Object.assign(aliases, old.aliases || {});
       if (old.show) Object.assign(show, old.show);
       else for (const k of Object.keys(old.answers)) show[k] = reverseUmlaut(k);
     }
@@ -600,12 +609,41 @@ for (const cat of CATEGORIES) {
       added++;
     }
   }
-  const count = Object.keys(answers).length;
-  grandTotal += count;
-  manifest.push({ slug: cat.slug, text: cat.text, count });
+  const excluded = new Set(((ENTRY_REVIEWS.exclude || {})[cat.slug] || []).map(normalize));
+  for (const key of Object.keys(answers)) if (excluded.has(key)) delete answers[key];
+  for (const key of Object.keys(aliases)) {
+    if (excluded.has(key) || excluded.has(aliases[key])) delete aliases[key];
+  }
+  const merged = applyAliasMap(answers, aliases, (ENTRY_REVIEWS.aliases || {})[cat.slug] || {});
+  answers = merged.answers;
+  aliases = merged.aliases;
+  for (const key of Object.keys(show)) {
+    if (!Object.prototype.hasOwnProperty.call(answers, key)) delete show[key];
+  }
   // Rescore everything (incl. preserved base entries) so stale scores never survive
   if (scoreFn) for (const k of Object.keys(answers)) answers[k] = scoreFn(k);
   for (const k of Object.keys(answers)) if (LEGENDARY_WORDS.has(k)) answers[k] = 100;
+  const rarityReviews = (ENTRY_REVIEWS.rarity || {})[cat.slug] || {};
+  for (const [rawKey, decision] of Object.entries(rarityReviews)) {
+    const points = reviewedPoints(decision);
+    if (points === null) continue;
+    let key = normalize(rawKey);
+    if (aliases[key]) key = aliases[key];
+    if (!Object.prototype.hasOwnProperty.call(answers, key)) throw new Error("Rarity review target is missing in " + cat.slug + ": " + key);
+    answers[key] = points;
+  }
+  let gemKey = approvedGemKey((ENTRY_REVIEWS.gems || {})[cat.slug]);
+  if (gemKey && aliases[gemKey]) gemKey = aliases[gemKey];
+  if (gemKey) {
+    if (!Object.prototype.hasOwnProperty.call(answers, gemKey)) throw new Error("Gem target is missing in " + cat.slug + ": " + gemKey);
+    answers[gemKey] = 100;
+  }
+  const count = Object.keys(answers).length;
+  grandTotal += count;
+  const manifestEntry = { slug: cat.slug, text: cat.text, count };
+  if (Object.keys(aliases).length > 0) manifestEntry.aliases = Object.keys(aliases).length;
+  if (gemKey) manifestEntry.gem = gemKey;
+  manifest.push(manifestEntry);
   // Compact format: one packed "key:points|…" string; `show` only for keys
   // whose display form differs from reverseUmlaut(key) (e.g. capitalization).
   const pack = Object.keys(answers).map((k) => k + ":" + answers[k]).join("|");
@@ -619,18 +657,31 @@ for (const cat of CATEGORIES) {
   if (cat.caps) obj.caps = true;
   if (cat.article) obj.article = cat.article;
   obj.pack = pack;
+  const aliasPack = Object.keys(aliases).sort().map((key) => key + ":" + aliases[key]).join("|");
+  if (aliasPack) obj.aliasPack = aliasPack;
+  if (gemKey) obj.gem = gemKey;
   if (Object.keys(showObj).length > 0) obj.show = showObj;
   if (cat.slug === "lang" || cat.article) {
     const compField = {};
     for (const [k, v] of Object.entries(compounds)) {
-      if (cat.slug === "lang") compField[k.replace(/^(der|die|das) /, "")] = v;
-      else if (k.startsWith(cat.article + " ")) compField[k] = v;
+      if (cat.slug !== "lang" && !k.startsWith(cat.article + " ")) continue;
+      const head = cat.slug === "lang" ? k.replace(/^(der|die|das) /, "") : k;
+      const parts = [];
+      for (const part of v.split(",")) {
+        const i = part.indexOf(":");
+        const j = part.lastIndexOf(":");
+        if (i <= 0 || j <= i) continue;
+        const key = head + part.slice(0, i) + part.slice(i + 1, j);
+        if (!Object.prototype.hasOwnProperty.call(answers, key)) continue;
+        parts.push(part.slice(0, j + 1) + answers[key]);
+      }
+      if (parts.length > 0) compField[head] = parts.join(",");
     }
     if (Object.keys(compField).length > 0) obj.compounds = compField;
   }
   const out = "window.PROMPTS=window.PROMPTS||[];window.PROMPTS.push(" + JSON.stringify(obj) + ");\n";
   fs.writeFileSync(path.join(DATA, cat.slug + ".js"), out);
-  console.log(cat.slug + ": " + count + " answers (+" + added + " from CSV, show exceptions: " + Object.keys(showObj).length + ")");
+  console.log(cat.slug + ": " + count + " answers, " + Object.keys(aliases).length + " aliases (+" + added + " from CSV, show exceptions: " + Object.keys(showObj).length + ")");
 }
 fs.writeFileSync(path.join(DATA, "manifest.js"), "window.DD_MANIFEST = " + JSON.stringify(manifest) + ";\n");
 console.log("TOTAL: " + grandTotal);
