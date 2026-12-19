@@ -74,6 +74,7 @@ new Function("window", "document", graphicsCode)(windowStub, documentStub);
 const graphics = windowStub.DD.graphics;
 assert(graphics && typeof graphics.init === "function", "graphics API exists");
 assert(typeof graphics.setDepth === "function", "depth API exists");
+assert(typeof graphics.setMode === "function", "setMode API exists");
 assert(typeof graphics.burst === "function", "burst API exists");
 assert(typeof graphics.stop === "function", "stop API exists");
 
@@ -128,6 +129,23 @@ graphics.burst(4);
 assert(reducedSea.ctx.calls.drawImage.length >= 2, "reduced motion still renders depth and feedback frames");
 graphics.stop();
 
+graphics.setMode("cruise");
+const cruiseSea = makeCanvas(320, 180);
+const cruiseShip = makeCanvas(192, 72);
+const cruiseMinimap = makeCanvas(176, 104);
+graphics.init({ sea: cruiseSea, submarine: cruiseShip, minimap: cruiseMinimap });
+graphics.setMode("cruise");
+assert(cruiseShip.ctx.calls.fillRect.length > 40, "cruise ship sprite is drawn from pixel rectangles");
+assert(cruiseShip.ctx.calls.fillRect.some((call) => call.color === "#3d4d5d"), "cruise ship uses naval hull grey");
+assert(cruiseShip.ctx.calls.fillRect.some((call) => call.color === "#8d3d3d"), "cruise ship has red turret accents");
+assert(cruiseShip.ctx.calls.fillRect.some((call) => call.y <= 50 && call.h >= 1), "cruise ship sits at the waterline");
+assert(cruiseMinimap.ctx.calls.fillRect.length > 30, "cruise minimap renders horizontal route");
+graphics.setDepth(6000, 12000);
+assert(cruiseSea.ctx.calls.drawImage.length >= 1, "cruise ocean background is rendered");
+graphics.setMode("dive");
+assert(typeof graphics.setMode === "function", "mode can switch back to dive");
+graphics.stop();
+
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const game = fs.readFileSync(path.join(__dirname, "game.js"), "utf8");
 const ids = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), (match) => match[1]));
@@ -138,6 +156,8 @@ assert(html.indexOf('src="graphics.js"') < html.indexOf('src="game.js"'), "graph
 assert(html.includes('id="depth-gauge"') && html.includes('id="minimap"'), "console depth gauge and minimap exist");
 assert(html.includes('id="ocean-view"') && html.includes('id="submarine-sprite"'), "dedicated submarine viewport exists");
 assert(html.includes('id="submarine-sprite" width="192" height="72"'), "sprite canvas uses high-resolution native dimensions");
+assert(html.includes('id="btn-mode-switch"'), "mode switcher button exists");
+assert(html.includes('data-game-mode="dive"'), "body carries initial game mode");
 const readme = fs.readFileSync(path.join(__dirname, "README.md"), "utf8");
 assert(html.includes("TYPE IX"), "console uses Type IX branding");
 assert([html, game, graphicsCode, readme].every((source) => !source.includes("U-96")), "old U-96 branding is removed");

@@ -344,6 +344,7 @@ h1 {
 .zone-label.active { color: var(--amber); background: #10232a; border-left-color: var(--amber); }
 .console-footer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-top: 12px;
@@ -352,6 +353,9 @@ h1 {
   border-top: 2px solid #35444c;
   font-size: 0.6rem;
   text-transform: uppercase;
+}
+.console-footer .mode-switch-btn {
+  flex-shrink: 0;
 }
 .status-light {
   display: inline-block;
@@ -406,9 +410,92 @@ h1 {
 .vault-chip.own { border-color: var(--cyan); }
 .vault-inner .btn { display: block; margin: 16px auto 0; }
 #export-status { min-height: 1.2em; }
+.mode-switch-btn {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 0.62rem;
+  background: linear-gradient(#4d6d8d, #2d4d6d);
+  border-color: #8db8d4 #0d1d2d #0d1d2d #8db8d4;
+}
+.mode-switch-btn:hover:not(:disabled) {
+  background: linear-gradient(#5d7d9d, #3d5d7d);
+}
+body[data-game-mode="cruise"] {
+  --panel: #2d3d4d;
+  --panel-dark: #1d2d3d;
+  --panel-light: #8d9daa;
+  --amber: #ffd700;
+  --amber-light: #fff4c2;
+  --cyan: #a8d4e0;
+  --cyan-dark: #4d7d8d;
+}
+body[data-game-mode="cruise"] #console-shell {
+  background: rgba(13, 25, 38, 0.92);
+  border-color: var(--panel-light);
+}
+body[data-game-mode="cruise"] .console-header {
+  background: linear-gradient(135deg, #3d4d5d, #1d2d3d 60%, #2d3d4d);
+}
+body[data-game-mode="cruise"] .metal-panel {
+  background: linear-gradient(135deg, #3d4d5d, #1d2d3d 60%, #2d3d4d);
+}
+body[data-game-mode="cruise"] .screen {
+  background: rgba(13, 25, 38, 0.95);
+}
+body[data-game-mode="cruise"] .card {
+  background: #0d1d2d;
+}
+body[data-game-mode="cruise"] .hud {
+  background: #0a1522;
+}
+body[data-game-mode="cruise"] #ocean-view {
+  background-color: rgba(13, 25, 38, 0.2);
+  background-image: linear-gradient(rgba(168, 212, 224, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(168, 212, 224, 0.08) 1px, transparent 1px);
+}
+body[data-game-mode="cruise"] #submarine {
+  animation: shipBob 1.6s steps(2, end) infinite;
+}
+body[data-game-mode="cruise"] .btn {
+  background: linear-gradient(#4d7d9d, #2d5d7d);
+  border-color: #8dc8e0 #0d2d3d #0d2d3d #8dc8e0;
+}
+body[data-game-mode="cruise"] .btn.selected,
+body[data-game-mode="cruise"] .mode-btn.selected {
+  background: linear-gradient(#f0d878, #b8a035);
+}
+body[data-game-mode="cruise"] #timer-fill {
+  background: repeating-linear-gradient(90deg, var(--cyan) 0 8px, #3d6d7d 8px 10px);
+}
+body[data-game-mode="cruise"] .ranking li,
+body[data-game-mode="cruise"] .results li {
+  background: #0d1d2d;
+  border-color: #2d4d5d;
+}
+body[data-game-mode="cruise"] .zone-label {
+  background: #0d1d2d;
+  border-color: #2d4d5d;
+}
+body[data-game-mode="cruise"] .zone-label.active {
+  background: #1d3d4d;
+  border-left-color: var(--amber);
+}
+body[data-game-mode="cruise"] .milestone-inner,
+body[data-game-mode="cruise"] .vault-inner {
+  background: #1d2d3d;
+}
+body[data-game-mode="cruise"] #minimap {
+  background: #0a1a2d;
+}
+body[data-game-mode="cruise"] .gauge-rail {
+  background: repeating-linear-gradient(to bottom, #0d1d2d 0 7px, #2d3d4d 7px 8px);
+}
 @keyframes subBob {
   0%, 100% { margin-top: 0; }
   50% { margin-top: 4px; }
+}
+@keyframes shipBob {
+  0%, 100% { margin-top: 0; transform: rotate(-0.5deg); }
+  50% { margin-top: 3px; transform: rotate(0.5deg); }
 }
 @keyframes screenIn {
   from { opacity: 0; transform: translateY(8px); }

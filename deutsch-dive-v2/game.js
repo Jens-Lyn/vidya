@@ -15,6 +15,19 @@ const TIERS = [
 
 const TIER_COLORS = { 100: "#ffd700", 85: "#c77dff", 60: "#4dabf7", 30: "#69db7c", 15: "#ffa94d", 10: "#ced4da" };
 
+const CRUISE_CURVE = { 10: 100, 15: 80, 30: 60, 60: 40, 85: 20, 100: 10 };
+
+const CRUISE_TIERS = [
+  { min: 100, label: "Alltäglich" },
+  { min: 80, label: "Häufig" },
+  { min: 60, label: "Gebräuchlich" },
+  { min: 40, label: "Selten" },
+  { min: 20, label: "Äußerst selten" },
+  { min: 10, label: "1 von einer Krillion" },
+];
+
+const CRUISE_TIER_COLORS = { 100: "#ffd700", 80: "#ffa94d", 60: "#69db7c", 40: "#4dabf7", 20: "#c77dff", 10: "#ced4da" };
+
 const ZONES = [
   { max: 200, name: "Sonnenlichtzone" },
   { max: 1000, name: "Dämmerzone" },
@@ -23,23 +36,73 @@ const ZONES = [
   { max: 11000, name: "Hadopelagial" },
 ];
 
+const OCEANS = [
+  { max: 800, name: "Nordsee" },
+  { max: 2000, name: "Ostsee" },
+  { max: 4000, name: "Nordatlantik" },
+  { max: 6500, name: "Südatlantik" },
+  { max: 9500, name: "Indischer Ozean" },
+  { max: 12000, name: "Pazifik" },
+];
+
 const MILESTONES = [
   { depth: 1000, code: "01", zone: "Mitternachtzone (1000–4000 m)", title: "das vs. dass", fact: "Ersatzprobe: „das Haus“ → „welches Haus“ (Artikel), „dass es regnet“ → „weil es regnet“ (Konjunktion)." },
   { depth: 4000, code: "02", zone: "Abyssalzone (4000–6000 m)", title: "Fugen-s im Kompositum", fact: "In zusammengesetzten Substantiven steht meist ein Fugen-s: Sicherheitsausrüstung, Arbeitszeit. Nach -s/-ß/-x/-z fällt es weg: Flussboot." },
   { depth: 10000, code: "03", zone: "Hadopelagial (6000–11000 m)", title: "Komma bei Infinitivgruppen", fact: "Seit der Rechtschreibreform 2024 trennt ein Komma satzwertige Infinitivgruppen immer ab: „Er ging, ohne sich zu verabschieden.“" },
 ];
 
+const PORTS = [
+  { distance: 2000, code: "01", ocean: "Nordatlantik (2000–4000 sm)", port: "Brest", title: "das vs. dass", fact: "Ersatzprobe: „das Haus“ → „welches Haus“ (Artikel), „dass es regnet“ → „weil es regnet“ (Konjunktion)." },
+  { distance: 6500, code: "02", ocean: "Südatlantik (4000–6500 sm)", port: "Dakar", title: "Fugen-s im Kompositum", fact: "In zusammengesetzten Substantiven steht meist ein Fugen-s: Sicherheitsausrüstung, Arbeitszeit. Nach -s/-ß/-x/-z fällt es weg: Flussboot." },
+  { distance: 9500, code: "03", ocean: "Indischer Ozean (6500–9500 sm)", port: "Sydney", title: "Komma bei Infinitivgruppen", fact: "Seit der Rechtschreibreform 2024 trennt ein Komma satzwertige Infinitivgruppen immer ab: „Er ging, ohne sich zu verabschieden.“" },
+];
+
 const MAX_DEPTH = 11000;
+const MAX_DISTANCE = 12000;
+
+function activeTiers() {
+  return state.gameMode === "cruise" ? CRUISE_TIERS : TIERS;
+}
+
+function activeTierColors() {
+  return state.gameMode === "cruise" ? CRUISE_TIER_COLORS : TIER_COLORS;
+}
+
+function activeZones() {
+  return state.gameMode === "cruise" ? OCEANS : ZONES;
+}
+
+function activeMilestones() {
+  return state.gameMode === "cruise" ? PORTS : MILESTONES;
+}
+
+function activeMax() {
+  return state.gameMode === "cruise" ? MAX_DISTANCE : MAX_DEPTH;
+}
 
 function tierColor(points) {
-  for (const t of TIERS) {
-    if (points >= t.min) return TIER_COLORS[t.min];
+  const tiers = activeTiers();
+  const colors = activeTierColors();
+  for (const t of tiers) {
+    if (points >= t.min) return colors[t.min];
   }
-  return TIER_COLORS[10];
+  return colors[tiers[tiers.length - 1].min];
+}
+
+function cruisePoints(divePoints) {
+  return CRUISE_CURVE[divePoints] || divePoints;
 }
 
 function currentDepth() {
   return Math.round((state.score / MAX_TOTAL) * MAX_DEPTH);
+}
+
+function currentDistance() {
+  return Math.round((state.score / MAX_TOTAL) * MAX_DISTANCE);
+}
+
+function currentProgress() {
+  return state.gameMode === "cruise" ? currentDistance() : currentDepth();
 }
 
 
@@ -151,7 +214,7 @@ function showFor(p, key) {
 }
 
 function tierFor(points) {
-  for (const t of TIERS) {
+  for (const t of activeTiers()) {
     if (points >= t.min) return t.label;
   }
   return "";
@@ -160,6 +223,7 @@ function tierFor(points) {
 const state = {
   screen: "start",
   dateStr: "",
+  gameMode: "dive",
   diveMode: "schnupper",
   prompts: [],
   index: 0,
@@ -186,6 +250,12 @@ function loadPersonalVault() {
   }
 }
 
+function vaultDescription() {
+  return state.gameMode === "cruise"
+    ? "Dein Stammwortschatz — häufige Wörter, die du sicher beherrschst."
+    : "Deine seltenen Wörter — Ab 85 Punkten landet eine Antwort hier.";
+}
+
 function addToPersonalVault(show, points, prompt) {
   if (points <= 60) return;
   const arr = loadPersonalVault();
@@ -201,7 +271,9 @@ function renderVault() {
   if (own.length === 0) {
     const p = document.createElement("p");
     p.className = "muted";
-    p.textContent = "Noch keine eigenen seltenen Wörter. Ab 85 Punkten landet eine Antwort hier.";
+    p.textContent = state.gameMode === "cruise"
+      ? "Noch keine Einträge. Ab 60 Punkten landet eine Antwort hier."
+      : "Noch keine eigenen seltenen Wörter. Ab 85 Punkten landet eine Antwort hier.";
     el.vaultList.appendChild(p);
     return;
   }
@@ -284,16 +356,94 @@ const el = {
   resultDepth: document.getElementById("result-depth"),
   resultTotal: document.getElementById("result-total"),
   resultList: document.getElementById("result-list"),
+  btnModeSwitch: document.getElementById("btn-mode-switch"),
+  brandKicker: document.querySelector(".brand-kicker"),
+  brandTitle: document.querySelector("h1"),
+  tagline: document.querySelector(".tagline"),
+  viewportLabel: document.querySelector(".viewport-label"),
+  lead: document.querySelector(".lead"),
+  vaultTitle: document.getElementById("vault-title"),
+  vaultDesc: document.querySelector("#vault-card .muted"),
+  depthPanelHeading: document.querySelector(".depth-panel .panel-heading span"),
+  zonePanelHeading: document.querySelector(".zone-panel .panel-heading span"),
+  mapPanelHeading: document.querySelector(".map-panel .panel-heading span"),
+  gaugeTicks: document.querySelector(".gauge-ticks"),
+  milestoneSectionLabel: document.querySelector("#milestone-card .section-label"),
+  btnMilestoneContinueLabel: document.getElementById("btn-milestone-continue"),
+  footerRight: document.getElementById("footer-brand"),
 };
+
+function applyGameMode() {
+  const isCruise = state.gameMode === "cruise";
+  document.body.dataset.gameMode = state.gameMode;
+  document.title = isCruise ? "DeutschCruise · Schlachtschiff-Konsole" : "DeutschDive · TYPE IX Tauchkonsole";
+  if (el.brandKicker) el.brandKicker.textContent = isCruise ? "KRIEGSMARINE // SPRACH-KREUZFAHRTSSYSTEM" : "TYPE IX // SPRACH-TAUCHSYSTEM";
+  if (el.brandTitle) el.brandTitle.textContent = isCruise ? "DeutschCruise" : "DeutschDive";
+  if (el.tagline) el.tagline.innerHTML = (isCruise ? "die tägliche Kreuzfahrt" : "der tägliche Tauchgang") + ' <span id="dive-date"></span>';
+  el.diveDate = document.getElementById("dive-date");
+  if (el.viewportLabel) el.viewportLabel.textContent = isCruise ? "Live // Schlachtschiff" : "Live // TYPE IX";
+  if (el.lead) el.lead.innerHTML = isCruise
+    ? "7 Aufgaben. 25 Sekunden pro Antwort. Antworte auf <strong>Deutsch</strong> — je häufiger dein Wort, desto weiter kommst du."
+    : "7 Aufgaben. 25 Sekunden pro Antwort. Antworte auf <strong>Deutsch</strong> — je seltener dein Wort, desto tiefer tauchst du.";
+  if (el.btnSchnupper) el.btnSchnupper.textContent = isCruise ? "Küstenfahrt" : "Schnuppertauchen";
+  if (el.btnTief) el.btnTief.textContent = isCruise ? "Hochsee" : "Tieftauchen";
+  if (el.btnSolo) el.btnSolo.textContent = isCruise ? "SoloCruise" : "SoloDive";
+  if (el.btnTeam) el.btnTeam.textContent = isCruise ? "TeamCruise" : "TeamDive";
+  if (el.btnTeamStart) el.btnTeamStart.textContent = isCruise ? "TeamCruise starten" : "TeamDive starten";
+  if (el.btnModeSwitch) el.btnModeSwitch.textContent = isCruise ? "⚓ Zu DeutschDive" : "🚢 Zu DeutschCruise";
+  if (el.vaultTitle) el.vaultTitle.textContent = isCruise ? "Stammwortschatz — häufige Wörter" : "Tiefstand — seltene Wörter";
+  if (el.vaultDesc) el.vaultDesc.textContent = vaultDescription();
+  if (el.depthPanelHeading) el.depthPanelHeading.textContent = isCruise ? "Entfernung" : "Tauchtiefe";
+  if (el.zonePanelHeading) el.zonePanelHeading.textContent = isCruise ? "Ozeane // Kurs" : "Zonen // Sonar";
+  if (el.mapPanelHeading) el.mapPanelHeading.textContent = isCruise ? "Seekarte" : "Tauchkarte";
+  if (el.milestoneSectionLabel) el.milestoneSectionLabel.textContent = isCruise ? "Hafenprotokoll" : "Tiefenprotokoll";
+  if (el.btnMilestoneContinueLabel) el.btnMilestoneContinueLabel.textContent = isCruise ? "Weiterfahren ⚓" : "Weitertauchen ↓";
+  if (el.footerRight) el.footerRight.textContent = isCruise ? "8-BIT // Kreuzfahrtsystem" : "8-BIT // Tauchsystem TYPE IX";
+  if (el.gaugeTicks) {
+    const ticks = isCruise ? ["0", "800", "2.000", "4.000", "6.500", "12.000 SM"] : ["0", "200", "1.000", "4.000", "6.000", "11.000 M"];
+    const spans = el.gaugeTicks.children;
+    for (let i = 0; i < spans.length && i < ticks.length; i++) spans[i].textContent = ticks[i];
+  }
+  const zones = activeZones();
+  if (el.zoneLabels) {
+    el.zoneLabels.innerHTML = "";
+    for (const z of zones) {
+      const d = document.createElement("span");
+      d.className = "zone-label";
+      d.textContent = z.name;
+      el.zoneLabels.appendChild(d);
+    }
+  }
+  if (window.DD && DD.graphics && DD.graphics.setMode) DD.graphics.setMode(state.gameMode);
+  updateDepth();
+}
+
+function toggleGameMode() {
+  if (state.screen === "game") {
+    stopTimer();
+    state.screen = "start";
+  }
+  state.gameMode = state.gameMode === "dive" ? "cruise" : "dive";
+  state.shownMilestones = new Set();
+  state.score = 0;
+  state.index = 0;
+  state.results = [];
+  state.race = null;
+  try { localStorage.setItem("deutschdive2:gameMode", state.gameMode); } catch (e) {}
+  applyGameMode();
+  if (window.DD && DD.audio) DD.audio.sfx.click();
+  render();
+}
 
 function render() {
   el.start.classList.toggle("hidden", state.screen !== "start");
   el.game.classList.toggle("hidden", state.screen !== "game");
   el.result.classList.toggle("hidden", state.screen !== "result");
+  const isCruise = state.gameMode === "cruise";
   el.consoleStatus.textContent = state.screen === "game"
-    ? "Tauchgang aktiv"
+    ? (isCruise ? "Kreuzfahrt aktiv" : "Tauchgang aktiv")
     : state.screen === "result"
-      ? "Tauchgang beendet"
+      ? (isCruise ? "Kreuzfahrt beendet" : "Tauchgang beendet")
       : "System bereit";
   if (state.screen === "game") {
     if (!maybeShowMilestone()) renderPrompt();
@@ -301,13 +451,20 @@ function render() {
 }
 
 function maybeShowMilestone() {
-  const depth = currentDepth();
-  for (const m of MILESTONES) {
-    if (depth >= m.depth && !state.shownMilestones.has(m.depth)) {
-      state.shownMilestones.add(m.depth);
+  const progress = currentProgress();
+  const milestones = activeMilestones();
+  const isCruise = state.gameMode === "cruise";
+  for (const m of milestones) {
+    const key = isCruise ? m.distance : m.depth;
+    if (progress >= key && !state.shownMilestones.has(key)) {
+      state.shownMilestones.add(key);
       el.milestoneCode.textContent = m.code;
       el.milestoneTitle.textContent = m.title;
-      el.milestoneZone.textContent = m.zone + " · " + m.depth.toLocaleString("de-DE") + " m";
+      if (isCruise) {
+        el.milestoneZone.textContent = "Hafen " + m.port + " · " + m.ocean + " · " + m.distance.toLocaleString("de-DE") + " sm";
+      } else {
+        el.milestoneZone.textContent = m.zone + " · " + m.depth.toLocaleString("de-DE") + " m";
+      }
       el.milestoneFact.textContent = m.fact;
       el.milestoneCard.classList.remove("hidden");
       return true;
@@ -352,28 +509,37 @@ function mixColor(a, b, f) {
 }
 
 function updateDepth() {
-  const depth = currentDepth();
-  const f = Math.min(1, depth / MAX_DEPTH);
-  const foundZone = ZONES.findIndex((zone) => depth <= zone.max);
-  const zoneIndex = foundZone === -1 ? ZONES.length - 1 : foundZone;
-  const depthLabel = depth.toLocaleString("de-DE") + " M";
-  document.body.style.background =
-    "linear-gradient(180deg, rgb(" + mixColor([22, 75, 93], [1, 3, 7], f) + ") 0%, rgb(" + mixColor([8, 35, 55], [1, 3, 7], f) + ") 75%)";
+  const isCruise = state.gameMode === "cruise";
+  const progress = currentProgress();
+  const max = activeMax();
+  const zones = activeZones();
+  const f = Math.min(1, progress / max);
+  const foundZone = zones.findIndex((zone) => progress <= zone.max);
+  const zoneIndex = foundZone === -1 ? zones.length - 1 : foundZone;
+  const label = progress.toLocaleString("de-DE") + (isCruise ? " SM" : " M");
+  if (isCruise) {
+    document.body.style.background =
+      "linear-gradient(180deg, rgb(" + mixColor([135, 206, 235], [25, 55, 109], f) + ") 0%, rgb(" + mixColor([64, 164, 223], [10, 25, 47], f) + ") 75%)";
+  } else {
+    document.body.style.background =
+      "linear-gradient(180deg, rgb(" + mixColor([22, 75, 93], [1, 3, 7], f) + ") 0%, rgb(" + mixColor([8, 35, 55], [1, 3, 7], f) + ") 75%)";
+  }
   document.body.dataset.zone = String(zoneIndex);
-  if (el.submarine) el.submarine.style.top = (6 + f * 68) + "%";
-  if (el.depthReadout) el.depthReadout.textContent = depthLabel;
+  document.body.dataset.gameMode = state.gameMode;
+  if (el.submarine) el.submarine.style.top = isCruise ? (30 + f * 10) + "%" : (6 + f * 68) + "%";
+  if (el.depthReadout) el.depthReadout.textContent = label;
   if (el.depthMarker) el.depthMarker.style.top = (f * 100) + "%";
-  if (el.depthGauge) el.depthGauge.setAttribute("aria-label", "Tauchtiefe " + depthLabel);
-  if (el.currentZone) el.currentZone.textContent = ZONES[zoneIndex].name.toUpperCase();
-  if (el.minimapDepth) el.minimapDepth.textContent = depthLabel;
-  if (el.minimap) el.minimap.setAttribute("aria-label", "Tauchkarte: TYPE IX auf " + depthLabel);
+  if (el.depthGauge) el.depthGauge.setAttribute("aria-label", (isCruise ? "Entfernung " : "Tauchtiefe ") + label);
+  if (el.currentZone) el.currentZone.textContent = zones[zoneIndex].name.toUpperCase();
+  if (el.minimapDepth) el.minimapDepth.textContent = label;
+  if (el.minimap) el.minimap.setAttribute("aria-label", (isCruise ? "Seekarte: Schlachtschiff auf " : "Tauchkarte: TYPE IX auf ") + label);
   if (el.zoneLabels) {
     const labels = el.zoneLabels.children;
-    for (let i = 0; i < ZONES.length; i++) {
+    for (let i = 0; i < zones.length; i++) {
       if (labels[i]) labels[i].classList.toggle("active", i === zoneIndex);
     }
   }
-  if (window.DD && DD.graphics) DD.graphics.setDepth(depth, MAX_DEPTH);
+  if (window.DD && DD.graphics) DD.graphics.setDepth(progress, max);
 }
 
 const seaFx = {
@@ -399,13 +565,15 @@ function renderRanking(olEl, ranking) {
     olEl.appendChild(li);
     return;
   }
+  const isCruise = state.gameMode === "cruise";
+  const unit = isCruise ? " sm" : " m";
   for (const entry of ranking.slice(0, 10)) {
     const li = document.createElement("li");
     const name = document.createElement("span");
     name.textContent = entry.team;
     const pts = document.createElement("span");
     pts.className = "pts";
-    pts.textContent = entry.score + " P · " + entry.depth.toLocaleString("de-DE") + " m";
+    pts.textContent = entry.score + " P · " + entry.depth.toLocaleString("de-DE") + unit;
     li.appendChild(name);
     li.appendChild(pts);
     olEl.appendChild(li);
@@ -421,11 +589,17 @@ function startGame(mode, team) {
   state.mode = mode;
   state.team = team || "";
   state.race = mode === "race" ? [{ name: "Spieler 1", score: 0, time: 0 }, { name: "Spieler 2", score: 0, time: 0 }] : null;
+  const isCruise = state.gameMode === "cruise";
+  const diveLabel = isCruise ? "Kreuzfahrt" : "Tauchgang";
+  const uebenLabel = isCruise ? "Übungs-Kreuzfahrt" : "Übungs-Tauchgang";
+  const depthLabel = isCruise
+    ? (state.diveMode === "schnupper" ? "Küstenfahrt" : "Hochsee")
+    : (state.diveMode === "schnupper" ? "Schnuppertauchen" : "Tieftauchen");
   el.diveDate.textContent = state.ueben
-    ? "· Übungs-Tauchgang"
+    ? "· " + uebenLabel
     : mode === "race"
       ? "· Wettbewerb " + state.dateStr
-      : "· Tauchgang " + state.dateStr + " · " + (state.diveMode === "schnupper" ? "Schnuppertauchen" : "Tieftauchen") + (mode === "team" && team ? " · Team „" + team + "“" : "");
+      : "· " + diveLabel + " " + state.dateStr + " · " + depthLabel + (mode === "team" && team ? " · Team „" + team + "“" : "");
   state.screen = "game";
   if (window.DD && DD.audio) {
     DD.audio.unlock();
@@ -584,9 +758,10 @@ function closestAnswer(p, norm) {
 function gradeAnswer(raw) {
   const p = state.prompts[state.index];
   const norm = normalize(raw);
+  const curve = state.gameMode === "cruise" ? cruisePoints : (x) => x;
   if (!norm) return { points: 0, accepted: null, reason: "empty" };
   if (Object.prototype.hasOwnProperty.call(p.answers, norm)) {
-    return { points: p.answers[norm], accepted: norm };
+    return { points: curve(p.answers[norm]), accepted: norm };
   }
   if (p.article) {
     const bare = p.answers;
@@ -605,7 +780,7 @@ function gradeAnswer(raw) {
   }
   if (!p.article) {
     const stem = stemMatch(p, norm);
-    if (stem) return { points: p.answers[stem], accepted: norm, stem: stem };
+    if (stem) return { points: curve(p.answers[stem]), accepted: norm, stem: stem };
   }
   return { points: 0, accepted: null, reason: "unknown", suggestion: closestAnswer(p, norm) };
 }
@@ -685,12 +860,13 @@ function next() {
 
 function renderResults() {
   updateDepth();
-  const depth = currentDepth();
+  const isCruise = state.gameMode === "cruise";
+  const progress = currentProgress();
   if (window.DD && DD.audio) {
     DD.audio.stopAmbient();
     DD.audio.sfx.fanfare(state.score, MAX_TOTAL);
   }
-  el.resultTitle.textContent = "Tauchgang beendet";
+  el.resultTitle.textContent = isCruise ? "Kreuzfahrt beendet" : "Tauchgang beendet";
   if (state.race) {
     const [a, b] = state.race;
     const winner = a.score !== b.score
@@ -706,7 +882,7 @@ function renderResults() {
   (function countUp(t) {
     const k = Math.min(1, (t - t0) / dur);
     const eased = 1 - Math.pow(1 - k, 3);
-    el.resultDepth.textContent = "Tauchtiefe: " + Math.round(depth * eased).toLocaleString("de-DE") + " m";
+    el.resultDepth.textContent = (isCruise ? "Entfernung: " : "Tauchtiefe: ") + Math.round(progress * eased).toLocaleString("de-DE") + (isCruise ? " sm" : " m");
     if (k < 1) requestAnimationFrame(countUp);
   })(t0);
   el.resultList.innerHTML = "";
@@ -727,7 +903,7 @@ function renderResults() {
     el.resultList.appendChild(li);
   }
   if (state.mode === "team" && state.team) {
-    const ranking = saveTeamScore(state.team, state.score, depth, el.diveDate.textContent.replace("· Tauchgang ", ""));
+    const ranking = saveTeamScore(state.team, state.score, progress, el.diveDate.textContent.replace("· Tauchgang ", "").replace("· Kreuzfahrt ", ""));
     el.rankingResultWrap.classList.remove("hidden");
     renderRanking(el.rankingResult, ranking);
   } else {
@@ -780,16 +956,19 @@ el.btnVaultClose.addEventListener("click", () => {
 });
 
 function buildReport() {
+  const isCruise = state.gameMode === "cruise";
   return {
-    game: "DeutschDive",
+    game: isCruise ? "DeutschCruise" : "DeutschDive",
     version: 2,
     date: state.dateStr,
+    gameMode: state.gameMode,
     mode: state.mode,
     team: state.team || null,
     diveMode: state.diveMode,
     score: state.score,
     maxScore: MAX_TOTAL,
-    depthM: currentDepth(),
+    depthM: isCruise ? null : currentDepth(),
+    distanceSM: isCruise ? currentDistance() : null,
     race: state.race ? state.race.map((p) => ({ name: p.name, score: p.score, totalTimeS: Math.round(p.time * 10) / 10 })) : null,
     results: state.results,
     ranking: loadRanking(),
@@ -805,7 +984,7 @@ el.btnExport.addEventListener("click", async () => {
     const blob = new Blob([json], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "deutschdive-bericht-" + state.dateStr + ".json";
+    a.download = "deutsch" + (state.gameMode === "cruise" ? "cruise" : "dive") + "-bericht-" + state.dateStr + ".json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     ok = true;
@@ -827,7 +1006,10 @@ el.btnAgain.addEventListener("click", () => {
   state.team = "";
   state.race = null;
   state.screen = "game";
-  el.diveDate.textContent = state.ueben ? "· Übungs-Tauchgang" : "· Tauchgang " + state.dateStr;
+  const isCruise = state.gameMode === "cruise";
+  el.diveDate.textContent = state.ueben
+    ? (isCruise ? "· Übungs-Kreuzfahrt" : "· Übungs-Tauchgang")
+    : (isCruise ? "· Kreuzfahrt " : "· Tauchgang ") + state.dateStr;
   if (window.DD && DD.audio) {
     DD.audio.unlock();
     DD.audio.sfx.select();
@@ -836,6 +1018,10 @@ el.btnAgain.addEventListener("click", () => {
   updateDepth();
   render();
 });
+
+if (el.btnModeSwitch) {
+  el.btnModeSwitch.addEventListener("click", toggleGameMode);
+}
 el.form.addEventListener("submit", (e) => {
   e.preventDefault();
   if (el.input.disabled) return;
@@ -892,7 +1078,12 @@ if (el.btnMute) {
 
 (async function init() {
   state.dateStr = dateString();
-  el.diveDate.textContent = "· Tauchgang " + state.dateStr;
+  try {
+    const saved = localStorage.getItem("deutschdive2:gameMode");
+    if (saved === "cruise" || saved === "dive") state.gameMode = saved;
+  } catch (e) {}
+  applyGameMode();
+  el.diveDate.textContent = (state.gameMode === "cruise" ? "· Kreuzfahrt " : "· Tauchgang ") + state.dateStr;
   renderMuteBtn();
   renderVoiceSelect();
   setupSea();
@@ -911,14 +1102,5 @@ if (el.btnMute) {
   el.btnTeam.disabled = false;
   el.btnUeben.disabled = false;
   el.btnRace.disabled = false;
-  if (el.zoneLabels) {
-    el.zoneLabels.innerHTML = "";
-    for (const z of ZONES) {
-      const d = document.createElement("span");
-      d.className = "zone-label";
-      d.textContent = z.name;
-      el.zoneLabels.appendChild(d);
-    }
-  }
   updateDepth();
 })();

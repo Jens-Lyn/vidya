@@ -1,9 +1,15 @@
-# DeutschDive · der tägliche Tauchgang
+# DeutschDive / DeutschCruise · der tägliche Tauchgang / die tägliche Kreuzfahrt
 
 A Krillion.io-style daily word game for learning German: 7 prompts a day,
-25 seconds each, one typed answer in German. The rarer the German word you
-produce, the more points (and the deeper you dive). Daily prompts are seeded
-by date, so everyone gets the same dive.
+25 seconds each, one typed answer in German. Two game modes share the same
+prompt data:
+
+- **DeutschDive** — the rarer the German word you produce, the more points
+  (and the deeper you dive). Daily prompts are seeded by date, so everyone
+  gets the same dive.
+- **DeutschCruise** — inverted scoring: the more common the word, the more
+  points. Sail a WW2 battle cruiser across oceans, farther and farther from
+  Germany. Switch modes via the button in the lower right corner.
 
 ## Run
 
@@ -11,23 +17,25 @@ Open `index.html` in any modern browser. No server, no dependencies.
 
 ## Files
 
-- `index.html` — screens (start / game / results) and dive console
-- `style.css` — pixel-art metal console theme and responsive layout
-- `graphics.js` — original Type IX sprite, pixel ocean, minimap, and answer effects
-- `game.js` — prompt bank, daily seeding, timer, scoring, answer validation
-- `test-graphics.js` — headless canvas and DOM smoke tests
+- `index.html` — screens (start / game / results) and dive/cruise console
+- `style.css` — pixel-art metal console theme, cruise variant, responsive layout
+- `graphics.js` — Type IX submarine + battle cruiser sprites, pixel ocean/sea, minimaps, answer effects
+- `game.js` — prompt bank, daily seeding, timer, scoring (both curves), answer validation, mode switching
+- `test-graphics.js` — headless canvas and DOM smoke tests (dive + cruise)
 
-## Pixel-art dive console
+## Pixel-art console
 
 The presentation uses original, code-drawn pixel assets inspired by the compact
 sprites and metal interfaces of early-1990s strategy games. The 192×72 Type IX
-sprite uses the references’ blunt bow, tapered twin-shaft stern, stepped tower,
-flat railed deck, paired guns, and rust-brown lower hull inside a dedicated
-sonar viewport. A
-low-resolution canvas renders the ocean, zone-specific creatures, particles,
-and answer bursts with nearest-neighbor scaling. The sidebar includes a live
-depth gauge, minimap, and zone indicator. No image assets, fonts, or runtime
-dependencies are downloaded.
+submarine sprite (Dive mode) uses a blunt bow, tapered twin-shaft stern, stepped
+tower, flat railed deck, paired guns, and rust-brown lower hull. The 192×72
+battle cruiser sprite (Cruise mode) features a naval grey hull, red turret
+accents, twin funnels, and a stepped superstructure, sitting on an animated
+waterline. A low-resolution canvas renders the ocean or sky-and-sea horizon,
+zone-specific creatures, particles, and answer bursts with nearest-neighbor
+scaling. The sidebar includes a live depth/distance gauge, minimap, and
+zone/ocean indicator. No image assets, fonts, or runtime dependencies are
+downloaded.
 
 Animation runs at a restrained 12 fps. `prefers-reduced-motion` disables the
 animation loop and CSS transitions while preserving depth and feedback frames.
@@ -65,21 +73,63 @@ the CSVs to regenerate `data/*.js`.
 
 ## Modes
 
-- **SoloDive / TeamDive** — the daily dive: 7 date-seeded prompts, same for
-  everyone. TeamDive keeps a local leaderboard.
+- **SoloDive / TeamDive** (or **SoloCruise / TeamCruise**) — the daily run: 7
+  date-seeded prompts, same for everyone. Team mode keeps a local leaderboard.
 - **Üben** — practice: 7 random categories every run, no date seed.
 - **Wettbewerb** — local two-player race on the same daily seed: players
   alternate prompts; higher score wins, tie broken by faster total answer time.
-- **Schnuppertauchen / Tieftauchen** — beginner subset (15 categories) vs all 22.
+- **Schnuppertauchen / Tieftauchen** (or **Küstenfahrt / Hochsee**) — beginner
+  subset (15 categories) vs all 22.
 
 Depth milestones at 1000 m, 4000 m and 10 000 m show a numbered grammar card
 and pause the timer until dismissed.
 
-## Tiefstand (word vault)
+## DeutschCruise
 
-The Tiefstand button on every prompt opens your personal vault: every answer
-you entered that scored **more than 60 points** (85/100), saved in localStorage.
-The timer keeps running while the vault is open.
+Toggle between DeutschDive and DeutschCruise with the button in the lower
+right corner of the console. The choice is persisted in localStorage.
+
+**Inverted scoring curve** — common words score higher, rewarding core
+vocabulary acquisition (A1–B1) over rare-word showing off:
+
+| Word frequency | Dive points | Cruise points |
+|---|---|---|
+| Alltäglich | 10 | **100** |
+| Häufig | 15 | **80** |
+| Gebräuchlich | 30 | **60** |
+| Selten | 60 | **40** |
+| Äußerst selten | 85 | **20** |
+| 1 von einer Krillion | 100 | **10** |
+
+**Oceans replace depth zones** — distance from Germany (in nautical miles,
+sm) is tied to score, just as depth is in Dive mode:
+
+| Ocean | Distance | Character |
+|---|---|---|
+| Nordsee | 0–800 sm | Grey sky, calm sea |
+| Ostsee | 800–2 000 sm | Light blue, gentle waves |
+| Nordatlantik | 2 000–4 000 sm | Deep blue, open water |
+| Südatlantik | 4 000–6 500 sm | Turquoise, bright horizon |
+| Indischer Ozean | 6 500–9 500 sm | Warm dusk, long swell |
+| Pazifik | 9 500–12 000 sm | Sunset purple, far from home |
+
+**Ports replace depth milestones** — the same three grammar facts appear as
+port calls: Brest (2 000 sm, das vs. dass), Dakar (6 500 sm, Fugen-s), and
+Sydney (9 500 sm, Komma bei Infinitivgruppen).
+
+**Visual overhaul** — a side-view battle cruiser (naval grey hull, red turret
+accents, twin funnels) sits on the waterline against a sky-and-sea horizon.
+The minimap becomes a horizontal route chart with port markers. The console
+theme shifts from abyssal darkness to naval blue-grey. Particles drift
+horizontally like sea spray instead of rising like bubbles.
+
+## Tiefstand / Stammwortschatz (word vault)
+
+The vault button on every prompt opens your personal word collection: every
+answer that scored **more than 60 points**, saved in localStorage. In Dive
+mode this collects rare words (Tiefstand); in Cruise mode it collects common
+words you have mastered (Stammwortschatz). The timer keeps running while the
+vault is open.
 
 ## Class report export
 

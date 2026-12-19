@@ -2,12 +2,74 @@ window.DD = window.DD || {};
 
 window.DD.graphics = (function () {
   const ZONE_LIMITS = [200, 1000, 4000, 6000, 11000];
+  const CRUISE_ZONE_LIMITS = [800, 2000, 4000, 6500, 9500, 12000];
   const PALETTES = [
     { top: "#164b5d", bottom: "#082337", dither: "#1d5363", ray: "rgba(151,213,216,0.12)", floor: "#07171d", creature: ["#07141b", "#2f6f78", "#83b6b3", "#e7b85a"] },
     { top: "#102f49", bottom: "#071a30", dither: "#173c52", ray: "rgba(102,174,190,0.07)", floor: "#08151d", creature: ["#050d18", "#285369", "#5d96a3", "#e7b85a"] },
     { top: "#091a30", bottom: "#030b18", dither: "#0b1d30", ray: "rgba(70,130,160,0.025)", floor: "#050d13", creature: ["#02060d", "#173a50", "#4f8b96", "#e7b85a"] },
     { top: "#0b1226", bottom: "#030611", dither: "#0d1426", ray: "rgba(70,100,140,0.015)", floor: "#0b1018", creature: ["#03050c", "#292d4b", "#686d8d", "#c77dff"] },
     { top: "#050911", bottom: "#010307", dither: "#081019", ray: "rgba(60,90,110,0)", floor: "#0b141a", creature: ["#020407", "#1d3138", "#4f7d78", "#7ef0c1"] },
+  ];
+  const CRUISE_PALETTES = [
+    { skyTop: "#8fb8cc", skyBottom: "#c4d8e0", seaTop: "#3d6b7d", seaBottom: "#1d3d4d", dither: "#4d7b8d", sun: "rgba(255,240,200,0.15)", creature: ["#1d2d35", "#3d5d6d", "#6d8d9d", "#e7b85a"] },
+    { skyTop: "#7db8d4", skyBottom: "#b8dce8", seaTop: "#2d6b8d", seaBottom: "#1d4d6d", dither: "#3d7b9d", sun: "rgba(255,240,200,0.2)", creature: ["#1d2d3d", "#3d5d7d", "#6d8dad", "#e7b85a"] },
+    { skyTop: "#4d8db8", skyBottom: "#8dc4dc", seaTop: "#1d4d7d", seaBottom: "#0d2d4d", dither: "#2d5d8d", sun: "rgba(255,230,180,0.25)", creature: ["#0d1d2d", "#2d4d6d", "#5d7d9d", "#e7b85a"] },
+    { skyTop: "#5db8d4", skyBottom: "#a8e0e8", seaTop: "#1d8d9d", seaBottom: "#0d5d6d", dither: "#2d9dad", sun: "rgba(255,240,200,0.3)", creature: ["#0d2d3d", "#2d5d6d", "#5d8d9d", "#ffd700"] },
+    { skyTop: "#e8a85d", skyBottom: "#f4d4a8", seaTop: "#1d4d6d", seaBottom: "#0d2d4d", dither: "#2d5d7d", sun: "rgba(255,200,120,0.35)", creature: ["#1d1d2d", "#3d3d5d", "#6d6d8d", "#ff8b82"] },
+    { skyTop: "#2d3d6d", skyBottom: "#8d5d8d", seaTop: "#0d1d3d", seaBottom: "#050d1d", dither: "#1d2d4d", sun: "rgba(200,150,255,0.2)", creature: ["#0d0d1d", "#2d2d4d", "#5d5d7d", "#c77dff"] },
+  ];
+  const CRUISE_SPRITES = [
+    [
+      "..dddd..",
+      ".dmmmmd.",
+      "dmmllmmd",
+      "dmmmmmmd",
+      ".dddddd.",
+      "..d..d..",
+    ],
+    [
+      "...dd...",
+      "..dmmd..",
+      ".dmmmmd.",
+      "dmmllmmd",
+      "dmmmmmmd",
+      ".dddddd.",
+      "..d..d..",
+    ],
+    [
+      "....a...",
+      "...ddd..",
+      "..dmmmd.",
+      ".dmmmmmd",
+      "dmmllmmd",
+      "dmmmmmmd",
+      ".dddddd.",
+    ],
+    [
+      "..dddd..",
+      ".dmmmmd.",
+      "dmmllmmd",
+      "dmmmmmmd",
+      ".dddddd.",
+      "..d..d..",
+      ".d....d.",
+    ],
+    [
+      "...aa...",
+      "..dmmd..",
+      ".dmmmmd.",
+      "dmmllmmd",
+      "dmmmmmmd",
+      ".dddddd.",
+    ],
+    [
+      "..d..d..",
+      ".dmmmmd.",
+      "dmmllmmd",
+      "dmmmmmmd",
+      ".dddddd.",
+      "..d..d..",
+    ],
   ];
   const CREATURE_SPRITES = [
     [
@@ -58,6 +120,8 @@ window.DD.graphics = (function () {
   const FONT = {
     "I": ["111", "010", "010", "010", "111"],
     "X": ["101", "101", "010", "101", "101"],
+    "D": ["110", "101", "101", "101", "110"],
+    "C": ["111", "100", "100", "100", "111"],
   };
 
   let sea = null;
@@ -72,6 +136,7 @@ window.DD.graphics = (function () {
   let height = 180;
   let depth = 0;
   let maxDepth = 11000;
+  let mode = "dive";
   let particles = [];
   let creatures = [];
   let bursts = [];
@@ -96,10 +161,21 @@ window.DD.graphics = (function () {
   }
 
   function zoneIndex() {
-    for (let i = 0; i < ZONE_LIMITS.length; i++) {
-      if (depth <= ZONE_LIMITS[i]) return i;
+    const limits = mode === "cruise" ? CRUISE_ZONE_LIMITS : ZONE_LIMITS;
+    for (let i = 0; i < limits.length; i++) {
+      if (depth <= limits[i]) return i;
     }
-    return ZONE_LIMITS.length - 1;
+    return limits.length - 1;
+  }
+
+  function setMode(m) {
+    if (m !== "dive" && m !== "cruise") return;
+    mode = m;
+    creatureZone = -1;
+    if (!backgroundCtx) return;
+    rebuildBackground();
+    createCreatures(true);
+    drawScene();
   }
 
   function progress() {
@@ -147,6 +223,10 @@ window.DD.graphics = (function () {
 
   function rebuildBackground() {
     if (!backgroundCtx) return;
+    if (mode === "cruise") {
+      rebuildCruiseBackground();
+      return;
+    }
     const palette = PALETTES[zoneIndex()];
     for (let y = 0; y < height; y += 3) {
       const amount = Math.round((y / height) * 8) / 8;
@@ -184,17 +264,58 @@ window.DD.graphics = (function () {
     }
   }
 
+  function rebuildCruiseBackground() {
+    if (!backgroundCtx) return;
+    const palette = CRUISE_PALETTES[zoneIndex()];
+    const horizon = Math.round(height * 0.52);
+    for (let y = 0; y < horizon; y += 3) {
+      const amount = Math.round((y / horizon) * 8) / 8;
+      backgroundCtx.fillStyle = mixColor(palette.skyTop, palette.skyBottom, amount);
+      backgroundCtx.fillRect(0, y, width, 3);
+    }
+    for (let y = horizon; y < height; y += 3) {
+      const amount = Math.round(((y - horizon) / (height - horizon)) * 8) / 8;
+      backgroundCtx.fillStyle = mixColor(palette.seaTop, palette.seaBottom, amount);
+      backgroundCtx.fillRect(0, y, width, 3);
+    }
+    backgroundCtx.fillStyle = palette.sun;
+    const sunX = Math.round(width * 0.72);
+    const sunY = Math.round(horizon * 0.35);
+    for (let r = 12; r > 0; r -= 3) {
+      backgroundCtx.fillRect(sunX - r, sunY - r, r * 2, r * 2);
+    }
+    backgroundCtx.fillStyle = palette.dither;
+    for (let y = 0; y < height; y += 4) {
+      for (let x = 0; x < width; x += 4) {
+        if (noise(x, y) > 0.92) backgroundCtx.fillRect(x, y, 1, 1);
+      }
+    }
+    for (let x = 0; x < width; x += 2) {
+      const wave = Math.round(Math.sin(x * 0.08 + frame * 0.03) * 2 + Math.sin(x * 0.03) * 3);
+      const top = horizon + wave;
+      backgroundCtx.fillStyle = palette.seaTop;
+      backgroundCtx.fillRect(x, top, 2, 1);
+      if (x % 6 === 0) {
+        backgroundCtx.fillStyle = mixColor(palette.seaTop, "#ffffff", 0.3);
+        backgroundCtx.fillRect(x, top, 3, 1);
+      }
+    }
+  }
+
   function createCreatures(force) {
     const zone = zoneIndex();
     if (!force && zone === creatureZone) return;
     creatureZone = zone;
-    const counts = [3, 2, 1, 2, 1];
+    const counts = mode === "cruise" ? [2, 3, 2, 3, 2, 1] : [3, 2, 1, 2, 1];
     creatures = [];
     for (let i = 0; i < counts[zone]; i++) {
       const direction = random() > 0.25 ? 1 : -1;
+      const horizon = mode === "cruise" ? Math.round(height * 0.52) : 0;
       creatures.push({
         x: random() * width,
-        y: 18 + random() * Math.max(20, height - 70),
+        y: mode === "cruise"
+          ? 8 + random() * Math.max(20, horizon - 20)
+          : 18 + random() * Math.max(20, height - 70),
         speed: direction * (0.25 + random() * 0.55),
         phase: random() * 12,
       });
@@ -342,8 +463,100 @@ window.DD.graphics = (function () {
     rect(176, 48, 12, 4, "mid");
   }
 
+  function drawShip() {
+    if (!submarineCtx) return;
+    const ctx = submarineCtx;
+    const colors = {
+      outline: "#0a0f14",
+      dark: "#2d3d4d",
+      mid: "#4d5d6d",
+      light: "#8d9daa",
+      deck: "#a8b8c0",
+      hull: "#3d4d5d",
+      hullDark: "#1d2d3d",
+      white: "#d4e0e4",
+      red: "#8d3d3d",
+      stack: "#1d2d3d",
+    };
+    function rect(x, y, w, h, color) {
+      ctx.fillStyle = colors[color] || color;
+      ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+    }
+    function line(x0, y0, x1, y1, color, thickness) {
+      const size = thickness || 1;
+      const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+      for (let i = 0; i <= steps; i++) {
+        const t = steps === 0 ? 0 : i / steps;
+        rect(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, size, size, color);
+      }
+    }
+    ctx.clearRect(0, 0, 192, 72);
+    const waterline = 50;
+    rect(4, waterline, 184, 2, "outline");
+    for (let x = 8; x < 188; x += 4) {
+      const wave = Math.round(Math.sin(x * 0.15 + frame * 0.1) * 1.5);
+      rect(x, waterline + wave, 3, 1, "light");
+    }
+    const hullTop = 38;
+    const hullBottom = waterline;
+    for (let y = hullTop; y <= hullBottom; y++) {
+      const t = (y - hullTop) / (hullBottom - hullTop);
+      const inset = Math.round(t * t * 12);
+      const bowInset = y < hullTop + 4 ? Math.round((hullTop + 4 - y) * 3) : 0;
+      rect(8 + inset + bowInset, y, 176 - inset * 2 - bowInset * 2, 1, y < hullTop + 3 ? "deck" : (y < waterline - 4 ? "hull" : "hullDark"));
+    }
+    rect(6, hullTop, 4, hullBottom - hullTop, "outline");
+    rect(182, hullTop + 4, 4, hullBottom - hullTop - 4, "outline");
+    rect(10, hullTop - 2, 172, 2, "outline");
+    rect(12, hullTop - 2, 168, 1, "deck");
+    rect(70, 20, 52, 18, "outline");
+    rect(73, 22, 46, 14, "mid");
+    rect(76, 24, 40, 10, "dark");
+    rect(80, 14, 32, 8, "outline");
+    rect(83, 16, 26, 5, "mid");
+    rect(88, 8, 16, 8, "outline");
+    rect(90, 10, 12, 5, "light");
+    rect(95, 4, 2, 6, "mid");
+    rect(92, 2, 8, 2, "outline");
+    rect(96, 0, 1, 4, "light");
+    rect(74, 26, 8, 6, "dark");
+    rect(110, 26, 8, 6, "dark");
+    rect(84, 28, 24, 6, "stack");
+    rect(86, 26, 20, 2, "outline");
+    if (frame % 4 < 2) {
+      rect(88, 22, 3, 4, "light");
+      rect(96, 20, 3, 6, "light");
+      rect(104, 22, 3, 4, "light");
+    }
+    rect(30, 30, 20, 6, "outline");
+    rect(32, 31, 16, 4, "mid");
+    rect(36, 26, 8, 5, "mid");
+    line(40, 27, 22, 22, "outline", 2);
+    rect(20, 20, 2, 4, "outline");
+    rect(142, 30, 20, 6, "outline");
+    rect(144, 31, 16, 4, "mid");
+    rect(148, 26, 8, 5, "mid");
+    line(152, 27, 170, 22, "outline", 2);
+    rect(170, 20, 2, 4, "outline");
+    rect(56, 32, 8, 4, "outline");
+    rect(58, 33, 4, 2, "red");
+    rect(128, 32, 8, 4, "outline");
+    rect(130, 33, 4, 2, "red");
+    for (const x of [20, 36, 52, 68, 124, 140, 156, 172]) {
+      rect(x, hullTop + 1, 3, 2, "outline");
+    }
+    rect(14, hullTop + 2, 2, 6, "mid");
+    rect(176, hullTop + 6, 2, 6, "mid");
+    drawPixelText(ctx, "D", 92, 17, colors.white, 1);
+    drawPixelText(ctx, "C", 100, 17, colors.white, 1);
+  }
+
   function drawMinimap() {
     if (!minimapCtx || !minimap) return;
+    if (mode === "cruise") {
+      drawCruiseMinimap();
+      return;
+    }
     const ctx = minimapCtx;
     const w = minimap.width;
     const h = minimap.height;
@@ -383,49 +596,101 @@ window.DD.graphics = (function () {
     ctx.fillRect(w - 1, 0, 1, h);
   }
 
+  function drawCruiseMinimap() {
+    if (!minimapCtx || !minimap) return;
+    const ctx = minimapCtx;
+    const w = minimap.width;
+    const h = minimap.height;
+    ctx.fillStyle = "#0a1a2d";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#1d3d5d";
+    for (let x = 0; x < w; x += 16) ctx.fillRect(x, 0, 1, h);
+    for (let y = 0; y < h; y += 16) ctx.fillRect(0, y, w, 1);
+    const routeY = Math.round(h * 0.5);
+    ctx.fillStyle = "#2d5d7d";
+    for (let x = 4; x < w - 4; x += 3) {
+      ctx.fillRect(x, routeY + Math.round(Math.sin(x * 0.1) * 2), 2, 1);
+    }
+    const f = progress();
+    const markerX = 8 + Math.round(f * (w - 20)) + (frame % 8 < 4 ? 0 : 1);
+    const markerY = routeY + (frame % 16 < 8 ? -1 : 1);
+    ctx.fillStyle = "#3d6d8d";
+    for (let x = 8; x < markerX; x += 4) ctx.fillRect(x, routeY, 2, 1);
+    for (const port of [2000, 6500, 9500]) {
+      const x = 8 + Math.round((port / maxDepth) * (w - 20));
+      ctx.fillStyle = depth >= port ? "#e7b85a" : "#31434b";
+      ctx.fillRect(x - 1, routeY - 4, 3, 3);
+      ctx.fillRect(x, routeY - 6, 1, 2);
+    }
+    ctx.fillStyle = "#e7b85a";
+    ctx.fillRect(markerX - 4, markerY - 1, 9, 3);
+    ctx.fillRect(markerX - 1, markerY - 3, 3, 2);
+    ctx.fillStyle = "#fff0c2";
+    ctx.fillRect(markerX - 2, markerY - 1, 4, 1);
+    ctx.fillStyle = "#4d6d8d";
+    ctx.fillRect(0, 0, w, 1);
+    ctx.fillRect(0, 0, 1, h);
+    ctx.fillStyle = "#050d1a";
+    ctx.fillRect(0, h - 1, w, 1);
+    ctx.fillRect(w - 1, 0, 1, h);
+  }
+
   function drawScene() {
     if (!seaCtx || !background) return;
     const zone = zoneIndex();
-    const palette = PALETTES[zone];
+    const isCruise = mode === "cruise";
+    const palette = isCruise ? CRUISE_PALETTES[zone] : PALETTES[zone];
+    const sprites = isCruise ? CRUISE_SPRITES : CREATURE_SPRITES;
     seaCtx.imageSmoothingEnabled = false;
     seaCtx.drawImage(background, 0, 0);
     const creatureColors = { d: palette.creature[0], m: palette.creature[1], l: palette.creature[2], a: palette.creature[3] };
     for (const creature of creatures) {
       const bob = reducedMotion ? 0 : (Math.floor(frame / 4 + creature.phase) % 2) * 2;
-      drawSprite(seaCtx, CREATURE_SPRITES[zone], creature.x, creature.y + bob, creatureColors, 1);
+      drawSprite(seaCtx, sprites[zone], creature.x, creature.y + bob, creatureColors, 1);
     }
     for (const particle of particles) {
-      seaCtx.fillStyle = zone < 2 ? "#6ea8b5" : "#53717d";
+      seaCtx.fillStyle = isCruise ? (zone < 3 ? "#a8d4e0" : "#6d8d9d") : (zone < 2 ? "#6ea8b5" : "#53717d");
       seaCtx.fillRect(Math.round(particle.x), Math.round(particle.y), particle.size, particle.size);
       if (particle.size > 1) {
-        seaCtx.fillStyle = "#b4d5d8";
+        seaCtx.fillStyle = isCruise ? "#d4e8ec" : "#b4d5d8";
         seaCtx.fillRect(Math.round(particle.x), Math.round(particle.y), 1, 1);
       }
     }
     for (let i = 0; i < bursts.length; i++) {
       const burst = bursts[i];
-      seaCtx.fillStyle = i % 3 === 0 ? "#e7b85a" : "#7fc7d4";
+      seaCtx.fillStyle = i % 3 === 0 ? "#e7b85a" : (isCruise ? "#a8d4e0" : "#7fc7d4");
       const size = burst.life > 8 ? 2 : 1;
       seaCtx.fillRect(Math.round(burst.x), Math.round(burst.y), size, size);
     }
-    drawSubmarine();
+    if (isCruise) {
+      drawShip();
+    } else {
+      drawSubmarine();
+    }
     drawMinimap();
   }
 
   function update() {
     frame++;
     const zone = zoneIndex();
+    const isCruise = mode === "cruise";
     for (const particle of particles) {
-      if (zone >= 3) {
+      if (isCruise) {
+        particle.x += particle.speed * 0.6;
+        if (particle.x > width + 3) particle.x = -3;
+        if (frame % 6 === 0) particle.y += particle.drift * 0.3;
+        if (particle.y < -2) particle.y = height + 2;
+        if (particle.y > height + 2) particle.y = -2;
+      } else if (zone >= 3) {
         particle.y += particle.speed * 0.35;
         if (particle.y > height + 3) particle.y = -3;
       } else {
         particle.y -= particle.speed;
         if (particle.y < -3) particle.y = height + 3;
       }
-      if (frame % 4 === 0) particle.x += particle.drift;
-      if (particle.x < -2) particle.x = width + 2;
-      if (particle.x > width + 2) particle.x = -2;
+      if (!isCruise && frame % 4 === 0) particle.x += particle.drift;
+      if (!isCruise && particle.x < -2) particle.x = width + 2;
+      if (!isCruise && particle.x > width + 2) particle.x = -2;
     }
     for (const creature of creatures) {
       creature.x += creature.speed;
@@ -530,5 +795,5 @@ window.DD.graphics = (function () {
     return true;
   }
 
-  return { init, setDepth, burst, stop };
+  return { init, setDepth, setMode, burst, stop };
 })();
