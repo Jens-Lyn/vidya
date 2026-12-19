@@ -22,6 +22,7 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `graphics.js` — five Dive and five Cruise sprites, pixel ocean/sea, minimaps, answer effects
 - `game.js` — prompt bank, daily seeding, timer, scoring (both curves), answer validation, mode switching
 - `entry-pipeline.js` — aggregation, entity resolution, cleaning, rarity, and tiering
+- `people-entry-policy.js` / `PEOPLE_ENTRY_RULES.md` — conservative nationality/birthplace rules, identity deduplication, and no-apply people review
 - `adapters/` — official Wikidata, Wiktionary, GBIF, GeoNames, and OpenThesaurus adapters
 - `pipeline-plan.js` — dry-run impact reports and validation gates between stages
 - `pipeline-cli.js` — plans or runs the pipeline from JSON source snapshots and review files
@@ -198,6 +199,16 @@ The first form prints to stdout; the second writes only the named snapshot.
 Fetch outputs and checkpoints are protected from overwriting inputs or game
 content. OpenThesaurus results are synonym review proposals, never automatic
 alias assignments. No adapter modifies a game bank.
+
+### People entries: policy before import
+
+Wikidata can optionally enrich search results with bounded citizenship and birthplace claims. The separate `people-plan` command evaluates those claims using the rules in [PEOPLE_ENTRY_RULES.md](PEOPLE_ENTRY_RULES.md), deduplicates by stable identity, and quarantines ambiguous names, historical evidence, dual citizenship, unresolved birthplaces, and license questions. It always requires human review and has no apply mode.
+
+```sh
+npm run people:plan -- path/to/people-plan.json reports/people-plan.json
+```
+
+The policy defaults to full review. Structured QIDs/country codes are required; free-text nationality or birthplace labels are insufficient. See `test-people-policy.js` for mocked nationality, birthplace, deduplication, CLI, and no-write coverage.
 
 ### Run from source snapshots
 

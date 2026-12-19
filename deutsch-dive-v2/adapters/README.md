@@ -65,6 +65,8 @@ npm run pipeline:fetch -- wikidata path/to/wikidata-config.json snapshots/wikida
 
 Category membership is supplied by the caller and still requires validation; a label match alone does not prove that an entity belongs in a game category.
 
+For biographical review, `includeClaims: true` opts into bounded `wbgetentities` enrichment. `claimProperties` selects properties such as `P31`, `P27`, `P19`, `P17`, and `P131`; `birthplaceDepth` controls parent-place traversal and `maxClaimRequests` caps all enrichment requests. Claim-free search remains the default. See [People entry rules](../PEOPLE_ENTRY_RULES.md) for nationality/birthplace policy, identity deduplication, and the no-apply `people-plan` workflow.
+
 ## Wiktionary
 
 Uses MediaWiki `categorymembers` pagination. Only requested namespaces are emitted; the default is namespace 0, excluding category pages and files.
