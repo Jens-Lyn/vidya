@@ -16,7 +16,7 @@ function reverseUmlaut(s) {
 }
 
 function displayForm(k) {
-  return reverseUmlaut(k).replace(/^(der|die|das) (.)/, (m, a, c) => a + " " + c.toUpperCase());
+  return reverseUmlaut(k).replace(/^(der|die|das|den) (.)/, (m, a, c) => a + " " + c.toUpperCase());
 }
 
 function loadAnswers(slug) {
@@ -83,6 +83,11 @@ for (const line of readCsv("derivation-exceptions.csv")) {
 // 3) spot-check known umlaut derivations end to end
 check(showFor(die, normalize("die Größe")) === "die Größe", "show form keeps umlaut: die Größe");
 check(showFor(steigerung, normalize("größer")) === "größer", "show form keeps umlaut: größer");
+const dativplural = loadAnswers("dativplural");
+check(Object.prototype.hasOwnProperty.call(dativplural.answers, normalize("den Kindern")), "dativ plural uses den: den Kindern");
+check(!Object.prototype.hasOwnProperty.call(dativplural.answers, normalize("die Kindern")), "legacy die dativ plural is removed");
+check(showFor(dativplural, normalize("den Kindern")) === "den Kindern", "dativ plural display keeps den and capitalization");
+check(Object.keys(dativplural.answers).every((key) => key.startsWith("den ") && key.endsWith("n")), "every dativ plural uses den and ends in -n");
 
 console.log(failures === 0 ? "\nALL TESTS PASSED" : "\n" + failures + " FAILURES");
 process.exit(failures === 0 ? 0 : 1);

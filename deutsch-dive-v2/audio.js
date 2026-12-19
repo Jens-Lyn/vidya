@@ -1,18 +1,22 @@
 window.DD = window.DD || {};
 
 (function () {
+  const SAVE = window.DD.save || null;
   const MUTE_KEY = "deutschdive2:muted";
   const VOICE_KEY = "deutschdive2:voice";
 
   let ctx = null;
   let master = null;
   let ambientNodes = null;
+  let ambientRequested = false;
   let muted = false;
   let speechVoice = null;
 
-  try {
-    muted = localStorage.getItem(MUTE_KEY) === "1";
-  } catch (e) {}
+  if (SAVE) {
+    muted = SAVE.get().settings.muted;
+  } else {
+    try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch (e) {}
+  }
 
   function ensureCtx() {
     if (!ctx) {
@@ -40,7 +44,7 @@ window.DD = window.DD || {};
   }
 
   function tone(freq, opts) {
-    if (!ensureCtx()) return;
+    if (muted || !ensureCtx()) return;
     const o = opts || {};
     const t = o.at !== undefined ? o.at : now();
     const dur = o.dur || 0.2;
@@ -61,7 +65,7 @@ window.DD = window.DD || {};
   }
 
   function noiseBurst(opts) {
-    if (!ensureCtx()) return;
+    if (muted || !ensureCtx()) return;
     const o = opts || {};
     const t = o.at !== undefined ? o.at : now();
     const dur = o.dur || 0.3;
@@ -84,7 +88,8 @@ window.DD = window.DD || {};
   }
 
   function startAmbient() {
-    if (!ensureCtx() || ambientNodes) return;
+    ambientRequested = true;
+    if (muted || !ensureCtx() || ambientNodes) return;
     const len = ctx.sampleRate * 4;
     const buf = ctx.createBuffer(1, len, ctx.sampleRate);
     const d = buf.getChannelData(0);
@@ -118,6 +123,7 @@ window.DD = window.DD || {};
   }
 
   function stopAmbient() {
+    ambientRequested = false;
     if (!ambientNodes) return;
     try { ambientNodes.src.stop(); } catch (e) {}
     try { ambientNodes.lfo.stop(); } catch (e) {}
@@ -139,30 +145,41 @@ window.DD = window.DD || {};
       const steps = Math.min(5, 1 + Math.floor(points / 20));
       for (let i = 0; i < steps; i++) {
         tone(base * Math.pow(1.26, i), {
-          dur: 0.18,
-          peak: 0.14,
-          type: "sine",
-          at: now() + i * 0.07,
+          dur: 0.12,
+          peak: 0.08,
+          type: i % 2 ? "triangle" : "square",
+          at: now() + i * 0.055,
         });
       }
-      if (points >= 85) {
-        tone(base * Math.pow(1.26, steps), { dur: 0.5, peak: 0.12, type: "sine", at: now() + steps * 0.07 });
-        tone(base * Math.pow(1.26, steps) * 1.5, { dur: 0.5, peak: 0.08, type: "sine", at: now() + steps * 0.07 + 0.05 });
+      if (points >= 100) sfx.gem();
+      else if (points >= 85) {
+        tone(base * Math.pow(1.26, steps), { dur: 0.24, peak: 0.08, type: "triangle", at: now() + steps * 0.055 });
       }
     },
+    gem() {
+      [523, 659, 784, 1047].forEach((frequency, index) => {
+        tone(frequency, { dur: 0.14, peak: 0.08, type: "square", at: now() + index * 0.07 });
+      });
+      tone(1568, { dur: 0.32, peak: 0.06, type: "triangle", at: now() + 0.28 });
+    },
+    milestone() {
+      tone(392, { dur: 0.12, peak: 0.08, type: "square" });
+      tone(523, { dur: 0.12, peak: 0.08, type: "square", at: now() + 0.1 });
+      tone(784, { dur: 0.28, peak: 0.07, type: "triangle", at: now() + 0.2 });
+    },
     wrong() {
-      tone(160, { dur: 0.25, peak: 0.14, type: "sawtooth", slideTo: 90 });
-      noiseBurst({ dur: 0.15, peak: 0.06, freq: 300 });
+      tone(160, { dur: 0.18, peak: 0.09, type: "square", slideTo: 90 });
+      noiseBurst({ dur: 0.1, peak: 0.04, freq: 300 });
     },
     articleHint() {
-      tone(600, { dur: 0.07, peak: 0.09, type: "square" });
-      tone(600, { dur: 0.07, peak: 0.09, type: "square", at: now() + 0.12 });
+      tone(600, { dur: 0.07, peak: 0.07, type: "square" });
+      tone(600, { dur: 0.07, peak: 0.07, type: "square", at: now() + 0.12 });
     },
     timeout() {
-      tone(500, { dur: 0.5, peak: 0.12, type: "sine", slideTo: 140 });
+      tone(500, { dur: 0.35, peak: 0.08, type: "triangle", slideTo: 140 });
     },
     tick() {
-      tone(1000, { dur: 0.04, peak: 0.05, type: "square" });
+      tone(1000, { dur: 0.035, peak: 0.035, type: "square" });
     },
     fanfare(score, maxTotal) {
       const ratio = maxTotal > 0 ? score / maxTotal : 0;
@@ -185,7 +202,7 @@ window.DD = window.DD || {};
     const voices = speechSynthesis.getVoices();
     if (!voices.length) return null;
     try {
-      const saved = localStorage.getItem(VOICE_KEY);
+      const saved = SAVE ? SAVE.get().settings.voice : localStorage.getItem(VOICE_KEY);
       if (saved) {
         const v = voices.find((x) => x.voiceURI === saved || x.name === saved);
         if (v) return v;
@@ -212,7 +229,10 @@ window.DD = window.DD || {};
   }
 
   function setVoice(uri) {
-    try { localStorage.setItem(VOICE_KEY, uri); } catch (e) {}
+    if (SAVE) SAVE.update((data) => { data.settings.voice = uri || null; });
+    else {
+      try { localStorage.setItem(VOICE_KEY, uri); } catch (e) {}
+    }
     speechVoice = null;
   }
 
@@ -282,15 +302,29 @@ window.DD = window.DD || {};
     };
   }
 
-  function setMuted(m) {
-    muted = m;
-    try { localStorage.setItem(MUTE_KEY, m ? "1" : "0"); } catch (e) {}
-    if (master) {
-      master.gain.setTargetAtTime(m ? 0 : 1, now(), 0.05);
-    }
-    if (m && window.speechSynthesis) {
+  function applyMuteState() {
+    if (master) master.gain.setTargetAtTime(muted ? 0 : 1, now(), 0.05);
+    if (muted && window.speechSynthesis) {
       try { speechSynthesis.cancel(); } catch (e) {}
     }
+    if (!muted && ambientRequested && !ambientNodes) startAmbient();
+  }
+
+  function setMuted(m) {
+    muted = Boolean(m);
+    if (SAVE) SAVE.update((data) => { data.settings.muted = muted; });
+    else {
+      try { localStorage.setItem(MUTE_KEY, muted ? "1" : "0"); } catch (e) {}
+    }
+    applyMuteState();
+  }
+
+  function syncSettings() {
+    if (!SAVE) return;
+    const settings = SAVE.get().settings;
+    muted = settings.muted;
+    speechVoice = null;
+    applyMuteState();
   }
 
   window.DD.audio = {
@@ -304,6 +338,7 @@ window.DD = window.DD || {};
     startAmbient: startAmbient,
     stopAmbient: stopAmbient,
     setMuted: setMuted,
+    syncSettings: syncSettings,
     isMuted: function () { return muted; },
     unlock: function () { ensureCtx(); },
   };

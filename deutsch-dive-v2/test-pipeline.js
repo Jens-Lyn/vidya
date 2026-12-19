@@ -191,34 +191,59 @@ assert.equal(cruiseRuntime.gradeAnswer("Orca").points, ({ 10: 100, 15: 80, 30: 6
 const manifestSandbox = { window: {} };
 new Function("window", fs.readFileSync(path.join(__dirname, "data", "manifest.js"), "utf8"))(manifestSandbox.window);
 const manifest = manifestSandbox.window.DD_MANIFEST;
-const eligibleSource = gameSource.slice(gameSource.indexOf("const SCHNUPPER_SLUGS"), gameSource.indexOf("function pickDailySlugs"));
-const beginnerPool = new Function("state", eligibleSource + "; return eligibleManifest;")({ diveMode: "schnupper" })(manifest);
-const deepPool = new Function("state", eligibleSource + "; return eligibleManifest;")({ diveMode: "tief" })(manifest);
+const core = require("./game-core");
+const beginnerPool = core.eligibleManifest(manifest, "schnupper");
+const deepPool = core.eligibleManifest(manifest, "tief");
 assert.equal(beginnerPool.length, 15);
 assert.equal(deepPool.length, 22);
 assert.deepEqual(beginnerPool.map((entry) => entry.slug), manifest.slice(0, 15).map((entry) => entry.slug));
+assert.deepEqual(core.pickDailySlugs(manifest, "2026-01-01", "tief"), core.pickDailySlugs(manifest, "2026-01-01", "tief"));
 const practiceSource = gameSource.slice(gameSource.indexOf("async function startUeben"), gameSource.indexOf("function renderPrompt"));
-assert.equal(practiceSource.includes("const pool = eligibleManifest(manifest).map((m) => m.slug);"), true);
+assert.equal(practiceSource.includes("CORE.pickPracticeSlugs(manifest, rng, state.diveMode)"), true);
 
 function vaultRuntime(gameMode) {
-  const values = new Map();
-  const localStorage = { getItem: (key) => values.get(key) || null, setItem: (key, value) => values.set(key, value) };
-  const vaultSource = gameSource.slice(gameSource.indexOf("const VAULT_KEY"), gameSource.indexOf("function renderVault"));
-  const runtime = new Function("state", "localStorage", vaultSource + "; return { addToPersonalVault, vaultMinimumPoints };")({ gameMode, dateStr: "2026-01-01" }, localStorage);
-  return { runtime, values };
+  const save = require("./save");
+  const store = save.createSaveStore(save.memoryStorage(), { now: () => "2026-01-01T00:00:00.000Z" });
+  const vaultSource = gameSource.slice(gameSource.indexOf("function updateSave"), gameSource.indexOf("function renderVault"));
+  const runtime = new Function("state", "SAVE", "CORE", "renderSaveMeta", vaultSource + "; return { addToPersonalVault, vaultMinimumPoints, loadPersonalVault };")(
+    { gameMode, dateStr: "2026-01-01" },
+    store,
+    core,
+    () => {}
+  );
+  return { runtime, store };
 }
 const cruiseVault = vaultRuntime("cruise");
 assert.equal(cruiseVault.runtime.vaultMinimumPoints(), 80);
 cruiseVault.runtime.addToPersonalVault("häufig", 60, "test");
-assert.equal(cruiseVault.values.has("deutschdive2:vault"), false);
+assert.equal(cruiseVault.store.get().vault.length, 0);
 cruiseVault.runtime.addToPersonalVault("häufig", 80, "test");
-assert.equal(JSON.parse(cruiseVault.values.get("deutschdive2:vault"))[0].points, 80);
+assert.equal(cruiseVault.store.get().vault[0].points, 80);
+assert.equal(cruiseVault.store.get().vault[0].gameMode, "cruise");
+assert.equal(cruiseVault.runtime.loadPersonalVault().length, 1);
 const diveVault = vaultRuntime("dive");
 assert.equal(diveVault.runtime.vaultMinimumPoints(), 85);
 diveVault.runtime.addToPersonalVault("selten", 80, "test");
-assert.equal(diveVault.values.has("deutschdive2:vault"), false);
+assert.equal(diveVault.store.get().vault.length, 0);
 diveVault.runtime.addToPersonalVault("selten", 85, "test");
-assert.equal(JSON.parse(diveVault.values.get("deutschdive2:vault"))[0].points, 85);
+assert.equal(diveVault.store.get().vault[0].points, 85);
+assert.equal(diveVault.store.get().vault[0].gameMode, "dive");
+{
+  const save = require("./save");
+  const store = save.createSaveStore(save.memoryStorage(), { now: () => "2026-01-01T00:00:00.000Z" });
+  const state = { gameMode: "dive" };
+  const updateSource = gameSource.slice(gameSource.indexOf("function updateSave"), gameSource.indexOf("function loadPersonalVault"));
+  const rankingSource = gameSource.slice(gameSource.indexOf("function loadRanking"), gameSource.indexOf("function mixColor"));
+  const runtime = new Function("state", "SAVE", "renderSaveMeta", updateSource + rankingSource + "; return { saveTeamScore, loadRanking, rankingForMode };")(state, store, () => {});
+  runtime.saveTeamScore("Team", 100, 1000, "2026-01-01");
+  runtime.saveTeamScore("Team", 50, 500, "2026-01-01");
+  assert.equal(store.get().ranking[0].score, 100, "lower team score does not replace a high score");
+  state.gameMode = "cruise";
+  runtime.saveTeamScore("Team", 200, 2000, "2026-01-02");
+  assert.equal(store.get().ranking.length, 2, "Dive and Cruise leaderboards remain separate");
+  assert.equal(runtime.rankingForMode(store.get().ranking).length, 1);
+  assert.equal(runtime.rankingForMode(store.get().ranking)[0].gameMode, "cruise");
+}
 assert.equal(gameSource.includes("\"Noch keine Einträge. Ab \" + minimum + \" Punkten landet eine Antwort hier.\""), true);
 
 console.log("Entry pipeline and alias runtime tests passed");

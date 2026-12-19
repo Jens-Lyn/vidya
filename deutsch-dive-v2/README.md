@@ -20,7 +20,12 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `index.html` — screens (start / game / results) and dive/cruise console
 - `style.css` — pixel-art metal console theme, cruise variant, responsive layout
 - `graphics.js` — five Dive and five Cruise sprites, pixel ocean/sea, minimaps, answer effects
-- `game.js` — prompt bank, daily seeding, timer, scoring (both curves), answer validation, mode switching
+- `game.js` — prompt bank, timer, answer validation, mode switching, feedback, and save UI
+- `game-core.js` — shared seeded selection, scoring curves, progress, and milestone constants
+- `save.js` / `SAVE_DATA.md` — versioned local saves, migrations, checksums, backup recovery, and export/import
+- `game-bank.js` / `validate-game-bank.js` — strict generated-bank parser and CI validator
+- `audit-game-bank.js` — full structural, scoring, overlap, and content-review audit
+- `balance-simulator.js` — deterministic daily/practice and Dive/Cruise balance simulations
 - `entry-pipeline.js` — aggregation, entity resolution, cleaning, rarity, and tiering
 - `people-entry-policy.js` / `PEOPLE_ENTRY_RULES.md` — conservative nationality/birthplace rules, identity deduplication, and no-apply people review
 - `adapters/` — official Wikidata, Wiktionary, GBIF, GeoNames, and OpenThesaurus adapters
@@ -30,7 +35,11 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `test-pipeline-plan.js` — dry-run, stage-gate, ambiguity, and no-write tests
 - `test-adapter-cli.js` — fetch CLI, snapshot-output, and credential-safety tests
 - `test-pipeline.js` — pipeline, CLI, generated-data, and alias-scoring tests
-- `test-graphics.js` — headless canvas and DOM smoke tests (dive + cruise)
+- `test-graphics.js` — headless canvas, pixel-effect, and DOM smoke tests (dive + cruise)
+- `test-game-bank.js` — adversarial validator, audit, CLI, and legacy-regression fixtures
+- `test-balance-simulator.js` — deterministic simulation, sampling, and real-bank tests
+- `test-save.js` — migration, corruption recovery, failed-write, and import/export tests
+- `test-game-runtime.js` — executed controller, generated-data, feedback, mode, and save-UI smoke tests
 
 ## Pixel-art console
 
@@ -46,9 +55,15 @@ scaling. The sidebar includes a live depth/distance gauge, minimap, and
 zone/ocean indicator. No image assets, fonts, or runtime dependencies are
 downloaded.
 
-Animation runs at a restrained 12 fps. `prefers-reduced-motion` disables the
-animation loop and CSS transitions while preserving depth and feedback frames.
-Run `node test-graphics.js` for the headless graphics checks.
+Animation runs at a restrained 12 fps. Correct answers produce tier-colored
+cross/diamond pixels and a stepped score pop; errors use short red glitch
+pixels. Square/triangle chiptune cues distinguish normal answers, 100-point
+gems, and milestones. The ship bob uses integer translation rather than
+subpixel rotation. `prefers-reduced-motion` disables the animation loop, score
+count-up, and CSS transitions while preserving one static feedback frame.
+Muting prevents new effect oscillators and suspends speech; unmuting restores
+requested ambient audio. Run `node test-graphics.js` and `node test-audio.js`
+for the headless checks.
 
 ### Sprite cycling
 
@@ -89,8 +104,10 @@ window.PROMPTS.push({"text":"…","pack":"hund:30|katze:60|…","show":{"irregul
 - `compounds` — compressed compound entries, synchronized with `pack` so
   load-time expansion cannot restore stale scores or excluded answers.
 - `gem` — optional canonical key of the single approved Krillion gem.
-- `show` — only keys whose display form differs from the derivable form
-  (reverse umlaut folding + capitalize after der/die/das).
+- `show` — only keys whose display differs from the runtime fallback: reverse
+  umlaut folding, noun capitalization after `der`/`die`/`das`/`den`, and the
+  category's fallback capitalization. Explicit attested or generated displays
+  are preserved exactly and are never recapitalized by `caps`.
 
 Points map to tiers: 10 Alltäglich, 15 Häufig, 30 Gebräuchlich, 60 Selten,
 85 Äußerst selten, 100 1 von einer Krillion.
@@ -108,6 +125,57 @@ compressed compounds, and Dive/Cruise mode curves. The latest cross-corpus
 findings, manual-review candidates, attribution, and before/after report are in
 [SCORING_AUDIT.md](SCORING_AUDIT.md). DWDS/Leipzig disagreements are not
 automatically mapped onto the existing Zipf thresholds.
+
+## Game-bank quality tools
+
+```sh
+npm run validate:bank -- --max-warnings 0
+npm run audit:bank
+npm run simulate:balance -- --rounds 1000 --seed 424242
+```
+
+`validate:bank` fails on malformed generated JavaScript, duplicate or
+non-normalized keys, normalization collisions, reserved delimiters, invalid
+points, broken aliases, compound/pack drift, orphan display forms, manifest
+mismatches, invalid gems, and category-rule violations. CI also rebuilds the
+banks and requires the generated files to remain unchanged.
+
+`audit:bank` scans every answer and writes [GAME_BANK_AUDIT.md](GAME_BANK_AUDIT.md)
+plus [reports/game-bank-audit.json](reports/game-bank-audit.json). The current
+scan covers 519,650 answers with zero structural errors or warnings. It records
+42,603 intentional cross-category shared keys, 20,697 category-specific score
+conflicts for review, and 63 non-blocking content/corpus review cues: 49
+reconstructed-display checks, 11 corpus-coverage checks, and three single-tier
+categories. Shared master-word answers are not automatically duplicates.
+
+The audit and generator corrections in this change:
+
+- Canonicalized 28,105 legacy adjective keys and merged 22,190 net duplicate
+  entries without inventing new normalized answers. The guarded declension
+  migration removed 3,249 stale generated forms and added 3,117 corrected ones.
+- Migrated 41,248 dative-plural answers from `die` to the required `den`.
+- Removed 17 comma-separated list-row occurrences, the invalid verb `sich`, and
+  the formal-pronoun entry `achten Sie auf`; deduplicated curated verb lists.
+- Raw CSV spellings now drive display provenance, including umlauts and `ß`;
+  generated forms derive displays from raw stems. This added 2,180 participle
+  answers to `umlaut` and removed 167 `lang` entries whose attested displays no
+  longer exceed 15 letters. Every surviving score change was verified against
+  its old/new display length; no unexplained rarity changes remain.
+- Explicit displays are no longer recapitalized by `caps`, preserving names
+  such as `Achim von Arnim` and lowercase derived verbs in `lang`.
+- Quarantined all 12 file-level source-spelling conflicts across every category
+  rather than silently choosing between normalized collisions.
+- Added build-time delimiter cleaning and CI regression fixtures for every
+  demonstrated defect. Remaining reconstructed-display and low-corpus-coverage
+  items stay review-only rather than being automatically deleted.
+
+`simulate:balance` uses the live `game-core.js` selection and scoring logic. It
+writes [BALANCE_REPORT.md](BALANCE_REPORT.md) and
+[reports/balance-report.json](reports/balance-report.json). The checked-in run
+covers 32,000 rounds across 32 scenarios and reports score percentiles, tier
+mix, category exposure, repeat answers, and milestone reach. Player knowledge
+and answer weights are explicit assumptions, not measured human behavior or a
+learning forecast; no balance changes are applied automatically.
 
 ## Entry pipeline
 
@@ -343,11 +411,18 @@ horizontally like sea spray instead of rising like bubbles.
 
 ## Tiefstand / Stammwortschatz (word vault)
 
-The vault button on every prompt opens your personal word collection: every
-answer that scored **more than 60 points**, saved in localStorage. In Dive
-mode this collects rare words (Tiefstand); in Cruise mode it collects common
-words you have mastered (Stammwortschatz). The timer keeps running while the
-vault is open.
+The vault button on every prompt opens your personal word collection. Dive
+collects answers worth at least 85 points (Tiefstand); Cruise collects answers
+worth at least 80 points (Stammwortschatz). Vaults and team leaderboards are
+separate per game mode. The timer keeps running while the vault is open.
+
+## Local save integrity
+
+Settings, vault entries, and rankings use the versioned, checksummed store
+documented in [SAVE_DATA.md](SAVE_DATA.md). Legacy local data is migrated
+without deleting the old keys. A backup restores a rejected primary save, and
+failed writes/imports leave the previous stored data untouched. The start
+screen can export and import a complete save; active rounds are not resumed.
 
 ## Class report export
 

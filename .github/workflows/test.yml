@@ -17,6 +17,13 @@ jobs:
       - name: Syntax check
         run: |
           node --check deutsch-dive-v2/game.js
+          node --check deutsch-dive-v2/game-core.js
+          node --check deutsch-dive-v2/save.js
+          node --check deutsch-dive-v2/game-bank.js
+          node --check deutsch-dive-v2/validate-game-bank.js
+          node --check deutsch-dive-v2/audit-game-bank.js
+          node --check deutsch-dive-v2/source-conflicts.js
+          node --check deutsch-dive-v2/balance-simulator.js
           node --check deutsch-dive-v2/audio.js
           node --check deutsch-dive-v2/graphics.js
           node --check deutsch-dive-v2/build.js
@@ -27,6 +34,20 @@ jobs:
           node --check deutsch-dive-v2/pipeline-cli.js
           node --check deutsch-dive-v2/people-entry-policy.js
           for file in deutsch-dive-v2/adapters/*.js; do node --check "$file"; done
+      - name: Strict game-bank validation
+        run: node deutsch-dive-v2/validate-game-bank.js --max-warnings 0
+      - name: Generated game-bank consistency
+        run: |
+          npm run build
+          git diff --exit-code -- deutsch-dive-v2/data
+      - name: Game-bank audit and validator tests
+        run: node deutsch-dive-v2/test-game-bank.js
+      - name: Balance simulator tests
+        run: node deutsch-dive-v2/test-balance-simulator.js
+      - name: Save integrity tests
+        run: node deutsch-dive-v2/test-save.js
+      - name: Game controller runtime tests
+        run: node deutsch-dive-v2/test-game-runtime.js
       - name: Source adapter tests
         run: |
           node deutsch-dive-v2/test-source-utils.js

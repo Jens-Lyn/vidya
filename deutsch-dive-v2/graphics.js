@@ -907,9 +907,26 @@ window.DD.graphics = (function () {
     }
     for (let i = 0; i < bursts.length; i++) {
       const burst = bursts[i];
-      seaCtx.fillStyle = i % 3 === 0 ? "#e7b85a" : (isCruise ? "#a8d4e0" : "#7fc7d4");
+      seaCtx.fillStyle = burst.color || (i % 3 === 0 ? "#e7b85a" : (isCruise ? "#a8d4e0" : "#7fc7d4"));
+      const x = Math.round(burst.x);
+      const y = Math.round(burst.y);
       const size = burst.life > 8 ? 2 : 1;
-      seaCtx.fillRect(Math.round(burst.x), Math.round(burst.y), size, size);
+      if (burst.shape === "cross") {
+        seaCtx.fillRect(x - 1, y, 3, 1);
+        seaCtx.fillRect(x, y - 1, 1, 3);
+      } else if (burst.shape === "diamond") {
+        seaCtx.fillRect(x, y - 2, 1, 1);
+        seaCtx.fillRect(x - 1, y - 1, 3, 1);
+        seaCtx.fillRect(x - 2, y, 5, 1);
+        seaCtx.fillRect(x - 1, y + 1, 3, 1);
+        seaCtx.fillRect(x, y + 2, 1, 1);
+      } else if (burst.shape === "glitch") {
+        seaCtx.fillRect(x, y, 4, 1);
+        seaCtx.fillRect(x + 2, y + 2, 3, 1);
+        seaCtx.fillRect(x - 1, y + 4, 2, 1);
+      } else {
+        seaCtx.fillRect(x, y, size, size);
+      }
     }
     if (isCruise) {
       drawCruiseSprite();
@@ -950,7 +967,7 @@ window.DD.graphics = (function () {
       const burst = bursts[i];
       burst.x += burst.vx;
       burst.y += burst.vy;
-      burst.vy += 0.08;
+      burst.vy += burst.gravity;
       burst.life--;
       if (burst.life <= 0) bursts.splice(i, 1);
     }
@@ -987,8 +1004,9 @@ window.DD.graphics = (function () {
     drawScene();
   }
 
-  function burst(count, element) {
+  function burst(count, element, options) {
     if (!seaCtx) return;
+    const opts = options || {};
     let cx = width - 40;
     let cy = height * 0.3;
     if (element && element.getBoundingClientRect) {
@@ -998,17 +1016,28 @@ window.DD.graphics = (function () {
       cx = ((rect.left + rect.width / 2) / viewWidth) * width;
       cy = ((rect.top + rect.height / 2) / viewHeight) * height;
     }
-    const total = Math.max(1, Math.min(30, Math.round(count) || 1));
+    const requested = Math.max(1, Math.min(30, Math.round(count) || 1));
+    const total = reducedMotion ? Math.min(4, requested) : requested;
+    const color = typeof opts.color === "string" && /^#[0-9a-f]{6}$/i.test(opts.color) ? opts.color : null;
+    const shape = ["square", "cross", "diamond", "glitch"].includes(opts.shape) ? opts.shape : "square";
+    const gravity = Number.isFinite(opts.gravity) ? opts.gravity : 0.08;
     for (let i = 0; i < total; i++) {
       bursts.push({
-        x: cx,
-        y: cy,
-        vx: (random() - 0.5) * 3,
-        vy: -0.5 - random() * 2,
-        life: 8 + Math.floor(random() * 8),
+        x: Math.round(cx),
+        y: Math.round(cy),
+        vx: reducedMotion ? 0 : (random() - 0.5) * 3,
+        vy: reducedMotion ? 0 : -0.5 - random() * 2,
+        gravity,
+        color,
+        shape,
+        life: reducedMotion ? 1 : 8 + Math.floor(random() * 8),
       });
     }
-    if (reducedMotion) drawScene();
+    if (bursts.length > 240) bursts.splice(0, bursts.length - 240);
+    if (reducedMotion) {
+      drawScene();
+      bursts = [];
+    }
   }
 
   function stop() {

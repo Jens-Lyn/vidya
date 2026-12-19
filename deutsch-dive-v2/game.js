@@ -1,8 +1,9 @@
 var PROMPTS = [];
 
-const SECONDS_PER_PROMPT = 25;
-const PROMPTS_PER_DAY = 7;
-const MAX_TOTAL = PROMPTS_PER_DAY * 100;
+const CORE = window.DD.core;
+const SAVE = window.DD.save;
+const SECONDS_PER_PROMPT = CORE.SECONDS_PER_PROMPT;
+const MAX_TOTAL = CORE.MAX_TOTAL;
 
 const TIERS = [
   { min: 100, label: "1 von einer Krillion" },
@@ -15,7 +16,7 @@ const TIERS = [
 
 const TIER_COLORS = { 100: "#ffd700", 85: "#c77dff", 60: "#4dabf7", 30: "#69db7c", 15: "#ffa94d", 10: "#ced4da" };
 
-const CRUISE_CURVE = { 10: 100, 15: 80, 30: 60, 60: 40, 85: 20, 100: 10 };
+const CRUISE_CURVE = CORE.CRUISE_CURVE;
 
 const CRUISE_TIERS = [
   { min: 100, label: "Alltäglich" },
@@ -57,8 +58,8 @@ const PORTS = [
   { distance: 9500, code: "03", ocean: "Indischer Ozean (6500–9500 sm)", port: "Sydney", title: "Komma bei Infinitivgruppen", fact: "Seit der Rechtschreibreform 2024 trennt ein Komma satzwertige Infinitivgruppen immer ab: „Er ging, ohne sich zu verabschieden.“" },
 ];
 
-const MAX_DEPTH = 11000;
-const MAX_DISTANCE = 12000;
+const MAX_DEPTH = CORE.MAX_DEPTH;
+const MAX_DISTANCE = CORE.MAX_DISTANCE;
 
 function activeTiers() {
   return state.gameMode === "cruise" ? CRUISE_TIERS : TIERS;
@@ -107,54 +108,15 @@ function currentProgress() {
 
 
 
-function hashString(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-function mulberry32(seed) {
-  let a = seed >>> 0;
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+const mulberry32 = CORE.mulberry32;
 
 function dateString() {
   const now = new Date();
   return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
 }
 
-const SCHNUPPER_SLUGS = new Set(["tiere", "obst", "b", "s", "lang", "der", "die", "das", "personen", "staedte", "lebensmittel", "verben", "adjektive", "sch", "umlaut"]);
-
-function eligibleManifest(manifest) {
-  return manifest.filter((m) => state.diveMode !== "schnupper" || SCHNUPPER_SLUGS.has(m.slug));
-}
-
 function pickDailySlugs(manifest, dateStr) {
-  const rng = mulberry32(hashString("deutschdive2:" + dateStr));
-  const pool = eligibleManifest(manifest)
-    .map((m) => ({ slug: m.slug, w: 1 / Math.sqrt(m.count) }));
-  const picked = [];
-  while (picked.length < PROMPTS_PER_DAY && pool.length > 0) {
-    let total = 0;
-    for (const item of pool) total += item.w;
-    let r = rng() * total;
-    let idx = 0;
-    for (; idx < pool.length; idx++) {
-      r -= pool[idx].w;
-      if (r <= 0) break;
-    }
-    if (idx >= pool.length) idx = pool.length - 1;
-    picked.push(pool.splice(idx, 1)[0].slug);
-  }
-  return picked;
+  return CORE.pickDailySlugs(manifest, dateStr, state.diveMode);
 }
 
 function loadCategory(slug) {
@@ -215,12 +177,13 @@ function display(s) {
     .replace(/ae/g, "ä")
     .replace(/oe/g, "ö")
     .replace(/ue/g, "ü")
-    .replace(/^(der|die|das) (.)/, (m, a, c) => a + " " + c.toUpperCase());
+    .replace(/^(der|die|das|den) (.)/, (m, a, c) => a + " " + c.toUpperCase());
 }
 
 function showFor(p, key) {
-  let s = (p.show && p.show[key]) || display(key);
-  if (p.caps) s = s.replace(/(^|\s)([a-zäöüß])/g, (m, pre, c) => pre + c.toUpperCase());
+  const attested = p.show && typeof p.show[key] === "string" && p.show[key].trim();
+  let s = attested ? p.show[key] : display(key);
+  if (p.caps && !attested) s = s.replace(/(^|\s)([a-zäöüß])/g, (m, pre, c) => pre + c.toUpperCase());
   return s;
 }
 
@@ -249,16 +212,14 @@ const state = {
   race: null,
 };
 
-const VAULT_KEY = "deutschdive2:vault";
+function updateSave(mutator) {
+  const data = SAVE.update(mutator);
+  renderSaveMeta();
+  return data;
+}
 
 function loadPersonalVault() {
-  try {
-    const raw = localStorage.getItem(VAULT_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
-  } catch (e) {
-    return [];
-  }
+  return SAVE.get().vault.filter((entry) => entry.gameMode === state.gameMode);
 }
 
 function vaultDescription() {
@@ -268,16 +229,16 @@ function vaultDescription() {
 }
 
 function vaultMinimumPoints() {
-  return state.gameMode === "cruise" ? 80 : 85;
+  return CORE.vaultMinimumPoints(state.gameMode);
 }
 
 function addToPersonalVault(show, points, prompt) {
   if (points < vaultMinimumPoints()) return;
-  const arr = loadPersonalVault();
-  if (!arr.some((e) => e.word === show)) {
-    arr.push({ word: show, points: points, prompt: prompt, date: state.dateStr });
-    try { localStorage.setItem(VAULT_KEY, JSON.stringify(arr.slice(-200))); } catch (e) {}
-  }
+  updateSave((data) => {
+    const exists = data.vault.some((entry) => entry.gameMode === state.gameMode && entry.word.toLowerCase() === show.toLowerCase());
+    if (!exists) data.vault.push({ word: show, points, prompt, date: state.dateStr, gameMode: state.gameMode });
+    data.vault = data.vault.slice(-200);
+  });
 }
 
 function renderVault() {
@@ -344,6 +305,10 @@ const el = {
   btnVaultClose: document.getElementById("btn-vault-close"),
   btnExport: document.getElementById("btn-export"),
   exportStatus: document.getElementById("export-status"),
+  btnSaveExport: document.getElementById("btn-save-export"),
+  btnSaveImport: document.getElementById("btn-save-import"),
+  saveImportFile: document.getElementById("save-import-file"),
+  saveStatus: document.getElementById("save-status"),
   hudPlayer: document.getElementById("hud-player"),
   milestoneCard: document.getElementById("milestone-card"),
   milestoneCode: document.getElementById("milestone-code"),
@@ -351,6 +316,8 @@ const el = {
   milestoneZone: document.getElementById("milestone-zone"),
   milestoneFact: document.getElementById("milestone-fact"),
   btnMilestoneContinue: document.getElementById("btn-milestone-continue"),
+  oceanView: document.getElementById("ocean-view"),
+  scorePop: document.getElementById("score-pop"),
   submarine: document.getElementById("submarine"),
   submarineSprite: document.getElementById("submarine-sprite"),
   spriteName: document.getElementById("sprite-name"),
@@ -423,6 +390,8 @@ function applyGameMode() {
     : "7 Aufgaben. 25 Sekunden pro Antwort. Antworte auf <strong>Deutsch</strong> — je seltener dein Wort, desto tiefer tauchst du.";
   if (el.btnSchnupper) el.btnSchnupper.textContent = isCruise ? "Küstenfahrt" : "Schnuppertauchen";
   if (el.btnTief) el.btnTief.textContent = isCruise ? "Hochsee" : "Tieftauchen";
+  if (el.btnSchnupper) el.btnSchnupper.classList.toggle("selected", state.diveMode === "schnupper");
+  if (el.btnTief) el.btnTief.classList.toggle("selected", state.diveMode === "tief");
   if (el.btnSolo) el.btnSolo.textContent = isCruise ? "SoloCruise" : "SoloDive";
   if (el.btnTeam) el.btnTeam.textContent = isCruise ? "TeamCruise" : "TeamDive";
   if (el.btnTeamStart) el.btnTeamStart.textContent = isCruise ? "TeamCruise starten" : "TeamDive starten";
@@ -465,7 +434,7 @@ function toggleGameMode() {
   state.index = 0;
   state.results = [];
   state.race = null;
-  try { localStorage.setItem("deutschdive2:gameMode", state.gameMode); } catch (e) {}
+  updateSave((data) => { data.settings.gameMode = state.gameMode; });
   applyGameMode();
   if (window.DD && DD.audio) DD.audio.sfx.click();
   render();
@@ -503,41 +472,38 @@ function maybeShowMilestone() {
       }
       el.milestoneFact.textContent = m.fact;
       el.milestoneCard.classList.remove("hidden");
+      if (window.DD && DD.audio) DD.audio.sfx.milestone();
+      seaFx.burst(18, { color: "#e7b85a", shape: "diamond", gravity: 0 });
       return true;
     }
   }
   return false;
 }
 
-const RANKING_KEY = "deutschdive2:ranking";
-
 function loadRanking() {
-  try {
-    const raw = localStorage.getItem(RANKING_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
-  } catch (e) {
-    return [];
-  }
+  return SAVE.get().ranking;
+}
+
+function rankingForMode(ranking) {
+  return ranking.filter((entry) => entry.gameMode === state.gameMode);
 }
 
 function saveTeamScore(team, score, depth, dateStr) {
-  const arr = loadRanking();
-  const existing = arr.find((e) => e.team === team);
-  if (existing) {
-    if (score > existing.score) {
-      existing.score = score;
-      existing.depth = depth;
-      existing.date = dateStr;
+  updateSave((data) => {
+    const existing = data.ranking.find((entry) => entry.team.toLowerCase() === team.toLowerCase() && entry.gameMode === state.gameMode);
+    if (existing) {
+      if (score > existing.score) {
+        existing.score = score;
+        existing.depth = depth;
+        existing.date = dateStr;
+      }
+    } else {
+      data.ranking.push({ team, score, depth, date: dateStr, gameMode: state.gameMode });
     }
-  } else {
-    arr.push({ team, score, depth, date: dateStr });
-  }
-  arr.sort((a, b) => b.score - a.score);
-  try {
-    localStorage.setItem(RANKING_KEY, JSON.stringify(arr.slice(0, 50)));
-  } catch (e) {}
-  return arr;
+    data.ranking.sort((a, b) => b.score - a.score);
+    data.ranking = data.ranking.slice(0, 50);
+  });
+  return loadRanking();
 }
 
 function mixColor(a, b, f) {
@@ -579,10 +545,30 @@ function updateDepth() {
 }
 
 const seaFx = {
-  burst: function (n) {
-    if (window.DD && DD.graphics) DD.graphics.burst(n, el.submarine);
+  burst: function (n, options) {
+    if (!window.DD || !DD.graphics) return;
+    const opts = options || {};
+    DD.graphics.burst(n, opts.element || el.submarine, opts);
   },
 };
+
+function showScorePop(points, color) {
+  if (!el.scorePop) return;
+  el.scorePop.textContent = "+" + points;
+  el.scorePop.style.color = color;
+  el.scorePop.classList.remove("show");
+  void el.scorePop.offsetWidth;
+  el.scorePop.classList.add("show");
+}
+
+function impact(kind) {
+  if (!el.oceanView) return;
+  const className = kind === "good" ? "impact-good" : "impact-bad";
+  el.oceanView.classList.remove("impact-good", "impact-bad");
+  void el.oceanView.offsetWidth;
+  el.oceanView.classList.add(className);
+  setTimeout(() => el.oceanView.classList.remove(className), 320);
+}
 
 function setupSea() {
   if (!window.DD || !DD.graphics) return;
@@ -596,7 +582,8 @@ function setupSea() {
 
 function renderRanking(olEl, ranking) {
   olEl.innerHTML = "";
-  if (ranking.length === 0) {
+  const filtered = rankingForMode(ranking);
+  if (filtered.length === 0) {
     const li = document.createElement("li");
     li.textContent = "Noch keine Team-Ergebnisse.";
     olEl.appendChild(li);
@@ -604,7 +591,7 @@ function renderRanking(olEl, ranking) {
   }
   const isCruise = state.gameMode === "cruise";
   const unit = isCruise ? " sm" : " m";
-  for (const entry of ranking.slice(0, 10)) {
+  for (const entry of filtered.slice(0, 10)) {
     const li = document.createElement("li");
     const name = document.createElement("span");
     name.textContent = entry.team;
@@ -657,11 +644,7 @@ async function startUeben() {
   el.loadStatus.classList.remove("hidden");
   const manifest = window.DD_MANIFEST || [];
   const rng = mulberry32((Math.random() * 0xffffffff) >>> 0);
-  const pool = eligibleManifest(manifest).map((m) => m.slug);
-  const picked = [];
-  while (picked.length < PROMPTS_PER_DAY && pool.length > 0) {
-    picked.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);
-  }
+  const picked = CORE.pickPracticeSlugs(manifest, rng, state.diveMode);
   window.PROMPTS = [];
   await Promise.all(picked.map(loadCategory));
   PRACTICE_PROMPTS = window.PROMPTS || [];
@@ -681,6 +664,11 @@ function renderPrompt() {
   el.feedback.textContent = "";
   el.feedback.className = "feedback";
   el.feedback.style.color = "";
+  if (el.scorePop) {
+    el.scorePop.classList.remove("show");
+    el.scorePop.textContent = "";
+  }
+  if (el.oceanView) el.oceanView.classList.remove("impact-good", "impact-bad");
   el.input.value = "";
   el.input.disabled = false;
   el.input.focus();
@@ -843,9 +831,12 @@ function submitAnswer(raw) {
     el.hudScore.textContent = state.score + " Punkte";
     el.feedback.textContent = "+" + g.points + " Punkte · " + tierFor(g.points) + " · „" + showFor(p, g.accepted) + "“";
     el.feedback.className = "feedback good";
-    el.feedback.style.color = tierColor(g.points);
+    const color = tierColor(g.points);
+    el.feedback.style.color = color;
     state.results.push({ prompt: p.text, answer: showFor(p, g.accepted), points: g.points });
-    if (g.points >= 60) seaFx.burst(Math.round(g.points / 10));
+    showScorePop(g.points, color);
+    seaFx.burst(Math.max(4, Math.round(g.points / 10)), { color, shape: g.points >= 85 ? "diamond" : "cross" });
+    impact("good");
     if (window.DD && DD.audio) {
       DD.audio.sfx.correct(g.points);
       DD.audio.speak(showFor(p, g.accepted));
@@ -866,6 +857,8 @@ function submitAnswer(raw) {
     el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + showFor(p, example) + "“";
     el.feedback.className = "feedback bad";
     state.results.push({ prompt: p.text, answer: "—", points: 0 });
+    seaFx.burst(8, { element: el.input, color: "#ff8b82", shape: "glitch", gravity: 0 });
+    impact("bad");
     if (window.DD && DD.audio) {
       DD.audio.sfx.wrong();
       DD.audio.speak(showFor(p, example));
@@ -881,6 +874,8 @@ function onTimeout() {
   el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + showFor(p, example) + "“";
   el.feedback.className = "feedback bad";
   state.results.push({ prompt: p.text, answer: "ZEIT", points: 0 });
+  seaFx.burst(12, { element: el.input, color: "#ff8b82", shape: "glitch", gravity: 0 });
+  impact("bad");
   if (window.DD && DD.audio) {
     DD.audio.sfx.timeout();
     DD.audio.speak(showFor(p, example));
@@ -917,14 +912,20 @@ function renderResults() {
   } else {
     el.resultTotal.textContent = state.score + " / " + MAX_TOTAL + " Punkte";
   }
-  const t0 = performance.now();
-  const dur = 1200;
-  (function countUp(t) {
-    const k = Math.min(1, (t - t0) / dur);
-    const eased = 1 - Math.pow(1 - k, 3);
-    el.resultDepth.textContent = (isCruise ? "Entfernung: " : "Tauchtiefe: ") + Math.round(progress * eased).toLocaleString("de-DE") + (isCruise ? " sm" : " m");
-    if (k < 1) requestAnimationFrame(countUp);
-  })(t0);
+  const resultLabel = (isCruise ? "Entfernung: " : "Tauchtiefe: ") + progress.toLocaleString("de-DE") + (isCruise ? " sm" : " m");
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) {
+    el.resultDepth.textContent = resultLabel;
+  } else {
+    const t0 = performance.now();
+    const dur = 1200;
+    (function countUp(t) {
+      const k = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      el.resultDepth.textContent = (isCruise ? "Entfernung: " : "Tauchtiefe: ") + Math.round(progress * eased).toLocaleString("de-DE") + (isCruise ? " sm" : " m");
+      if (k < 1) requestAnimationFrame(countUp);
+    })(t0);
+  }
   el.resultList.innerHTML = "";
   for (const r of state.results) {
     const li = document.createElement("li");
@@ -943,7 +944,7 @@ function renderResults() {
     el.resultList.appendChild(li);
   }
   if (state.mode === "team" && state.team) {
-    const ranking = saveTeamScore(state.team, state.score, progress, el.diveDate.textContent.replace("· Tauchgang ", "").replace("· Kreuzfahrt ", ""));
+    const ranking = saveTeamScore(state.team, state.score, progress, state.dateStr);
     el.rankingResultWrap.classList.remove("hidden");
     renderRanking(el.rankingResult, ranking);
   } else {
@@ -969,12 +970,14 @@ el.btnRace.addEventListener("click", () => { clickSfx(); state.ueben = false; st
 el.btnSchnupper.addEventListener("click", () => {
   clickSfx();
   state.diveMode = "schnupper";
+  updateSave((data) => { data.settings.diveMode = state.diveMode; });
   el.btnSchnupper.classList.add("selected");
   el.btnTief.classList.remove("selected");
 });
 el.btnTief.addEventListener("click", () => {
   clickSfx();
   state.diveMode = "tief";
+  updateSave((data) => { data.settings.diveMode = state.diveMode; });
   el.btnTief.classList.add("selected");
   el.btnSchnupper.classList.remove("selected");
 });
@@ -1019,7 +1022,7 @@ function buildReport() {
     distanceSM: isCruise ? currentDistance() : null,
     race: state.race ? state.race.map((p) => ({ name: p.name, score: p.score, totalTimeS: Math.round(p.time * 10) / 10 })) : null,
     results: state.results,
-    ranking: loadRanking(),
+    ranking: rankingForMode(loadRanking()),
   };
 }
 
@@ -1086,7 +1089,9 @@ el.form.addEventListener("submit", (e) => {
 
 function renderMuteBtn() {
   if (!el.btnMute) return;
-  el.btnMute.textContent = (window.DD && DD.audio && DD.audio.isMuted()) ? "TON: AUS" : "TON: AN";
+  const muted = Boolean(window.DD && DD.audio && DD.audio.isMuted());
+  el.btnMute.textContent = muted ? "TON: AUS" : "TON: AN";
+  el.btnMute.setAttribute("aria-pressed", String(muted));
 }
 
 function renderVoiceSelect() {
@@ -1129,22 +1134,87 @@ if (el.btnMute) {
     DD.audio.unlock();
     DD.audio.setMuted(!DD.audio.isMuted());
     renderMuteBtn();
+    renderSaveMeta();
   });
 }
 
+function renderSaveMeta() {
+  if (!el.saveStatus) return;
+  const meta = SAVE.getMeta();
+  const messages = [];
+  if (meta.source === "backup") messages.push("Spielstand aus dem Backup wiederhergestellt.");
+  if (meta.source === "legacy") messages.push("Älterer Spielstand migriert.");
+  if (meta.source === "import") messages.push("Spielstand importiert.");
+  if (meta.issues.length) messages.push(meta.issues.join(" "));
+  if (meta.lastPersisted === false) messages.push("Speichern fehlgeschlagen; die Änderung gilt nur für diese Sitzung.");
+  el.saveStatus.textContent = messages.join(" ");
+}
+
+function applySaveSettings() {
+  const settings = SAVE.get().settings;
+  state.gameMode = settings.gameMode;
+  state.diveMode = settings.diveMode;
+  if (window.DD && DD.audio && DD.audio.syncSettings) DD.audio.syncSettings();
+  applyGameMode();
+  renderMuteBtn();
+  renderVoiceSelect();
+  const ranking = rankingForMode(loadRanking());
+  el.rankingStartWrap.classList.toggle("hidden", ranking.length === 0);
+  renderRanking(el.rankingStart, ranking);
+}
+
+el.btnSaveExport.addEventListener("click", () => {
+  clickSfx();
+  const json = SAVE.export();
+  try {
+    const blob = new Blob([json], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "deutschdive-spielstand-" + state.dateStr + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    el.saveStatus.textContent = "Spielstand exportiert.";
+  } catch (error) {
+    el.saveStatus.textContent = "Export fehlgeschlagen: " + error.message;
+  }
+});
+
+el.btnSaveImport.addEventListener("click", () => {
+  clickSfx();
+  el.saveImportFile.click();
+});
+
+el.saveImportFile.addEventListener("change", async () => {
+  const file = el.saveImportFile.files && el.saveImportFile.files[0];
+  if (!file) return;
+  if (typeof window.confirm === "function" && !window.confirm("Aktuellen Spielstand durch die ausgewählte Datei ersetzen?")) {
+    el.saveImportFile.value = "";
+    return;
+  }
+  try {
+    SAVE.import(await file.text());
+    applySaveSettings();
+    renderSaveMeta();
+  } catch (error) {
+    el.saveStatus.textContent = "Import fehlgeschlagen: " + error.message;
+  } finally {
+    el.saveImportFile.value = "";
+  }
+});
+
 (async function init() {
   state.dateStr = dateString();
-  try {
-    const saved = localStorage.getItem("deutschdive2:gameMode");
-    if (saved === "cruise" || saved === "dive") state.gameMode = saved;
-  } catch (e) {}
+  const settings = SAVE.get().settings;
+  state.gameMode = settings.gameMode;
+  state.diveMode = settings.diveMode;
   applyGameMode();
   el.diveDate.textContent = (state.gameMode === "cruise" ? "· Kreuzfahrt " : "· Tauchgang ") + state.dateStr;
   renderMuteBtn();
   renderVoiceSelect();
+  renderSaveMeta();
   setupSea();
   updateDepth();
-  const ranking = loadRanking();
+  const ranking = rankingForMode(loadRanking());
   el.rankingStartWrap.classList.toggle("hidden", ranking.length === 0);
   renderRanking(el.rankingStart, ranking);
   const manifest = window.DD_MANIFEST || [];

@@ -17,7 +17,7 @@
       <p class="tagline">der tägliche Tauchgang <span id="dive-date"></span></p>
     </div>
     <div class="header-controls">
-      <button id="btn-mute" class="btn mute-btn" type="button" title="Ton an/aus">TON: AN</button>
+      <button id="btn-mute" class="btn mute-btn" type="button" title="Ton an/aus" aria-pressed="false">TON: AN</button>
       <select id="voice-select" class="voice-select" title="Sprachstimme" aria-label="Sprachstimme"></select>
     </div>
   </header>
@@ -27,6 +27,7 @@
       <div id="submarine">
         <canvas id="submarine-sprite" width="192" height="72" role="button" tabindex="0" aria-label="Sprite wechseln. Aktuell: Type IX" title="Type IX — klicken für das nächste Sprite"></canvas>
       </div>
+      <div id="score-pop" aria-hidden="true"></div>
       <div class="viewport-footer"><span id="sprite-hint">Klick = Sprite wechseln</span><span>12 FPS</span></div>
     </div>
     <main id="app">
@@ -48,6 +49,12 @@
           <input id="team-name" type="text" placeholder="Teamname, z. B. Klasse 6A">
           <button id="btn-team-start" class="btn" type="button">TeamDive starten</button>
         </div>
+        <div class="save-controls" aria-label="Spielstand">
+          <button id="btn-save-export" class="btn btn-small" type="button">Spielstand exportieren</button>
+          <button id="btn-save-import" class="btn btn-small" type="button">Spielstand importieren</button>
+          <input id="save-import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+        <p id="save-status" class="muted" aria-live="polite"></p>
         <div id="ranking-start-wrap">
           <h3>Team-Rangliste</h3>
           <ol id="ranking-start" class="ranking"></ol>
@@ -149,6 +156,8 @@
   </div>
 </div>
 
+<script src="game-core.js"></script>
+<script src="save.js"></script>
 <script src="data/manifest.js"></script>
 <script src="audio.js"></script>
 <script src="graphics.js"></script>

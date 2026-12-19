@@ -29,7 +29,7 @@ function reverseUmlaut(value) {
 }
 
 function bareKey(value) {
-  return value.replace(/^(der|die|das) /, "");
+  return value.replace(/^(der|die|das|den) /, "");
 }
 
 function normalizeMap(map) {
