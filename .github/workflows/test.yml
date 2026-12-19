@@ -16,7 +16,6 @@ jobs:
           node-version: 22
       - name: Syntax check
         run: |
-          node --check deutsch-dive/game.js
           node --check deutsch-dive-v2/game.js
           node --check deutsch-dive-v2/audio.js
           node --check deutsch-dive-v2/graphics.js
@@ -29,7 +28,5 @@ jobs:
         run: node deutsch-dive-v2/test-audio.js
       - name: Graphics smoke test
         run: node deutsch-dive-v2/test-graphics.js
-      - name: Exception tests (v1)
-        run: node deutsch-dive/test-exceptions.js
-      - name: Exception tests (v2)
+      - name: Exception tests
         run: node deutsch-dive-v2/test-exceptions.js
