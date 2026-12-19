@@ -16,16 +16,36 @@ jobs:
           node-version: 22
       - name: Syntax check
         run: |
-          node --check deutsch-dive/game.js
           node --check deutsch-dive-v2/game.js
           node --check deutsch-dive-v2/audio.js
           node --check deutsch-dive-v2/graphics.js
           node --check deutsch-dive-v2/build.js
+          node --check deutsch-dive-v2/scoring.js
+          node --check deutsch-dive-v2/audit-scoring.js
+          node --check deutsch-dive-v2/entry-pipeline.js
+          node --check deutsch-dive-v2/pipeline-plan.js
+          node --check deutsch-dive-v2/pipeline-cli.js
+          for file in deutsch-dive-v2/adapters/*.js; do node --check "$file"; done
+      - name: Source adapter tests
+        run: |
+          node deutsch-dive-v2/test-source-utils.js
+          node deutsch-dive-v2/test-wikidata.js
+          node deutsch-dive-v2/test-wiktionary.js
+          node deutsch-dive-v2/test-gbif.js
+          node deutsch-dive-v2/test-geonames.js
+          node deutsch-dive-v2/test-openthesaurus.js
+          node deutsch-dive-v2/test-dwds.js
+          node deutsch-dive-v2/test-leipzig.js
+          node deutsch-dive-v2/test-adapter-cli.js
+      - name: Scoring audit test
+        run: node deutsch-dive-v2/test-scoring.js
+      - name: Pipeline dry-run test
+        run: node deutsch-dive-v2/test-pipeline-plan.js
+      - name: Entry pipeline test
+        run: node deutsch-dive-v2/test-pipeline.js
       - name: Audio smoke test
         run: node deutsch-dive-v2/test-audio.js
       - name: Graphics smoke test
         run: node deutsch-dive-v2/test-graphics.js
-      - name: Exception tests (v1)
-        run: node deutsch-dive/test-exceptions.js
-      - name: Exception tests (v2)
+      - name: Exception tests
         run: node deutsch-dive-v2/test-exceptions.js

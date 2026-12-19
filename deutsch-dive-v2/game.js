@@ -133,10 +133,13 @@ function dateString() {
 
 const SCHNUPPER_SLUGS = new Set(["tiere", "obst", "b", "s", "lang", "der", "die", "das", "personen", "staedte", "lebensmittel", "verben", "adjektive", "sch", "umlaut"]);
 
+function eligibleManifest(manifest) {
+  return manifest.filter((m) => state.diveMode !== "schnupper" || SCHNUPPER_SLUGS.has(m.slug));
+}
+
 function pickDailySlugs(manifest, dateStr) {
   const rng = mulberry32(hashString("deutschdive2:" + dateStr));
-  const pool = manifest
-    .filter((m) => state.diveMode !== "schnupper" || SCHNUPPER_SLUGS.has(m.slug))
+  const pool = eligibleManifest(manifest)
     .map((m) => ({ slug: m.slug, w: 1 / Math.sqrt(m.count) }));
   const picked = [];
   while (picked.length < PROMPTS_PER_DAY && pool.length > 0) {
@@ -173,6 +176,14 @@ function parsePacks(list) {
         if (i > 0) p.answers[pair.slice(0, i)] = parseInt(pair.slice(i + 1), 10);
       }
       delete p.pack;
+    }
+    if (p.aliasPack) {
+      p.aliases = p.aliases || {};
+      for (const pair of p.aliasPack.split("|")) {
+        const i = pair.lastIndexOf(":");
+        if (i > 0) p.aliases[pair.slice(0, i)] = pair.slice(i + 1);
+      }
+      delete p.aliasPack;
     }
     if (p.compounds) {
       p.answers = p.answers || {};
@@ -256,8 +267,12 @@ function vaultDescription() {
     : "Deine seltenen Wörter — Ab 85 Punkten landet eine Antwort hier.";
 }
 
+function vaultMinimumPoints() {
+  return state.gameMode === "cruise" ? 80 : 85;
+}
+
 function addToPersonalVault(show, points, prompt) {
-  if (points <= 60) return;
+  if (points < vaultMinimumPoints()) return;
   const arr = loadPersonalVault();
   if (!arr.some((e) => e.word === show)) {
     arr.push({ word: show, points: points, prompt: prompt, date: state.dateStr });
@@ -271,9 +286,10 @@ function renderVault() {
   if (own.length === 0) {
     const p = document.createElement("p");
     p.className = "muted";
+    const minimum = vaultMinimumPoints();
     p.textContent = state.gameMode === "cruise"
-      ? "Noch keine Einträge. Ab 60 Punkten landet eine Antwort hier."
-      : "Noch keine eigenen seltenen Wörter. Ab 85 Punkten landet eine Antwort hier.";
+      ? "Noch keine Einträge. Ab " + minimum + " Punkten landet eine Antwort hier."
+      : "Noch keine eigenen seltenen Wörter. Ab " + minimum + " Punkten landet eine Antwort hier.";
     el.vaultList.appendChild(p);
     return;
   }
@@ -620,7 +636,7 @@ async function startUeben() {
   el.loadStatus.classList.remove("hidden");
   const manifest = window.DD_MANIFEST || [];
   const rng = mulberry32((Math.random() * 0xffffffff) >>> 0);
-  const pool = manifest.map((m) => m.slug);
+  const pool = eligibleManifest(manifest).map((m) => m.slug);
   const picked = [];
   while (picked.length < PROMPTS_PER_DAY && pool.length > 0) {
     picked.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);
@@ -760,8 +776,11 @@ function gradeAnswer(raw) {
   const norm = normalize(raw);
   const curve = state.gameMode === "cruise" ? cruisePoints : (x) => x;
   if (!norm) return { points: 0, accepted: null, reason: "empty" };
-  if (Object.prototype.hasOwnProperty.call(p.answers, norm)) {
-    return { points: curve(p.answers[norm]), accepted: norm };
+  const answerKey = p.aliases && Object.prototype.hasOwnProperty.call(p.aliases, norm) ? p.aliases[norm] : norm;
+  if (Object.prototype.hasOwnProperty.call(p.answers, answerKey)) {
+    const result = { points: curve(p.answers[answerKey]), accepted: answerKey };
+    if (answerKey !== norm) result.alias = norm;
+    return result;
   }
   if (p.article) {
     const bare = p.answers;
