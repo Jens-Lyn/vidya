@@ -66,6 +66,8 @@ function createFetcher(options = {}) {
   const baseDelay = options.retryDelayMs === undefined ? 250 : options.retryDelayMs;
   const delay = options.delay || ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
   const secrets = options.secrets || [];
+  const responseType = options.responseType || "json";
+  if (!["json", "text"].includes(responseType)) throw new AdapterError("Unsupported response type: " + responseType, { code: "invalid-options" });
   return async function fetchJson(url, requestOptions = {}) {
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       let response;
@@ -73,7 +75,7 @@ function createFetcher(options = {}) {
         response = await fetchImpl(url, {
           ...requestOptions,
           headers: {
-            Accept: "application/json",
+            Accept: responseType === "text" ? "text/html, text/plain;q=0.9" : "application/json",
             "User-Agent": userAgent,
             ...(requestOptions.headers || {}),
           },
@@ -85,6 +87,13 @@ function createFetcher(options = {}) {
       const status = response.status;
       const ok = response.ok === undefined ? status >= 200 && status < 300 : response.ok;
       if (ok) {
+        if (responseType === "text") {
+          try {
+            return await response.text();
+          } catch (error) {
+            throw new AdapterError("Invalid text from " + sanitizeUrl(url, secrets), { code: "invalid-text", status, url: sanitizeUrl(url, secrets) });
+          }
+        }
         try {
           return await response.json();
         } catch (error) {
@@ -104,6 +113,10 @@ function createFetcher(options = {}) {
     }
     throw new AdapterError("Request retry loop ended unexpectedly", { code: "request-failed" });
   };
+}
+
+function createTextFetcher(options = {}) {
+  return createFetcher({ ...options, responseType: "text" });
 }
 
 function writeJsonAtomic(file, value) {
@@ -179,6 +192,7 @@ module.exports = {
   DEFAULT_USER_AGENT,
   buildUrl,
   createFetcher,
+  createTextFetcher,
   createSnapshot,
   loadCheckpoint,
   requiredString,

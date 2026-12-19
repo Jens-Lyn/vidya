@@ -1,6 +1,6 @@
 # Official source adapters
 
-The adapters fetch read-only data and return snapshots compatible with the entry pipeline. They do not modify game banks. Every adapter supports bounded limits, timeouts, retries for HTTP 429 and 5xx responses, sanitized errors, and optional atomic JSON checkpoints.
+The adapters fetch read-only data and return snapshots compatible with the entry pipeline. They do not modify game banks. Every adapter supports bounded limits, timeouts, retries for HTTP 429 and 5xx responses, and sanitized errors. Multi-request adapters support optional atomic JSON checkpoints; the single-request PhonD2 adapter rejects `checkpointFile` instead of ignoring it.
 
 ## Fetch a snapshot
 
@@ -15,7 +15,7 @@ The first form prints the snapshot to stdout and creates no snapshot file. The s
 
 Snapshot outputs and checkpoints must use `.json`, cannot overwrite the config or source files, cannot be placed inside `src/` or `data/`, and must be different files. The CLI also rejects snapshots containing configured usernames, contacts, tokens, or passwords. Written JSON is replaced atomically.
 
-Available adapter names: `wikidata`, `wiktionary`, `gbif`, `geonames`, `openthesaurus`, `dwds`, and `leipzig`.
+Available adapter names: `wikidata`, `wiktionary`, `gbif`, `geonames`, `openthesaurus`, `dwds`, `leipzig`, and `phond2`.
 
 ## Snapshot contract
 
@@ -203,6 +203,27 @@ npm run pipeline:fetch -- leipzig path/to/leipzig-config.json snapshots/leipzig.
 
 The OpenAPI metadata declares CC BY 4.0, while the project usage terms impose additional use restrictions. The adapter therefore records `licenseReviewRequired` rather than treating the API metadata as blanket reuse permission. `termsAcknowledged: true` confirms review of the terms, not legal clearance. Resolve attribution and permitted-use requirements before importing or redistributing derived data.
 
+## PhonD2 individual word forms
+
+```json
+{
+  "termsAcknowledged": true,
+  "includeGrammemes": false,
+  "limit": 500,
+  "offset": 0
+}
+```
+
+```sh
+npm run pipeline:fetch -- phond2 path/to/phond2-config.json snapshots/phond2.json
+```
+
+The adapter reads the single public `phonD2/lemma.html` table and its embedded JSON; it does not crawl lemma pages. It keeps individual forms with lexical-class and POS/STTS evidence, collapses normalized duplicates, and retains source rows, display variants, and page URLs. Multiword labels, unsafe labels, and `JUNK` rows are excluded. Class `L` is the default; class `G` is opt-in with `includeGrammemes: true`. `offset` and `continuation` refer to compacted unique forms, not raw source rows.
+
+Pronunciation, IPA/SAMPA, maps, coordinates, audio, and speaker metadata are not collected. Only `VVINF` verbs and adjectives receive conservative `verben`/`adjektive` category suggestions. Every row remains `reviewRequired: true` with `meaningVerified: false`; POS evidence alone does not verify lexical meaning or game-category compatibility.
+
+PhonD2 pages advertise CC BY 4.0 and request attribution, but the site imprint also restricts downloads/copies and requires consent for broader reuse. `termsAcknowledged: true` records that both pages were read; it is **not** legal clearance. Snapshots therefore mark `licenseReviewRequired: true`. Resolve the licence and attribution requirements, then review every meaning and category before any import or redistribution.
+
 ## Plan before any import
 
 Create a separate planning config that points to the fetched snapshot:
@@ -217,6 +238,19 @@ Create a separate planning config that points to the fetched snapshot:
   }
 }
 ```
+
+For a large generated bank, use `existingBankRoot` instead of copying answers into `existingAnswers`:
+
+```json
+{
+  "sources": [{ "name": "phond2", "file": "snapshots/phond2.json" }],
+  "existingBankRoot": "../../deutsch-dive-v2",
+  "automaticPlurals": false,
+  "diacritics": false
+}
+```
+
+The root is config-relative. Planning loads the generated manifest and data files but reports only candidate canonical/alias matches, with categories and `pointsByCategory`. Cross-category score conflicts stay unresolved as `points: null` in `scoreConflicts`. Disabling automatic plurals and diacritic folding prevents distinct inflected forms from being merged merely for convenience. `existingBankRoot` is rejected by `run`; it is available only to the no-write `plan` command.
 
 ```sh
 npm run pipeline:plan -- path/to/plan-config.json
@@ -237,5 +271,6 @@ node deutsch-dive-v2/test-geonames.js
 node deutsch-dive-v2/test-openthesaurus.js
 node deutsch-dive-v2/test-dwds.js
 node deutsch-dive-v2/test-leipzig.js
+node deutsch-dive-v2/test-phond2.js
 node deutsch-dive-v2/test-adapter-cli.js
 ```

@@ -59,6 +59,7 @@ jobs:
           node deutsch-dive-v2/test-openthesaurus.js
           node deutsch-dive-v2/test-dwds.js
           node deutsch-dive-v2/test-leipzig.js
+          node deutsch-dive-v2/test-phond2.js
           node deutsch-dive-v2/test-adapter-cli.js
       - name: Scoring audit test
         run: node deutsch-dive-v2/test-scoring.js

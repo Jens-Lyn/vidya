@@ -10,7 +10,8 @@ const {
   planPipeline,
   validateMerging,
 } = require("./pipeline-plan");
-const { planConfig } = require("./pipeline-cli");
+const { planConfig, runConfig } = require("./pipeline-cli");
+const { serializeManifest, serializePrompt } = require("./game-bank");
 
 const sources = [
   {
@@ -176,6 +177,66 @@ try {
   assert.equal(saved.gameBankWrites, "none");
 } finally {
   fs.rmSync(temp, { recursive: true, force: true });
+}
+
+const bankTemp = fs.mkdtempSync(path.join(os.tmpdir(), "deutsch-dive-existing-bank-"));
+try {
+  const bankRoot = path.join(bankTemp, "bank");
+  fs.mkdirSync(path.join(bankRoot, "data"), { recursive: true });
+  const manifest = [
+    { slug: "one", text: "One", pack: "fisch:30|unbenutzt:60", aliasPack: "fische:fisch" },
+    { slug: "two", text: "Two", pack: "fisch:60|anderer:10", aliasPack: "" },
+  ];
+  for (const entry of manifest) {
+    const prompt = { text: entry.text, pack: entry.pack, aliasPack: entry.aliasPack, show: { fisch: "Fisch" } };
+    fs.writeFileSync(path.join(bankRoot, "data", entry.slug + ".js"), serializePrompt(prompt));
+  }
+  fs.writeFileSync(path.join(bankRoot, "data", "manifest.js"), serializeManifest(manifest.map((entry) => ({
+    slug: entry.slug,
+    text: entry.text,
+    count: entry.pack.split("|").length,
+    aliases: entry.aliasPack ? entry.aliasPack.split("|").length : 0,
+  }))));
+  const bankSources = [{ name: "phond2", entries: [{ value: "Fisch", id: "1" }, { value: "Fische", id: "2" }, { value: "Neu", id: "3" }] }];
+  const bankOptions = {
+    existingBankRoot: bankRoot,
+    frequency: { fisch: 4.6, fische: 4.5, neu: 3.2 },
+    automaticPlurals: false,
+    diacritics: false,
+  };
+  const bankReport = planPipeline(bankSources, bankOptions);
+  assert.equal(bankReport.summary.newEntries, 1);
+  assert.equal(bankReport.summary.existingEntries, 2);
+  assert.deepEqual(bankReport.newEntries.map((entry) => entry.key), ["neu"]);
+  assert.equal(bankReport.existingEntries.some((entry) => entry.key === "unbenutzt" || entry.key === "anderer"), false);
+  const canonical = bankReport.existingEntries.find((entry) => entry.key === "fisch");
+  assert.equal(canonical.existingPoints, null);
+  assert.deepEqual(canonical.categories, ["one", "two"]);
+  assert.deepEqual(canonical.pointsByCategory, { one: 30, two: 60 });
+  const alias = bankReport.existingEntries.find((entry) => entry.key === "fische");
+  assert.equal(alias.matchedKey, "fisch");
+  assert.equal(alias.matchedViaAlias, true);
+  assert.equal(bankReport.scoreConflicts.length, 2);
+  assert.equal(bankReport.scoreConflicts[0].points, null);
+  assert.deepEqual(bankReport.scoreConflicts[0].pointsByCategory, { one: 30, two: 60 });
+
+  fs.writeFileSync(path.join(bankTemp, "source.json"), JSON.stringify(bankSources[0].entries));
+  const configPath = path.join(bankTemp, "config.json");
+  fs.writeFileSync(configPath, JSON.stringify({
+    sources: [{ name: "phond2", file: "source.json" }],
+    existingBankRoot: "bank",
+    frequency: bankOptions.frequency,
+    automaticPlurals: false,
+    diacritics: false,
+    output: "forbidden.json",
+  }));
+  const configured = planConfig(configPath);
+  assert.equal(configured.report.summary.existingEntries, 2);
+  assert.equal(configured.report.scoreConflicts.length, 2);
+  assert.throws(() => runConfig(configPath), /dry-run-only/);
+  assert.equal(fs.existsSync(path.join(bankTemp, "forbidden.json")), false);
+} finally {
+  fs.rmSync(bankTemp, { recursive: true, force: true });
 }
 
 console.log("Pipeline dry-run and stage-gate tests passed");

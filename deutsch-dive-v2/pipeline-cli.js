@@ -4,6 +4,7 @@ const { aggregateSources, createReviewQueue, runPipeline } = require("./entry-pi
 const { planPipeline } = require("./pipeline-plan");
 const { planPeopleEntries } = require("./people-entry-policy");
 const { getAdapter } = require("./adapters");
+const { loadGameBank } = require("./game-bank");
 const { writeJsonAtomic } = require("./adapters/source-utils");
 
 const PLAN_LABELS = {
@@ -70,6 +71,9 @@ function validateDestination(output, inputFiles, labels) {
 
 function runConfig(configPath) {
   const { config, resolve, sources, frequency, common, reviews } = loadConfig(configPath);
+  if (config.existingBankRoot || config.existingBank) {
+    throw new Error("existingBankRoot is dry-run-only; use the plan command instead of run");
+  }
   const result = runPipeline(sources, { ...config, frequency, common, reviews });
   const output = resolve(config.output || "pipeline-output.json");
   writeJson(output, result);
@@ -82,8 +86,20 @@ function runConfig(configPath) {
 
 function planConfig(configPath, reportPath) {
   const { config, resolve, sources, frequency, common, reviews, inputFiles } = loadConfig(configPath);
+  const options = { ...config, frequency, common, reviews };
+  if (config.existingBankRoot) {
+    if (typeof config.existingBankRoot !== "string" || !config.existingBankRoot.trim()) {
+      throw new Error("existingBankRoot must be a non-empty path");
+    }
+    const bankRoot = resolve(config.existingBankRoot);
+    const bank = loadGameBank(bankRoot);
+    inputFiles.add(path.join(bankRoot, "data", "manifest.js"));
+    for (const file of bank.files) inputFiles.add(path.join(bankRoot, "data", file));
+    options.existingBankRoot = bankRoot;
+    options.existingBank = bank;
+  }
   const output = validateDestination(reportPath ? resolve(reportPath) : null, inputFiles, PLAN_LABELS);
-  const report = planPipeline(sources, { ...config, frequency, common, reviews });
+  const report = planPipeline(sources, options);
   if (output) writeJson(output, report);
   return { report, output };
 }
@@ -141,7 +157,7 @@ async function fetchConfig(adapterName, configPath, outputPath, overrides = {}) 
 }
 
 function usage() {
-  return "Usage:\n  node pipeline-cli.js fetch <adapter> <config.json> [snapshot.json]\n  node pipeline-cli.js plan <config.json> [report.json]\n  node pipeline-cli.js people-plan <config.json> [report.json]\n  node pipeline-cli.js run <config.json>\n  node pipeline-cli.js <config.json>\nAdapters: wikidata, wiktionary, gbif, geonames, openthesaurus, dwds, leipzig";
+  return "Usage:\n  node pipeline-cli.js fetch <adapter> <config.json> [snapshot.json]\n  node pipeline-cli.js plan <config.json> [report.json]\n  node pipeline-cli.js people-plan <config.json> [report.json]\n  node pipeline-cli.js run <config.json>\n  node pipeline-cli.js <config.json>\nAdapters: wikidata, wiktionary, gbif, geonames, openthesaurus, dwds, leipzig, phond2";
 }
 
 async function main(argv) {

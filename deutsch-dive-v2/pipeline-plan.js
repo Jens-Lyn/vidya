@@ -1,3 +1,5 @@
+const path = require("path");
+const { displayFor, loadGameBank } = require("./game-bank");
 const {
   TIERS,
   aggregateSources,
@@ -180,21 +182,83 @@ function findAmbiguousMerges(candidates, entries, options) {
 
 function normalizeExisting(options) {
   const existing = new Map();
-  const add = (key, value) => {
+  const aliasRelations = [];
+  const mergePoints = (previous, points) => previous === undefined || previous === points ? points : null;
+  const refreshPoints = (record) => {
+    const values = [...Object.values(record.pointsByCategory)];
+    if (record.directPoints !== undefined) values.push(record.directPoints);
+    record.points = values.length === 0 ? undefined : (new Set(values).size === 1 ? values[0] : null);
+  };
+  const add = (key, value, category) => {
     const normalized = normalize(key);
     if (!normalized) return;
-    const previous = existing.get(normalized) || { aliases: new Set() };
+    const previous = existing.get(normalized) || {
+      canonicalKey: normalized,
+      aliases: new Set(),
+      categories: new Set(),
+      pointsByCategory: {},
+      directPoints: undefined,
+      points: undefined,
+    };
+    if (category) previous.categories.add(category);
     if (value && typeof value === "object") {
-      if (value.points !== undefined) previous.points = value.points;
-      for (const alias of value.aliases || []) previous.aliases.add(normalize(typeof alias === "string" ? alias : alias.key));
+      for (const name of value.categories || []) previous.categories.add(name);
+      if (value.points !== undefined) {
+        if (category) previous.pointsByCategory[category] = mergePoints(previous.pointsByCategory[category], value.points);
+        else previous.directPoints = mergePoints(previous.directPoints, value.points);
+      }
+      for (const [name, points] of Object.entries(value.pointsByCategory || {})) {
+        previous.categories.add(name);
+        previous.pointsByCategory[name] = mergePoints(previous.pointsByCategory[name], points);
+      }
+      for (const alias of value.aliases || []) {
+        const aliasKey = normalize(typeof alias === "string" ? alias : alias.key);
+        if (!aliasKey) continue;
+        previous.aliases.add(aliasKey);
+        aliasRelations.push({ aliasKey, targetKey: normalized });
+      }
     } else if (value !== undefined) {
-      previous.points = value;
+      if (category) previous.pointsByCategory[category] = mergePoints(previous.pointsByCategory[category], value);
+      else previous.directPoints = mergePoints(previous.directPoints, value);
     }
+    refreshPoints(previous);
     existing.set(normalized, previous);
   };
-  for (const entry of options.existingEntries || []) add(entry.key || entry.value, entry);
+  for (const entry of options.existingEntries || []) add(entry.key || entry.value, entry, entry.category);
   for (const [key, points] of Object.entries(options.existingAnswers || {})) add(key, points);
+  for (const relation of aliasRelations) {
+    const target = existing.get(relation.targetKey);
+    if (!target) continue;
+    target.aliases.add(relation.aliasKey);
+    if (!existing.has(relation.aliasKey)) existing.set(relation.aliasKey, target);
+  }
   return existing;
+}
+
+function existingEntriesForCandidates(bank, candidates) {
+  const candidateKeys = new Set(candidates.map((candidate) => normalize(candidate.value)).filter(Boolean));
+  const entries = [];
+  for (const category of bank.categories) {
+    const aliasesByTarget = new Map();
+    for (const alias of category.parsed.aliasEntries) {
+      if (!aliasesByTarget.has(alias.target)) aliasesByTarget.set(alias.target, []);
+      aliasesByTarget.get(alias.target).push(alias);
+    }
+    for (const answer of category.parsed.packEntries) {
+      const aliases = aliasesByTarget.get(answer.key) || [];
+      const matchesAnswer = candidateKeys.has(normalize(answer.key));
+      const matchesAlias = aliases.some((alias) => candidateKeys.has(normalize(alias.alias)));
+      if (!matchesAnswer && !matchesAlias) continue;
+      entries.push({
+        key: answer.key,
+        value: displayFor(category.prompt, answer.key),
+        points: answer.points,
+        category: category.slug,
+        aliases: aliases.map((alias) => ({ key: alias.alias, display: alias.alias })),
+      });
+    }
+  }
+  return entries;
 }
 
 function entrySummary(entry) {
@@ -214,18 +278,37 @@ function buildImpact(merged, entries, rejected, ambiguities, options) {
   const existingEntries = [];
   const newAliases = [];
   const rarityChanges = [];
+  const scoreConflicts = [];
   for (const entry of entries) {
     const current = existing.get(entry.key);
     if (!current) {
       newEntries.push(entrySummary(entry));
     } else {
-      existingEntries.push({
+      const existingSummary = {
         key: entry.key,
         display: entry.display,
         existingPoints: current.points === undefined ? null : current.points,
         proposedPoints: entry.points,
         sources: entry.sources,
-      });
+      };
+      if (current.canonicalKey !== entry.key) {
+        existingSummary.matchedKey = current.canonicalKey;
+        existingSummary.matchedViaAlias = true;
+      }
+      if (current.categories.size) {
+        existingSummary.categories = [...current.categories].sort();
+        existingSummary.pointsByCategory = { ...current.pointsByCategory };
+      }
+      existingEntries.push(existingSummary);
+      if (current.points === null) {
+        scoreConflicts.push({
+          key: entry.key,
+          canonicalKey: current.canonicalKey,
+          points: null,
+          categories: [...current.categories].sort(),
+          pointsByCategory: { ...current.pointsByCategory },
+        });
+      }
       if (current.points !== undefined && current.points !== entry.points) {
         rarityChanges.push({ key: entry.key, from: current.points, to: entry.points, method: entry.rarity.method });
       }
@@ -281,6 +364,7 @@ function buildImpact(merged, entries, rejected, ambiguities, options) {
     existingEntries,
     newAliases,
     rarityChanges,
+    scoreConflicts,
     duplicateGroups,
     proposedMerges,
     ambiguousMerges: ambiguities,
@@ -292,12 +376,20 @@ function buildImpact(merged, entries, rejected, ambiguities, options) {
 function planPipeline(sources, options = {}) {
   const gates = [];
   const candidates = runGate(gates, STAGES[0], () => aggregateSources(sources), validateAggregation);
-  const merged = runGate(gates, STAGES[1], () => mergeEntries(candidates, options), validateMerging);
-  const cleaned = runGate(gates, STAGES[2], () => cleanEntries(merged, options), validateCleaning);
-  const scored = runGate(gates, STAGES[3], () => assignRarity(cleaned.entries, options), validateRarity);
-  const entries = runGate(gates, STAGES[4], () => selectGem(scored, options.gem), validateTiering);
-  const ambiguities = findAmbiguousMerges(candidates, merged, options);
-  const impact = buildImpact(merged, entries, cleaned.rejected, ambiguities, options);
+  const planOptions = { ...options };
+  if (options.existingBankRoot || options.existingBank) {
+    const bank = options.existingBank || loadGameBank(path.resolve(options.existingBankRoot));
+    planOptions.existingEntries = [
+      ...(options.existingEntries || []),
+      ...existingEntriesForCandidates(bank, candidates),
+    ];
+  }
+  const merged = runGate(gates, STAGES[1], () => mergeEntries(candidates, planOptions), validateMerging);
+  const cleaned = runGate(gates, STAGES[2], () => cleanEntries(merged, planOptions), validateCleaning);
+  const scored = runGate(gates, STAGES[3], () => assignRarity(cleaned.entries, planOptions), validateRarity);
+  const entries = runGate(gates, STAGES[4], () => selectGem(scored, planOptions.gem), validateTiering);
+  const ambiguities = findAmbiguousMerges(candidates, merged, planOptions);
+  const impact = buildImpact(merged, entries, cleaned.rejected, ambiguities, planOptions);
   return {
     mode: "dry-run",
     status: impact.warnings.length ? "review-required" : "ready-for-human-review",
@@ -315,6 +407,7 @@ function planPipeline(sources, options = {}) {
       ambiguousMerges: impact.ambiguousMerges.length,
       rejectedEntries: impact.rejected.length,
       rarityChanges: impact.rarityChanges.length,
+      scoreConflicts: impact.scoreConflicts.length,
       duplicateRows: impact.duplicateGroups.reduce((total, group) => total + group.duplicateRows, 0),
       crossSourceDuplicates: impact.duplicateGroups.filter((group) => group.crossSource).length,
       warnings: impact.warnings.length,
@@ -327,6 +420,7 @@ function planPipeline(sources, options = {}) {
 module.exports = {
   PipelineValidationError,
   STAGES,
+  existingEntriesForCandidates,
   findAmbiguousMerges,
   planPipeline,
   validateAggregation,
