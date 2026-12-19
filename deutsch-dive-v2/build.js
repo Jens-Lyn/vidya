@@ -2,21 +2,16 @@
 // answer banks (so hand-added entries are preserved). Run: node build.js
 const fs = require("fs");
 const path = require("path");
+const { applyAliasMap, approvedGemKey, normalize, reviewedPoints } = require("./entry-pipeline");
+const { bareKey, displayBare, letterLength, createLengthScorer, hasActualUmlaut, preferredDisplay } = require("./scoring");
 
 const SRC = path.join(__dirname, "src");
 const DATA = path.join(__dirname, "data");
-
-function normalize(s) {
-  return s.toLowerCase().trim().replace(/\s+/g, " ").replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
-}
+const REVIEW_FILE = path.join(SRC, "entry-reviews.json");
+const ENTRY_REVIEWS = fs.existsSync(REVIEW_FILE) ? JSON.parse(fs.readFileSync(REVIEW_FILE, "utf8")) : {};
 
 function readCsvLines(file) {
   return fs.readFileSync(path.join(SRC, file), "utf8").split(/\r?\n/).map((l) => l.replace(/^﻿/, "").trim()).filter(Boolean);
-}
-
-function scoreByLength(n, bands) {
-  for (const [max, pts] of bands) if (n.length <= max) return pts;
-  return bands[bands.length - 1][1];
 }
 
 function reverseUmlaut(s) {
@@ -38,11 +33,10 @@ const FREQ = JSON.parse(fs.readFileSync(path.join(SRC, "freq-de.json"), "utf8"))
 // like "döner"): force them to the lowest tier regardless of corpus zipf.
 const COMMON = new Set(readCsvLines("common-words.csv").map(normalize));
 function freqZipf(n) {
-  const bare = n.replace(/^(der|die|das) /, "");
-  if (FREQ[bare] !== undefined) return FREQ[bare];
+  const bare = bareKey(n);
   const uml = reverseUmlaut(bare);
-  if (uml !== bare && FREQ[uml] !== undefined) return FREQ[uml];
-  return null;
+  const zs = [FREQ[bare], uml !== bare ? FREQ[uml] : undefined].filter((z) => z !== undefined);
+  return zs.length ? Math.max(...zs) : null;
 }
 function zipfToPoints(z) {
   if (z >= 6.5) return 10;
@@ -53,33 +47,33 @@ function zipfToPoints(z) {
   return 100;
 }
 function withFreq(fallback) {
-  return (n) => {
-    const bare = n.replace(/^(der|die|das) /, "");
+  return (n, display) => {
+    const bare = bareKey(n);
     if (COMMON.has(bare) || COMMON.has(reverseUmlaut(bare))) return 10;
     const z = freqZipf(n);
-    return z === null ? fallback(bare) : zipfToPoints(z);
+    return z === null ? fallback(bare, displayBare(n, display)) : zipfToPoints(z);
   };
 }
 
 // Generic length-based scorer: [maxLen, points] bands, last band = fallback
-const lenBands = (b) => (n) => scoreByLength(n, b);
+const lenBands = (b) => createLengthScorer(b);
 
 const CATEGORIES = [
-  { slug: "tiere", text: "Nenne ein deutsches Tier!", csv: "tiere.csv", score: lenBands([[5, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
-  { slug: "obst", text: "Nenne ein deutsches Obst!", csv: "obst.csv", score: lenBands([[6, 15], [11, 30], [18, 60], [24, 85], [999, 100]]) },
+  { slug: "tiere", text: "Nenne ein deutsches Tier!", caps: true, csv: "tiere.csv", score: lenBands([[5, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
+  { slug: "obst", text: "Nenne ein deutsches Obst!", caps: true, csv: "obst.csv", score: lenBands([[6, 15], [11, 30], [18, 60], [24, 85], [999, 100]]) },
   { slug: "b", text: "Nenne ein deutsches Wort, das mit „B“ beginnt!", master: true, filter: (n) => n.startsWith("b"), score: lenBands([[4, 10], [6, 15], [10, 30], [15, 60], [20, 85], [999, 100]]) },
   { slug: "s", text: "Nenne ein deutsches Wort, das mit „S“ beginnt!", master: true, filter: (n) => n.startsWith("s"), score: lenBands([[4, 10], [6, 15], [10, 30], [15, 60], [20, 85], [999, 100]]) },
-  { slug: "lang", text: "Nenne ein langes Wort (länger als 15 Buchstaben)", master: true, filter: (n) => n.length > 15, score: lenBands([[20, 60], [25, 85], [999, 100]]) },
+  { slug: "lang", text: "Nenne ein langes Wort (länger als 15 Buchstaben)", caps: true, master: true, filter: (n, display) => letterLength(displayBare(n, display)) > 15, score: lenBands([[20, 60], [25, 85], [999, 100]]) },
   { slug: "der", text: "Nenne ein deutsches Nomen mit dem Artikel „der“!", article: "der", csv: "substantive.csv", csvArticle: true, score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
   { slug: "die", text: "Nenne ein deutsches Nomen mit dem Artikel „die“!", article: "die", csv: "substantive.csv", csvArticle: true, score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
   { slug: "das", text: "Nenne ein deutsches Nomen mit dem Artikel „das“!", article: "das", csv: "substantive.csv", csvArticle: true, score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
-  { slug: "personen", text: "Nenne eine deutsche Person!", csv: "personen.csv", score: (n) => { const p = n.split(" ").length; if (p >= 4) return n.length > 30 ? 100 : 85; if (p === 3) return n.length > 26 ? 85 : 60; if (n.length <= 14) return 30; if (n.length <= 22) return 60; return 85; } },
-  { slug: "staedte", text: "Nenne eine deutsche Stadt!", csv: "staedte.csv", score: (n) => { if (n.includes("-")) return n.length > 18 ? 100 : 85; if (n.length <= 4) return 85; if (n.length > 16) return 85; if (n.length > 8) return 60; return 30; } },
-  { slug: "lebensmittel", text: "Deutsche Gerichte und Lebensmittel", csv: "lebensmittel.csv", score: lenBands([[6, 15], [11, 30], [18, 60], [24, 85], [999, 100]]) },
+  { slug: "personen", text: "Nenne eine deutsche Person!", caps: true, csv: "personen.csv", score: (n, display) => { const text = display || n; const p = text.split(" ").length; if (p >= 4) return letterLength(text) > 30 ? 100 : 85; if (p === 3) return letterLength(text) > 26 ? 85 : 60; if (letterLength(text) <= 14) return 30; if (letterLength(text) <= 22) return 60; return 85; } },
+  { slug: "staedte", text: "Nenne eine deutsche Stadt!", caps: true, csv: "staedte.csv", score: (n, display) => { const text = display || n; if (text.includes("-")) return letterLength(text) > 18 ? 100 : 85; if (letterLength(text) <= 4) return 85; if (letterLength(text) > 16) return 85; if (letterLength(text) > 8) return 60; return 30; } },
+  { slug: "lebensmittel", text: "Deutsche Gerichte und Lebensmittel", caps: true, csv: "lebensmittel.csv", score: lenBands([[6, 15], [11, 30], [18, 60], [24, 85], [999, 100]]) },
   { slug: "verben", text: "Nenne ein deutsches Verb im Infinitiv!", csv: "verben.csv", score: lenBands([[5, 30], [12, 60], [16, 85], [999, 100]]), generateParticiples: true },
   { slug: "adjektive", text: "Nenne ein deutsches Adjektiv!", csv: "adjektive.csv", score: lenBands([[5, 15], [9, 30], [15, 60], [22, 85], [999, 100]]) },
   { slug: "sch", text: "Nenne ein deutsches Wort mit „sch“!", master: true, filter: (n) => n.includes("sch"), score: lenBands([[6, 15], [10, 30], [15, 60], [22, 85], [999, 100]]) },
-  { slug: "umlaut", text: "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!", master: true, filter: (n) => /ae|oe|ue/.test(n), score: lenBands([[5, 10], [7, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
+  { slug: "umlaut", text: "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!", master: true, filter: (n, display) => hasActualUmlaut(display), score: lenBands([[5, 10], [7, 15], [10, 30], [14, 60], [20, 85], [999, 100]]) },
   { slug: "kompositum", text: "Nenne ein zusammengesetztes deutsches Wort (Kompositum)!" },
   { slug: "steigerung", text: "Nenne eine Steigerungsform eines Adjektivs (Komparativ/Superlativ)!" },
   { slug: "trennbar", text: "Nenne ein trennbares Verb!" },
@@ -99,6 +93,14 @@ function parsePack(p) {
       if (i > 0) p.answers[pair.slice(0, i)] = parseInt(pair.slice(i + 1), 10);
     }
     delete p.pack;
+  }
+  if (p.aliasPack) {
+    p.aliases = p.aliases || {};
+    for (const pair of p.aliasPack.split("|")) {
+      const i = pair.lastIndexOf(":");
+      if (i > 0) p.aliases[pair.slice(0, i)] = pair.slice(i + 1);
+    }
+    delete p.aliasPack;
   }
   if (p.compounds) {
     p.answers = p.answers || {};
@@ -193,8 +195,9 @@ function buildPlurals() {
     const key = normalize("die " + plural);
     if (seenP.has(key)) continue;
     seenP.add(key);
-    const score = freqScoreOr(key, key.length <= 9 ? 15 : 30);
-    out.push({ key, show: "die " + plural, score });
+    const show = "die " + plural;
+    const score = freqScoreOr(key, (bare, text) => letterLength(text) <= 9 ? 15 : 30, show);
+    out.push({ key, show, score });
   }
   return out;
 }
@@ -205,20 +208,23 @@ const pluralEntries = buildPlurals();
 
 // --- Item 7: Komposita detection (split nouns into two known nouns) ---
 function buildKomposita() {
-  const nouns = readCsvLines("substantive.csv").map((l) => {
-    const parts = l.split(",");
-    return normalize(parts.slice(0, -1).join(",").trim());
-  }).filter((n) => n.length >= 5);
-  const known = new Set(nouns);
+  const nouns = readCsvLines("substantive.csv").map((line) => {
+    const parts = line.split(",");
+    const show = parts.slice(0, -1).join(",").trim();
+    return { key: normalize(show), show };
+  }).filter((item) => item.key.length >= 5);
+  const known = new Set(nouns.map((item) => item.key));
   const out = [];
   const seenC = new Set();
-  for (const n of nouns) {
+  for (const item of nouns) {
+    const n = item.key;
     for (let i = 3; i <= n.length - 3; i++) {
       const a = n.slice(0, i);
       const b = n.slice(i);
       if (known.has(a) && known.has(b) && !seenC.has(n)) {
         seenC.add(n);
-        out.push({ key: n, show: n, score: freqScoreOr(n, n.length <= 12 ? 30 : n.length <= 18 ? 60 : 85) });
+        const score = freqScoreOr(n, (bare, text) => letterLength(text) <= 12 ? 30 : letterLength(text) <= 18 ? 60 : 85, item.show);
+        out.push({ key: n, show: item.show, score });
         break;
       }
     }
@@ -320,31 +326,33 @@ function buildDativPlural() {
 // --- Master wordlist: union of every word source, used to derive the
 // letter/umlaut/sch/long-word categories so one noun lands in 5 banks ---
 function buildMaster() {
-  const set = new Set();
+  const forms = new Map();
+  const add = (raw) => {
+    const key = normalize(raw);
+    if (!key) return;
+    const previous = forms.get(key);
+    if (previous === undefined || (!hasActualUmlaut(previous) && hasActualUmlaut(raw))) forms.set(key, raw);
+  };
   const addBare = (f) => {
-    for (const l of readCsvLines(f)) {
-      const n = normalize(l);
-      if (n) set.add(n);
-    }
+    for (const line of readCsvLines(f)) add(line);
   };
   for (const f of ["verben.csv", "adjektive.csv", "tiere.csv", "obst.csv", "personen.csv", "staedte.csv", "lebensmittel.csv", "b.csv", "s.csv", "sch.csv", "umlaut.csv", "lang.csv"]) {
     try { addBare(f); } catch (e) {}
   }
-  for (const l of readCsvLines("substantive.csv")) {
-    const parts = l.split(",");
+  for (const line of readCsvLines("substantive.csv")) {
+    const parts = line.split(",");
     if (parts.length < 2) continue;
-    const n = normalize(parts.slice(0, -1).join(",").trim());
-    if (n) set.add(n);
+    add(parts.slice(0, -1).join(",").trim());
   }
-  return [...set];
+  return [...forms].map(([key, show]) => ({ key, show }));
 }
 
 // --- Agent nouns (der Lehrer <- lehren) and diminutives (das Hündchen) ---
-function freqScoreOr(key, fallback) {
-  const bare = key.replace(/^(der|die|das) /, "");
+function freqScoreOr(key, fallback, display) {
+  const bare = bareKey(key);
   if (COMMON.has(bare) || COMMON.has(reverseUmlaut(bare))) return 10;
   const z = freqZipf(key);
-  return z === null ? (typeof fallback === "function" ? fallback(bare) : fallback) : zipfToPoints(z);
+  return z === null ? (typeof fallback === "function" ? fallback(bare, displayBare(key, display)) : fallback) : zipfToPoints(z);
 }
 function buildAgentNouns() {
   const out = [];
@@ -454,33 +462,85 @@ const GENERATED_BY_SLUG = {
   verbpraep: verbcats.praep,
   dativplural: dativPlural,
 };
-const EXTRA_INTO = { die: [...deriv.heit, ...deriv.ung], adjektive: deriv.lich, der: agentNouns, das: diminutives };
+// --- Adjective declension ( Deklination): base + common endings,
+// comparative -er, superlative -st- / am ..sten (with umlaut where usual) ---
+const ADJ_ENDINGS = ["", "e", "en", "er", "es", "em"];
+function umlautStem(s) {
+  return s.replace(/a([^aeiouy]|$)/g, "ä$1").replace(/o([^aeiouy]|$)/g, "ö$1").replace(/u([^aeiouy]|$)/g, "ü$1");
+}
+// Suppletive comparative/superlative stems (gut -> besser/best, ...)
+const SUPPLETIVE = { gut: ["besser", "best"], viel: ["mehr", "meist"], gern: ["lieber", "liebst"], hoch: ["hoeher", "hoechst"], nah: ["naeher", "naechst"] };
+function buildAdjectiveForms() {
+  const out = [];
+  const seen = new Set();
+  const adjectives = readCsvLines("adjektive.csv")
+    .map(normalize)
+    .filter((a) => a && a.length <= 12)
+    .map((a) => ({ a, z: freqZipf(a) }))
+    .sort((x, y) => (y.z === null ? -1 : y.z) - (x.z === null ? -1 : x.z))
+    .slice(0, 2500)
+    .map((x) => x.a);
+  const push = (form) => {
+    const key = normalize(form);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    out.push({ key, show: reverseUmlaut(key), score: freqScoreOr(key, 30) });
+  };
+  for (const a of adjectives) {
+    for (const e of ADJ_ENDINGS) push(a + e);
+    const supp = SUPPLETIVE[a];
+    const comp = supp ? supp[0] : umlautStem(a) + "er";
+    const sup = supp ? supp[1] : umlautStem(a) + "st";
+    for (const e of ADJ_ENDINGS) { push(comp + e); push(sup + e); }
+    push("am " + sup + "en");
+  }
+  return out;
+}
+
+const adjectiveForms = buildAdjectiveForms();
+
+// Legendary long words: always in the lang bank at 100 points
+const LEGENDARY_WORDS = new Set([
+  "bruttosozialprodukt", "supercalifragilisticexpialigetisch",
+  "donaudampfschiffahrtsgesellschaftskapitan", "gleichgewichtsdichtegradientenzentrifugation",
+  "verkehrsinfrastrukturfinanzierungsgesellschaft", "verkehrswegeplanungsbeschleunigungsgesetz",
+  "grundstuecksverkehrsgenehmigungszustaendigkeitsuebertragungsverordnung",
+  "donaudampfschifffahrtselektrizitaetenhauptbetriebswerkbauunterbeamtengesellschaft",
+  "rinderkennzeichnungsfleischetikettierungsueberwachungsaufgabenuebertragungsgesetz",
+].map(normalize));
+
+const EXTRA_INTO = { die: [...deriv.heit, ...deriv.ung], adjektive: [...deriv.lich, ...adjectiveForms], der: agentNouns, das: diminutives };
 console.log("generated: komposita=" + komposita.length + " heit=" + deriv.heit.length + " lich=" + deriv.lich.length + " ung=" + deriv.ung.length + " comp=" + kompar.comp.length + " sup=" + kompar.sup.length + " trennbar=" + verbcats.trennbar.length + " dativPl=" + dativPlural.length);
 const participles = readCsvLines("verben.csv")
   .map((v) => participleOf(normalize(v)))
   .filter(Boolean)
   .map((p) => ({ key: normalize(p), show: p }));
 for (const cat of CATEGORIES) {
-  const answers = {};
+  let answers = {};
+  let aliases = {};
   const show = {};
+  const setShow = (key, display) => { show[key] = preferredDisplay(key, [show[key], display]); };
+  const displayFor = (key) => show[key] === undefined ? reverseUmlaut(key) : show[key];
   let added = 0;
   const scoreFn = cat.score ? withFreq(cat.score) : null;
   if (base) {
     const old = base.find((p) => p.text === cat.text);
     if (old) {
       Object.assign(answers, old.answers);
+      Object.assign(aliases, old.aliases || {});
       if (old.show) Object.assign(show, old.show);
-      else for (const k of Object.keys(old.answers)) show[k] = reverseUmlaut(k);
     }
   }
   const seen = new Set();
   if (cat.master) {
-    for (const key of masterList) {
+    for (const item of masterList) {
+      const key = item.key;
       if (seen.has(key)) continue;
-      if (cat.filter && !cat.filter(key)) continue;
+      const display = preferredDisplay(key, [show[key], item.show]);
+      setShow(key, display);
+      if (cat.filter && !cat.filter(key, display)) continue;
       seen.add(key);
-      answers[key] = scoreFn ? scoreFn(key) : 30;
-      show[key] = key;
+      answers[key] = scoreFn ? scoreFn(key, display) : 30;
       added++;
     }
   } else if (cat.csv) for (const line of readCsvLines(cat.csv)) {    let key, original;
@@ -497,19 +557,21 @@ for (const cat of CATEGORIES) {
       original = line;
     }
     if (!key || seen.has(key)) continue;
-    if (cat.filter && !cat.filter(key)) continue;
+    const display = preferredDisplay(key, [show[key], original]);
+    setShow(key, display);
+    if (cat.filter && !cat.filter(key, display)) continue;
     seen.add(key);
-    answers[key] = scoreFn ? scoreFn(key) : 30;
-    show[key] = original;
+    answers[key] = scoreFn ? scoreFn(key, display) : 30;
     added++;
   }
   if (cat.filter && cat.slug !== "verben") {
     for (const p of participles) {
       if (seen.has(p.key)) continue;
-      if (cat.filter && !cat.filter(p.key)) continue;
+      const display = preferredDisplay(p.key, [show[p.key], p.show]);
+      setShow(p.key, display);
+      if (cat.filter && !cat.filter(p.key, display)) continue;
       seen.add(p.key);
       answers[p.key] = 60;
-      show[p.key] = p.show;
       added++;
     }
   }
@@ -518,47 +580,84 @@ for (const cat of CATEGORIES) {
       if (seen.has(p.key)) continue;
       seen.add(p.key);
       answers[p.key] = p.score;
-      show[p.key] = p.show;
+      setShow(p.key, p.show);
       added++;
     }
   }
   if (cat.slug === "umlaut") {
     for (const p of pluralEntries) {
       const bare = p.show.replace(/^die /, "");
-      if (!/[äöüß]/i.test(bare)) continue;
       const key = normalize(bare);
+      const display = preferredDisplay(key, [show[key], bare]);
+      if (!hasActualUmlaut(display)) continue;
       if (seen.has(key)) continue;
       seen.add(key);
       answers[key] = 30;
-      show[key] = bare;
+      setShow(key, display);
       added++;
     }
   }
   const gen = GENERATED_BY_SLUG[cat.slug];
   if (gen) {
     for (const e of gen) {
-      if (seen.has(e.key)) { show[e.key] = e.show; continue; }
+      if (seen.has(e.key)) { setShow(e.key, e.show); continue; }
       seen.add(e.key);
       answers[e.key] = e.score;
-      show[e.key] = e.show;
+      setShow(e.key, e.show);
       added++;
     }
   }
   const extra = EXTRA_INTO[cat.slug];
   if (extra) {
     for (const e of extra) {
-      if (seen.has(e.key)) { show[e.key] = e.show; continue; }
+      if (seen.has(e.key)) { setShow(e.key, e.show); continue; }
       seen.add(e.key);
       answers[e.key] = e.score;
-      show[e.key] = e.show;
+      setShow(e.key, e.show);
       added++;
     }
   }
+  if (cat.filter) {
+    for (const key of Object.keys(answers)) if (!cat.filter(key, displayFor(key))) delete answers[key];
+    for (const key of Object.keys(aliases)) {
+      if (!Object.prototype.hasOwnProperty.call(answers, aliases[key]) || !cat.filter(key, displayFor(key))) delete aliases[key];
+    }
+  }
+  const excluded = new Set(((ENTRY_REVIEWS.exclude || {})[cat.slug] || []).map(normalize));
+  for (const key of Object.keys(answers)) if (excluded.has(key)) delete answers[key];
+  for (const key of Object.keys(aliases)) {
+    if (excluded.has(key) || excluded.has(aliases[key])) delete aliases[key];
+  }
+  const merged = applyAliasMap(answers, aliases, (ENTRY_REVIEWS.aliases || {})[cat.slug] || {});
+  answers = merged.answers;
+  aliases = merged.aliases;
+  for (const key of Object.keys(show)) {
+    if (!Object.prototype.hasOwnProperty.call(answers, key)) delete show[key];
+  }
+  // Rescore everything (incl. preserved base entries) so stale scores never survive
+  if (scoreFn) for (const k of Object.keys(answers)) answers[k] = scoreFn(k, displayFor(k));
+  for (const k of Object.keys(answers)) if (LEGENDARY_WORDS.has(k)) answers[k] = 100;
+  const rarityReviews = (ENTRY_REVIEWS.rarity || {})[cat.slug] || {};
+  for (const [rawKey, decision] of Object.entries(rarityReviews)) {
+    const points = reviewedPoints(decision);
+    if (points === null) continue;
+    let key = normalize(rawKey);
+    if (aliases[key]) key = aliases[key];
+    if (!Object.prototype.hasOwnProperty.call(answers, key)) throw new Error("Rarity review target is missing in " + cat.slug + ": " + key);
+    answers[key] = points;
+  }
+  let gemKey = approvedGemKey((ENTRY_REVIEWS.gems || {})[cat.slug]);
+  if (gemKey && aliases[gemKey]) gemKey = aliases[gemKey];
+  if (gemKey) {
+    if (!Object.prototype.hasOwnProperty.call(answers, gemKey)) throw new Error("Gem target is missing in " + cat.slug + ": " + gemKey);
+    answers[gemKey] = 100;
+  }
   const count = Object.keys(answers).length;
   grandTotal += count;
-  manifest.push({ slug: cat.slug, text: cat.text, count });
-  // Rescore everything (incl. preserved base entries) so stale scores never survive
-  if (scoreFn) for (const k of Object.keys(answers)) answers[k] = scoreFn(k);
+  const manifestEntry = { slug: cat.slug, text: cat.text, count };
+  if (Object.keys(aliases).length > 0) manifestEntry.aliases = Object.keys(aliases).length;
+  if (gemKey) manifestEntry.gem = gemKey;
+  manifest.push(manifestEntry);
   // Compact format: one packed "key:points|…" string; `show` only for keys
   // whose display form differs from reverseUmlaut(key) (e.g. capitalization).
   const pack = Object.keys(answers).map((k) => k + ":" + answers[k]).join("|");
@@ -567,20 +666,34 @@ for (const cat of CATEGORIES) {
     if (show[k] !== displayForm(k)) showObj[k] = show[k];
   }
   const obj = { text: cat.text };
+  if (cat.caps) obj.caps = true;
   if (cat.article) obj.article = cat.article;
   obj.pack = pack;
+  const aliasPack = Object.keys(aliases).sort().map((key) => key + ":" + aliases[key]).join("|");
+  if (aliasPack) obj.aliasPack = aliasPack;
+  if (gemKey) obj.gem = gemKey;
   if (Object.keys(showObj).length > 0) obj.show = showObj;
   if (cat.slug === "lang" || cat.article) {
     const compField = {};
     for (const [k, v] of Object.entries(compounds)) {
-      if (cat.slug === "lang") compField[k.replace(/^(der|die|das) /, "")] = v;
-      else if (k.startsWith(cat.article + " ")) compField[k] = v;
+      if (cat.slug !== "lang" && !k.startsWith(cat.article + " ")) continue;
+      const head = cat.slug === "lang" ? k.replace(/^(der|die|das) /, "") : k;
+      const parts = [];
+      for (const part of v.split(",")) {
+        const i = part.indexOf(":");
+        const j = part.lastIndexOf(":");
+        if (i <= 0 || j <= i) continue;
+        const key = head + part.slice(0, i) + part.slice(i + 1, j);
+        if (!Object.prototype.hasOwnProperty.call(answers, key)) continue;
+        parts.push(part.slice(0, j + 1) + answers[key]);
+      }
+      if (parts.length > 0) compField[head] = parts.join(",");
     }
     if (Object.keys(compField).length > 0) obj.compounds = compField;
   }
   const out = "window.PROMPTS=window.PROMPTS||[];window.PROMPTS.push(" + JSON.stringify(obj) + ");\n";
   fs.writeFileSync(path.join(DATA, cat.slug + ".js"), out);
-  console.log(cat.slug + ": " + count + " answers (+" + added + " from CSV, show exceptions: " + Object.keys(showObj).length + ")");
+  console.log(cat.slug + ": " + count + " answers, " + Object.keys(aliases).length + " aliases (+" + added + " from CSV, show exceptions: " + Object.keys(showObj).length + ")");
 }
 fs.writeFileSync(path.join(DATA, "manifest.js"), "window.DD_MANIFEST = " + JSON.stringify(manifest) + ";\n");
 console.log("TOTAL: " + grandTotal);

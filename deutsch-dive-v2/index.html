@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07131d">
-<title>DeutschDive · U-96 Tauchkonsole</title>
+<title>DeutschDive · TYPE IX Tauchkonsole</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-zone="0">
+<body data-zone="0" data-game-mode="dive">
 <canvas id="sea" aria-hidden="true"></canvas>
 <div id="console-shell">
   <header class="console-header">
     <div class="brand-block">
-      <div class="brand-kicker">U-96 // SPRACH-TAUCHSYSTEM</div>
+      <div class="brand-kicker">TYPE IX // SPRACH-TAUCHSYSTEM</div>
       <h1>DeutschDive</h1>
       <p class="tagline">der tägliche Tauchgang <span id="dive-date"></span></p>
     </div>
@@ -23,9 +23,9 @@
   </header>
   <div id="console-grid">
     <div id="ocean-view" aria-hidden="true">
-      <div class="viewport-label">Live // U-96</div>
+      <div class="viewport-label">Live // TYPE IX</div>
       <div id="submarine">
-        <canvas id="submarine-sprite" width="96" height="36"></canvas>
+        <canvas id="submarine-sprite" width="192" height="72"></canvas>
       </div>
       <div class="viewport-footer"><span>Sonar Kontakt</span><span>12 FPS</span></div>
     </div>
@@ -94,8 +94,8 @@
     <aside id="dive-console" aria-label="Tauchkonsole">
       <section class="metal-panel map-panel">
         <div class="panel-heading"><span>Tauchkarte</span><span>01</span></div>
-        <canvas id="minimap" width="176" height="104" role="img" aria-label="Tauchkarte: U-96 auf 0 Metern"></canvas>
-        <div class="panel-readout"><span>U-96</span><span id="minimap-depth">0 M</span></div>
+        <canvas id="minimap" width="176" height="104" role="img" aria-label="Tauchkarte: TYPE IX auf 0 Metern"></canvas>
+        <div class="panel-readout"><span>TYPE IX</span><span id="minimap-depth">0 M</span></div>
       </section>
       <section class="metal-panel depth-panel">
         <div class="panel-heading"><span>Tauchtiefe</span><span>02</span></div>
@@ -123,7 +123,8 @@
   </div>
   <footer class="console-footer">
     <span><i class="status-light" aria-hidden="true"></i><span id="console-status">System bereit</span></span>
-    <span>8-BIT // Tauchsystem U-96</span>
+    <span id="footer-brand">8-BIT // Tauchsystem TYPE IX</span>
+    <button id="btn-mode-switch" class="btn mode-switch-btn" type="button" title="Spielmodus wechseln">🚢 Zu DeutschCruise</button>
   </footer>
 </div>
 
