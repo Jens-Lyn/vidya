@@ -14,6 +14,7 @@ async function main() {
   try {
     assert.equal(typeof ADAPTERS.dwds, "function");
     assert.equal(typeof ADAPTERS.leipzig, "function");
+    assert.equal(typeof ADAPTERS.phond2, "function");
     const config = {
       query: "Schwertwal",
       language: "de",

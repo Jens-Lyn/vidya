@@ -6,6 +6,7 @@ const {
   AdapterError,
   buildUrl,
   createFetcher,
+  createTextFetcher,
   createSnapshot,
   loadCheckpoint,
   sanitizeUrl,
@@ -41,6 +42,25 @@ async function main() {
   assert.equal(calls, 2);
   assert.deepEqual(delays, [0]);
   assert.throws(() => createFetcher({ userAgent: "bad\nagent" }), /Invalid user agent/);
+  assert.throws(() => createFetcher({ responseType: "xml" }), /Unsupported response type/);
+  const fetchText = createTextFetcher({
+    maxRetries: 0,
+    fetchImpl: async (url, request) => {
+      assert.equal(request.headers.Accept, "text/html, text/plain;q=0.9");
+      return { ok: true, status: 200, text: async () => "<html>Fisch</html>" };
+    },
+  });
+  assert.equal(await fetchText("https://example.test/lemma"), "<html>Fisch</html>");
+  const invalidText = createTextFetcher({
+    maxRetries: 0,
+    secrets: ["abc123"],
+    fetchImpl: async () => ({ ok: true, status: 200, text: async () => { throw new Error("abc123"); } }),
+  });
+  await assert.rejects(() => invalidText("https://example.test/?token=abc123"), (error) => {
+    assert.equal(error.code, "invalid-text");
+    assert.equal(error.message.includes("abc123"), false);
+    return true;
+  });
 
   const failing = createFetcher({
     maxRetries: 0,

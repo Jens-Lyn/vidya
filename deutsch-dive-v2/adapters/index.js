@@ -5,6 +5,7 @@ const { fetchGeonamesSnapshot } = require("./geonames");
 const { fetchOpenThesaurusSnapshot } = require("./openthesaurus");
 const { fetchDwdsSnapshot } = require("./dwds");
 const { fetchLeipzigSnapshot } = require("./leipzig");
+const { fetchPhond2Snapshot } = require("./phond2");
 
 const ADAPTERS = {
   wikidata: fetchWikidataSnapshot,
@@ -14,6 +15,7 @@ const ADAPTERS = {
   openthesaurus: fetchOpenThesaurusSnapshot,
   dwds: fetchDwdsSnapshot,
   leipzig: fetchLeipzigSnapshot,
+  phond2: fetchPhond2Snapshot,
 };
 
 function getAdapter(name) {

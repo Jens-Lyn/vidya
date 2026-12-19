@@ -28,12 +28,13 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `balance-simulator.js` — deterministic daily/practice and Dive/Cruise balance simulations
 - `entry-pipeline.js` — aggregation, entity resolution, cleaning, rarity, and tiering
 - `people-entry-policy.js` / `PEOPLE_ENTRY_RULES.md` — conservative nationality/birthplace rules, identity deduplication, and no-apply people review
-- `adapters/` — official Wikidata, Wiktionary, GBIF, GeoNames, and OpenThesaurus adapters
+- `adapters/` — read-only dictionary, taxonomy, place, thesaurus, and PhonD2 source adapters
 - `pipeline-plan.js` — dry-run impact reports and validation gates between stages
 - `pipeline-cli.js` — plans or runs the pipeline from JSON source snapshots and review files
 - `src/entry-reviews.json` — reviewed aliases, exclusions, rarity decisions, and gems for the game build
 - `test-pipeline-plan.js` — dry-run, stage-gate, ambiguity, and no-write tests
 - `test-adapter-cli.js` — fetch CLI, snapshot-output, and credential-safety tests
+- `test-phond2.js` — PhonD2 parsing, filtering, deduplication, and pagination tests
 - `test-pipeline.js` — pipeline, CLI, generated-data, and alias-scoring tests
 - `test-graphics.js` — headless canvas, pixel-effect, and DOM smoke tests (dive + cruise)
 - `test-game-bank.js` — adversarial validator, audit, CLI, and legacy-regression fixtures
@@ -233,6 +234,8 @@ Use `existingEntries` to compare canonical keys, points, and aliases, or
 }
 ```
 
+For a generated bank, `existingBankRoot` loads the bank directly and reports only candidate canonical/alias matches, including categories and per-category points. Conflicting cross-category scores remain `points: null` in `scoreConflicts`. This option is dry-run-only; `run` rejects it. For individual or inflected forms, set `automaticPlurals: false` and `diacritics: false` to avoid convenience merges.
+
 Print a complete report to stdout without creating files:
 
 ```sh
@@ -249,14 +252,15 @@ Planning ignores the config's `output` and `reviewOutput` fields. The second
 form writes only the named report; neither form modifies a game bank. Reports
 must use `.json`, cannot overwrite the config or source files, and cannot be
 placed inside `src/` or `data/`. The existing `run` command and legacy
-`node pipeline-cli.js <config.json>` behavior are unchanged. Run `node test-pipeline-plan.js` for gate, ambiguity, CLI, and
-no-write verification.
+`node pipeline-cli.js <config.json>` behavior are unchanged except that
+`existingBankRoot` configs are rejected. Run `node test-pipeline-plan.js` for
+gate, ambiguity, CLI, bank-conflict, and no-write verification.
 
 ### Official source adapters
 
-Fetch read-only snapshots with the Wikidata, Wiktionary, GBIF, GeoNames, and
-OpenThesaurus adapters. See the [adapter guide](adapters/README.md) for
-configuration, licensing, checkpoint, and review requirements.
+Fetch read-only snapshots with the Wikidata, Wiktionary, GBIF, GeoNames,
+OpenThesaurus, DWDS, Leipzig, and PhonD2 adapters. See the [adapter guide](adapters/README.md)
+for configuration, licensing, checkpoint, and review requirements.
 
 ```sh
 npm run pipeline:fetch -- wikidata path/to/config.json
