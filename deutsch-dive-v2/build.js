@@ -490,6 +490,16 @@ function buildAdjectiveForms() {
 
 const adjectiveForms = buildAdjectiveForms();
 
+// Legendary long words: always in the lang bank at 100 points
+const LEGENDARY_WORDS = new Set([
+  "bruttosozialprodukt", "supercalifragilisticexpialigetisch",
+  "donaudampfschiffahrtsgesellschaftskapitan", "gleichgewichtsdichtegradientenzentrifugation",
+  "verkehrsinfrastrukturfinanzierungsgesellschaft", "verkehrswegeplanungsbeschleunigungsgesetz",
+  "grundstuecksverkehrsgenehmigungszustaendigkeitsuebertragungsverordnung",
+  "donaudampfschifffahrtselektrizitaetenhauptbetriebswerkbauunterbeamtengesellschaft",
+  "rinderkennzeichnungsfleischetikettierungsueberwachungsaufgabenuebertragungsgesetz",
+].map(normalize));
+
 const EXTRA_INTO = { die: [...deriv.heit, ...deriv.ung], adjektive: [...deriv.lich, ...adjectiveForms], der: agentNouns, das: diminutives };
 console.log("generated: komposita=" + komposita.length + " heit=" + deriv.heit.length + " lich=" + deriv.lich.length + " ung=" + deriv.ung.length + " comp=" + kompar.comp.length + " sup=" + kompar.sup.length + " trennbar=" + verbcats.trennbar.length + " dativPl=" + dativPlural.length);
 const participles = readCsvLines("verben.csv")
@@ -595,6 +605,7 @@ for (const cat of CATEGORIES) {
   manifest.push({ slug: cat.slug, text: cat.text, count });
   // Rescore everything (incl. preserved base entries) so stale scores never survive
   if (scoreFn) for (const k of Object.keys(answers)) answers[k] = scoreFn(k);
+  for (const k of Object.keys(answers)) if (LEGENDARY_WORDS.has(k)) answers[k] = 100;
   // Compact format: one packed "key:points|…" string; `show` only for keys
   // whose display form differs from reverseUmlaut(key) (e.g. capitalization).
   const pack = Object.keys(answers).map((k) => k + ":" + answers[k]).join("|");
