@@ -133,10 +133,13 @@ function dateString() {
 
 const SCHNUPPER_SLUGS = new Set(["tiere", "obst", "b", "s", "lang", "der", "die", "das", "personen", "staedte", "lebensmittel", "verben", "adjektive", "sch", "umlaut"]);
 
+function eligibleManifest(manifest) {
+  return manifest.filter((m) => state.diveMode !== "schnupper" || SCHNUPPER_SLUGS.has(m.slug));
+}
+
 function pickDailySlugs(manifest, dateStr) {
   const rng = mulberry32(hashString("deutschdive2:" + dateStr));
-  const pool = manifest
-    .filter((m) => state.diveMode !== "schnupper" || SCHNUPPER_SLUGS.has(m.slug))
+  const pool = eligibleManifest(manifest)
     .map((m) => ({ slug: m.slug, w: 1 / Math.sqrt(m.count) }));
   const picked = [];
   while (picked.length < PROMPTS_PER_DAY && pool.length > 0) {
@@ -264,8 +267,12 @@ function vaultDescription() {
     : "Deine seltenen Wörter — Ab 85 Punkten landet eine Antwort hier.";
 }
 
+function vaultMinimumPoints() {
+  return state.gameMode === "cruise" ? 80 : 85;
+}
+
 function addToPersonalVault(show, points, prompt) {
-  if (points <= 60) return;
+  if (points < vaultMinimumPoints()) return;
   const arr = loadPersonalVault();
   if (!arr.some((e) => e.word === show)) {
     arr.push({ word: show, points: points, prompt: prompt, date: state.dateStr });
@@ -279,9 +286,10 @@ function renderVault() {
   if (own.length === 0) {
     const p = document.createElement("p");
     p.className = "muted";
+    const minimum = vaultMinimumPoints();
     p.textContent = state.gameMode === "cruise"
-      ? "Noch keine Einträge. Ab 60 Punkten landet eine Antwort hier."
-      : "Noch keine eigenen seltenen Wörter. Ab 85 Punkten landet eine Antwort hier.";
+      ? "Noch keine Einträge. Ab " + minimum + " Punkten landet eine Antwort hier."
+      : "Noch keine eigenen seltenen Wörter. Ab " + minimum + " Punkten landet eine Antwort hier.";
     el.vaultList.appendChild(p);
     return;
   }
@@ -628,7 +636,7 @@ async function startUeben() {
   el.loadStatus.classList.remove("hidden");
   const manifest = window.DD_MANIFEST || [];
   const rng = mulberry32((Math.random() * 0xffffffff) >>> 0);
-  const pool = manifest.map((m) => m.slug);
+  const pool = eligibleManifest(manifest).map((m) => m.slug);
   const picked = [];
   while (picked.length < PROMPTS_PER_DAY && pool.length > 0) {
     picked.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);

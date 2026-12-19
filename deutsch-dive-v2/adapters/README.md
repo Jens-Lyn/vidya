@@ -177,6 +177,8 @@ DWDS frequency is its rounded `log10(hits / totalTokens * 1_000_000) + 2` class 
 
 DWDS terms require attribution and restrict automated queries and reuse unless permission or an applicable exception exists. `termsAcknowledged: true` confirms that the terms were read; it does **not** grant permission. Every snapshot marks `licenseReviewRequired` and `attributionRequired`. Do not import or redistribute DWDS-derived content until that review is complete.
 
+The separate [DWDS lemma database](https://www.dwds.de/lemma/list) and its [JSON download](https://www.dwds.de/lemma/json) have an explicit **CC BY-SA 4.0** license. That open dataset is distinct from the restrictive snippet/frequency API configuration above; do not apply one endpoint's license to the other. It was used for the offline second-opinion scoring audit with attribution to the Digitales Wörterbuch der deutschen Sprache (DWDS), Berlin-Brandenburgische Akademie der Wissenschaften. See [the scoring audit](../SCORING_AUDIT.md) for scope and share-alike notes.
+
 ## Leipzig Wortschatz word-form frequency
 
 ```json

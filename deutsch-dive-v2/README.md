@@ -84,8 +84,16 @@ Points map to tiers: 10 Alltäglich, 15 Häufig, 30 Gebräuchlich, 60 Selten,
 Rarity is derived from real German word frequencies: `build.js` scores each
 word by its zipf frequency in `src/freq-de.json` (OpenSubtitles 2018 German
 top-50k, the corpus family behind the `wordfreq` library), falling back to
-length bands for words outside the list. Re-run `node build.js` after editing
-the CSVs and `src/entry-reviews.json` to regenerate `data/*.js`.
+length bands for words outside the list. Fallbacks use attested display forms
+and count Unicode letters only; normalized `ae`/`oe`/`ue`/`ss` answer keys do
+not inflate letter counts or prove umlaut membership. Re-run `node build.js`
+after editing the CSVs and `src/entry-reviews.json` to regenerate `data/*.js`.
+
+Run `npm run audit:scoring -- --json` for the read-only audit of every category,
+compressed compounds, and Dive/Cruise mode curves. The latest cross-corpus
+findings, manual-review candidates, attribution, and before/after report are in
+[SCORING_AUDIT.md](SCORING_AUDIT.md). DWDS/Leipzig disagreements are not
+automatically mapped onto the existing Zipf thresholds.
 
 ## Entry pipeline
 

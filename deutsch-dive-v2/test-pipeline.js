@@ -188,4 +188,37 @@ const cruiseRuntime = new Function("state", "cruisePoints", "stemMatch", "closes
 );
 assert.equal(cruiseRuntime.gradeAnswer("Orca").points, ({ 10: 100, 15: 80, 30: 60, 60: 40, 85: 20, 100: 10 })[canonicalPoints] || canonicalPoints);
 
+const manifestSandbox = { window: {} };
+new Function("window", fs.readFileSync(path.join(__dirname, "data", "manifest.js"), "utf8"))(manifestSandbox.window);
+const manifest = manifestSandbox.window.DD_MANIFEST;
+const eligibleSource = gameSource.slice(gameSource.indexOf("const SCHNUPPER_SLUGS"), gameSource.indexOf("function pickDailySlugs"));
+const beginnerPool = new Function("state", eligibleSource + "; return eligibleManifest;")({ diveMode: "schnupper" })(manifest);
+const deepPool = new Function("state", eligibleSource + "; return eligibleManifest;")({ diveMode: "tief" })(manifest);
+assert.equal(beginnerPool.length, 15);
+assert.equal(deepPool.length, 22);
+assert.deepEqual(beginnerPool.map((entry) => entry.slug), manifest.slice(0, 15).map((entry) => entry.slug));
+const practiceSource = gameSource.slice(gameSource.indexOf("async function startUeben"), gameSource.indexOf("function renderPrompt"));
+assert.equal(practiceSource.includes("const pool = eligibleManifest(manifest).map((m) => m.slug);"), true);
+
+function vaultRuntime(gameMode) {
+  const values = new Map();
+  const localStorage = { getItem: (key) => values.get(key) || null, setItem: (key, value) => values.set(key, value) };
+  const vaultSource = gameSource.slice(gameSource.indexOf("const VAULT_KEY"), gameSource.indexOf("function renderVault"));
+  const runtime = new Function("state", "localStorage", vaultSource + "; return { addToPersonalVault, vaultMinimumPoints };")({ gameMode, dateStr: "2026-01-01" }, localStorage);
+  return { runtime, values };
+}
+const cruiseVault = vaultRuntime("cruise");
+assert.equal(cruiseVault.runtime.vaultMinimumPoints(), 80);
+cruiseVault.runtime.addToPersonalVault("häufig", 60, "test");
+assert.equal(cruiseVault.values.has("deutschdive2:vault"), false);
+cruiseVault.runtime.addToPersonalVault("häufig", 80, "test");
+assert.equal(JSON.parse(cruiseVault.values.get("deutschdive2:vault"))[0].points, 80);
+const diveVault = vaultRuntime("dive");
+assert.equal(diveVault.runtime.vaultMinimumPoints(), 85);
+diveVault.runtime.addToPersonalVault("selten", 80, "test");
+assert.equal(diveVault.values.has("deutschdive2:vault"), false);
+diveVault.runtime.addToPersonalVault("selten", 85, "test");
+assert.equal(JSON.parse(diveVault.values.get("deutschdive2:vault"))[0].points, 85);
+assert.equal(gameSource.includes("\"Noch keine Einträge. Ab \" + minimum + \" Punkten landet eine Antwort hier.\""), true);
+
 console.log("Entry pipeline and alias runtime tests passed");
