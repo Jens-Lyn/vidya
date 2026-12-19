@@ -3,145 +3,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DeutschDive · der tägliche Tauchgang</title>
+<meta name="theme-color" content="#07131d">
+<title>DeutschDive · U-96 Tauchkonsole</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<canvas id="sea"></canvas>
-<div id="light-rays" aria-hidden="true"></div>
-<div id="sea-floor" aria-hidden="true">
-  <svg viewBox="0 0 1200 160" preserveAspectRatio="none">
-    <path d="M0,160 L0,110 Q60,90 110,120 Q170,140 230,105 Q300,70 370,110 Q430,140 500,100 Q560,65 640,105 Q710,140 780,100 Q850,60 920,105 Q990,145 1060,110 Q1130,80 1200,115 L1200,160 Z" fill="#03101d"/>
-    <g stroke="#0a2f22" stroke-width="6" fill="none" stroke-linecap="round">
-      <path d="M80,160 Q70,110 90,70 Q100,50 95,30"/>
-      <path d="M110,160 Q120,120 105,85"/>
-      <path d="M330,160 Q320,105 345,60 Q355,40 350,20"/>
-      <path d="M365,160 Q375,125 360,95"/>
-      <path d="M620,160 Q610,100 635,55 Q648,35 642,12"/>
-      <path d="M655,160 Q665,120 650,88"/>
-      <path d="M900,160 Q890,110 912,68 Q922,48 916,28"/>
-      <path d="M935,160 Q945,125 930,92"/>
-      <path d="M1120,160 Q1112,115 1132,80 Q1142,60 1136,40"/>
-    </g>
-    <ellipse cx="500" cy="150" rx="46" ry="14" fill="#06202f"/>
-    <ellipse cx="820" cy="152" rx="60" ry="12" fill="#06202f"/>
-  </svg>
+<body data-zone="0">
+<canvas id="sea" aria-hidden="true"></canvas>
+<div id="console-shell">
+  <header class="console-header">
+    <div class="brand-block">
+      <div class="brand-kicker">U-96 // SPRACH-TAUCHSYSTEM</div>
+      <h1>DeutschDive</h1>
+      <p class="tagline">der tägliche Tauchgang <span id="dive-date"></span></p>
+    </div>
+    <div class="header-controls">
+      <button id="btn-mute" class="btn mute-btn" type="button" title="Ton an/aus">TON: AN</button>
+      <select id="voice-select" class="voice-select" title="Sprachstimme" aria-label="Sprachstimme"></select>
+    </div>
+  </header>
+  <div id="console-grid">
+    <div id="ocean-view" aria-hidden="true">
+      <div class="viewport-label">Live // U-96</div>
+      <div id="submarine">
+        <canvas id="submarine-sprite" width="96" height="36"></canvas>
+      </div>
+      <div class="viewport-footer"><span>Sonar Kontakt</span><span>12 FPS</span></div>
+    </div>
+    <main id="app">
+      <section id="screen-start" class="screen">
+        <div class="section-label">MISSION // DEUTSCH</div>
+        <p class="lead">7 Aufgaben. 25 Sekunden pro Antwort. Antworte auf <strong>Deutsch</strong> — je seltener dein Wort, desto tiefer tauchst du.</p>
+        <p id="load-status" class="muted">Wortschatz wird geladen …</p>
+        <div class="mode-row" id="dive-mode-row">
+          <button id="btn-schnupper" class="btn mode-btn selected" type="button">Schnuppertauchen</button>
+          <button id="btn-tief" class="btn mode-btn" type="button">Tieftauchen</button>
+        </div>
+        <div class="mode-row">
+          <button id="btn-solo" class="btn" type="button" disabled>SoloDive</button>
+          <button id="btn-team" class="btn" type="button" disabled>TeamDive</button>
+          <button id="btn-ueben" class="btn" type="button" disabled>Üben</button>
+          <button id="btn-race" class="btn" type="button" disabled>Wettbewerb</button>
+        </div>
+        <div id="team-setup" class="hidden">
+          <input id="team-name" type="text" placeholder="Teamname, z. B. Klasse 6A">
+          <button id="btn-team-start" class="btn" type="button">TeamDive starten</button>
+        </div>
+        <div id="ranking-start-wrap">
+          <h3>Team-Rangliste</h3>
+          <ol id="ranking-start" class="ranking"></ol>
+        </div>
+      </section>
+
+      <section id="screen-game" class="screen hidden">
+        <div class="hud">
+          <span id="hud-round">Aufgabe 1/7</span>
+          <span id="hud-player"></span>
+          <span id="hud-score">0 Punkte</span>
+        </div>
+        <div class="timer" aria-hidden="true"><div id="timer-fill"></div></div>
+        <div class="card">
+          <div class="section-label">EINGABE // ANTWORT</div>
+          <p id="prompt-text" class="prompt"></p>
+          <form id="answer-form" autocomplete="off">
+            <input id="answer-input" type="text" placeholder="Deine Antwort…" autofocus>
+            <button type="submit" class="btn">Abschicken</button>
+          </form>
+          <div class="card-actions">
+            <button id="btn-vault" class="btn btn-small" type="button">Tiefstand</button>
+          </div>
+          <p id="feedback" class="feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="screen-result" class="screen hidden">
+        <div class="section-label">MISSION // ABSCHLUSSBERICHT</div>
+        <h2 id="result-title">Tauchgang beendet</h2>
+        <p id="result-depth" class="depth"></p>
+        <p id="result-total" class="total"></p>
+        <ul id="result-list" class="results"></ul>
+        <div id="ranking-result-wrap" class="hidden">
+          <h3>Team-Rangliste</h3>
+          <ol id="ranking-result" class="ranking"></ol>
+        </div>
+        <button id="btn-again" class="btn" type="button">Nochmal spielen</button>
+        <button id="btn-export" class="btn btn-small" type="button">Bericht exportieren</button>
+        <p id="export-status" class="muted" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <aside id="dive-console" aria-label="Tauchkonsole">
+      <section class="metal-panel map-panel">
+        <div class="panel-heading"><span>Tauchkarte</span><span>01</span></div>
+        <canvas id="minimap" width="176" height="104" role="img" aria-label="Tauchkarte: U-96 auf 0 Metern"></canvas>
+        <div class="panel-readout"><span>U-96</span><span id="minimap-depth">0 M</span></div>
+      </section>
+      <section class="metal-panel depth-panel">
+        <div class="panel-heading"><span>Tauchtiefe</span><span>02</span></div>
+        <div id="depth-readout" aria-live="polite">0 M</div>
+        <div class="gauge-body">
+          <div id="depth-gauge" class="gauge-rail" role="img" aria-label="Tauchtiefe 0 Meter">
+            <div id="depth-marker"></div>
+          </div>
+          <div class="gauge-ticks" aria-hidden="true">
+            <span>0</span>
+            <span>200</span>
+            <span>1.000</span>
+            <span>4.000</span>
+            <span>6.000</span>
+            <span>11.000 M</span>
+          </div>
+        </div>
+        <div id="current-zone">SONNENLICHTZONE</div>
+      </section>
+      <section class="metal-panel zone-panel">
+        <div class="panel-heading"><span>Zonen // Sonar</span><span>03</span></div>
+        <div id="zone-labels"></div>
+      </section>
+    </aside>
+  </div>
+  <footer class="console-footer">
+    <span><i class="status-light" aria-hidden="true"></i><span id="console-status">System bereit</span></span>
+    <span>8-BIT // Tauchsystem U-96</span>
+  </footer>
 </div>
-<div id="zone-labels" aria-hidden="true"></div>
-<div id="submarine" aria-hidden="true">
-  <svg viewBox="0 0 240 90" width="120">
-    <!-- stern rudders + planes (VIIC profile) -->
-    <path d="M16,46 L5,38 L5,72 L16,62 Z" fill="#1c2126"/>
-    <!-- hull: short, fat cigar with blunt rounded bow -->
-    <path d="M16,54 Q16,42 48,39 L168,39 Q218,42 230,54 Q218,66 168,69 L48,69 Q16,66 16,54 Z" fill="#33393f"/>
-    <!-- flat deck line -->
-    <path d="M24,47 Q70,41 130,40 L210,43 Q224,46 229,52 L227,55 Q210,49 130,47 L52,49 Q32,50 26,53 Z" fill="#454c54"/>
-    <!-- conning tower: compact, sloped leading edge, rounded top (VIIC) -->
-    <path d="M100,39 L106,20 Q108,13 118,13 L134,13 Q142,13 143,21 L145,39 Z" fill="#33393f"/>
-    <!-- bridge / wintergarten railing -->
-    <rect x="94" y="22" width="58" height="4" rx="2" fill="#454c54"/>
-    <!-- periscopes + snorkel -->
-    <rect x="114" y="2" width="5" height="12" fill="#1c2126"/>
-    <rect x="124" y="5" width="4" height="9" fill="#1c2126"/>
-    <!-- deck gun on raised platform ahead of the tower -->
-    <rect x="152" y="31" width="12" height="8" rx="2" fill="#23282e"/>
-    <path d="M157,31 L182,24 L184,28 L159,34 Z" fill="#1c2126"/>
-    <!-- retractable bow planes -->
-    <path d="M196,44 L214,40 L214,45 L198,48 Z" fill="#23282e"/>
-    <!-- tower number -->
-    <text x="122" y="32" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#e8e8e8" text-anchor="middle">U-96</text>
-    <!-- portholes -->
-    <circle cx="60" cy="54" r="3" fill="#9fd8ef" opacity="0.8"/>
-    <circle cx="82" cy="54" r="3" fill="#9fd8ef" opacity="0.8"/>
-    <circle cx="180" cy="54" r="3" fill="#9fd8ef" opacity="0.8"/>
-    <circle cx="204" cy="54" r="3" fill="#9fd8ef" opacity="0.8"/>
-  </svg>
-</div>
-<div id="bubbles" aria-hidden="true"></div>
-<div id="milestone-card" class="hidden">
-  <div class="milestone-inner">
-    <div id="milestone-emoji" class="milestone-emoji"></div>
+
+<div id="milestone-card" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="milestone-title">
+  <div class="milestone-inner metal-panel">
+    <div id="milestone-code" class="milestone-code"></div>
+    <div class="section-label">Tiefenprotokoll</div>
     <h3 id="milestone-title"></h3>
     <p id="milestone-zone" class="muted"></p>
     <p id="milestone-fact"></p>
-    <button id="btn-milestone-continue" class="btn">Weitertauchen ↓</button>
+    <button id="btn-milestone-continue" class="btn" type="button">Weitertauchen ↓</button>
   </div>
 </div>
-<div id="vault-card" class="hidden">
-  <div class="vault-inner">
-    <h3>🫧 Tiefstand — seltene Wörter</h3>
+
+<div id="vault-card" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="vault-title">
+  <div class="vault-inner metal-panel">
+    <div class="section-label">Persönliches Wortprotokoll</div>
+    <h3 id="vault-title">Tiefstand — seltene Wörter</h3>
     <p class="muted">Alle Antworten mit mehr als 60 Punkten, die du eingegeben hast.</p>
     <div id="vault-list"></div>
-    <button id="btn-vault-close" class="btn">Schließen</button>
+    <button id="btn-vault-close" class="btn" type="button">Schließen</button>
   </div>
 </div>
-<div id="app">
-  <header>
-    <h1>🫧 DeutschDive</h1>
-    <p class="tagline">der tägliche Tauchgang <span id="dive-date"></span></p>
-    <button id="btn-mute" class="mute-btn" title="Ton an/aus">🔊</button>
-    <select id="voice-select" class="voice-select" title="Sprachstimme"></select>
-  </header>
 
-  <section id="screen-start" class="screen">
-    <p class="lead">7 Aufgaben. 25 Sekunden pro Antwort. Antworte auf <strong>Deutsch</strong> — je seltener dein Wort, desto tiefer tauchst du.</p>
-    <p id="load-status" class="muted">Wortschatz wird geladen …</p>
-    <div class="mode-row" id="dive-mode-row">
-      <button id="btn-schnupper" class="btn mode-btn selected">Schnuppertauchen</button>
-      <button id="btn-tief" class="btn mode-btn">Tieftauchen</button>
-    </div>
-    <div class="mode-row">
-      <button id="btn-solo" class="btn" disabled>SoloDive</button>
-      <button id="btn-team" class="btn" disabled>TeamDive</button>
-      <button id="btn-ueben" class="btn" disabled>Üben</button>
-      <button id="btn-race" class="btn" disabled>Wettbewerb</button>
-    </div>
-    <div id="team-setup" class="hidden">
-      <input id="team-name" type="text" placeholder="Teamname, z. B. Klasse 6A">
-      <button id="btn-team-start" class="btn">TeamDive starten</button>
-    </div>
-    <div id="ranking-start-wrap">
-      <h3>Team-Rangliste</h3>
-      <ol id="ranking-start" class="ranking"></ol>
-    </div>
-  </section>
-
-  <section id="screen-game" class="screen hidden">
-    <div class="hud">
-      <span id="hud-round">Aufgabe 1/7</span>
-      <span id="hud-player"></span>
-      <span id="hud-score">0 Punkte</span>
-    </div>
-    <div class="timer"><div id="timer-fill"></div></div>
-    <div class="card">
-      <p id="prompt-text" class="prompt"></p>
-      <form id="answer-form" autocomplete="off">
-        <input id="answer-input" type="text" placeholder="Deine Antwort…" autofocus>
-        <button type="submit" class="btn">Abschicken</button>
-      </form>
-      <div class="card-actions">
-        <button id="btn-vault" class="btn btn-small" type="button">🫧 Tiefstand</button>
-      </div>
-      <p id="feedback" class="feedback"></p>
-    </div>
-  </section>
-
-  <section id="screen-result" class="screen hidden">
-    <h2 id="result-title">Tauchgang beendet</h2>
-    <p id="result-depth" class="depth"></p>
-    <p id="result-total" class="total"></p>
-    <ul id="result-list" class="results"></ul>
-    <div id="ranking-result-wrap" class="hidden">
-      <h3>Team-Rangliste</h3>
-      <ol id="ranking-result" class="ranking"></ol>
-    </div>
-    <button id="btn-again" class="btn">Nochmal spielen</button>
-    <button id="btn-export" class="btn btn-small">📋 Bericht exportieren</button>
-    <p id="export-status" class="muted"></p>
-  </section>
-</div>
 <script src="data/manifest.js"></script>
 <script src="audio.js"></script>
+<script src="graphics.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

@@ -1,0 +1,135 @@
+const fs = require("fs");
+const path = require("path");
+
+let passed = 0;
+let failed = 0;
+function assert(condition, name) {
+  if (condition) passed++;
+  else {
+    failed++;
+    console.error("FAIL: " + name);
+  }
+}
+
+function makeContext() {
+  return {
+    calls: { fillRect: [], clearRect: [], drawImage: [] },
+    fillStyle: "",
+    imageSmoothingEnabled: true,
+    fillRect(x, y, w, h) {
+      this.calls.fillRect.push({ x, y, w, h, color: this.fillStyle });
+    },
+    clearRect(x, y, w, h) {
+      this.calls.clearRect.push({ x, y, w, h });
+    },
+    drawImage(image, x, y) {
+      this.calls.drawImage.push({ image, x, y });
+    },
+  };
+}
+
+function makeCanvas(width, height) {
+  const ctx = makeContext();
+  return {
+    width,
+    height,
+    ctx,
+    getContext(type) {
+      return type === "2d" ? ctx : null;
+    },
+  };
+}
+
+const listeners = {};
+const callbacks = new Map();
+let nextFrame = 1;
+const windowStub = {
+  innerWidth: 1280,
+  innerHeight: 720,
+  matchMedia: () => ({ matches: false }),
+  requestAnimationFrame(callback) {
+    const id = nextFrame++;
+    callbacks.set(id, callback);
+    return id;
+  },
+  cancelAnimationFrame(id) {
+    callbacks.delete(id);
+  },
+  addEventListener(type, callback) {
+    listeners[type] = callback;
+  },
+  removeEventListener(type, callback) {
+    if (listeners[type] === callback) delete listeners[type];
+  },
+};
+const documentStub = {
+  createElement(tag) {
+    assert(tag === "canvas", "only canvas elements are created");
+    return makeCanvas(0, 0);
+  },
+};
+
+const graphicsCode = fs.readFileSync(path.join(__dirname, "graphics.js"), "utf8");
+new Function("window", "document", graphicsCode)(windowStub, documentStub);
+const graphics = windowStub.DD.graphics;
+assert(graphics && typeof graphics.init === "function", "graphics API exists");
+assert(typeof graphics.setDepth === "function", "depth API exists");
+assert(typeof graphics.burst === "function", "burst API exists");
+assert(typeof graphics.stop === "function", "stop API exists");
+
+const sea = makeCanvas(300, 150);
+const submarine = makeCanvas(96, 36);
+const minimap = makeCanvas(176, 104);
+const initialized = graphics.init({ sea, submarine, minimap });
+assert(initialized === true, "renderer initializes");
+assert(sea.width === 320 && sea.height === 180, "ocean uses a low-resolution 16:9 canvas");
+assert(submarine.width === 96 && submarine.height === 36, "U-96 sprite keeps its native pixel dimensions");
+assert(submarine.ctx.calls.fillRect.length > 60, "U-96 sprite is drawn from original pixel rectangles");
+assert(submarine.ctx.calls.fillRect.every((call) => [call.x, call.y, call.w, call.h].every(Number.isInteger)), "submarine drawing stays on the pixel grid");
+assert(submarine.ctx.calls.fillRect.filter((call) => call.color === "#7fc7d4").length === 4, "U-96 has four cyan portholes");
+assert(sea.ctx.calls.drawImage.length >= 1, "ocean background is rendered");
+assert(minimap.ctx.calls.fillRect.length > 50, "minimap and depth grid are rendered");
+assert(callbacks.size === 1, "animation starts with one pending frame");
+assert(typeof listeners.resize === "function", "resize handler is registered");
+
+const fillCount = sea.ctx.calls.fillRect.length;
+graphics.setDepth(5500, 11000);
+graphics.setDepth(11000, 11000);
+graphics.burst(12, { getBoundingClientRect: () => ({ left: 100, top: 100, width: 192, height: 72 }) });
+assert(sea.ctx.calls.fillRect.length > fillCount, "depth changes and answer bursts render new pixels");
+
+const pending = Array.from(callbacks.entries())[0];
+callbacks.delete(pending[0]);
+pending[1](1000);
+assert(callbacks.size === 1, "animation schedules its next frame");
+windowStub.innerWidth = 600;
+windowStub.innerHeight = 800;
+listeners.resize();
+assert(sea.width === 135 && sea.height === 180, "resize preserves the low-resolution aspect ratio");
+graphics.stop();
+assert(callbacks.size === 0, "stop cancels the pending animation frame");
+assert(!listeners.resize, "stop removes the resize handler");
+
+windowStub.matchMedia = () => ({ matches: true });
+const reducedSea = makeCanvas(320, 180);
+const reducedSubmarine = makeCanvas(96, 36);
+const reducedMinimap = makeCanvas(176, 104);
+graphics.init({ sea: reducedSea, submarine: reducedSubmarine, minimap: reducedMinimap });
+assert(callbacks.size === 0, "reduced motion disables the animation loop");
+graphics.setDepth(1000, 11000);
+graphics.burst(4);
+assert(reducedSea.ctx.calls.drawImage.length >= 2, "reduced motion still renders depth and feedback frames");
+graphics.stop();
+
+const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+const game = fs.readFileSync(path.join(__dirname, "game.js"), "utf8");
+const ids = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), (match) => match[1]));
+const references = Array.from(game.matchAll(/document\.getElementById\("([^"]+)"\)/g), (match) => match[1]);
+const missing = references.filter((id) => !ids.has(id));
+assert(missing.length === 0, "all game DOM references exist in index.html" + (missing.length ? ": " + missing.join(", ") : ""));
+assert(html.indexOf('src="graphics.js"') < html.indexOf('src="game.js"'), "graphics load before the game controller");
+assert(html.includes('id="depth-gauge"') && html.includes('id="minimap"'), "console depth gauge and minimap exist");
+assert(html.includes('id="ocean-view"') && html.includes('id="submarine-sprite"'), "dedicated submarine viewport exists");
+
+console.log(passed + " passed, " + failed + " failed");
+process.exit(failed ? 1 : 0);
