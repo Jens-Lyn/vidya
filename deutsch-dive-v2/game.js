@@ -24,9 +24,9 @@ const ZONES = [
 ];
 
 const MILESTONES = [
-  { depth: 1000, emoji: "🦑", zone: "Mitternachtzone (1000–4000 m)", title: "Tiefsee-Anglerfisch", fact: "In der Mitternachtzone ist es stockdunkel. Der Tiefsee-Anglerfisch lockt Beute mit einem leuchtenden Köder an." },
-  { depth: 4000, emoji: "🐙", zone: "Abyssalzone (4000–6000 m)", title: "Riesenkalmar", fact: "Erst 2004 gelang es, einen lebenden Riesenkalmar zu filmen. Hier unten jagt er in der Abyssalzone." },
-  { depth: 10000, emoji: "🐌", zone: "Hadopelagial (6000–11000 m)", title: "Marianengraben", fact: "Selbst im tiefsten Graben der Erde leben noch Tiere: Seegurken, Schnecken und der Dumbo-Oktopus." },
+  { depth: 1000, emoji: "📖", zone: "Mitternachtzone (1000–4000 m)", title: "das vs. dass", fact: "Ersatzprobe: „das Haus“ → „welches Haus“ (Artikel), „dass es regnet“ → „weil es regnet“ (Konjunktion)." },
+  { depth: 4000, emoji: "✏️", zone: "Abyssalzone (4000–6000 m)", title: "Fugen-s im Kompositum", fact: "In zusammengesetzten Substantiven steht meist ein Fugen-s: Sicherheitsausrüstung, Arbeitszeit. Nach -s/-ß/-x/-z fällt es weg: Flussboot." },
+  { depth: 10000, emoji: "📜", zone: "Hadopelagial (6000–11000 m)", title: "Komma bei Infinitivgruppen", fact: "Seit der Rechtschreibreform 2024 trennt ein Komma satzwertige Infinitivgruppen immer ab: „Er ging, ohne sich zu verabschieden.“" },
 ];
 
 const MAX_DEPTH = 11000;
