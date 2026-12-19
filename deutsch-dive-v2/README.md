@@ -19,7 +19,7 @@ Open `index.html` in any modern browser. No server, no dependencies.
 
 - `index.html` — screens (start / game / results) and dive/cruise console
 - `style.css` — pixel-art metal console theme, cruise variant, responsive layout
-- `graphics.js` — Type IX submarine + battle cruiser sprites, pixel ocean/sea, minimaps, answer effects
+- `graphics.js` — five Dive and five Cruise sprites, pixel ocean/sea, minimaps, answer effects
 - `game.js` — prompt bank, daily seeding, timer, scoring (both curves), answer validation, mode switching
 - `entry-pipeline.js` — aggregation, entity resolution, cleaning, rarity, and tiering
 - `adapters/` — official Wikidata, Wiktionary, GBIF, GeoNames, and OpenThesaurus adapters
@@ -48,6 +48,19 @@ downloaded.
 Animation runs at a restrained 12 fps. `prefers-reduced-motion` disables the
 animation loop and CSS transitions while preserving depth and feedback frames.
 Run `node test-graphics.js` for the headless graphics checks.
+
+### Sprite cycling
+
+Click or tap the submarine/cruiser sprite to cycle to the next cosmetic skin.
+The canvas is also keyboard-accessible: focus it and press Enter or Space. There
+is no separate sprite selector, and cycling does not affect scoring or movement.
+Each mode remembers its own position while the page is open.
+
+- **Dive:** Type IX → Gato-class → Kaichū → V-class → M-class → Type IX.
+- **Cruise:** Battlecruiser → USS Iowa → HMS Dreadnought → CSS Virginia → USS Monitor → Battlecruiser.
+
+The historical skins are stylized pixel-art concepts drawn on the same 192×72
+canvas as the original sprites; they do not change hitboxes or game mechanics.
 
 ## Answer validation
 

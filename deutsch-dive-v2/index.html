@@ -22,12 +22,12 @@
     </div>
   </header>
   <div id="console-grid">
-    <div id="ocean-view" aria-hidden="true">
+    <div id="ocean-view">
       <div class="viewport-label">Live // TYPE IX</div>
       <div id="submarine">
-        <canvas id="submarine-sprite" width="192" height="72"></canvas>
+        <canvas id="submarine-sprite" width="192" height="72" role="button" tabindex="0" aria-label="Sprite wechseln. Aktuell: Type IX" title="Type IX — klicken für das nächste Sprite"></canvas>
       </div>
-      <div class="viewport-footer"><span>Sonar Kontakt</span><span>12 FPS</span></div>
+      <div class="viewport-footer"><span id="sprite-hint">Klick = Sprite wechseln</span><span>12 FPS</span></div>
     </div>
     <main id="app">
       <section id="screen-start" class="screen">
@@ -95,7 +95,7 @@
       <section class="metal-panel map-panel">
         <div class="panel-heading"><span>Tauchkarte</span><span>01</span></div>
         <canvas id="minimap" width="176" height="104" role="img" aria-label="Tauchkarte: TYPE IX auf 0 Metern"></canvas>
-        <div class="panel-readout"><span>TYPE IX</span><span id="minimap-depth">0 M</span></div>
+        <div class="panel-readout"><span id="sprite-name" aria-live="polite">TYPE IX</span><span id="minimap-depth">0 M</span></div>
       </section>
       <section class="metal-panel depth-panel">
         <div class="panel-heading"><span>Tauchtiefe</span><span>02</span></div>

@@ -75,6 +75,8 @@ const graphics = windowStub.DD.graphics;
 assert(graphics && typeof graphics.init === "function", "graphics API exists");
 assert(typeof graphics.setDepth === "function", "depth API exists");
 assert(typeof graphics.setMode === "function", "setMode API exists");
+assert(typeof graphics.getSpriteName === "function", "getSpriteName API exists");
+assert(typeof graphics.cycleSprite === "function", "cycleSprite API exists");
 assert(typeof graphics.burst === "function", "burst API exists");
 assert(typeof graphics.stop === "function", "stop API exists");
 
@@ -95,6 +97,19 @@ assert(submarine.ctx.calls.fillRect.some((call) => call.x === 88 && call.y === 8
 assert(submarine.ctx.calls.fillRect.some((call) => call.x === 8 && call.y === 36 && call.w === 16 && call.h === 2 && call.color === "#4c5b5f") && submarine.ctx.calls.fillRect.some((call) => call.x === 8 && call.y === 46 && call.w === 20 && call.h === 2 && call.color === "#1c292e"), "Type IX stern has twin shafts");
 assert(submarine.ctx.calls.fillRect.some((call) => call.x === 36 && call.y === 26 && call.w === 156 && call.h === 1 && call.color === "#050a0d") && submarine.ctx.calls.fillRect.some((call) => call.x === 80 && call.y === 58 && call.w === 32 && call.h === 1 && call.color === "#050a0d"), "Type IX hull has a full bow and rounded keel contour");
 assert(submarine.ctx.calls.fillRect.some((call) => call.x === 180 && call.y === 26 && call.w === 2 && call.h === 2 && call.color === "#a7afa9") && !submarine.ctx.calls.fillRect.some((call) => call.x > 148 && call.y < 26 && call.color === "#a7afa9"), "Type IX deck remains level all the way to the bow");
+const diveOrder = ["Gato-class", "Kaichū", "V-class", "M-class", "Type IX"];
+submarine.ctx.calls.fillRect = [];
+graphics.setMode("dive");
+const diveSignatures = new Set([JSON.stringify(submarine.ctx.calls.fillRect)]);
+for (const expected of diveOrder) {
+  submarine.ctx.calls.fillRect = [];
+  const actual = graphics.cycleSprite();
+  assert(actual === expected, "Dive cycle reaches " + expected);
+  assert(submarine.ctx.calls.fillRect.length > 40, expected + " draws a complete sprite");
+  diveSignatures.add(JSON.stringify(submarine.ctx.calls.fillRect));
+}
+assert(diveSignatures.size === 5, "all five Dive sprites have distinct pixel output");
+assert(graphics.getSpriteName() === "Type IX", "Dive cycle wraps to the original sprite");
 assert(sea.ctx.calls.drawImage.length >= 1, "ocean background is rendered");
 assert(minimap.ctx.calls.fillRect.length > 50, "minimap and depth grid are rendered");
 assert(callbacks.size === 1, "animation starts with one pending frame");
@@ -139,11 +154,30 @@ assert(cruiseShip.ctx.calls.fillRect.length > 40, "cruise ship sprite is drawn f
 assert(cruiseShip.ctx.calls.fillRect.some((call) => call.color === "#3d4d5d"), "cruise ship uses naval hull grey");
 assert(cruiseShip.ctx.calls.fillRect.some((call) => call.color === "#8d3d3d"), "cruise ship has red turret accents");
 assert(cruiseShip.ctx.calls.fillRect.some((call) => call.y <= 50 && call.h >= 1), "cruise ship sits at the waterline");
+const cruiseOrder = ["USS Iowa", "HMS Dreadnought", "CSS Virginia", "USS Monitor", "Battlecruiser"];
+cruiseShip.ctx.calls.fillRect = [];
+graphics.setMode("cruise");
+const cruiseSignatures = new Set([JSON.stringify(cruiseShip.ctx.calls.fillRect)]);
+for (const expected of cruiseOrder) {
+  cruiseShip.ctx.calls.fillRect = [];
+  const actual = graphics.cycleSprite();
+  assert(actual === expected, "Cruise cycle reaches " + expected);
+  assert(cruiseShip.ctx.calls.fillRect.length > 40, expected + " draws a complete sprite");
+  cruiseSignatures.add(JSON.stringify(cruiseShip.ctx.calls.fillRect));
+}
+assert(cruiseSignatures.size === 5, "all five Cruise sprites have distinct pixel output");
+assert(graphics.getSpriteName() === "Battlecruiser", "Cruise cycle wraps to the original sprite");
 assert(cruiseMinimap.ctx.calls.fillRect.length > 30, "cruise minimap renders horizontal route");
 graphics.setDepth(6000, 12000);
 assert(cruiseSea.ctx.calls.drawImage.length >= 1, "cruise ocean background is rendered");
 graphics.setMode("dive");
 assert(typeof graphics.setMode === "function", "mode can switch back to dive");
+graphics.cycleSprite();
+graphics.setMode("cruise");
+assert(graphics.getSpriteName() === "Battlecruiser", "Cruise keeps an independent sprite position");
+graphics.cycleSprite();
+graphics.setMode("dive");
+assert(graphics.getSpriteName() === "Gato-class", "Dive remembers its sprite after a mode switch");
 graphics.stop();
 
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
@@ -156,6 +190,11 @@ assert(html.indexOf('src="graphics.js"') < html.indexOf('src="game.js"'), "graph
 assert(html.includes('id="depth-gauge"') && html.includes('id="minimap"'), "console depth gauge and minimap exist");
 assert(html.includes('id="ocean-view"') && html.includes('id="submarine-sprite"'), "dedicated submarine viewport exists");
 assert(html.includes('id="submarine-sprite" width="192" height="72"'), "sprite canvas uses high-resolution native dimensions");
+assert(/id="submarine-sprite"[^>]*role="button"[^>]*tabindex="0"/.test(html), "sprite canvas is a keyboard-focusable button");
+assert(html.includes('id="sprite-name"') && html.includes('id="sprite-hint"'), "active sprite name and click hint exist");
+assert(game.includes('el.submarineSprite.addEventListener("click", cycleSprite)'), "clicking the sprite invokes the cycle handler");
+assert(game.includes('el.submarineSprite.addEventListener("keydown"') && game.includes('event.key !== "Enter" && event.key !== " "'), "Enter and Space invoke the cycle handler");
+assert(game.includes("DD.graphics.cycleSprite()"), "the game handler advances the graphics sprite set");
 assert(html.includes('id="btn-mode-switch"'), "mode switcher button exists");
 assert(html.includes('data-game-mode="dive"'), "body carries initial game mode");
 const readme = fs.readFileSync(path.join(__dirname, "README.md"), "utf8");
