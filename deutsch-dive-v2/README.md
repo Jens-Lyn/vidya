@@ -26,6 +26,9 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `pipeline-plan.js` — dry-run impact reports and validation gates between stages
 - `pipeline-cli.js` — plans or runs the pipeline from JSON source snapshots and review files
 - `src/entry-reviews.json` — reviewed aliases, exclusions, rarity decisions, and gems for the game build
+- `src/kluge/` — sanitized Kluge provenance, verified canonical entries, review queues, and deduplication report
+- `kluge-source.js` / `kluge-audit.js` — canonical-only source validation and read-only plan/verify gates
+- `kluge-ocr.js` — reproducible OCR headword parser and page-bound/order filter; raw output must stay outside the repo
 - `test-pipeline-plan.js` — dry-run, stage-gate, ambiguity, and no-write tests
 - `test-adapter-cli.js` — fetch CLI, snapshot-output, and credential-safety tests
 - `test-pipeline.js` — pipeline, CLI, generated-data, and alias-scoring tests
@@ -264,6 +267,12 @@ Pending decisions do not change the banks. Approved decisions are applied after
 mechanical scoring, and an approved gem is applied last. Run `node build.js`,
 then `node test-pipeline.js` to verify the module, CLI, generated data, and
 actual game alias grader.
+
+### Kluge canonical-only import
+
+The Kluge source pass is documented in [src/kluge/README.md](src/kluge/README.md). It imports only cross-source-verified headword/POS/gender facts with page provenance and exact target categories. OCR definitions, uncertain rows, duplicate rows, and alias proposals remain outside the automatic build path. The import adds no generated forms and does not infer semantic categories.
+
+Use `npm run audit:kluge -- plan` on a clean pre-import bank, then `npm run audit:kluge -- verify` after `npm run build`. Both commands are read-only. `test-kluge.js` checks source validation, exact game normalization, variant/duplicate handling, provenance, and generated-data integrity.
 
 ## Modes
 

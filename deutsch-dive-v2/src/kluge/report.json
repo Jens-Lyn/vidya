@@ -1,0 +1,90 @@
+{
+  "source": {
+    "name": "Kluge, Etymologisches Wörterbuch der deutschen Sprache",
+    "edition": "22. Auflage 1989",
+    "editedBy": "Elmar Seebold",
+    "printedPages": "1-822",
+    "pdfPages": "71-892",
+    "textImported": false,
+    "licensing": "Source PDF and OCR text are not redistributed. Headword/POS/gender/page facts require licensing review before broader distribution."
+  },
+  "independentValidation": {
+    "dwds": "Lemma/POS match; rounded frequency classes are not used as Zipf scores. DWDS data CC BY-SA 4.0.",
+    "wiktionary": "German section POS and unambiguous noun gender match. Wiktionary text is CC BY-SA; only factual validation metadata is stored.",
+    "verified": 431,
+    "review": 447,
+    "variantGroupRowsQuarantined": 20,
+    "reviewReasons": {
+      "pos-mismatch": 29,
+      "no-german-wiktionary-entry": 275,
+      "gender-mismatch": 35,
+      "dedupe-variant-group": 20,
+      "multiple-genders": 100
+    }
+  },
+  "aggregation": {
+    "rawRows": 12746,
+    "pageAcceptedRows": 12429,
+    "pageRejectedRows": 317,
+    "pageRejectionReasons": {
+      "alphabetical-order": 47,
+      "outside-page-bounds": 270
+    }
+  },
+  "dedupe": {
+    "previousImportCandidates": 878,
+    "existingDuplicateRows": 8087,
+    "variantGroupRowsQuarantined": 20,
+    "aliasProposalsOnly": 84,
+    "automaticAliases": 0,
+    "statusesBeforeWiktionary": {
+      "review-pos-mismatch": 187,
+      "verified": 9402,
+      "reference": 1062,
+      "review-spelling-variant": 659,
+      "review-dwds-unmatched": 387,
+      "review-homograph-ambiguity": 548,
+      "review-homograph": 184,
+      "duplicate-existing": 8087,
+      "review-category": 165,
+      "import-candidate": 878,
+      "review-homograph-collision": 197,
+      "review-dedupe-variant": 28,
+      "review-reference-target": 978,
+      "reference-verified-target": 84
+    }
+  },
+  "import": {
+    "entries": 431,
+    "targetCounts": {
+      "adjektive": 115,
+      "verben": 59,
+      "umlaut": 47,
+      "die": 83,
+      "das": 54,
+      "der": 97,
+      "b": 32,
+      "sch": 45,
+      "s": 61,
+      "lang": 2
+    },
+    "canonicalOnly": true,
+    "generatedFormsAdded": 0,
+    "semanticCategoriesAdded": []
+  },
+  "reviewRows": 4097,
+  "reviewReasons": {
+    "review-page-filter": 317,
+    "review-pos-mismatch": 187,
+    "review-spelling-variant": 659,
+    "review-dwds-unmatched": 387,
+    "review-homograph-ambiguity": 548,
+    "review-homograph": 184,
+    "review-category": 165,
+    "review-homograph-collision": 197,
+    "review-dedupe-variant": 48,
+    "review-reference-target": 978,
+    "review-wiktionary": 427
+  },
+  "scoring": "Existing OpenSubtitles Zipf thresholds and category fallbacks are retained; DWDS frequency classes are not substituted. See SCORING_AUDIT.md for before/after audit."
+}

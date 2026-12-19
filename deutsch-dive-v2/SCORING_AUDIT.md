@@ -126,3 +126,38 @@ npm run audit:scoring -- --json
 ```
 
 `test-scoring.js` checks display/letter helpers, targeted bank corrections, all 22 audit reports, compressed-compound synchronization, category filters, both mode curves, category pools, and vault thresholds. Two consecutive builds produced identical data diffs. The full `npm test` suite passed on 2026-12-19.
+
+## Kluge canonical-only import audit
+
+This change adds **431 cross-source-verified canonical entries** in **595 explicit category assignments**, increasing the total bank from **539,990 to 540,585 answers**. Twenty additional rows in explicit variant groups were quarantined rather than imported as separate canonical answers. No aliases, semantic-category assignments, or generated forms were added.
+
+The new assignments were checked against the existing mechanical scorer. **128** have OpenSubtitles or common-list evidence and **467** use the existing category fallback. All 128 evidence-backed assignments match the current corpus/common-list rules; there are **0 scoring mismatches**. The fallback distribution across all 595 assignments is 11 at 10 points, 84 at 15, 243 at 30, 152 at 60, 97 at 85, and 8 at 100. These fallbacks remain review evidence, not a reason to invent a new DWDS-based tier mapping.
+
+“Audit defects” below is the sum of frequent-high scores, common-list mismatches, category-filter violations, invalid point values, and compressed-compound score mismatches. Every category is zero in both modes' shared bank audit. Dive and Cruise averages are unweighted bank means; Cruise uses the runtime inverse curve.
+
+| Category | Answers before → after | Dive avg before → after | Cruise avg before → after | Unknown % | Audit defects |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| tiere | 972 → 972 (+0) | 51.77 → 51.77 | 45.10 → 45.10 | 73.56% | 0 |
+| obst | 316 → 316 (+0) | 36.61 → 36.61 | 59.68 → 59.68 | 85.13% | 0 |
+| b | 9,313 → 9,345 (+32) | 52.68 → 52.62 | 44.85 → 44.90 | 82.71% | 0 |
+| s | 15,217 → 15,278 (+61) | 55.83 → 55.77 | 42.52 → 42.56 | 85.18% | 0 |
+| lang | 21,117 → 21,119 (+2) | 63.61 → 63.61 | 37.14 → 37.15 | 97.76% | 0 |
+| der | 35,967 → 36,064 (+97) | 56.84 → 56.80 | 41.66 → 41.69 | 85.43% | 0 |
+| die | 162,385 → 162,468 (+83) | 61.41 → 61.39 | 38.35 → 38.37 | 95.14% | 0 |
+| das | 25,691 → 25,745 (+54) | 60.88 → 60.86 | 38.67 → 38.69 | 89.37% | 0 |
+| personen | 2,960 → 2,960 (+0) | 42.38 → 42.38 | 51.89 → 51.89 | 98.24% | 0 |
+| staedte | 9,511 → 9,511 (+0) | 52.56 → 52.56 | 44.64 → 44.64 | 97.00% | 0 |
+| lebensmittel | 1,174 → 1,174 (+0) | 48.76 → 48.76 | 48.27 → 48.27 | 75.89% | 0 |
+| verben | 14,226 → 14,285 (+59) | 69.03 → 69.01 | 32.83 → 32.85 | 73.02% | 0 |
+| adjektive | 107,359 → 107,474 (+115) | 60.02 → 60.01 | 39.47 → 39.47 | 94.41% | 0 |
+| sch | 20,481 → 20,526 (+45) | 63.22 → 63.18 | 36.87 → 36.90 | 88.33% | 0 |
+| umlaut | 36,831 → 36,878 (+47) | 60.42 → 60.39 | 39.39 → 39.42 | 91.59% | 0 |
+| kompositum | 6,002 → 6,002 (+0) | 52.54 → 52.54 | 44.59 → 44.59 | 94.64% | 0 |
+| steigerung | 25,145 → 25,145 (+0) | 45.76 → 45.76 | 49.42 → 49.42 | 97.15% | 0 |
+| trennbar | 4,000 → 4,000 (+0) | 40.59 → 40.59 | 52.39 → 52.39 | 79.65% | 0 |
+| modalverb | 7 → 7 (+0) | 10.00 → 10.00 | 100.00 → 100.00 | 0.00% | 0 |
+| reflexiv | 26 → 26 (+0) | 30.00 → 30.00 | 60.00 → 60.00 | 100.00% | 0 |
+| verbpraep | 42 → 42 (+0) | 30.00 → 30.00 | 60.00 → 60.00 | 100.00% | 0 |
+| dativplural | 41,248 → 41,248 (+0) | 60.41 → 60.41 | 39.68 → 39.68 | 97.57% | 0 |
+
+The generated categories (`kompositum`, `steigerung`, `trennbar`, `modalverb`, `reflexiv`, `verbpraep`, and `dativplural`) are unchanged, as are the semantic categories. Solo, Team, Üben, and Wettbewerb continue to share `gradeAnswer`; Dive uses bank points directly and Cruise maps 10/15/30/60/85/100 to 100/80/60/40/20/10. The 15-category beginner pool and 22-category deep pool are unchanged. Two consecutive post-import builds produced identical hashes, and `kluge-audit.js verify` reports zero collisions, missing answers, or missing provenance indexes.

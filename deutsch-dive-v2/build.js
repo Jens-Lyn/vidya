@@ -4,11 +4,14 @@ const fs = require("fs");
 const path = require("path");
 const { applyAliasMap, approvedGemKey, normalize, reviewedPoints } = require("./entry-pipeline");
 const { bareKey, displayBare, letterLength, createLengthScorer, hasActualUmlaut, preferredDisplay } = require("./scoring");
+const { loadKlugeEntries } = require("./kluge-source");
 
 const SRC = path.join(__dirname, "src");
 const DATA = path.join(__dirname, "data");
 const REVIEW_FILE = path.join(SRC, "entry-reviews.json");
 const ENTRY_REVIEWS = fs.existsSync(REVIEW_FILE) ? JSON.parse(fs.readFileSync(REVIEW_FILE, "utf8")) : {};
+const KLUGES_FILE = path.join(SRC, "kluge", "entries.json");
+const KLUGES = fs.existsSync(KLUGES_FILE) ? loadKlugeEntries(KLUGES_FILE) : { byCategory: {} };
 
 function readCsvLines(file) {
   return fs.readFileSync(path.join(SRC, file), "utf8").split(/\r?\n/).map((l) => l.replace(/^﻿/, "").trim()).filter(Boolean);
@@ -519,6 +522,9 @@ for (const cat of CATEGORIES) {
   let answers = {};
   let aliases = {};
   const show = {};
+  const klugeRows = KLUGES.byCategory[cat.slug] || [];
+  let priorKlugeKeys = new Set();
+  let priorKlugeDisplays = {};
   const setShow = (key, display) => { show[key] = preferredDisplay(key, [show[key], display]); };
   const displayFor = (key) => show[key] === undefined ? reverseUmlaut(key) : show[key];
   let added = 0;
@@ -529,8 +535,13 @@ for (const cat of CATEGORIES) {
       Object.assign(answers, old.answers);
       Object.assign(aliases, old.aliases || {});
       if (old.show) Object.assign(show, old.show);
+      priorKlugeKeys = new Set(old.klugePack || []);
+      priorKlugeDisplays = { ...(old.show || {}) };
     }
   }
+  const currentKlugeKeys = new Set(klugeRows.map((item) => item.key));
+  const staleKlugeKeys = [...priorKlugeKeys].filter((key) => !currentKlugeKeys.has(key));
+  if (staleKlugeKeys.length > 0) throw new Error("Kluge source no longer contains prior keys in " + cat.slug + ": " + staleKlugeKeys.join(", "));
   const seen = new Set();
   if (cat.master) {
     for (const item of masterList) {
@@ -617,6 +628,22 @@ for (const cat of CATEGORIES) {
       added++;
     }
   }
+  for (const item of klugeRows) {
+    if (aliases[item.key]) throw new Error("Kluge key is already an alias in " + cat.slug + ": " + item.key);
+    if (Object.prototype.hasOwnProperty.call(answers, item.key)) {
+      if (!priorKlugeKeys.has(item.key)) throw new Error("Kluge collision in " + cat.slug + ": " + item.key);
+      const existingDisplay = priorKlugeDisplays[item.key] === undefined ? displayForm(item.key) : priorKlugeDisplays[item.key];
+      if (existingDisplay !== item.show) throw new Error("Kluge display collision in " + cat.slug + ": " + item.key);
+      seen.add(item.key);
+      setShow(item.key, item.show);
+      continue;
+    }
+    if (seen.has(item.key)) throw new Error("Kluge generated-form collision in " + cat.slug + ": " + item.key);
+    seen.add(item.key);
+    answers[item.key] = scoreFn ? scoreFn(item.key, item.show) : 30;
+    setShow(item.key, item.show);
+    added++;
+  }
   if (cat.filter) {
     for (const key of Object.keys(answers)) if (!cat.filter(key, displayFor(key))) delete answers[key];
     for (const key of Object.keys(aliases)) {
@@ -691,6 +718,8 @@ for (const cat of CATEGORIES) {
     }
     if (Object.keys(compField).length > 0) obj.compounds = compField;
   }
+  const builtKlugeKeys = klugeRows.map((item) => item.key).filter((key) => Object.prototype.hasOwnProperty.call(answers, key));
+  if (builtKlugeKeys.length > 0) obj.klugePack = builtKlugeKeys;
   const out = "window.PROMPTS=window.PROMPTS||[];window.PROMPTS.push(" + JSON.stringify(obj) + ");\n";
   fs.writeFileSync(path.join(DATA, cat.slug + ".js"), out);
   console.log(cat.slug + ": " + count + " answers, " + Object.keys(aliases).length + " aliases (+" + added + " from CSV, show exceptions: " + Object.keys(showObj).length + ")");
