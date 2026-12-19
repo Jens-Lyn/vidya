@@ -117,6 +117,11 @@ window.DD.graphics = (function () {
       "d..d..d...",
     ],
   ];
+  const SPRITE_SETS = {
+    dive: ["Type IX", "Gato-class", "Kaichū", "V-class", "M-class"],
+    cruise: ["Battlecruiser", "USS Iowa", "HMS Dreadnought", "CSS Virginia", "USS Monitor"],
+  };
+  const spriteIndexes = { dive: 0, cruise: 0 };
   const FONT = {
     "I": ["111", "010", "010", "010", "111"],
     "X": ["101", "101", "010", "101", "101"],
@@ -551,6 +556,250 @@ window.DD.graphics = (function () {
     drawPixelText(ctx, "C", 100, 17, colors.white, 1);
   }
 
+  function paintVariant(ctx, colors, paint) {
+    function rect(x, y, w, h, color) {
+      ctx.fillStyle = colors[color] || color;
+      ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+    }
+    function line(x0, y0, x1, y1, color, thickness) {
+      const size = thickness || 1;
+      const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+      for (let i = 0; i <= steps; i++) {
+        const t = steps === 0 ? 0 : i / steps;
+        rect(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, size, size, color);
+      }
+    }
+    paint(rect, line);
+  }
+
+  function variantBoundary(points, y) {
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[i];
+      const b = points[i + 1];
+      if (y >= a[0] && y <= b[0]) {
+        const t = (y - a[0]) / (b[0] - a[0]);
+        return Math.round(a[1] + (b[1] - a[1]) * t);
+      }
+    }
+    return points[points.length - 1][1];
+  }
+
+  const DIVE_VARIANTS = [
+    {
+      colors: { outline: "#050a0d", dark: "#172a33", mid: "#36515a", light: "#6f8588", deck: "#9aa9a4", lower: "#65493d", lowerDark: "#342d2b", accent: "#8a5a40", white: "#d4ddda" },
+      left: [[25,34],[29,29],[34,25],[40,23],[46,25],[52,30],[57,40],[61,52],[65,78]],
+      right: [[25,184],[29,188],[34,191],[40,192],[46,190],[52,185],[57,176],[61,158],[65,112]],
+      top: 25, bottom: 60, sternX: 5, deckY: 25, deckStart: 34, deckEnd: 184, slotY: 31,
+      slots: [30,44,58,72,86,100,114,128,142,156], rails: [[36,14],[72,8],[116,12],[150,14]],
+      tower: [[80,22,34,9],[84,14,26,10],[88,8,18,8],[92,5,10,4]],
+      periscopes: [[97,1,2,6],[108,1,2,8]],
+      guns: [
+        { x: 50, y: 23, w: 24, barrel: [62,19,40,14] },
+        { x: 128, y: 23, w: 25, barrel: [141,19,165,13] },
+      ],
+      torpedo: [172,33], panels: [], stripe: null,
+      weathering: [[28,43,8,2,"accent"],[116,47,11,2,"accent"],[148,38,5,2,"accent"]], details: [],
+    },
+    {
+      colors: { outline: "#050a0d", dark: "#152630", mid: "#294652", light: "#55737a", deck: "#82918d", lower: "#263c43", lowerDark: "#172a31", accent: "#b7b9a6", white: "#d4d7c8" },
+      left: [[43,48],[47,39],[52,32],[58,28],[65,27],[72,30],[79,37],[84,48],[88,66]],
+      right: [[43,174],[47,180],[52,184],[58,187],[65,188],[72,186],[79,180],[84,169],[88,142]],
+      top: 27, bottom: 61, sternX: 30, deckY: 27, deckStart: 54, deckEnd: 181, slotY: 33,
+      slots: [58,76,94,112,130,148], rails: [],
+      tower: [[88,23,30,8],[92,16,22,9],[96,11,14,7]],
+      periscopes: [[101,4,2,8],[111,7,2,5]],
+      guns: [{ x: 133, y: 23, w: 22, barrel: [144,20,163,16] }],
+      torpedo: [169,36], panels: [[57,39,9,5],[122,39,9,5]], stripe: null,
+      weathering: [[74,52,12,2,"light"],[142,49,8,2,"dark"]], details: [],
+    },
+    {
+      colors: { outline: "#050a0d", dark: "#1d2b2c", mid: "#465b58", light: "#7f9188", deck: "#a7b1a1", lower: "#4c5145", lowerDark: "#2c332f", accent: "#d4d7c8", white: "#e2e5d8" },
+      left: [[24,38],[30,30],[38,26],[46,28],[54,36],[60,50],[64,76]],
+      right: [[24,184],[30,188],[38,190],[46,188],[54,180],[60,164],[64,120]],
+      top: 26, bottom: 58, sternX: 8, deckY: 26, deckStart: 34, deckEnd: 184, slotY: 32,
+      slots: [32,50,68,86,104,122,140,158], rails: [[38,14],[76,8],[150,16]],
+      tower: [[84,20,28,8],[88,13,20,9],[92,8,12,7]],
+      periscopes: [[98,2,2,6],[106,4,2,4]],
+      guns: [{ x: 128, y: 23, w: 24, barrel: [140,20,164,14] }],
+      torpedo: [172,34], panels: [], stripe: [52,36,16,3],
+      weathering: [[112,46,12,2,"dark"],[154,40,7,2,"accent"]], details: [[88,17,5,5,"dark"]],
+    },
+    {
+      colors: { outline: "#050a0d", dark: "#1c2928", mid: "#3d4d46", light: "#68766a", deck: "#8d9482", lower: "#3b4038", lowerDark: "#252b28", accent: "#8d3d3d", white: "#d4d7ca" },
+      left: [[50,44],[56,36],[64,32],[72,34],[80,42],[86,54],[90,70]],
+      right: [[50,164],[56,170],[64,174],[72,172],[80,164],[86,150],[90,122]],
+      top: 32, bottom: 60, sternX: 38, deckY: 32, deckStart: 60, deckEnd: 160, slotY: 37,
+      slots: [62,80,98,116,134], rails: [[64,10]],
+      tower: [[88,25,24,7],[92,19,16,8],[96,15,8,5]],
+      periscopes: [[100,8,2,7]],
+      guns: [{ x: 126, y: 29, w: 18, barrel: [137,26,153,21] }],
+      torpedo: null, panels: [], stripe: null,
+      weathering: [[74,48,8,2,"accent"],[112,52,10,2,"dark"]], details: [[94,22,5,4,"dark"]],
+    },
+  ];
+
+  function drawDiveVariant(index) {
+    const c = DIVE_VARIANTS[index - 1];
+    if (!c || !submarineCtx) return;
+    const ctx = submarineCtx;
+    ctx.clearRect(0, 0, 192, 72);
+    paintVariant(ctx, c.colors, (rect, line) => {
+      rect(c.sternX, c.top + 3, 3, 9, "mid");
+      rect(c.sternX - 2, c.top + 6, 8, 2, "light");
+      rect(c.sternX, c.bottom - 12, 3, 9, "mid");
+      rect(c.sternX - 2, c.bottom - 10, 8, 2, "light");
+      rect(c.sternX + 5, c.top + 11, 16, 2, "mid");
+      rect(c.sternX + 13, c.top + 6, 5, c.bottom - c.top - 12, "outline");
+      for (let y = c.top; y <= c.bottom; y++) {
+        const x0 = variantBoundary(c.left, y);
+        const x1 = variantBoundary(c.right, y);
+        rect(x0, y, x1 - x0, 1, "outline");
+        if (y === c.top || y === c.bottom) continue;
+        const t = (y - c.top) / (c.bottom - c.top);
+        let color = "lowerDark";
+        if (t < 0.18) color = "deck";
+        else if (t < 0.38) color = "light";
+        else if (t < 0.58) color = "mid";
+        else if (t < 0.64) color = "dark";
+        else if (t < 0.82) color = "lower";
+        rect(x0 + 2, y, x1 - x0 - 4, 1, color);
+      }
+      line(c.deckStart, c.deckY, c.deckEnd, c.deckY, "outline", 4);
+      line(c.deckStart, c.deckY, c.deckEnd, c.deckY, "deck", 2);
+      for (const x of c.slots) rect(x, c.slotY, 6, 2, "outline");
+      for (const [x, w] of c.rails) {
+        line(x, c.deckY - 4, x + w, c.deckY - 4, "mid");
+        for (let px = x; px <= x + w; px += 6) rect(px, c.deckY - 4, 1, 5, "dark");
+      }
+      c.tower.forEach((part, i) => {
+        const [x, y, w, h] = part;
+        rect(x, y, w, h, "outline");
+        if (w > 4 && h > 4) rect(x + 2, y + 2, w - 4, h - 4, i % 2 === 0 ? "mid" : "light");
+      });
+      for (const [x, y, w, h] of c.periscopes) rect(x, y, w, h, "light");
+      for (const gun of c.guns) {
+        rect(gun.x, gun.y, gun.w, 4, "outline");
+        rect(gun.x + 2, gun.y, gun.w - 4, 2, "mid");
+        rect(gun.x + Math.floor(gun.w / 2) - 3, gun.y - 5, 6, 5, "mid");
+        line(gun.barrel[0], gun.barrel[1], gun.barrel[2], gun.barrel[3], "outline", 2);
+      }
+      if (c.torpedo) {
+        const [x, y] = c.torpedo;
+        rect(x, y, 12, 7, "deck"); rect(x + 3, y + 2, 6, 3, "outline");
+        rect(x, y + 10, 12, 7, "deck"); rect(x + 3, y + 12, 6, 3, "outline");
+      }
+      for (const [x, y, w, h] of c.panels) {
+        rect(x, y, w, h, "accent"); rect(x + 4, y + 1, Math.max(1, w - 8), h - 2, "dark");
+      }
+      if (c.stripe) rect(c.stripe[0], c.stripe[1], c.stripe[2], c.stripe[3], "accent");
+      for (const [x, y, w, h, color] of c.weathering) rect(x, y, w, h, color);
+      for (const [x, y, w, h, color] of c.details) rect(x, y, w, h, color);
+    });
+  }
+
+  const CRUISE_VARIANTS = [
+    {
+      colors: { outline: "#0a0f14", dark: "#2d3d4d", mid: "#4d5d6d", light: "#8d9daa", deck: "#a8b8c0", hull: "#3d4d5d", hullDark: "#1d2d3d", accent: "#8d3d3d", white: "#d4e0e4" },
+      hullTop: 38, waterline: 50, profile: "standard",
+      mast: [[96,2,96,14],[88,8,104,8],[90,12,102,12]],
+      towers: [[70,20,52,18],[80,14,32,8],[88,8,16,8]], armor: [],
+      funnels: [[80,26,10,8],[110,26,10,8]],
+      turrets: [
+        { x: 24, y: 30, w: 20, h: 6, barrels: [[32,31,8,26],[32,33,6,30],[32,35,8,38]] },
+        { x: 54, y: 33, w: 18, h: 5, barrels: [[62,33,40,27],[62,35,38,32],[62,37,40,40]] },
+        { x: 142, y: 30, w: 22, h: 6, barrels: [[154,31,180,25],[154,33,184,31],[154,35,180,39]] },
+      ],
+      details: [[16,40,3,2,"outline"],[36,40,3,2,"outline"],[128,40,3,2,"outline"],[172,40,3,2,"outline"],[88,18,16,4,"dark"]], ram: false,
+    },
+    {
+      colors: { outline: "#11100e", dark: "#33383a", mid: "#55605e", light: "#87918a", deck: "#a5aaa0", hull: "#414b4c", hullDark: "#252d30", accent: "#a88b4f", white: "#dedcc8" },
+      hullTop: 38, waterline: 50, profile: "standard",
+      mast: [[96,0,96,16],[84,14,108,4],[84,4,108,14],[88,9,104,9]],
+      towers: [[76,22,40,16],[86,14,20,8]], armor: [],
+      funnels: [[70,24,8,10],[94,20,8,14],[118,24,8,10]],
+      turrets: [
+        { x: 14, y: 32, w: 18, h: 5, barrels: [[22,32,4,27],[22,35,4,38]] },
+        { x: 42, y: 30, w: 18, h: 6, barrels: [[50,31,28,24],[50,34,26,32]] },
+        { x: 82, y: 34, w: 18, h: 5, barrels: [[90,34,72,27],[90,37,72,40]] },
+        { x: 120, y: 30, w: 18, h: 6, barrels: [[130,31,150,24],[130,34,154,32]] },
+        { x: 152, y: 32, w: 18, h: 5, barrels: [[162,32,182,27],[162,35,184,38]] },
+      ],
+      details: [[20,40,3,2,"outline"],[60,40,3,2,"outline"],[132,40,3,2,"outline"],[172,40,3,2,"outline"]], ram: false,
+    },
+    {
+      colors: { outline: "#100d0c", dark: "#352d2a", mid: "#51443e", light: "#75665a", deck: "#8a7662", hull: "#403733", hullDark: "#251f1e", accent: "#8a5a40", white: "#d4c7ae" },
+      hullTop: 42, waterline: 52, profile: "low",
+      mast: [[96,4,96,14]], towers: [],
+      armor: [[58,26,80,16],[50,32,96,10],[44,38,108,6]],
+      funnels: [[88,12,14,18]], turrets: [],
+      details: [[62,31,12,3,"accent"],[118,35,16,3,"accent"],[76,41,8,2,"dark"],[136,43,12,2,"dark"]], ram: true,
+    },
+    {
+      colors: { outline: "#100d0c", dark: "#3d2d29", mid: "#6b4638", light: "#9a6a4f", deck: "#b08363", hull: "#4b3530", hullDark: "#2b2223", accent: "#5f8b83", white: "#d8c7a8" },
+      hullTop: 44, waterline: 52, profile: "low",
+      mast: [[100,18,100,27]], towers: [[118,36,12,8]],
+      armor: [[86,26,24,18],[82,30,32,14]], funnels: [],
+      turrets: [{ x: 86, y: 30, w: 24, h: 12, barrels: [[98,32,142,28],[98,37,142,35]] }],
+      details: [[90,29,16,2,"accent"],[120,38,8,3,"dark"],[28,46,12,2,"accent"],[150,47,10,2,"dark"]], ram: false,
+    },
+  ];
+
+  function drawCruiseVariant(index) {
+    const c = CRUISE_VARIANTS[index - 1];
+    if (!c || !submarineCtx) return;
+    const ctx = submarineCtx;
+    ctx.clearRect(0, 0, 192, 72);
+    paintVariant(ctx, c.colors, (rect, line) => {
+      const waterline = c.waterline;
+      rect(4, waterline, 184, 2, "outline");
+      for (let x = 8; x < 188; x += 4) {
+        const wave = Math.round(Math.sin(x * 0.15 + frame * 0.1) * 1.5);
+        rect(x, waterline + wave, 3, 1, "light");
+      }
+      for (let y = c.hullTop; y <= waterline; y++) {
+        const t = (y - c.hullTop) / (waterline - c.hullTop);
+        const inset = Math.round(t * t * (c.profile === "low" ? 8 : 12));
+        const bowInset = c.profile === "standard" && y < c.hullTop + 4 ? Math.round((c.hullTop + 4 - y) * 3) : 0;
+        const color = y < c.hullTop + 3 ? "deck" : (y < waterline - 4 ? "hull" : "hullDark");
+        rect(8 + inset + bowInset, y, 176 - inset * 2 - bowInset * 2, 1, color);
+      }
+      rect(6, c.hullTop, 4, waterline - c.hullTop, "outline");
+      rect(182, c.hullTop + 4, 4, waterline - c.hullTop - 4, "outline");
+      rect(10, c.hullTop - 2, 172, 2, "outline");
+      rect(12, c.hullTop - 2, 168, 1, "deck");
+      for (const mast of c.mast) line(mast[0], mast[1], mast[2], mast[3], "mid", 1);
+      for (const parts of [c.towers, c.armor]) {
+        parts.forEach((part, i) => {
+          const [x, y, w, h] = part;
+          rect(x, y, w, h, "outline");
+          if (w > 4 && h > 4) rect(x + 2, y + 2, w - 4, h - 4, i % 2 === 0 ? "mid" : "light");
+        });
+      }
+      for (const [x, y, w, h] of c.funnels) {
+        rect(x, y, w, h, "outline"); rect(x + 2, y + 2, w - 4, h - 2, "mid"); rect(x, y, w, 2, "dark");
+      }
+      for (const turret of c.turrets) {
+        rect(turret.x, turret.y, turret.w, turret.h, "outline");
+        rect(turret.x + 2, turret.y + 2, turret.w - 4, Math.max(1, turret.h - 4), "mid");
+        for (const barrel of turret.barrels) line(barrel[0], barrel[1], barrel[2], barrel[3], "outline", 2);
+      }
+      for (const [x, y, w, h, color] of c.details) rect(x, y, w, h, color);
+      if (c.ram) {
+        rect(176, waterline - 6, 14, 4, "outline"); rect(184, waterline - 5, 6, 2, "light"); rect(172, waterline - 2, 18, 2, "dark");
+      }
+    });
+  }
+
+  function drawDiveSprite() {
+    if (spriteIndexes.dive === 0) drawSubmarine();
+    else drawDiveVariant(spriteIndexes.dive);
+  }
+
+  function drawCruiseSprite() {
+    if (spriteIndexes.cruise === 0) drawShip();
+    else drawCruiseVariant(spriteIndexes.cruise);
+  }
+
   function drawMinimap() {
     if (!minimapCtx || !minimap) return;
     if (mode === "cruise") {
@@ -663,9 +912,9 @@ window.DD.graphics = (function () {
       seaCtx.fillRect(Math.round(burst.x), Math.round(burst.y), size, size);
     }
     if (isCruise) {
-      drawShip();
+      drawCruiseSprite();
     } else {
-      drawSubmarine();
+      drawDiveSprite();
     }
     drawMinimap();
   }
@@ -714,6 +963,17 @@ window.DD.graphics = (function () {
     lastTime = time;
     update();
     drawScene();
+  }
+
+  function getSpriteName() {
+    return SPRITE_SETS[mode][spriteIndexes[mode]];
+  }
+
+  function cycleSprite() {
+    const sprites = SPRITE_SETS[mode];
+    spriteIndexes[mode] = (spriteIndexes[mode] + 1) % sprites.length;
+    drawScene();
+    return getSpriteName();
   }
 
   function setDepth(value, maximum) {
@@ -774,6 +1034,8 @@ window.DD.graphics = (function () {
     reducedMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     seed = 0x96096;
     frame = 0;
+    spriteIndexes.dive = 0;
+    spriteIndexes.cruise = 0;
     bursts = [];
     creatureZone = -1;
     resize();
@@ -795,5 +1057,5 @@ window.DD.graphics = (function () {
     return true;
   }
 
-  return { init, setDepth, setMode, burst, stop };
+  return { init, setDepth, setMode, getSpriteName, cycleSprite, burst, stop };
 })();

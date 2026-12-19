@@ -352,6 +352,9 @@ const el = {
   milestoneFact: document.getElementById("milestone-fact"),
   btnMilestoneContinue: document.getElementById("btn-milestone-continue"),
   submarine: document.getElementById("submarine"),
+  submarineSprite: document.getElementById("submarine-sprite"),
+  spriteName: document.getElementById("sprite-name"),
+  spriteHint: document.getElementById("sprite-hint"),
   depthReadout: document.getElementById("depth-readout"),
   depthMarker: document.getElementById("depth-marker"),
   depthGauge: document.getElementById("depth-gauge"),
@@ -389,15 +392,32 @@ const el = {
   footerRight: document.getElementById("footer-brand"),
 };
 
+function currentSpriteName() {
+  if (window.DD && DD.graphics && DD.graphics.getSpriteName) return DD.graphics.getSpriteName();
+  return state.gameMode === "cruise" ? "Battlecruiser" : "Type IX";
+}
+
+function updateSpriteLabels() {
+  const name = currentSpriteName();
+  const isCruise = state.gameMode === "cruise";
+  if (el.brandKicker) el.brandKicker.textContent = name.toUpperCase() + (isCruise ? " // SPRACH-KREUZFAHRTSSYSTEM" : " // SPRACH-TAUCHSYSTEM");
+  if (el.viewportLabel) el.viewportLabel.textContent = "Live // " + name;
+  if (el.spriteName) el.spriteName.textContent = name.toUpperCase();
+  if (el.spriteHint) el.spriteHint.textContent = "Klick = Sprite wechseln";
+  if (el.footerRight) el.footerRight.textContent = "8-BIT // " + name;
+  if (el.submarineSprite) {
+    el.submarineSprite.setAttribute("aria-label", "Sprite wechseln. Aktuell: " + name);
+    el.submarineSprite.title = name + " — klicken für das nächste Sprite";
+  }
+}
+
 function applyGameMode() {
   const isCruise = state.gameMode === "cruise";
   document.body.dataset.gameMode = state.gameMode;
-  document.title = isCruise ? "DeutschCruise · Schlachtschiff-Konsole" : "DeutschDive · TYPE IX Tauchkonsole";
-  if (el.brandKicker) el.brandKicker.textContent = isCruise ? "KRIEGSMARINE // SPRACH-KREUZFAHRTSSYSTEM" : "TYPE IX // SPRACH-TAUCHSYSTEM";
+  document.title = isCruise ? "DeutschCruise · Schiffskonsole" : "DeutschDive · Tauchkonsole";
   if (el.brandTitle) el.brandTitle.textContent = isCruise ? "DeutschCruise" : "DeutschDive";
   if (el.tagline) el.tagline.innerHTML = (isCruise ? "die tägliche Kreuzfahrt" : "der tägliche Tauchgang") + ' <span id="dive-date"></span>';
   el.diveDate = document.getElementById("dive-date");
-  if (el.viewportLabel) el.viewportLabel.textContent = isCruise ? "Live // Schlachtschiff" : "Live // TYPE IX";
   if (el.lead) el.lead.innerHTML = isCruise
     ? "7 Aufgaben. 25 Sekunden pro Antwort. Antworte auf <strong>Deutsch</strong> — je häufiger dein Wort, desto weiter kommst du."
     : "7 Aufgaben. 25 Sekunden pro Antwort. Antworte auf <strong>Deutsch</strong> — je seltener dein Wort, desto tiefer tauchst du.";
@@ -414,7 +434,6 @@ function applyGameMode() {
   if (el.mapPanelHeading) el.mapPanelHeading.textContent = isCruise ? "Seekarte" : "Tauchkarte";
   if (el.milestoneSectionLabel) el.milestoneSectionLabel.textContent = isCruise ? "Hafenprotokoll" : "Tiefenprotokoll";
   if (el.btnMilestoneContinueLabel) el.btnMilestoneContinueLabel.textContent = isCruise ? "Weiterfahren ⚓" : "Weitertauchen ↓";
-  if (el.footerRight) el.footerRight.textContent = isCruise ? "8-BIT // Kreuzfahrtsystem" : "8-BIT // Tauchsystem TYPE IX";
   if (el.gaugeTicks) {
     const ticks = isCruise ? ["0", "800", "2.000", "4.000", "6.500", "12.000 SM"] : ["0", "200", "1.000", "4.000", "6.000", "11.000 M"];
     const spans = el.gaugeTicks.children;
@@ -431,6 +450,7 @@ function applyGameMode() {
     }
   }
   if (window.DD && DD.graphics && DD.graphics.setMode) DD.graphics.setMode(state.gameMode);
+  updateSpriteLabels();
   updateDepth();
 }
 
@@ -548,7 +568,7 @@ function updateDepth() {
   if (el.depthGauge) el.depthGauge.setAttribute("aria-label", (isCruise ? "Entfernung " : "Tauchtiefe ") + label);
   if (el.currentZone) el.currentZone.textContent = zones[zoneIndex].name.toUpperCase();
   if (el.minimapDepth) el.minimapDepth.textContent = label;
-  if (el.minimap) el.minimap.setAttribute("aria-label", (isCruise ? "Seekarte: Schlachtschiff auf " : "Tauchkarte: TYPE IX auf ") + label);
+  if (el.minimap) el.minimap.setAttribute("aria-label", (isCruise ? "Seekarte: " : "Tauchkarte: ") + currentSpriteName() + " auf " + label);
   if (el.zoneLabels) {
     const labels = el.zoneLabels.children;
     for (let i = 0; i < zones.length; i++) {
@@ -568,9 +588,10 @@ function setupSea() {
   if (!window.DD || !DD.graphics) return;
   DD.graphics.init({
     sea: document.getElementById("sea"),
-    submarine: document.getElementById("submarine-sprite"),
-    minimap: document.getElementById("minimap"),
+    submarine: el.submarineSprite,
+    minimap: el.minimap,
   });
+  updateSpriteLabels();
 }
 
 function renderRanking(olEl, ranking) {
@@ -934,6 +955,14 @@ function clickSfx() {
   if (window.DD && DD.audio) DD.audio.sfx.click();
 }
 
+function cycleSprite() {
+  if (!window.DD || !DD.graphics || !DD.graphics.cycleSprite) return;
+  clickSfx();
+  DD.graphics.cycleSprite();
+  updateSpriteLabels();
+  updateDepth();
+}
+
 el.btnSolo.addEventListener("click", () => { clickSfx(); state.ueben = false; startGame("solo", ""); });
 el.btnUeben.addEventListener("click", () => { clickSfx(); startUeben(); });
 el.btnRace.addEventListener("click", () => { clickSfx(); state.ueben = false; startGame("race", ""); });
@@ -1038,6 +1067,14 @@ el.btnAgain.addEventListener("click", () => {
   render();
 });
 
+if (el.submarineSprite) {
+  el.submarineSprite.addEventListener("click", cycleSprite);
+  el.submarineSprite.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    cycleSprite();
+  });
+}
 if (el.btnModeSwitch) {
   el.btnModeSwitch.addEventListener("click", toggleGameMode);
 }
