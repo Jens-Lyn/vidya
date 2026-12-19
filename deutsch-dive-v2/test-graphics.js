@@ -93,6 +93,7 @@ assert(submarine.ctx.calls.fillRect.filter((call) => call.x === 175 && call.w ==
 assert(submarine.ctx.calls.fillRect.some((call) => call.x === 88 && call.y === 8 && call.w === 16 && call.h === 8) && submarine.ctx.calls.fillRect.some((call) => call.x === 80 && call.y === 22 && call.w === 32 && call.h === 8), "Type IX tower has a stepped silhouette");
 assert(submarine.ctx.calls.fillRect.some((call) => call.x === 8 && call.y === 36 && call.w === 16 && call.h === 2 && call.color === "#4c5b5f") && submarine.ctx.calls.fillRect.some((call) => call.x === 8 && call.y === 46 && call.w === 20 && call.h === 2 && call.color === "#1c292e"), "Type IX stern has twin shafts");
 assert(submarine.ctx.calls.fillRect.some((call) => call.x === 36 && call.y === 26 && call.w === 156 && call.h === 1 && call.color === "#050a0d") && submarine.ctx.calls.fillRect.some((call) => call.x === 80 && call.y === 58 && call.w === 32 && call.h === 1 && call.color === "#050a0d"), "Type IX hull has a full bow and rounded keel contour");
+assert(submarine.ctx.calls.fillRect.some((call) => call.x === 180 && call.y === 26 && call.w === 2 && call.h === 2 && call.color === "#a7afa9") && !submarine.ctx.calls.fillRect.some((call) => call.x > 148 && call.y < 26 && call.color === "#a7afa9"), "Type IX deck remains level all the way to the bow");
 assert(sea.ctx.calls.drawImage.length >= 1, "ocean background is rendered");
 assert(minimap.ctx.calls.fillRect.length > 50, "minimap and depth grid are rendered");
 assert(callbacks.size === 1, "animation starts with one pending frame");

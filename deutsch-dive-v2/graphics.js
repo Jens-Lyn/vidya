@@ -252,14 +252,6 @@ window.DD.graphics = (function () {
         rect(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, size, size, color);
       }
     }
-    function curve(x0, y0, cx, cy, x1, y1, color, thickness) {
-      const size = thickness || 1;
-      for (let i = 0; i <= 48; i++) {
-        const t = i / 48;
-        const u = 1 - t;
-        rect(u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1, size, size, color);
-      }
-    }
     function boundary(points, y) {
       for (let i = 0; i < points.length - 1; i++) {
         const a = points[i];
@@ -292,14 +284,6 @@ window.DD.graphics = (function () {
     rect(20, 34, 2, 16, "mid");
     rect(10, 30, 16, 2, "outline");
     rect(10, 54, 18, 2, "outline");
-    const bowLeft = [[14, 178], [18, 172], [22, 164], [26, 148]];
-    const bowRight = [[14, 186], [18, 190], [22, 192], [26, 192]];
-    for (let y = 14; y < 26; y++) {
-      const left = boundary(bowLeft, y);
-      const right = boundary(bowRight, y);
-      rect(left, y, right - left, 1, "outline");
-      if (y > 14) rect(left + 2, y, right - left - 4, 1, y < 20 ? "deck" : "light");
-    }
     const leftPoints = [[26, 36], [30, 28], [34, 22], [38, 20], [42, 22], [46, 28], [50, 38], [54, 52], [58, 80]];
     const rightPoints = [[26, 192], [30, 192], [34, 192], [38, 192], [42, 192], [46, 188], [50, 180], [54, 164], [58, 112]];
     for (let y = 26; y <= 58; y++) {
@@ -316,10 +300,8 @@ window.DD.graphics = (function () {
       rect(left + 2, y, right - left - 4, 1, color);
     }
     for (const x of [28, 42, 56, 70, 84, 98, 112, 126, 140, 154]) rect(x, 32, 5, 2, "outline");
-    line(36, 26, 148, 26, "outline", 4);
-    curve(148, 26, 166, 26, 182, 14, "outline", 4);
-    line(36, 26, 148, 26, "deck", 2);
-    curve(148, 26, 166, 26, 182, 14, "deck", 2);
+    line(36, 26, 186, 26, "outline", 4);
+    line(36, 26, 186, 26, "deck", 2);
     for (const [x, w] of [[38, 12], [76, 6], [114, 10], [152, 12]]) {
       line(x, 22, x + w, 22, "mid", 1);
       for (let px = x; px <= x + w; px += 6) rect(px, 22, 1, 5, "dark");
