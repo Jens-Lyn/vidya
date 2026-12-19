@@ -102,6 +102,19 @@ async function main() {
     await assert.rejects(
       () => fetchOpenThesaurusSnapshot({
         query: "Auto",
+        limit: 1,
+        fetchImpl: async () => response({
+          synsets: [
+            { id: 1, categories: [], terms: [{ term: "Auto" }, { term: "Wagen" }] },
+            { id: 2, categories: [], terms: [{ term: "Auto" }, { term: "Automobil" }] },
+          ],
+        }),
+      }),
+      (error) => error.code === "result-limit"
+    );
+    await assert.rejects(
+      () => fetchOpenThesaurusSnapshot({
+        query: "Auto",
         fetchImpl: async () => response({ error: { message: "bad word" } }),
       }),
       /bad word/

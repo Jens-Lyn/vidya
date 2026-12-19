@@ -2,6 +2,24 @@ const fs = require("fs");
 const path = require("path");
 const { createReviewQueue, runPipeline } = require("./entry-pipeline");
 const { planPipeline } = require("./pipeline-plan");
+const { getAdapter } = require("./adapters");
+const { writeJsonAtomic } = require("./adapters/source-utils");
+
+const PLAN_LABELS = {
+  extension: "Dry-run reports must use a .json extension",
+  input: "Refusing to overwrite pipeline input: ",
+  content: "Refusing to write a dry-run report inside game-content directories: ",
+};
+const SNAPSHOT_LABELS = {
+  extension: "Snapshots must use a .json extension",
+  input: "Refusing to overwrite pipeline input with a snapshot: ",
+  content: "Refusing to write a snapshot inside game-content directories: ",
+};
+const CHECKPOINT_LABELS = {
+  extension: "Checkpoints must use a .json extension",
+  input: "Refusing to overwrite pipeline input with a checkpoint: ",
+  content: "Refusing to write a checkpoint inside game-content directories: ",
+};
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -12,8 +30,7 @@ function readLines(file) {
 }
 
 function writeJson(file, value) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n");
+  writeJsonAtomic(file, value);
 }
 
 function loadConfig(configPath) {
@@ -39,6 +56,17 @@ function loadConfig(configPath) {
   return { config, resolve, sources, frequency, common, reviews, inputFiles };
 }
 
+function validateDestination(output, inputFiles, labels) {
+  if (!output) return null;
+  if (path.extname(output).toLowerCase() !== ".json") throw new Error(labels.extension);
+  if (inputFiles.has(output)) throw new Error(labels.input + output);
+  const contentDirectories = [path.join(__dirname, "src"), path.join(__dirname, "data")];
+  if (contentDirectories.some((directory) => output === directory || output.startsWith(directory + path.sep))) {
+    throw new Error(labels.content + output);
+  }
+  return output;
+}
+
 function runConfig(configPath) {
   const { config, resolve, sources, frequency, common, reviews } = loadConfig(configPath);
   const result = runPipeline(sources, { ...config, frequency, common, reviews });
@@ -53,51 +81,93 @@ function runConfig(configPath) {
 
 function planConfig(configPath, reportPath) {
   const { config, resolve, sources, frequency, common, reviews, inputFiles } = loadConfig(configPath);
-  const output = reportPath ? resolve(reportPath) : null;
-  if (output) {
-    if (path.extname(output).toLowerCase() !== ".json") throw new Error("Dry-run reports must use a .json extension");
-    if (inputFiles.has(output)) throw new Error("Refusing to overwrite pipeline input: " + output);
-    const contentDirectories = [path.join(__dirname, "src"), path.join(__dirname, "data")];
-    if (contentDirectories.some((directory) => output === directory || output.startsWith(directory + path.sep))) {
-      throw new Error("Refusing to write a dry-run report inside game-content directories: " + output);
-    }
-  }
+  const output = validateDestination(reportPath ? resolve(reportPath) : null, inputFiles, PLAN_LABELS);
   const report = planPipeline(sources, { ...config, frequency, common, reviews });
   if (output) writeJson(output, report);
   return { report, output };
 }
 
+function assertNoCredentials(value, secrets) {
+  const serialized = JSON.stringify(value);
+  for (const secret of secrets.filter(Boolean)) {
+    if (serialized.includes(String(secret))) throw new Error("Refusing to return or write a snapshot containing credential material");
+  }
+}
+
+async function fetchConfig(adapterName, configPath, outputPath, overrides = {}) {
+  const { config, resolve, inputFiles } = loadConfig(configPath);
+  const implementation = overrides.adapter || getAdapter(adapterName);
+  const adapterOptions = { ...config, ...overrides };
+  delete adapterOptions.adapter;
+  if (adapterOptions.checkpointFile) {
+    adapterOptions.checkpointFile = resolve(adapterOptions.checkpointFile);
+    validateDestination(adapterOptions.checkpointFile, inputFiles, CHECKPOINT_LABELS);
+  }
+  const output = validateDestination(outputPath ? resolve(outputPath) : null, inputFiles, SNAPSHOT_LABELS);
+  if (output && adapterOptions.checkpointFile && output === adapterOptions.checkpointFile) {
+    throw new Error("Snapshot output and checkpoint file must be different");
+  }
+  const snapshot = await implementation(adapterOptions);
+  if (!snapshot || typeof snapshot !== "object" || !Array.isArray(snapshot.entries)) throw new Error("Adapter returned an invalid snapshot");
+  const secrets = [
+    adapterOptions.username,
+    process.env.GEONAMES_USERNAME,
+    adapterOptions.contact,
+    adapterOptions.token,
+    adapterOptions.apiKey,
+    adapterOptions.api_key,
+    adapterOptions.password,
+    ...(adapterOptions.secrets || []),
+  ];
+  assertNoCredentials(snapshot, secrets);
+  if (output) writeJson(output, snapshot);
+  return { snapshot, output };
+}
+
 function usage() {
-  return "Usage:\n  node pipeline-cli.js plan <config.json> [report.json]\n  node pipeline-cli.js run <config.json>\n  node pipeline-cli.js <config.json>";
+  return "Usage:\n  node pipeline-cli.js fetch <adapter> <config.json> [snapshot.json]\n  node pipeline-cli.js plan <config.json> [report.json]\n  node pipeline-cli.js run <config.json>\n  node pipeline-cli.js <config.json>\nAdapters: wikidata, wiktionary, gbif, geonames, openthesaurus";
+}
+
+async function main(argv) {
+  const [command, first, second, third] = argv;
+  if (command === "fetch") {
+    if (!first || !second) throw new Error(usage());
+    const { snapshot, output } = await fetchConfig(first, second, third);
+    if (output) {
+      console.log(JSON.stringify({ source: snapshot.source, entries: snapshot.entries.length, complete: snapshot.complete, continuation: snapshot.continuation }, null, 2));
+      console.log("Wrote snapshot " + output + "; game banks were not changed");
+    } else {
+      console.log(JSON.stringify(snapshot, null, 2));
+    }
+    return;
+  }
+  if (command === "plan") {
+    if (!first) throw new Error(usage());
+    const { report, output } = planConfig(first, second);
+    if (output) {
+      console.log(JSON.stringify(report.summary, null, 2));
+      console.log("Wrote dry-run report " + output + "; game banks were not changed");
+    } else {
+      console.log(JSON.stringify(report, null, 2));
+    }
+    return;
+  }
+  const legacyConfig = command === "run" ? first : command;
+  if (!legacyConfig) throw new Error(usage());
+  const { result, output } = runConfig(legacyConfig);
+  console.log(JSON.stringify(result.stats, null, 2));
+  console.log("Wrote " + output);
 }
 
 if (require.main === module) {
-  const [command, configPath, reportPath] = process.argv.slice(2);
-  try {
-    if (command === "plan") {
-      if (!configPath) throw new Error(usage());
-      const { report, output } = planConfig(configPath, reportPath);
-      if (output) {
-        console.log(JSON.stringify(report.summary, null, 2));
-        console.log("Wrote dry-run report " + output + "; game banks were not changed");
-      } else {
-        console.log(JSON.stringify(report, null, 2));
-      }
-    } else {
-      const legacyConfig = command === "run" ? configPath : command;
-      if (!legacyConfig) throw new Error(usage());
-      const { result, output } = runConfig(legacyConfig);
-      console.log(JSON.stringify(result.stats, null, 2));
-      console.log("Wrote " + output);
-    }
-  } catch (error) {
+  main(process.argv.slice(2)).catch((error) => {
     if (error.name === "PipelineValidationError") {
       console.error(JSON.stringify({ stage: error.stage, issues: error.issues, gates: error.gates }, null, 2));
     } else {
       console.error(error.message);
     }
     process.exitCode = 1;
-  }
+  });
 }
 
-module.exports = { loadConfig, planConfig, runConfig };
+module.exports = { fetchConfig, loadConfig, planConfig, runConfig };

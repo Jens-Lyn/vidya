@@ -23,6 +23,16 @@ jobs:
           node --check deutsch-dive-v2/entry-pipeline.js
           node --check deutsch-dive-v2/pipeline-plan.js
           node --check deutsch-dive-v2/pipeline-cli.js
+          for file in deutsch-dive-v2/adapters/*.js; do node --check "$file"; done
+      - name: Source adapter tests
+        run: |
+          node deutsch-dive-v2/test-source-utils.js
+          node deutsch-dive-v2/test-wikidata.js
+          node deutsch-dive-v2/test-wiktionary.js
+          node deutsch-dive-v2/test-gbif.js
+          node deutsch-dive-v2/test-geonames.js
+          node deutsch-dive-v2/test-openthesaurus.js
+          node deutsch-dive-v2/test-adapter-cli.js
       - name: Pipeline dry-run test
         run: node deutsch-dive-v2/test-pipeline-plan.js
       - name: Entry pipeline test

@@ -58,6 +58,9 @@ function createFetcher(options = {}) {
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   if (typeof fetchImpl !== "function") throw new AdapterError("No fetch implementation is available", { code: "fetch-unavailable" });
   const userAgent = options.contact ? "DeutschDive/0.1 (" + options.contact + ")" : (options.userAgent || DEFAULT_USER_AGENT);
+  if (typeof userAgent !== "string" || !userAgent.trim() || /[\r\n]/.test(userAgent)) {
+    throw new AdapterError("Invalid user agent", { code: "invalid-options" });
+  }
   const timeoutMs = options.timeoutMs === undefined ? 10000 : options.timeoutMs;
   const maxRetries = options.maxRetries === undefined ? 2 : options.maxRetries;
   const baseDelay = options.retryDelayMs === undefined ? 250 : options.retryDelayMs;

@@ -72,7 +72,10 @@ async function fetchOpenThesaurusSnapshot(options = {}) {
     const payload = await fetchJson(url);
     if (payload.error) throw new AdapterError(payload.error.message || "OpenThesaurus API error", { code: "api-error" });
     if (payload.license) state.license = payload.license;
-    const synsets = Array.isArray(payload.synsets) ? payload.synsets.slice(0, limit) : [];
+    const synsets = Array.isArray(payload.synsets) ? payload.synsets : [];
+    if (synsets.length > limit) {
+      throw new AdapterError("OpenThesaurus returned " + synsets.length + " synsets, exceeding limit " + limit + "; increase the limit or use the database download", { code: "result-limit" });
+    }
     const baseforms = Array.isArray(payload.baseforms) ? payload.baseforms : [];
     let matched = false;
     for (const synset of synsets) {

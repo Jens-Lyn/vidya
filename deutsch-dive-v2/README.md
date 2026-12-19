@@ -22,10 +22,12 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `graphics.js` — Type IX submarine + battle cruiser sprites, pixel ocean/sea, minimaps, answer effects
 - `game.js` — prompt bank, daily seeding, timer, scoring (both curves), answer validation, mode switching
 - `entry-pipeline.js` — aggregation, entity resolution, cleaning, rarity, and tiering
+- `adapters/` — official Wikidata, Wiktionary, GBIF, GeoNames, and OpenThesaurus adapters
 - `pipeline-plan.js` — dry-run impact reports and validation gates between stages
 - `pipeline-cli.js` — plans or runs the pipeline from JSON source snapshots and review files
 - `src/entry-reviews.json` — reviewed aliases, exclusions, rarity decisions, and gems for the game build
 - `test-pipeline-plan.js` — dry-run, stage-gate, ambiguity, and no-write tests
+- `test-adapter-cli.js` — fetch CLI, snapshot-output, and credential-safety tests
 - `test-pipeline.js` — pipeline, CLI, generated-data, and alias-scoring tests
 - `test-graphics.js` — headless canvas and DOM smoke tests (dive + cruise)
 
@@ -160,11 +162,27 @@ placed inside `src/` or `data/`. The existing `run` command and legacy
 `node pipeline-cli.js <config.json>` behavior are unchanged. Run `node test-pipeline-plan.js` for gate, ambiguity, CLI, and
 no-write verification.
 
+### Official source adapters
+
+Fetch read-only snapshots with the Wikidata, Wiktionary, GBIF, GeoNames, and
+OpenThesaurus adapters. See the [adapter guide](adapters/README.md) for
+configuration, licensing, checkpoint, and review requirements.
+
+```sh
+npm run pipeline:fetch -- wikidata path/to/config.json
+npm run pipeline:fetch -- wikidata path/to/config.json snapshots/wikidata.json
+```
+
+The first form prints to stdout; the second writes only the named snapshot.
+Fetch outputs and checkpoints are protected from overwriting inputs or game
+content. OpenThesaurus results are synonym review proposals, never automatic
+alias assignments. No adapter modifies a game bank.
+
 ### Run from source snapshots
 
-Fetch Wikipedia, Wikidata, dictionary, or other source data with a separate
-adapter and save each as a JSON array, or as `{"entries":[...]}`. The CLI reads
-those snapshots; it does not make network requests or call an LLM itself.
+The `plan` and `run` commands read existing JSON snapshots and do not make
+network requests or call an LLM. Save source data as a JSON array or as
+`{"entries":[...]}`; the `fetch` adapters above can create these snapshots.
 Paths in the config are relative to the config file.
 
 ```json

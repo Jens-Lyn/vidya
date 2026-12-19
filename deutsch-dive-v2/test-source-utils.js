@@ -40,6 +40,7 @@ async function main() {
   assert.deepEqual(await fetchJson("https://example.test/api"), { ok: true });
   assert.equal(calls, 2);
   assert.deepEqual(delays, [0]);
+  assert.throws(() => createFetcher({ userAgent: "bad\nagent" }), /Invalid user agent/);
 
   const failing = createFetcher({
     maxRetries: 0,

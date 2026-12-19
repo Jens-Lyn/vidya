@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node deutsch-dive-v2/build.js",
     "pipeline:plan": "node deutsch-dive-v2/pipeline-cli.js plan",
-    "test": "node deutsch-dive-v2/test-pipeline-plan.js && node deutsch-dive-v2/test-pipeline.js && node deutsch-dive-v2/test-audio.js && node deutsch-dive-v2/test-exceptions.js && node deutsch-dive-v2/test-graphics.js"
+    "pipeline:fetch": "node deutsch-dive-v2/pipeline-cli.js fetch",
+    "test": "node deutsch-dive-v2/test-source-utils.js && node deutsch-dive-v2/test-wikidata.js && node deutsch-dive-v2/test-wiktionary.js && node deutsch-dive-v2/test-gbif.js && node deutsch-dive-v2/test-geonames.js && node deutsch-dive-v2/test-openthesaurus.js && node deutsch-dive-v2/test-adapter-cli.js && node deutsch-dive-v2/test-pipeline-plan.js && node deutsch-dive-v2/test-pipeline.js && node deutsch-dive-v2/test-audio.js && node deutsch-dive-v2/test-exceptions.js && node deutsch-dive-v2/test-graphics.js"
   }
 }
