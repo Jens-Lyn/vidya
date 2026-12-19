@@ -1,7 +1,8 @@
 const fs = require("fs");
 const path = require("path");
-const { createReviewQueue, runPipeline } = require("./entry-pipeline");
+const { aggregateSources, createReviewQueue, runPipeline } = require("./entry-pipeline");
 const { planPipeline } = require("./pipeline-plan");
+const { planPeopleEntries } = require("./people-entry-policy");
 const { getAdapter } = require("./adapters");
 const { writeJsonAtomic } = require("./adapters/source-utils");
 
@@ -87,6 +88,21 @@ function planConfig(configPath, reportPath) {
   return { report, output };
 }
 
+function peoplePlanConfig(configPath, reportPath) {
+  const { config, resolve, sources, inputFiles } = loadConfig(configPath);
+  const existingEntries = [...(config.existingEntries || [])];
+  if (config.existingPeopleFile) {
+    const existingFile = resolve(config.existingPeopleFile);
+    inputFiles.add(existingFile);
+    existingEntries.push(...readLines(existingFile).map((value) => ({ value })));
+  }
+  const output = validateDestination(reportPath ? resolve(reportPath) : null, inputFiles, PLAN_LABELS);
+  const candidates = aggregateSources(sources);
+  const report = planPeopleEntries(candidates, { ...config, existingEntries });
+  if (output) writeJson(output, report);
+  return { report, output };
+}
+
 function assertNoCredentials(value, secrets) {
   const serialized = JSON.stringify(value);
   for (const secret of secrets.filter(Boolean)) {
@@ -125,7 +141,7 @@ async function fetchConfig(adapterName, configPath, outputPath, overrides = {}) 
 }
 
 function usage() {
-  return "Usage:\n  node pipeline-cli.js fetch <adapter> <config.json> [snapshot.json]\n  node pipeline-cli.js plan <config.json> [report.json]\n  node pipeline-cli.js run <config.json>\n  node pipeline-cli.js <config.json>\nAdapters: wikidata, wiktionary, gbif, geonames, openthesaurus, dwds, leipzig";
+  return "Usage:\n  node pipeline-cli.js fetch <adapter> <config.json> [snapshot.json]\n  node pipeline-cli.js plan <config.json> [report.json]\n  node pipeline-cli.js people-plan <config.json> [report.json]\n  node pipeline-cli.js run <config.json>\n  node pipeline-cli.js <config.json>\nAdapters: wikidata, wiktionary, gbif, geonames, openthesaurus, dwds, leipzig";
 }
 
 async function main(argv) {
@@ -138,6 +154,17 @@ async function main(argv) {
       console.log("Wrote snapshot " + output + "; game banks were not changed");
     } else {
       console.log(JSON.stringify(snapshot, null, 2));
+    }
+    return;
+  }
+  if (command === "people-plan") {
+    if (!first) throw new Error(usage());
+    const { report, output } = peoplePlanConfig(first, second);
+    if (output) {
+      console.log(JSON.stringify(report.summary, null, 2));
+      console.log("Wrote people dry-run report " + output + "; game banks were not changed");
+    } else {
+      console.log(JSON.stringify(report, null, 2));
     }
     return;
   }
@@ -170,4 +197,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { fetchConfig, loadConfig, planConfig, runConfig };
+module.exports = { fetchConfig, loadConfig, peoplePlanConfig, planConfig, runConfig };
