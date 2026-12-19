@@ -56,10 +56,8 @@ window.DD.graphics = (function () {
     ],
   ];
   const FONT = {
-    "U": ["101", "101", "101", "101", "111"],
-    "-": ["000", "000", "111", "000", "000"],
-    "9": ["111", "101", "111", "001", "111"],
-    "6": ["011", "100", "111", "101", "111"],
+    "I": ["111", "010", "010", "010", "111"],
+    "X": ["101", "101", "010", "101", "101"],
   };
 
   let sea = null;
@@ -236,10 +234,9 @@ window.DD.graphics = (function () {
       dark: "#1c292e",
       mid: "#4c5b5f",
       light: "#89979a",
-      deck: "#66767a",
-      lower: "#3b3b35",
-      lowerDark: "#242a28",
-      cyan: "#7fc7d4",
+      deck: "#a7afa9",
+      lower: "#6f4438",
+      lowerDark: "#3d2c2a",
       white: "#c4d0d2",
     };
     function rect(x, y, w, h, color) {
@@ -248,63 +245,67 @@ window.DD.graphics = (function () {
     }
     ctx.clearRect(0, 0, 96, 36);
     if (frame % 2 === 0) {
-      rect(1, 16, 2, 10, "mid");
-      rect(0, 19, 5, 2, "light");
+      rect(1, 17, 2, 8, "mid");
+      rect(0, 20, 5, 1, "light");
     } else {
-      rect(2, 15, 1, 12, "mid");
+      rect(2, 16, 1, 10, "mid");
       rect(0, 18, 5, 1, "light");
-      rect(0, 24, 5, 1, "light");
+      rect(0, 23, 5, 1, "light");
     }
-    rect(6, 22, 3, 10, "outline");
-    rect(8, 25, 6, 3, "outline");
-    rect(7, 23, 1, 7, "mid");
-    rect(11, 16, 12, 2, "outline");
-    rect(8, 14, 8, 2, "mid");
-    rect(13, 12, 66, 2, "outline");
-    rect(8, 14, 78, 2, "outline");
-    rect(5, 16, 86, 8, "outline");
-    rect(8, 24, 80, 4, "outline");
-    rect(15, 28, 64, 2, "outline");
-    rect(25, 30, 44, 2, "outline");
-    rect(91, 17, 4, 6, "outline");
-    rect(14, 14, 66, 2, "mid");
-    rect(9, 16, 80, 3, "light");
-    rect(7, 19, 84, 3, "mid");
-    rect(9, 22, 80, 4, "lower");
-    rect(13, 26, 72, 2, "lowerDark");
-    rect(20, 28, 56, 2, "lowerDark");
-    rect(92, 18, 3, 4, "mid");
-    rect(95, 19, 1, 2, "light");
-    rect(18, 12, 60, 2, "deck");
-    rect(78, 13, 10, 1, "deck");
-    rect(16, 15, 50, 1, "white");
-    rect(12, 25, 70, 1, "outline");
-    rect(38, 4, 22, 11, "outline");
-    rect(41, 2, 16, 2, "outline");
-    rect(40, 6, 18, 8, "mid");
-    rect(43, 4, 12, 2, "light");
-    rect(41, 7, 4, 6, "dark");
-    rect(51, 5, 5, 4, "light");
-    rect(36, 14, 26, 2, "outline");
-    rect(45, 0, 2, 4, "outline");
-    rect(47, 0, 4, 1, "mid");
-    rect(54, 1, 2, 4, "outline");
-    rect(54, 1, 4, 1, "mid");
-    rect(36, 5, 2, 9, "mid");
-    rect(60, 5, 2, 9, "mid");
-    rect(36, 5, 26, 1, "light");
-    rect(66, 9, 8, 3, "outline");
-    rect(68, 7, 5, 2, "mid");
-    rect(72, 7, 12, 1, "outline");
-    rect(83, 6, 2, 2, "outline");
-    rect(66, 12, 2, 3, "dark");
-    rect(78, 23, 13, 2, "outline");
-    rect(85, 21, 7, 2, "mid");
-    rect(19, 17, 2, 2, "cyan");
-    rect(25, 17, 2, 2, "cyan");
-    rect(73, 17, 2, 2, "cyan");
-    rect(79, 17, 2, 2, "cyan");
-    drawPixelText(ctx, "U-96", 43, 8, colors.white);
+    rect(7, 20, 2, 8, "outline");
+    rect(8, 25, 5, 2, "outline");
+    rect(8, 21, 1, 5, "mid");
+    rect(10, 17, 11, 1, "outline");
+    rect(8, 15, 7, 1, "mid");
+    const hull = [
+      [20, 13, 62], [12, 14, 73], [7, 15, 81], [4, 16, 87],
+      [3, 17, 90], [3, 18, 92], [4, 19, 90], [5, 20, 86],
+      [7, 21, 81], [10, 22, 74], [14, 23, 66], [20, 24, 54],
+      [28, 25, 40], [36, 26, 26],
+    ];
+    for (const [x, y, w] of hull) rect(x, y, w, 1, "outline");
+    const hullFill = [
+      [20, 13, 62, "deck"], [21, 14, 60, "deck"], [13, 15, 70, "light"],
+      [8, 16, 78, "light"], [5, 17, 85, "light"], [4, 18, 89, "mid"],
+      [5, 19, 87, "dark"], [6, 20, 83, "lower"], [8, 21, 77, "lower"],
+      [11, 22, 71, "lower"], [15, 23, 63, "lower"], [21, 24, 51, "lowerDark"],
+      [29, 25, 37, "lowerDark"],
+    ];
+    for (const [x, y, w, color] of hullFill) rect(x, y, w, 1, color);
+    rect(95, 18, 1, 1, "mid");
+    rect(14, 12, 25, 1, "mid");
+    rect(63, 12, 25, 1, "mid");
+    for (const x of [16, 24, 32, 40, 65, 73, 81]) rect(x, 11, 1, 2, "dark");
+    for (const x of [12, 20, 28, 36, 44, 52, 60, 68, 76, 84]) rect(x, 16, 3, 1, "outline");
+    rect(44, 5, 14, 9, "outline");
+    rect(46, 3, 10, 2, "outline");
+    rect(45, 6, 12, 7, "mid");
+    rect(47, 4, 8, 1, "light");
+    rect(46, 7, 3, 5, "dark");
+    rect(53, 6, 3, 3, "light");
+    rect(42, 13, 18, 2, "outline");
+    rect(43, 13, 16, 1, "mid");
+    rect(48, 0, 1, 5, "outline");
+    rect(49, 0, 3, 1, "mid");
+    rect(54, 1, 1, 4, "outline");
+    rect(54, 1, 3, 1, "mid");
+    rect(41, 6, 1, 7, "mid");
+    rect(60, 6, 1, 7, "mid");
+    rect(41, 6, 20, 1, "light");
+    rect(47, 8, 9, 5, "dark");
+    drawPixelText(ctx, "IX", 48, 8, colors.white);
+    rect(24, 12, 9, 2, "outline");
+    rect(25, 12, 7, 1, "mid");
+    rect(27, 10, 3, 2, "mid");
+    rect(20, 9, 8, 1, "outline");
+    rect(19, 8, 1, 2, "outline");
+    rect(66, 12, 10, 2, "outline");
+    rect(67, 12, 8, 1, "mid");
+    rect(69, 10, 4, 2, "mid");
+    rect(72, 9, 11, 1, "outline");
+    rect(82, 8, 1, 2, "outline");
+    rect(79, 20, 13, 1, "outline");
+    rect(86, 18, 6, 2, "mid");
   }
 
   function drawMinimap() {

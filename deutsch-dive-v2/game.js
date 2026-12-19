@@ -366,7 +366,7 @@ function updateDepth() {
   if (el.depthGauge) el.depthGauge.setAttribute("aria-label", "Tauchtiefe " + depthLabel);
   if (el.currentZone) el.currentZone.textContent = ZONES[zoneIndex].name.toUpperCase();
   if (el.minimapDepth) el.minimapDepth.textContent = depthLabel;
-  if (el.minimap) el.minimap.setAttribute("aria-label", "Tauchkarte: U-96 auf " + depthLabel);
+  if (el.minimap) el.minimap.setAttribute("aria-label", "Tauchkarte: TYPE IX auf " + depthLabel);
   if (el.zoneLabels) {
     const labels = el.zoneLabels.children;
     for (let i = 0; i < ZONES.length; i++) {

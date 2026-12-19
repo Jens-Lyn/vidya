@@ -13,18 +13,20 @@ Open `index.html` in any modern browser. No server, no dependencies.
 
 - `index.html` — screens (start / game / results) and dive console
 - `style.css` — pixel-art metal console theme and responsive layout
-- `graphics.js` — original U-96 sprite, pixel ocean, minimap, and answer effects
+- `graphics.js` — original Type IX sprite, pixel ocean, minimap, and answer effects
 - `game.js` — prompt bank, daily seeding, timer, scoring, answer validation
 - `test-graphics.js` — headless canvas and DOM smoke tests
 
 ## Pixel-art dive console
 
 The presentation uses original, code-drawn pixel assets inspired by the compact
-sprites and metal interfaces of early-1990s strategy games. The 96×36 U-96
-sprite retains its Type VIIC identity and descends inside a dedicated sonar
-viewport. A low-resolution canvas renders the ocean, zone-specific creatures,
-particles, and answer bursts with nearest-neighbor scaling. The sidebar
-includes a live depth gauge, minimap, and zone indicator. No image assets, fonts, or runtime dependencies are downloaded.
+sprites and metal interfaces of early-1990s strategy games. The 96×36 Type IX
+sprite uses the references’ long, low hull, compact tower, twin masts, paired
+deck guns, and rust-brown lower hull inside a dedicated sonar viewport. A
+low-resolution canvas renders the ocean, zone-specific creatures, particles,
+and answer bursts with nearest-neighbor scaling. The sidebar includes a live
+depth gauge, minimap, and zone indicator. No image assets, fonts, or runtime
+dependencies are downloaded.
 
 Animation runs at a restrained 12 fps. `prefers-reduced-motion` disables the
 animation loop and CSS transitions while preserving depth and feedback frames.

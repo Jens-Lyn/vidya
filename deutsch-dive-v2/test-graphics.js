@@ -83,10 +83,12 @@ const minimap = makeCanvas(176, 104);
 const initialized = graphics.init({ sea, submarine, minimap });
 assert(initialized === true, "renderer initializes");
 assert(sea.width === 320 && sea.height === 180, "ocean uses a low-resolution 16:9 canvas");
-assert(submarine.width === 96 && submarine.height === 36, "U-96 sprite keeps its native pixel dimensions");
-assert(submarine.ctx.calls.fillRect.length > 60, "U-96 sprite is drawn from original pixel rectangles");
+assert(submarine.width === 96 && submarine.height === 36, "Type IX sprite keeps its native pixel dimensions");
+assert(submarine.ctx.calls.fillRect.length > 60, "Type IX sprite is drawn from original pixel rectangles");
 assert(submarine.ctx.calls.fillRect.every((call) => [call.x, call.y, call.w, call.h].every(Number.isInteger)), "submarine drawing stays on the pixel grid");
-assert(submarine.ctx.calls.fillRect.filter((call) => call.color === "#7fc7d4").length === 4, "U-96 has four cyan portholes");
+assert(submarine.ctx.calls.fillRect.filter((call) => call.color === "#7fc7d4").length === 0, "Type IX removes the Type VIIC cyan portholes");
+assert(submarine.ctx.calls.fillRect.filter((call) => call.y === 16 && call.w === 3 && call.h === 1 && call.color === "#050a0d").length === 10, "Type IX has ten dark deck slots");
+assert(submarine.ctx.calls.fillRect.some((call) => call.color === "#6f4438"), "Type IX uses a rust-brown lower hull");
 assert(sea.ctx.calls.drawImage.length >= 1, "ocean background is rendered");
 assert(minimap.ctx.calls.fillRect.length > 50, "minimap and depth grid are rendered");
 assert(callbacks.size === 1, "animation starts with one pending frame");
@@ -130,6 +132,9 @@ assert(missing.length === 0, "all game DOM references exist in index.html" + (mi
 assert(html.indexOf('src="graphics.js"') < html.indexOf('src="game.js"'), "graphics load before the game controller");
 assert(html.includes('id="depth-gauge"') && html.includes('id="minimap"'), "console depth gauge and minimap exist");
 assert(html.includes('id="ocean-view"') && html.includes('id="submarine-sprite"'), "dedicated submarine viewport exists");
+const readme = fs.readFileSync(path.join(__dirname, "README.md"), "utf8");
+assert(html.includes("TYPE IX"), "console uses Type IX branding");
+assert([html, game, graphicsCode, readme].every((source) => !source.includes("U-96")), "old U-96 branding is removed");
 
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
