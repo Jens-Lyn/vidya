@@ -32,6 +32,8 @@ jobs:
           node deutsch-dive-v2/test-gbif.js
           node deutsch-dive-v2/test-geonames.js
           node deutsch-dive-v2/test-openthesaurus.js
+          node deutsch-dive-v2/test-dwds.js
+          node deutsch-dive-v2/test-leipzig.js
           node deutsch-dive-v2/test-adapter-cli.js
       - name: Pipeline dry-run test
         run: node deutsch-dive-v2/test-pipeline-plan.js

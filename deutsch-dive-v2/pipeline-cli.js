@@ -125,7 +125,7 @@ async function fetchConfig(adapterName, configPath, outputPath, overrides = {}) 
 }
 
 function usage() {
-  return "Usage:\n  node pipeline-cli.js fetch <adapter> <config.json> [snapshot.json]\n  node pipeline-cli.js plan <config.json> [report.json]\n  node pipeline-cli.js run <config.json>\n  node pipeline-cli.js <config.json>\nAdapters: wikidata, wiktionary, gbif, geonames, openthesaurus";
+  return "Usage:\n  node pipeline-cli.js fetch <adapter> <config.json> [snapshot.json]\n  node pipeline-cli.js plan <config.json> [report.json]\n  node pipeline-cli.js run <config.json>\n  node pipeline-cli.js <config.json>\nAdapters: wikidata, wiktionary, gbif, geonames, openthesaurus, dwds, leipzig";
 }
 
 async function main(argv) {

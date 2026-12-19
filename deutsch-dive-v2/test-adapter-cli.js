@@ -3,6 +3,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { fetchConfig } = require("./pipeline-cli");
+const { ADAPTERS } = require("./adapters");
 
 function response(payload) {
   return { ok: true, status: 200, json: async () => payload };
@@ -11,6 +12,8 @@ function response(payload) {
 async function main() {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "dd-adapter-cli-"));
   try {
+    assert.equal(typeof ADAPTERS.dwds, "function");
+    assert.equal(typeof ADAPTERS.leipzig, "function");
     const config = {
       query: "Schwertwal",
       language: "de",

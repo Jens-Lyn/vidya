@@ -15,7 +15,7 @@ The first form prints the snapshot to stdout and creates no snapshot file. The s
 
 Snapshot outputs and checkpoints must use `.json`, cannot overwrite the config or source files, cannot be placed inside `src/` or `data/`, and must be different files. The CLI also rejects snapshots containing configured usernames, contacts, tokens, or passwords. Written JSON is replaced atomically.
 
-Available adapter names: `wikidata`, `wiktionary`, `gbif`, `geonames`, and `openthesaurus`.
+Available adapter names: `wikidata`, `wiktionary`, `gbif`, `geonames`, `openthesaurus`, `dwds`, and `leipzig`.
 
 ## Snapshot contract
 
@@ -152,6 +152,53 @@ Multiple queries can be supplied with `queries: ["Auto", "Fahren"]`. Requests ar
 
 Every emitted term is a **synonym review proposal** with `reviewRequired: true` and `proposedCanonical`. The adapter never sets `aliasOf`: synonymy does not prove that two strings should be merged. Spelling suggestions from `similarTerms` are metadata, not alias candidates. OpenThesaurus requires attribution and a contact user agent; its current license and rate limits are linked in every snapshot.
 
+## DWDS dictionary and lemma frequency
+
+```json
+{
+  "queries": ["Haus", "Bank"],
+  "categories": ["der", "die", "das"],
+  "termsAcknowledged": true,
+  "includeDictionary": true,
+  "includeFrequency": true,
+  "maxQueries": 10,
+  "requestIntervalMs": 1100,
+  "checkpointFile": "checkpoints/dwds.json"
+}
+```
+
+```sh
+npm run pipeline:fetch -- dwds path/to/dwds-config.json snapshots/dwds.json
+```
+
+`query` can replace `queries`. Each query must be one lemma; pipe-separated queries are refused because DWDS cumulative frequencies would be ambiguous. Dictionary homographs remain separate through their canonical `#1`, `#2`, … URLs. Frequency is attached to every homograph only as **lemma-level, not sense-specific** evidence. A frequency response without a dictionary row becomes a `frequency-only` review proposal; a frequency 404 is recorded as unavailable without deleting dictionary evidence.
+
+DWDS frequency is its rounded `log10(hits / totalTokens * 1_000_000) + 2` class clamped to `0..6`, **not** the game's existing Zipf scale. The raw hits, corpus tokens, per-million value, lemma, and scale are preserved for later calibrated comparisons. Requests are spaced by at least 1000 ms and resumable checkpoints separate dictionary and frequency stages.
+
+DWDS terms require attribution and restrict automated queries and reuse unless permission or an applicable exception exists. `termsAcknowledged: true` confirms that the terms were read; it does **not** grant permission. Every snapshot marks `licenseReviewRequired` and `attributionRequired`. Do not import or redistribute DWDS-derived content until that review is complete.
+
+## Leipzig Wortschatz word-form frequency
+
+```json
+{
+  "queries": ["Haus", "Häuser"],
+  "corpus": "deu_news_2012_1M",
+  "categories": ["der"],
+  "termsAcknowledged": true,
+  "maxQueries": 10,
+  "requestIntervalMs": 1100,
+  "checkpointFile": "checkpoints/leipzig.json"
+}
+```
+
+```sh
+npm run pipeline:fetch -- leipzig path/to/leipzig-config.json snapshots/leipzig.json
+```
+
+`corpus` is required and checked against the official corpora endpoint before any word request. Lookups are exact and case-sensitive: a 404 is recorded in `unmatchedQueries`, and the adapter never tries a different capitalization or silently substitutes a lemma. Each result preserves the word ID, raw frequency, rank, frequency class, corpus totals, and computed occurrences per million tokens. These are **word-form**, not lemma, frequencies; snapshots from different corpora must not be mixed.
+
+The OpenAPI metadata declares CC BY 4.0, while the project usage terms impose additional use restrictions. The adapter therefore records `licenseReviewRequired` rather than treating the API metadata as blanket reuse permission. `termsAcknowledged: true` confirms review of the terms, not legal clearance. Resolve attribution and permitted-use requirements before importing or redistributing derived data.
+
 ## Plan before any import
 
 Create a separate planning config that points to the fetched snapshot:
@@ -184,5 +231,7 @@ node deutsch-dive-v2/test-wiktionary.js
 node deutsch-dive-v2/test-gbif.js
 node deutsch-dive-v2/test-geonames.js
 node deutsch-dive-v2/test-openthesaurus.js
+node deutsch-dive-v2/test-dwds.js
+node deutsch-dive-v2/test-leipzig.js
 node deutsch-dive-v2/test-adapter-cli.js
 ```

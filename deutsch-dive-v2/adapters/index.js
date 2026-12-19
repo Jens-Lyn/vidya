@@ -3,6 +3,8 @@ const { fetchWiktionarySnapshot } = require("./wiktionary");
 const { fetchGbifSnapshot } = require("./gbif");
 const { fetchGeonamesSnapshot } = require("./geonames");
 const { fetchOpenThesaurusSnapshot } = require("./openthesaurus");
+const { fetchDwdsSnapshot } = require("./dwds");
+const { fetchLeipzigSnapshot } = require("./leipzig");
 
 const ADAPTERS = {
   wikidata: fetchWikidataSnapshot,
@@ -10,6 +12,8 @@ const ADAPTERS = {
   gbif: fetchGbifSnapshot,
   geonames: fetchGeonamesSnapshot,
   openthesaurus: fetchOpenThesaurusSnapshot,
+  dwds: fetchDwdsSnapshot,
+  leipzig: fetchLeipzigSnapshot,
 };
 
 function getAdapter(name) {
