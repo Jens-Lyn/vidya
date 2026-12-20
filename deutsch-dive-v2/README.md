@@ -36,6 +36,7 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `test-adapter-cli.js` — fetch CLI, snapshot-output, and credential-safety tests
 - `test-phond2.js` — PhonD2 parsing, filtering, deduplication, and pagination tests
 - `test-pipeline.js` — pipeline, CLI, generated-data, and alias-scoring tests
+- `test-recognition.js` — golden grader cases, all-category smoke tests, and current-behavior characterization
 - `test-graphics.js` — headless canvas, pixel-effect, and DOM smoke tests (dive + cruise)
 - `test-game-bank.js` — adversarial validator, audit, CLI, and legacy-regression fixtures
 - `test-balance-simulator.js` — deterministic simulation, sampling, and real-bank tests
@@ -130,6 +131,15 @@ not a marking visible in the supplied M-class reference.
 - Reviewed aliases resolve to one canonical answer, inherit its points, and are
   displayed as that canonical answer. For example, `Orca` and `Killerwal` both
   resolve to `Schwertwal`.
+- Non-article prompts currently allow some stem/prefix matches. Edit distance is
+  used for suggestions, not direct points.
+
+Run `node test-recognition.js` for synthetic grader cases, canonical and negative
+smoke tests across all 22 categories, every bank alias, and compound parsing.
+Its five characterization cases record current non-infinitive verb stemming,
+first-match ambiguous stemming, plural stemming, decomposed Unicode rejection,
+and wrong-article feedback. These are baseline observations, not approved
+policy; changing them requires a separate reviewed recognition batch.
 
 ## Data format
 

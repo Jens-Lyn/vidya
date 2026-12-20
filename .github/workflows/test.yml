@@ -67,6 +67,8 @@ jobs:
         run: node deutsch-dive-v2/test-pipeline-plan.js
       - name: Entry pipeline test
         run: node deutsch-dive-v2/test-pipeline.js
+      - name: Answer recognition test
+        run: node deutsch-dive-v2/test-recognition.js
       - name: Audio smoke test
         run: node deutsch-dive-v2/test-audio.js
       - name: Graphics smoke test
