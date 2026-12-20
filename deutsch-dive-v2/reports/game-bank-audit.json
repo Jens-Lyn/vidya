@@ -1,29 +1,29 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T14:40:59.201Z",
+  "generatedAt": "2026-12-20T20:18:39.447Z",
   "dataChangesApplied": false,
   "summary": {
     "categories": 22,
-    "answers": 492049,
-    "aliases": 2,
+    "answers": 492057,
+    "aliases": 3,
     "tiers": {
       "10": 914,
       "15": 6293,
       "30": 91686,
-      "60": 282426,
-      "85": 99629,
-      "100": 11101
+      "60": 282431,
+      "85": 99631,
+      "100": 11102
     },
-    "unknownFrequency": 452655,
+    "unknownFrequency": 452663,
     "unknownPercent": 91.99,
     "validationErrors": 0,
     "validationWarnings": 0,
     "contentReviewFindings": 61,
     "sourceConflicts": 12,
     "quarantinedSourceConflicts": 12,
-    "uniqueKeysAcrossCategories": 438491,
-    "sharedKeysAcrossCategories": 42603,
-    "scoreConflictKeysAcrossCategories": 20697
+    "uniqueKeysAcrossCategories": 438497,
+    "sharedKeysAcrossCategories": 42605,
+    "scoreConflictKeysAcrossCategories": 20699
   },
   "validation": {
     "ok": true,
@@ -105,17 +105,17 @@
     {
       "slug": "s",
       "text": "Nenne ein deutsches Wort, das mit „S“ beginnt!",
-      "count": 15215,
+      "count": 15216,
       "aliases": 0,
       "tiers": {
         "10": 99,
         "15": 492,
         "30": 4388,
-        "60": 6761,
+        "60": 6762,
         "85": 2915,
         "100": 560
       },
-      "unknownFrequency": 12967,
+      "unknownFrequency": 12968,
       "unknownPercent": 85.23,
       "frequentHigh": 0,
       "commonMismatch": 0,
@@ -128,40 +128,40 @@
     {
       "slug": "lang",
       "text": "Nenne ein langes Wort (länger als 15 Buchstaben)",
-      "count": 20945,
+      "count": 20949,
       "aliases": 0,
       "tiers": {
         "10": 0,
         "15": 0,
         "30": 1,
-        "60": 18108,
-        "85": 2501,
+        "60": 18111,
+        "85": 2502,
         "100": 335
       },
-      "unknownFrequency": 20472,
+      "unknownFrequency": 20476,
       "unknownPercent": 97.74,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
       "diveAverage": 63.62,
       "cruiseAverage": 37.13,
-      "sharedKeys": 11114,
-      "scoreConflictKeys": 9178
+      "sharedKeys": 11116,
+      "scoreConflictKeys": 9180
     },
     {
       "slug": "der",
       "text": "Nenne ein deutsches Nomen mit dem Artikel „der“!",
-      "count": 35967,
-      "aliases": 0,
+      "count": 35968,
+      "aliases": 1,
       "tiers": {
         "10": 40,
         "15": 891,
         "30": 9337,
-        "60": 17886,
+        "60": 17887,
         "85": 6907,
         "100": 906
       },
-      "unknownFrequency": 30725,
+      "unknownFrequency": 30726,
       "unknownPercent": 85.43,
       "frequentHigh": 0,
       "commonMismatch": 0,
@@ -358,25 +358,25 @@
     {
       "slug": "umlaut",
       "text": "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!",
-      "count": 35997,
+      "count": 35999,
       "aliases": 0,
       "tiers": {
         "10": 370,
         "15": 1414,
         "30": 7508,
         "60": 13792,
-        "85": 11050,
-        "100": 1863
+        "85": 11051,
+        "100": 1864
       },
-      "unknownFrequency": 32643,
+      "unknownFrequency": 32645,
       "unknownPercent": 90.68,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
       "diveAverage": 61.21,
       "cruiseAverage": 38.67,
-      "sharedKeys": 15243,
-      "scoreConflictKeys": 7566
+      "sharedKeys": 15245,
+      "scoreConflictKeys": 7568
     },
     {
       "slug": "kompositum",
@@ -542,9 +542,9 @@
   ],
   "crossCategory": {
     "summary": {
-      "uniqueKeys": 438491,
-      "sharedKeys": 42603,
-      "scoreConflictKeys": 20697,
+      "uniqueKeys": 438497,
+      "sharedKeys": 42605,
+      "scoreConflictKeys": 20699,
       "maxCategoriesForOneKey": 5
     },
     "largestGroups": [

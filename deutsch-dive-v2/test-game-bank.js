@@ -209,6 +209,18 @@ withFixture(null, (root) => {
   assert.equal(conflicts.length, 12);
   assert.ok(conflicts.every((conflict) => conflict.quarantined));
   const bank = loadGameBank(__dirname);
+  const openEntries = {
+    der: ["der sacklpicker"],
+    s: ["sacklpicker"],
+    lang: ["akute-phase-reaktion", "akute-phase-proteine", "aktivitaetshypertrophie", "allgemeinanaesthesie"],
+    umlaut: ["aktivitaetshypertrophie", "allgemeinanaesthesie"],
+  };
+  for (const [slug, keys] of Object.entries(openEntries)) {
+    const category = bank.categories.find((entry) => entry.slug === slug);
+    for (const key of keys) assert.equal(Object.hasOwn(category.parsed.answers, key), true, slug + " open-licence entry: " + key);
+  }
+  const derCategory = bank.categories.find((entry) => entry.slug === "der");
+  assert.equal(derCategory.parsed.aliases[normalize("der Oasch")], normalize("der Arsch"), "reviewed Oasch alias");
   for (const category of bank.categories) {
     for (const key of Object.keys(category.parsed.answers)) {
       assert.equal(key, normalize(key), category.slug + " normalized key: " + key);

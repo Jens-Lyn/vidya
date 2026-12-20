@@ -1,19 +1,19 @@
 # DeutschDive game-bank audit
 
-Generated: 2026-12-20T14:40:59.201Z
+Generated: 2026-12-20T20:18:39.447Z
 
 ## Scope and result
 
 Every generated answer, alias, compound, display form, manifest row, and category rule was scanned. This audit applied no content decisions.
 
 - Categories: **22**
-- Canonical answers: **492049**
-- Aliases: **2**
+- Canonical answers: **492057**
+- Aliases: **3**
 - Structural validation: **0 errors**, **0 warnings**
-- Unique answer keys across categories: **438491**
-- Keys shared by multiple categories: **42603**
-- Shared keys with category-specific scores: **20697**
-- Answers without direct corpus frequency: **452655 (91.99%)**
+- Unique answer keys across categories: **438497**
+- Keys shared by multiple categories: **42605**
+- Shared keys with category-specific scores: **20699**
+- Answers without direct corpus frequency: **452663 (91.99%)**
 - Linguistic/content review findings: **61**
 - Source spelling conflicts: **12** (12 quarantined)
 
@@ -24,9 +24,9 @@ Every generated answer, alias, compound, display form, manifest row, and categor
 | tiere | 971 | 73.53% | 51.73 | 45.14 | 434 | 52 |
 | obst | 315 | 85.08% | 36.41 | 59.84 | 88 | 15 |
 | b | 9312 | 82.69% | 52.64 | 44.88 | 5533 | 2438 |
-| s | 15215 | 85.23% | 55.83 | 42.52 | 9531 | 3018 |
-| lang | 20945 | 97.74% | 63.62 | 37.13 | 11114 | 9178 |
-| der | 35967 | 85.43% | 56.85 | 41.65 | 0 | 0 |
+| s | 15216 | 85.23% | 55.83 | 42.52 | 9531 | 3018 |
+| lang | 20949 | 97.74% | 63.62 | 37.13 | 11116 | 9180 |
+| der | 35968 | 85.43% | 56.85 | 41.65 | 0 | 0 |
 | die | 148410 | 94.73% | 62.42 | 37.58 | 0 | 0 |
 | das | 25690 | 89.39% | 60.88 | 38.67 | 0 | 0 |
 | personen | 2959 | 98.24% | 42.36 | 51.91 | 1143 | 582 |
@@ -35,7 +35,7 @@ Every generated answer, alias, compound, display form, manifest row, and categor
 | verben | 14221 | 72.99% | 69.04 | 32.83 | 8257 | 5407 |
 | adjektive | 85036 | 93.06% | 60.3 | 39.23 | 12939 | 4670 |
 | sch | 20477 | 88.36% | 63.12 | 36.94 | 16041 | 6399 |
-| umlaut | 35997 | 90.68% | 61.21 | 38.67 | 15243 | 7566 |
+| umlaut | 35999 | 90.68% | 61.21 | 38.67 | 15245 | 7568 |
 | kompositum | 6002 | 94.64% | 52.54 | 44.59 | 3345 | 1557 |
 | steigerung | 25145 | 97.15% | 45.76 | 49.42 | 4020 | 2136 |
 | trennbar | 4000 | 79.65% | 40.59 | 52.39 | 4000 | 3186 |
@@ -51,9 +51,9 @@ Every generated answer, alias, compound, display form, manifest row, and categor
 | 10 | 914 |
 | 15 | 6293 |
 | 30 | 91686 |
-| 60 | 282426 |
-| 85 | 99629 |
-| 100 | 11101 |
+| 60 | 282431 |
+| 85 | 99631 |
+| 100 | 11102 |
 
 ## Largest cross-category groups
 
