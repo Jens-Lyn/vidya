@@ -1,27 +1,27 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T20:18:39.447Z",
+  "generatedAt": "2026-12-20T20:29:30.264Z",
   "dataChangesApplied": false,
   "summary": {
     "categories": 22,
-    "answers": 492057,
+    "answers": 492060,
     "aliases": 3,
     "tiers": {
       "10": 914,
       "15": 6293,
-      "30": 91686,
-      "60": 282431,
+      "30": 91687,
+      "60": 282433,
       "85": 99631,
       "100": 11102
     },
-    "unknownFrequency": 452663,
+    "unknownFrequency": 452666,
     "unknownPercent": 91.99,
     "validationErrors": 0,
     "validationWarnings": 0,
     "contentReviewFindings": 61,
     "sourceConflicts": 12,
     "quarantinedSourceConflicts": 12,
-    "uniqueKeysAcrossCategories": 438497,
+    "uniqueKeysAcrossCategories": 438500,
     "sharedKeysAcrossCategories": 42605,
     "scoreConflictKeysAcrossCategories": 20699
   },
@@ -174,17 +174,17 @@
     {
       "slug": "die",
       "text": "Nenne ein deutsches Nomen mit dem Artikel „die“!",
-      "count": 148410,
+      "count": 148413,
       "aliases": 0,
       "tiers": {
         "10": 78,
         "15": 2003,
-        "30": 22105,
-        "60": 81560,
+        "30": 22106,
+        "60": 81562,
         "85": 39389,
         "100": 3275
       },
-      "unknownFrequency": 140583,
+      "unknownFrequency": 140586,
       "unknownPercent": 94.73,
       "frequentHigh": 0,
       "commonMismatch": 0,
@@ -542,7 +542,7 @@
   ],
   "crossCategory": {
     "summary": {
-      "uniqueKeys": 438497,
+      "uniqueKeys": 438500,
       "sharedKeys": 42605,
       "scoreConflictKeys": 20699,
       "maxCategoriesForOneKey": 5

@@ -211,6 +211,7 @@ withFixture(null, (root) => {
   const bank = loadGameBank(__dirname);
   const openEntries = {
     der: ["der sacklpicker"],
+    die: ["die tonsillitis", "die tonsillitiden", "die urtikaria"],
     s: ["sacklpicker"],
     lang: ["akute-phase-reaktion", "akute-phase-proteine", "aktivitaetshypertrophie", "allgemeinanaesthesie"],
     umlaut: ["aktivitaetshypertrophie", "allgemeinanaesthesie"],
@@ -218,6 +219,10 @@ withFixture(null, (root) => {
   for (const [slug, keys] of Object.entries(openEntries)) {
     const category = bank.categories.find((entry) => entry.slug === slug);
     for (const key of keys) assert.equal(Object.hasOwn(category.parsed.answers, key), true, slug + " open-licence entry: " + key);
+  }
+  const dieCategory = bank.categories.find((entry) => entry.slug === "die");
+  for (const key of ["die tonsillitisen", "die urtikariaen"]) {
+    assert.equal(Object.hasOwn(dieCategory.parsed.answers, key), false, "unattested regularized plural: " + key);
   }
   const derCategory = bank.categories.find((entry) => entry.slug === "der");
   assert.equal(derCategory.parsed.aliases[normalize("der Oasch")], normalize("der Arsch"), "reviewed Oasch alias");
