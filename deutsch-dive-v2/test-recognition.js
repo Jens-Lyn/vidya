@@ -16,7 +16,13 @@ function createGrader(prompt, gameMode = "dive") {
   const state = { prompts: [prompt], index: 0, gameMode };
   const api = new Function("state", "cruisePoints", recognitionSource + "; return { parsePacks, gradeAnswer, normalize, stemMatch, closestAnswer };")(state, core.cruisePoints);
   api.parsePacks(state.prompts);
-  return { state, prompt, api, grade: (raw) => api.gradeAnswer(raw) };
+  return {
+    state,
+    prompt,
+    api,
+    grade: (raw) => api.gradeAnswer(raw),
+    closest: (raw) => api.closestAnswer(prompt, api.normalize(raw)),
+  };
 }
 
 {
@@ -51,8 +57,20 @@ function createGrader(prompt, gameMode = "dive") {
 {
   const grader = createGrader({ pack: "mal:30" });
   assert.deepEqual(grader.grade("Mal"), { points: 30, accepted: "mal" });
-  assert.equal(grader.grade("ma").points, 0);
-  assert.equal(grader.grade("ma").reason, "unknown");
+  assert.deepEqual(grader.grade("ma"), { points: 0, accepted: null, reason: "unknown", suggestion: null });
+}
+
+{
+  const medium = createGrader({ slug: "verben", pack: "machen:10" });
+  assert.equal(medium.closest("ma"), null);
+  assert.equal(medium.closest("mach"), null);
+  assert.equal(medium.closest("mache"), "machen");
+  const long = createGrader({ slug: "verben", pack: "schwertwal:30" });
+  assert.equal(long.closest("schwertw"), "schwertwal");
+  assert.deepEqual(long.grade("schwertwql"), { points: 0, accepted: null, reason: "unknown", suggestion: "schwertwal" });
+  const ambiguous = createGrader({ slug: "verben", pack: "ball:30|balk:30" });
+  assert.equal(ambiguous.closest("balm"), null);
+  assert.deepEqual(ambiguous.grade("balm"), { points: 0, accepted: null, reason: "unknown", suggestion: null });
 }
 
 {
@@ -64,7 +82,7 @@ function createGrader(prompt, gameMode = "dive") {
   const grader = createGrader({ slug: "verben", text: "Nenne ein deutsches Verb im Infinitiv!", pack: "machen:10|malen:30" });
   assert.deepEqual(grader.grade("machen"), { points: 10, accepted: "machen" });
   assert.deepEqual(grader.grade("malen"), { points: 30, accepted: "malen" });
-  assert.deepEqual(grader.grade("mach"), { points: 0, accepted: null, reason: "unknown", suggestion: "machen" });
+  assert.deepEqual(grader.grade("mach"), { points: 0, accepted: null, reason: "unknown", suggestion: null });
   assert.deepEqual(grader.grade("mache"), { points: 0, accepted: null, reason: "unknown", suggestion: "machen" });
   const ambiguous = createGrader({ slug: "verben", pack: "machen:10|macht:15" });
   assert.equal(ambiguous.grade("mach").points, 0);

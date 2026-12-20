@@ -768,6 +768,7 @@ function stemMatch(p, norm) {
 }
 
 function closestAnswer(p, norm) {
+  if (norm.length < 4) return null;
   if (!p._idx) {
     p._idx = {};
     for (const key of Object.keys(p.answers)) {
@@ -776,16 +777,21 @@ function closestAnswer(p, norm) {
     }
   }
   const candidates = p._idx[norm[0]] || Object.keys(p.answers);
+  const maximumDistance = norm.length >= 8 ? 2 : 1;
   let best = null;
-  let bestDist = 3;
+  let bestDist = maximumDistance + 1;
+  let ambiguous = false;
   for (const key of candidates) {
     const d = levenshtein(norm, key);
     if (d < bestDist) {
       bestDist = d;
       best = key;
+      ambiguous = false;
+    } else if (d === bestDist && best !== null && key !== best) {
+      ambiguous = true;
     }
   }
-  return best;
+  return ambiguous ? null : best;
 }
 
 function gradeAnswer(raw) {
