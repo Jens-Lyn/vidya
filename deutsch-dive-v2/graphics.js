@@ -127,6 +127,16 @@ window.DD.graphics = (function () {
     "X": ["101", "101", "010", "101", "101"],
     "D": ["110", "101", "101", "101", "110"],
     "C": ["111", "100", "100", "100", "111"],
+    "S": ["111", "100", "111", "001", "111"],
+    "M": ["101", "111", "111", "101", "101"],
+    "0": ["111", "101", "101", "101", "111"],
+    "1": ["010", "110", "010", "010", "111"],
+    "2": ["111", "001", "111", "100", "111"],
+    "3": ["111", "001", "111", "001", "111"],
+    "4": ["101", "101", "111", "001", "001"],
+    "6": ["111", "100", "111", "101", "111"],
+    "7": ["111", "001", "010", "010", "010"],
+    "-": ["000", "000", "111", "000", "000"],
   };
 
   let sea = null;
@@ -586,55 +596,60 @@ window.DD.graphics = (function () {
 
   const DIVE_VARIANTS = [
     {
-      colors: { outline: "#050a0d", dark: "#172a33", mid: "#36515a", light: "#6f8588", deck: "#9aa9a4", lower: "#65493d", lowerDark: "#342d2b", accent: "#8a5a40", white: "#d4ddda" },
-      left: [[25,34],[29,29],[34,25],[40,23],[46,25],[52,30],[57,40],[61,52],[65,78]],
-      right: [[25,184],[29,188],[34,191],[40,192],[46,190],[52,185],[57,176],[61,158],[65,112]],
-      top: 25, bottom: 60, sternX: 5, deckY: 25, deckStart: 34, deckEnd: 184, slotY: 31,
-      slots: [30,44,58,72,86,100,114,128,142,156], rails: [[36,14],[72,8],[116,12],[150,14]],
-      tower: [[80,22,34,9],[84,14,26,10],[88,8,18,8],[92,5,10,4]],
-      periscopes: [[97,1,2,6],[108,1,2,8]],
+      colors: { outline: "#050a0d", dark: "#1c292e", mid: "#4c5b5f", light: "#89979a", deck: "#a7afa9", lower: "#20262a", lowerDark: "#11171b", waterline: "#11171b", accent: "#8a5a40", marking: "#f4f1dd", propeller: "#c4d0d2", white: "#d4ddda" },
+      left: [[25,20],[29,16],[34,12],[40,10],[46,12],[52,16],[57,24],[61,36],[65,70]],
+      right: [[25,182],[29,186],[34,189],[40,190],[46,188],[52,184],[57,176],[61,158],[65,112]],
+      top: 25, bottom: 60, waterlineY: 40, sternX: 2, deckY: 25, deckStart: 20, deckEnd: 186, slotY: 31,
+      slots: [24,38,52,66,80,94,108,122,136,150,164], rails: [[24,14],[70,8],[140,14],[164,12]],
+      tower: [[92,22,34,9],[96,14,26,10],[100,8,18,8],[104,5,10,4]],
+      periscopes: [[106,1,2,6],[118,1,2,8]],
       guns: [
-        { x: 50, y: 23, w: 24, barrel: [62,19,40,14] },
-        { x: 128, y: 23, w: 25, barrel: [141,19,165,13] },
+        { x: 44, y: 23, w: 24, barrel: [56,19,34,14] },
+        { x: 136, y: 23, w: 25, barrel: [149,19,173,13] },
       ],
-      torpedo: [172,33], panels: [], stripe: null,
-      weathering: [[28,43,8,2,"accent"],[116,47,11,2,"accent"],[148,38,5,2,"accent"]], details: [],
+      torpedo: [172,33], panels: [], stripe: null, antennas: [], propellers: [[8,32],[8,50]],
+      markings: [{ text: "SS-214", x: 138, y: 36, color: "marking", scale: 1 }],
+      weathering: [[28,43,8,2,"accent"],[116,47,11,2,"accent"],[148,38,5,2,"accent"]], details: [[104,17,5,5,"dark"]],
     },
     {
-      colors: { outline: "#050a0d", dark: "#152630", mid: "#294652", light: "#55737a", deck: "#82918d", lower: "#263c43", lowerDark: "#172a31", accent: "#b7b9a6", white: "#d4d7c8" },
-      left: [[43,48],[47,39],[52,32],[58,28],[65,27],[72,30],[79,37],[84,48],[88,66]],
-      right: [[43,174],[47,180],[52,184],[58,187],[65,188],[72,186],[79,180],[84,169],[88,142]],
-      top: 27, bottom: 61, sternX: 30, deckY: 27, deckStart: 54, deckEnd: 181, slotY: 33,
-      slots: [58,76,94,112,130,148], rails: [],
-      tower: [[88,23,30,8],[92,16,22,9],[96,11,14,7]],
-      periscopes: [[101,4,2,8],[111,7,2,5]],
-      guns: [{ x: 133, y: 23, w: 22, barrel: [144,20,163,16] }],
-      torpedo: [169,36], panels: [[57,39,9,5],[122,39,9,5]], stripe: null,
-      weathering: [[74,52,12,2,"light"],[142,49,8,2,"dark"]], details: [],
+      colors: { outline: "#050a0d", dark: "#343b3d", mid: "#5c6466", light: "#7f8584", deck: "#9a9d96", lower: "#8d3338", lowerDark: "#5d252a", waterline: "#b34a4a", accent: "#b7b9a6", marking: "#f4f1dd", propeller: "#c4d0d2", white: "#d4d7c8" },
+      left: [[27,42],[31,36],[36,31],[42,29],[48,31],[54,36],[60,46],[65,58],[69,76]],
+      right: [[27,174],[31,179],[36,182],[42,183],[48,181],[54,176],[60,166],[65,148],[69,112]],
+      top: 27, bottom: 61, waterlineY: 44, sternX: 18, deckY: 27, deckStart: 42, deckEnd: 180, slotY: 33,
+      slots: [46,62,78,94,110,126,142,158], rails: [],
+      tower: [[96,24,28,7],[100,19,20,7],[104,16,12,5]],
+      periscopes: [[100,7,2,9],[108,4,2,12],[116,9,2,7]],
+      guns: [{ x: 136, y: 23, w: 22, barrel: [147,20,166,16] }],
+      torpedo: [168,36], panels: [], stripe: null, antennas: [], propellers: [[24,43]],
+      markings: [{ text: "033", x: 104, y: 25, color: "marking", scale: 1 }],
+      weathering: [[74,52,12,2,"lowerDark"],[142,49,8,2,"lowerDark"]], details: [],
     },
     {
-      colors: { outline: "#050a0d", dark: "#1d2b2c", mid: "#465b58", light: "#7f9188", deck: "#a7b1a1", lower: "#4c5145", lowerDark: "#2c332f", accent: "#d4d7c8", white: "#e2e5d8" },
-      left: [[24,38],[30,30],[38,26],[46,28],[54,36],[60,50],[64,76]],
-      right: [[24,184],[30,188],[38,190],[46,188],[54,180],[60,164],[64,120]],
-      top: 26, bottom: 58, sternX: 8, deckY: 26, deckStart: 34, deckEnd: 184, slotY: 32,
-      slots: [32,50,68,86,104,122,140,158], rails: [[38,14],[76,8],[150,16]],
-      tower: [[84,20,28,8],[88,13,20,9],[92,8,12,7]],
-      periscopes: [[98,2,2,6],[106,4,2,4]],
-      guns: [{ x: 128, y: 23, w: 24, barrel: [140,20,164,14] }],
-      torpedo: [172,34], panels: [], stripe: [52,36,16,3],
-      weathering: [[112,46,12,2,"dark"],[154,40,7,2,"accent"]], details: [[88,17,5,5,"dark"]],
+      colors: { outline: "#050a0d", dark: "#1d2b2c", mid: "#7f9188", light: "#a7b1a1", deck: "#d4d7c8", lower: "#111417", lowerDark: "#050709", waterline: "#111417", accent: "#d4d7c8", marking: "#f4f1dd", propeller: "#c4d0d2", white: "#e2e5d8" },
+      left: [[26,50],[30,44],[36,40],[42,39],[48,41],[54,46],[60,56],[64,72]],
+      right: [[26,164],[30,168],[36,171],[42,172],[48,170],[54,164],[60,152],[64,116]],
+      top: 26, bottom: 58, waterlineY: 34, sternX: 28, deckY: 26, deckStart: 50, deckEnd: 170, slotY: 32,
+      slots: [52,66,80,94,108,122,136,150], rails: [[52,12],[142,14]],
+      tower: [[94,21,28,8],[98,15,20,8],[102,10,12,6]],
+      periscopes: [[102,2,2,8],[110,4,2,6]],
+      guns: [{ x: 126, y: 23, w: 24, barrel: [138,20,160,14] }],
+      torpedo: [158,34], panels: [], stripe: null,
+      antennas: [[108,10,46,19],[108,10,166,19]], propellers: [[34,39]], markings: [],
+      weathering: [[112,46,12,2,"lowerDark"],[154,40,7,2,"dark"]], details: [[98,18,5,5,"dark"]],
     },
     {
-      colors: { outline: "#050a0d", dark: "#1c2928", mid: "#3d4d46", light: "#68766a", deck: "#8d9482", lower: "#3b4038", lowerDark: "#252b28", accent: "#8d3d3d", white: "#d4d7ca" },
-      left: [[50,44],[56,36],[64,32],[72,34],[80,42],[86,54],[90,70]],
-      right: [[50,164],[56,170],[64,174],[72,172],[80,164],[86,150],[90,122]],
-      top: 32, bottom: 60, sternX: 38, deckY: 32, deckStart: 60, deckEnd: 160, slotY: 37,
-      slots: [62,80,98,116,134], rails: [[64,10]],
-      tower: [[88,25,24,7],[92,19,16,8],[96,15,8,5]],
-      periscopes: [[100,8,2,7]],
-      guns: [{ x: 126, y: 29, w: 18, barrel: [137,26,153,21] }],
+      colors: { outline: "#050a0d", dark: "#3d4643", mid: "#5c6462", light: "#7f8582", deck: "#a7aaa0", lower: "#6f4438", lowerDark: "#3d2c2a", waterline: "#6f4438", accent: "#8d3d3d", marking: "#c4515a", propeller: "#c4d0d2", white: "#d4d7ca" },
+      left: [[32,68],[36,62],[42,59],[48,60],[54,64],[60,74],[64,88]],
+      right: [[32,150],[36,154],[42,157],[48,158],[54,154],[60,144],[64,120]],
+      top: 32, bottom: 60, waterlineY: 45, sternX: 46, deckY: 32, deckStart: 68, deckEnd: 156, slotY: 37,
+      slots: [70,84,98,112,126,140], rails: [],
+      tower: [[97,26,26,6],[101,21,18,6],[105,18,10,4]],
+      periscopes: [[108,6,2,12],[116,12,2,6]],
+      guns: [{ x: 126, y: 29, w: 18, barrel: [137,26,150,21] }],
       torpedo: null, panels: [], stripe: null,
-      weathering: [[74,48,8,2,"accent"],[112,52,10,2,"dark"]], details: [[94,22,5,4,"dark"]],
+      antennas: [[110,18,64,25],[110,18,154,25]], propellers: [[52,43]],
+      markings: [{ text: "M-172", x: 100, y: 27, color: "marking", scale: 1 }],
+      weathering: [[82,50,8,2,"lowerDark"],[126,52,10,2,"lowerDark"]], details: [[103,23,5,4,"dark"]],
     },
   ];
 
@@ -644,24 +659,31 @@ window.DD.graphics = (function () {
     const ctx = submarineCtx;
     ctx.clearRect(0, 0, 192, 72);
     paintVariant(ctx, c.colors, (rect, line) => {
+      for (const [x, y] of c.propellers || []) {
+        rect(x, y, 2, 5, "propeller");
+        rect(x - 2, y + 1, 6, 1, "propeller");
+        rect(x - 1, y - 1, 1, 7, "mid");
+      }
       rect(c.sternX, c.top + 3, 3, 9, "mid");
       rect(c.sternX - 2, c.top + 6, 8, 2, "light");
       rect(c.sternX, c.bottom - 12, 3, 9, "mid");
       rect(c.sternX - 2, c.bottom - 10, 8, 2, "light");
       rect(c.sternX + 5, c.top + 11, 16, 2, "mid");
+      if ((c.propellers || []).length > 1) rect(c.sternX + 5, c.bottom - 13, 16, 2, "mid");
       rect(c.sternX + 13, c.top + 6, 5, c.bottom - c.top - 12, "outline");
       for (let y = c.top; y <= c.bottom; y++) {
         const x0 = variantBoundary(c.left, y);
         const x1 = variantBoundary(c.right, y);
         rect(x0, y, x1 - x0, 1, "outline");
         if (y === c.top || y === c.bottom) continue;
-        const t = (y - c.top) / (c.bottom - c.top);
-        let color = "lowerDark";
-        if (t < 0.18) color = "deck";
-        else if (t < 0.38) color = "light";
-        else if (t < 0.58) color = "mid";
-        else if (t < 0.64) color = "dark";
-        else if (t < 0.82) color = "lower";
+        const surfaceBottom = c.waterlineY || c.bottom;
+        const t = (y - c.top) / Math.max(1, surfaceBottom - c.top);
+        let color = "dark";
+        if (c.waterlineY && y >= c.waterlineY) {
+          color = y === c.waterlineY ? "waterline" : (y >= c.bottom - 3 ? "lowerDark" : "lower");
+        } else if (t < 0.18) color = "deck";
+        else if (t < 0.45) color = "light";
+        else if (t < 0.78) color = "mid";
         rect(x0 + 2, y, x1 - x0 - 4, 1, color);
       }
       line(c.deckStart, c.deckY, c.deckEnd, c.deckY, "outline", 4);
@@ -671,6 +693,7 @@ window.DD.graphics = (function () {
         line(x, c.deckY - 4, x + w, c.deckY - 4, "mid");
         for (let px = x; px <= x + w; px += 6) rect(px, c.deckY - 4, 1, 5, "dark");
       }
+      for (const antenna of c.antennas || []) line(antenna[0], antenna[1], antenna[2], antenna[3], "dark", 1);
       c.tower.forEach((part, i) => {
         const [x, y, w, h] = part;
         rect(x, y, w, h, "outline");
@@ -685,8 +708,8 @@ window.DD.graphics = (function () {
       }
       if (c.torpedo) {
         const [x, y] = c.torpedo;
-        rect(x, y, 12, 7, "deck"); rect(x + 3, y + 2, 6, 3, "outline");
-        rect(x, y + 10, 12, 7, "deck"); rect(x + 3, y + 12, 6, 3, "outline");
+        rect(x, y, 10, 6, "mid"); rect(x + 3, y + 2, 5, 2, "outline");
+        rect(x, y + 9, 10, 6, "mid"); rect(x + 3, y + 11, 5, 2, "outline");
       }
       for (const [x, y, w, h] of c.panels) {
         rect(x, y, w, h, "accent"); rect(x + 4, y + 1, Math.max(1, w - 8), h - 2, "dark");
@@ -695,52 +718,62 @@ window.DD.graphics = (function () {
       for (const [x, y, w, h, color] of c.weathering) rect(x, y, w, h, color);
       for (const [x, y, w, h, color] of c.details) rect(x, y, w, h, color);
     });
+    for (const marking of c.markings || []) {
+      drawPixelText(ctx, marking.text, marking.x, marking.y, c.colors[marking.color] || marking.color, marking.scale || 1);
+    }
   }
 
   const CRUISE_VARIANTS = [
     {
-      colors: { outline: "#0a0f14", dark: "#2d3d4d", mid: "#4d5d6d", light: "#8d9daa", deck: "#a8b8c0", hull: "#3d4d5d", hullDark: "#1d2d3d", accent: "#8d3d3d", white: "#d4e0e4" },
-      hullTop: 38, waterline: 50, profile: "standard",
-      mast: [[96,2,96,14],[88,8,104,8],[90,12,102,12]],
-      towers: [[70,20,52,18],[80,14,32,8],[88,8,16,8]], armor: [],
-      funnels: [[80,26,10,8],[110,26,10,8]],
+      colors: { outline: "#0a0f14", dark: "#2d3d4d", mid: "#5d6f7d", light: "#8d9daa", deck: "#27465e", hull: "#3d4d5d", hullDark: "#2c3f50", lower: "#a33b3f", lowerDark: "#6e272d", bootTop: "#10151a", accent: "#8d3d3d", white: "#d4e0e4" },
+      hullLeft: 6, hullRight: 186, hullTop: 38, waterline: 50, profile: "standard", underwater: { keelY: 66, bootTop: 2, bulbousBow: 8 },
+      mast: [[88,2,88,14],[80,8,96,8],[82,12,94,12],[12,18,30,8]],
+      towers: [[64,20,48,18],[74,14,30,8],[84,8,16,8]], armor: [],
+      funnels: [[72,25,12,8],[100,25,12,8]],
       turrets: [
-        { x: 24, y: 30, w: 20, h: 6, barrels: [[32,31,8,26],[32,33,6,30],[32,35,8,38]] },
-        { x: 54, y: 33, w: 18, h: 5, barrels: [[62,33,40,27],[62,35,38,32],[62,37,40,40]] },
-        { x: 142, y: 30, w: 22, h: 6, barrels: [[154,31,180,25],[154,33,184,31],[154,35,180,39]] },
+        { x: 44, y: 30, w: 20, h: 6, barrels: [[52,31,30,26],[52,33,28,30],[52,35,30,38]] },
+        { x: 122, y: 33, w: 20, h: 5, barrels: [[132,33,158,28],[132,35,162,33],[132,37,158,40]] },
+        { x: 140, y: 25, w: 20, h: 6, barrels: [[150,26,180,21],[150,28,184,26],[150,30,180,34]] },
       ],
-      details: [[16,40,3,2,"outline"],[36,40,3,2,"outline"],[128,40,3,2,"outline"],[172,40,3,2,"outline"],[88,18,16,4,"dark"]], ram: false,
+      aaGuns: [[36,36,1],[58,36,-1],[112,36,1],[164,36,-1],[176,36,-1],[48,34,1]],
+      boats: [[46,36,10],[102,36,10]], aircraft: [[12,29]], flags: [],
+      markings: [{ text: "61", x: 170, y: 41, color: "white", scale: 1 }],
+      details: [[84,2,10,4,"dark"],[86,3,6,1,"light"],[10,16,3,20,"mid"],[16,40,3,2,"outline"],[120,40,3,2,"outline"],[172,40,3,2,"outline"],[76,18,20,4,"dark"]], ram: false,
     },
     {
-      colors: { outline: "#11100e", dark: "#33383a", mid: "#55605e", light: "#87918a", deck: "#a5aaa0", hull: "#414b4c", hullDark: "#252d30", accent: "#a88b4f", white: "#dedcc8" },
-      hullTop: 38, waterline: 50, profile: "standard",
-      mast: [[96,0,96,16],[84,14,108,4],[84,4,108,14],[88,9,104,9]],
-      towers: [[76,22,40,16],[86,14,20,8]], armor: [],
-      funnels: [[70,24,8,10],[94,20,8,14],[118,24,8,10]],
+      colors: { outline: "#11100e", dark: "#24282a", mid: "#6f7776", light: "#a5aaa0", deck: "#b5b0a0", hull: "#151619", hullDark: "#0b0d10", lower: "#7d2c32", lowerDark: "#4e1c22", bootTop: "#0d1012", accent: "#a88b4f", white: "#dedcc8" },
+      hullLeft: 26, hullRight: 166, hullTop: 38, waterline: 50, profile: "standard", underwater: { keelY: 66, bootTop: 2 }, clipperBow: true, funnelRim: "light",
+      mast: [[110,0,110,24],[96,8,124,8],[100,14,120,14],[104,4,116,4],[66,14,66,34],[60,20,72,20]],
+      towers: [[92,22,28,16],[100,14,14,8]], armor: [],
+      funnels: [[82,24,10,12],[122,24,10,12]],
       turrets: [
-        { x: 14, y: 32, w: 18, h: 5, barrels: [[22,32,4,27],[22,35,4,38]] },
-        { x: 42, y: 30, w: 18, h: 6, barrels: [[50,31,28,24],[50,34,26,32]] },
-        { x: 82, y: 34, w: 18, h: 5, barrels: [[90,34,72,27],[90,37,72,40]] },
-        { x: 120, y: 30, w: 18, h: 6, barrels: [[130,31,150,24],[130,34,154,32]] },
-        { x: 152, y: 32, w: 18, h: 5, barrels: [[162,32,182,27],[162,35,184,38]] },
+        { x: 34, y: 33, w: 16, h: 5, barrels: [[42,33,24,28],[42,36,22,39]] },
+        { x: 50, y: 26, w: 16, h: 6, barrels: [[58,27,34,21],[58,30,32,29]] },
+        { x: 70, y: 34, w: 14, h: 5, barrels: [[77,34,62,29],[77,37,60,40]] },
+        { x: 104, y: 34, w: 14, h: 5, barrels: [[111,34,126,29],[111,37,128,40]] },
+        { x: 136, y: 30, w: 18, h: 6, barrels: [[145,31,164,25],[145,34,166,33]] },
       ],
-      details: [[20,40,3,2,"outline"],[60,40,3,2,"outline"],[132,40,3,2,"outline"],[172,40,3,2,"outline"]], ram: false,
+      aaGuns: [[46,36,1],[62,36,-1],[88,36,1],[118,36,-1],[150,36,-1],[158,36,-1]],
+      boats: [], aircraft: [], flags: [], markings: [],
+      details: [[106,4,8,3,"dark"],[108,5,4,1,"light"],[34,40,3,2,"outline"],[62,40,3,2,"outline"],[130,40,3,2,"outline"],[156,40,3,2,"outline"]], ram: false,
     },
     {
-      colors: { outline: "#100d0c", dark: "#352d2a", mid: "#51443e", light: "#75665a", deck: "#8a7662", hull: "#403733", hullDark: "#251f1e", accent: "#8a5a40", white: "#d4c7ae" },
-      hullTop: 42, waterline: 52, profile: "low",
-      mast: [[96,4,96,14]], towers: [],
-      armor: [[58,26,80,16],[50,32,96,10],[44,38,108,6]],
-      funnels: [[88,12,14,18]], turrets: [],
-      details: [[62,31,12,3,"accent"],[118,35,16,3,"accent"],[76,41,8,2,"dark"],[136,43,12,2,"dark"]], ram: true,
+      colors: { outline: "#101214", dark: "#252a2d", mid: "#41484b", light: "#626a6d", deck: "#7a8182", hull: "#2d3336", hullDark: "#171c1f", lower: "#1d2326", lowerDark: "#101416", bootTop: "#101214", accent: "#8a5a40", white: "#d4d7d8" },
+      hullLeft: 38, hullRight: 146, hullTop: 44, waterline: 52, profile: "low", underwater: { keelY: 58, bootTop: 1 },
+      mast: [[58,14,88,26],[134,14,100,26]], towers: [[112,24,12,8]], armor: [],
+      casemate: { top: 28, bottom: 42, left: [[28,66],[32,62],[36,56],[42,50]], right: [[28,122],[32,126],[36,132],[42,138]] },
+      funnels: [[88,14,12,16]], turrets: [], aaGuns: [], boats: [], aircraft: [], markings: [],
+      flags: [{ x: 58, y: 12, w: 5, h: 3, color: "white", pole: 30 }, { x: 134, y: 12, w: 5, h: 3, color: "accent", pole: 30 }],
+      details: [[66,33,6,3,"outline"],[82,35,6,3,"outline"],[100,35,6,3,"outline"],[118,33,6,3,"outline"],[72,41,12,2,"accent"]], ram: true,
     },
     {
-      colors: { outline: "#100d0c", dark: "#3d2d29", mid: "#6b4638", light: "#9a6a4f", deck: "#b08363", hull: "#4b3530", hullDark: "#2b2223", accent: "#5f8b83", white: "#d8c7a8" },
-      hullTop: 44, waterline: 52, profile: "low",
-      mast: [[100,18,100,27]], towers: [[118,36,12,8]],
-      armor: [[86,26,24,18],[82,30,32,14]], funnels: [],
-      turrets: [{ x: 86, y: 30, w: 24, h: 12, barrels: [[98,32,142,28],[98,37,142,35]] }],
-      details: [[90,29,16,2,"accent"],[120,38,8,3,"dark"],[28,46,12,2,"accent"],[150,47,10,2,"dark"]], ram: false,
+      colors: { outline: "#100d0c", dark: "#2d2525", mid: "#55504a", light: "#767068", deck: "#3a2928", hull: "#5d2828", hullDark: "#3d1c1f", lower: "#8a4a3c", lowerDark: "#5d322c", bootTop: "#241d1d", accent: "#5f8b83", signal: "#b34a4a", white: "#d8c7a8" },
+      hullLeft: 60, hullRight: 124, hullTop: 46, waterline: 52, profile: "low", underwater: { keelY: 62, bootTop: 2 },
+      mast: [], towers: [[108,38,10,8]],
+      armor: [[86,26,14,4],[82,29,22,5],[78,32,30,4]], funnels: [[68,34,7,12]],
+      turrets: [{ x: 78, y: 34, w: 30, h: 10, barrels: [] }], aaGuns: [], boats: [], aircraft: [], markings: [],
+      flags: [{ x: 60, y: 24, w: 5, h: 3, color: "white", pole: 28 }, { x: 92, y: 14, w: 8, h: 2, color: "signal", pole: 20 }, { x: 120, y: 24, w: 5, h: 3, color: "accent", pole: 28 }],
+      details: [[88,36,3,5,"outline"],[98,36,3,5,"outline"],[62,45,5,4,"dark"],[116,45,5,4,"dark"],[63,46,3,2,"mid"],[117,46,3,2,"mid"],[111,40,4,2,"dark"],[88,27,10,1,"light"]], ram: false,
     },
   ];
 
@@ -751,23 +784,52 @@ window.DD.graphics = (function () {
     ctx.clearRect(0, 0, 192, 72);
     paintVariant(ctx, c.colors, (rect, line) => {
       const waterline = c.waterline;
-      rect(4, waterline, 184, 2, "outline");
-      for (let x = 8; x < 188; x += 4) {
+      const hullWidth = c.hullRight - c.hullLeft;
+      if (c.underwater) {
+        const start = waterline + 2;
+        const depth = c.underwater.keelY - start;
+        for (let y = start; y <= c.underwater.keelY; y++) {
+          const t = (y - start) / Math.max(1, depth);
+          const inset = Math.round(t * t * Math.min(18, hullWidth * 0.18));
+          const width = hullWidth - inset * 2;
+          const bulb = c.underwater.bulbousBow ? Math.round(Math.sin(t * Math.PI) * c.underwater.bulbousBow) : 0;
+          const color = y < start + (c.underwater.bootTop || 1) ? "bootTop" : (y >= c.underwater.keelY - 2 ? "lowerDark" : "lower");
+          if (width + bulb > 0) rect(c.hullLeft + inset, y, width + bulb, 1, color);
+        }
+      }
+      rect(c.hullLeft - 2, waterline, hullWidth + 4, 2, "outline");
+      for (let x = c.hullLeft; x < c.hullRight; x += 4) {
         const wave = Math.round(Math.sin(x * 0.15 + frame * 0.1) * 1.5);
         rect(x, waterline + wave, 3, 1, "light");
       }
       for (let y = c.hullTop; y <= waterline; y++) {
         const t = (y - c.hullTop) / (waterline - c.hullTop);
-        const inset = Math.round(t * t * (c.profile === "low" ? 8 : 12));
+        const inset = Math.round(t * t * Math.min(c.profile === "low" ? 8 : 12, hullWidth / 4));
         const bowInset = c.profile === "standard" && y < c.hullTop + 4 ? Math.round((c.hullTop + 4 - y) * 3) : 0;
         const color = y < c.hullTop + 3 ? "deck" : (y < waterline - 4 ? "hull" : "hullDark");
-        rect(8 + inset + bowInset, y, 176 - inset * 2 - bowInset * 2, 1, color);
+        const width = hullWidth - inset * 2 - bowInset * 2;
+        if (c.clipperBow) {
+          const extension = y < c.hullTop + 4 ? (c.hullTop + 4 - y) * 2 : 0;
+          const clipperWidth = hullWidth - inset - bowInset + extension;
+          if (clipperWidth > 0) rect(c.hullLeft + inset + bowInset, y, clipperWidth, 1, color);
+        } else if (width > 0) rect(c.hullLeft + inset + bowInset, y, width, 1, color);
       }
-      rect(6, c.hullTop, 4, waterline - c.hullTop, "outline");
-      rect(182, c.hullTop + 4, 4, waterline - c.hullTop - 4, "outline");
-      rect(10, c.hullTop - 2, 172, 2, "outline");
-      rect(12, c.hullTop - 2, 168, 1, "deck");
+      const deckRight = c.hullRight + (c.clipperBow ? 8 : 0);
+      rect(c.hullLeft - 2, c.hullTop, 4, waterline - c.hullTop, "outline");
+      rect(deckRight - 2, c.hullTop + 4, 4, waterline - c.hullTop - 4, "outline");
+      rect(c.hullLeft + 2, c.hullTop - 2, deckRight - c.hullLeft - 4, 2, "outline");
+      rect(c.hullLeft + 4, c.hullTop - 2, deckRight - c.hullLeft - 8, 1, "deck");
       for (const mast of c.mast) line(mast[0], mast[1], mast[2], mast[3], "mid", 1);
+      if (c.casemate) {
+        const armor = c.casemate;
+        for (let y = armor.top; y <= armor.bottom; y++) {
+          const x0 = variantBoundary(armor.left, y);
+          const x1 = variantBoundary(armor.right, y);
+          rect(x0, y, x1 - x0, 1, "outline");
+          if (y > armor.top && y < armor.bottom) rect(x0 + 2, y, x1 - x0 - 4, 1, y === armor.top + 1 ? "light" : "mid");
+        }
+        line(armor.left[0][1], armor.top, armor.right[0][1], armor.top, "deck", 2);
+      }
       for (const parts of [c.towers, c.armor]) {
         parts.forEach((part, i) => {
           const [x, y, w, h] = part;
@@ -776,18 +838,44 @@ window.DD.graphics = (function () {
         });
       }
       for (const [x, y, w, h] of c.funnels) {
-        rect(x, y, w, h, "outline"); rect(x + 2, y + 2, w - 4, h - 2, "mid"); rect(x, y, w, 2, "dark");
+        rect(x, y, w, h, "outline");
+        rect(x + 2, y + 2, w - 4, h - 2, "mid");
+        rect(x, y, w, 2, c.funnelCap || "dark");
+        if (c.funnelRim) rect(x, y, w, 1, c.funnelRim);
       }
       for (const turret of c.turrets) {
         rect(turret.x, turret.y, turret.w, turret.h, "outline");
         rect(turret.x + 2, turret.y + 2, turret.w - 4, Math.max(1, turret.h - 4), "mid");
-        for (const barrel of turret.barrels) line(barrel[0], barrel[1], barrel[2], barrel[3], "outline", 2);
+        for (const barrel of turret.barrels || []) line(barrel[0], barrel[1], barrel[2], barrel[3], "outline", 2);
+      }
+      for (const [x, y, direction] of c.aaGuns || []) {
+        rect(x, y, 4, 2, "dark");
+        line(x + 2, y, x + 2 + direction * 6, y - 2, "outline", 1);
+      }
+      for (const [x, y, w] of c.boats || []) {
+        rect(x, y, w, 3, "outline");
+        rect(x + 2, y, w - 4, 1, "light");
+      }
+      for (const [x, y] of c.aircraft || []) {
+        rect(x, y, 18, 3, "dark");
+        rect(x + 7, y - 3, 3, 9, "light");
+        rect(x + 15, y - 1, 5, 1, "mid");
+        rect(x + 2, y + 3, 3, 2, "outline");
+      }
+      for (const flag of c.flags || []) {
+        line(flag.x, flag.y, flag.x, flag.y + flag.pole, "mid", 1);
+        rect(flag.x + 1, flag.y, flag.w, flag.h, flag.color);
       }
       for (const [x, y, w, h, color] of c.details) rect(x, y, w, h, color);
       if (c.ram) {
-        rect(176, waterline - 6, 14, 4, "outline"); rect(184, waterline - 5, 6, 2, "light"); rect(172, waterline - 2, 18, 2, "dark");
+        rect(c.hullRight - 10, waterline - 6, 14, 4, "outline");
+        rect(c.hullRight + 2, waterline - 5, 6, 2, "light");
+        rect(c.hullRight - 14, waterline - 2, 18, 2, "dark");
       }
     });
+    for (const marking of c.markings || []) {
+      drawPixelText(ctx, marking.text, marking.x, marking.y, c.colors[marking.color] || marking.color, marking.scale || 1);
+    }
   }
 
   function drawDiveSprite() {

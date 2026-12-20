@@ -79,6 +79,37 @@ Each mode remembers its own position while the page is open.
 The historical skins are stylized pixel-art concepts drawn on the same 192×72
 canvas as the original sprites; they do not change hitboxes or game mechanics.
 
+### Reference-based skin details
+
+Relative hull lengths are stylized for readability, not exact meter scaling.
+
+- **Dive:** Gato-class is longest, followed by Kaichū, V-class, and the short
+  coastal M-class. Gato uses a dark lower hull, twin propeller assemblies, and
+  the requested SS-214 concept marking. Kaichū uses gray over a broad red lower
+  hull, three mast tubes, and 033. V-class uses a black hull, light deck edge,
+  two masts, and antenna wires. M-class uses a low sail, gray over reddish-brown,
+  and the optional M-172 marking. The British HMS M-1 guide is not used as a
+  Soviet Malyutka reference.
+- **Cruise:** USS Monitor is shortest, followed by CSS Virginia, HMS Dreadnought,
+  and USS Iowa. Iowa has three triple turrets (two forward, one aft), two wide
+  funnels, radar, stern aviation fittings, a dark boot-top over a red underwater
+  hull, and a 61 bow marking. Dreadnought has five twin turrets (one forward,
+  two aft, and two wing), two equal funnels, fore and aft pole masts with yards,
+  a black hull, red underwater hull, and a clipper-bow overhang. Virginia has a
+  continuous sloped casemate, two flagpoles, one stack, and a ram. Monitor has
+  one stepped cylindrical turret with two ports and no protruding barrels, plus
+  a tiny pilothouse, short stack, two vent boxes, and three signal flags.
+
+Reference conflicts are resolved in favor of the attached pictures: Iowa shows
+two funnels rather than one, and Dreadnought's top-down view supports one forward,
+two aft, and two wing turrets rather than three forward. Monitor's small stack,
+pilothouse, and second vent box follow the written description where the picture
+is ambiguous. Flags are neutral signal shapes rather than national insignia.
+
+Markings are cosmetic. SS-214 follows the requested USS Drum concept; the supplied
+profile alone did not confirm that identity. M-172 is optional historical flavor,
+not a marking visible in the supplied M-class reference.
+
 ## Answer validation
 
 - Case-insensitive, whitespace-tolerant.
