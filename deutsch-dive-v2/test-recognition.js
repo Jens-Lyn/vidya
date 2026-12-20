@@ -94,6 +94,22 @@ function createGrader(prompt, gameMode = "dive") {
 }
 
 {
+  const cases = [
+    ["steigerung", "aalglatter", "aalglattere"],
+    ["modalverb", "koennen", "koennene"],
+    ["verbpraep", "warten auf", "warten aufst"],
+    ["dativplural", "den kindern", "den kinderne"],
+  ];
+  for (const [slug, canonical, mutation] of cases) {
+    const grader = createGrader({ slug, pack: canonical + ":30" });
+    assert.deepEqual(grader.grade(canonical), { points: 30, accepted: canonical });
+    const result = grader.grade(mutation);
+    assert.equal(result.points, 0, slug + " rejects a category-invalid stem");
+    assert.equal(result.reason, "unknown", slug + " does not accept a category-invalid stem");
+  }
+}
+
+{
   const grader = createGrader({ text: "Nenne ein deutsches Tier!", pack: "hund:30" });
   assert.equal(grader.stem("hunde"), "hund");
   assert.deepEqual(grader.grade("hunde"), { points: 30, accepted: "hunde", stem: "hund" });
@@ -111,6 +127,13 @@ function createGrader(prompt, gameMode = "dive") {
 
 const bank = loadGameBank(__dirname);
 assert.equal(bank.categories.length, 22);
+const exactOnlyMutations = {
+  verben: "mach",
+  steigerung: "aalglattere",
+  modalverb: "koennene",
+  verbpraep: "warten aufst",
+  dativplural: "den a-cappella-chorene",
+};
 let canonicalCases = 0;
 let negativeCases = 0;
 let aliasCases = 0;
@@ -126,7 +149,12 @@ for (const category of bank.categories) {
   assert.equal(rejected.points, 0, category.slug + " rejects an unknown answer");
   assert.equal(rejected.accepted, null, category.slug + " has no accepted unknown answer");
   negativeCases += 1;
-  if (category.slug === "verben") assert.equal(grader.grade("mach").points, 0, "verb prompt rejects a non-infinitive stem");
+  const exactOnlyMutation = exactOnlyMutations[category.slug];
+  if (exactOnlyMutation) {
+    const result = grader.grade(exactOnlyMutation);
+    assert.equal(result.points, 0, category.slug + " rejects a category-invalid stem");
+    assert.equal(result.reason, "unknown", category.slug + " does not accept a category-invalid stem");
+  }
   if (grader.prompt.article) {
     const article = grader.prompt.article;
     const bare = key.slice(article.length + 1);
