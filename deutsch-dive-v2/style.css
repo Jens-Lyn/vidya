@@ -97,6 +97,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   z-index: 1;
   width: 192px;
   height: 72px;
+  --waterline-offset: 50px;
   margin-left: -96px;
   pointer-events: none;
   filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.45));
@@ -551,13 +552,13 @@ body[data-game-mode="cruise"] .gauge-rail {
 }
 @media (max-width: 1100px) and (min-width: 801px) {
   #console-grid { grid-template-columns: 160px minmax(0, 1fr) 210px; }
-  #submarine { width: 96px; height: 36px; margin-left: -48px; }
+  #submarine { width: 96px; height: 36px; --waterline-offset: 25px; margin-left: -48px; }
 }
 @media (max-width: 800px) {
   #console-shell { width: calc(100% - 16px); margin: 8px auto; padding: 8px; }
   #console-grid { grid-template-columns: 1fr; }
   #ocean-view { min-height: 150px; }
-  #submarine { width: 96px; height: 36px; margin-left: -48px; }
+  #submarine { width: 96px; height: 36px; --waterline-offset: 25px; margin-left: -48px; }
   #dive-console { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .zone-panel { grid-column: 1 / -1; }
   #zone-labels { flex-direction: row; flex-wrap: wrap; }

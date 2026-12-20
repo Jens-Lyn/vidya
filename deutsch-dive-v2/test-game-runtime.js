@@ -213,6 +213,7 @@ async function createRuntime() {
   assert.equal(test.state.screen, "start");
   assert.equal(saveStore.get().settings.gameMode, "cruise");
   assert.equal(runtime.document.body.dataset.gameMode, "cruise");
+  assert.equal(elements.submarine.style.top, "calc(52% - var(--waterline-offset) + 0px)");
 
   await elements["btn-mute"].click();
   assert.equal(elements["btn-mute"].getAttribute("aria-pressed"), "true");

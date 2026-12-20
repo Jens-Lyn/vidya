@@ -8,8 +8,8 @@ prompt data:
   (and the deeper you dive). Daily prompts are seeded by date, so everyone
   gets the same dive.
 - **DeutschCruise** — inverted scoring: the more common the word, the more
-  points. Sail a WW2 battle cruiser across oceans, farther and farther from
-  Germany. Switch modes via the button in the lower right corner.
+  points. Sail KM Bismarck and other historical cruisers across oceans, farther
+  and farther from Germany. Switch modes via the button in the lower right corner.
 
 ## Run
 
@@ -48,9 +48,9 @@ The presentation uses original, code-drawn pixel assets inspired by the compact
 sprites and metal interfaces of early-1990s strategy games. The 192×72 Type IX
 submarine sprite (Dive mode) uses a blunt bow, tapered twin-shaft stern, stepped
 tower, flat railed deck, paired guns, and rust-brown lower hull. The 192×72
-battle cruiser sprite (Cruise mode) features a naval grey hull, red turret
-accents, twin funnels, and a stepped superstructure, sitting on an animated
-waterline. A low-resolution canvas renders the ocean or sky-and-sea horizon,
+KM Bismarck sprite (Cruise mode) features a dark grey hull, reddish-brown
+anti-fouling, four mirrored twin turrets, one raked funnel, and a stepped forward
+command tower, aligned with an animated waterline. A low-resolution canvas renders the ocean or sky-and-sea horizon,
 zone-specific creatures, particles, and answer bursts with nearest-neighbor
 scaling. The sidebar includes a live depth/distance gauge, minimap, and
 zone/ocean indicator. No image assets, fonts, or runtime dependencies are
@@ -74,7 +74,7 @@ is no separate sprite selector, and cycling does not affect scoring or movement.
 Each mode remembers its own position while the page is open.
 
 - **Dive:** Type IX → Gato-class → Kaichū → V-class → M-class → Type IX.
-- **Cruise:** Battlecruiser → USS Iowa → HMS Dreadnought → CSS Virginia → USS Monitor → Battlecruiser.
+- **Cruise:** KM Bismarck → USS Iowa → HMS Dreadnought → CSS Virginia → USS Monitor → KM Bismarck.
 
 The historical skins are stylized pixel-art concepts drawn on the same 192×72
 canvas as the original sprites; they do not change hitboxes or game mechanics.
@@ -91,20 +91,30 @@ Relative hull lengths are stylized for readability, not exact meter scaling.
   and the optional M-172 marking. The British HMS M-1 guide is not used as a
   Soviet Malyutka reference.
 - **Cruise:** USS Monitor is shortest, followed by CSS Virginia, HMS Dreadnought,
-  and USS Iowa. Iowa has three triple turrets (two forward, one aft), two wide
-  funnels, radar, stern aviation fittings, a dark boot-top over a red underwater
-  hull, and a 61 bow marking. Dreadnought has five twin turrets (one forward,
-  two aft, and two wing), two equal funnels, fore and aft pole masts with yards,
-  a black hull, red underwater hull, and a clipper-bow overhang. Virginia has a
-  continuous sloped casemate, two flagpoles, one stack, and a ram. Monitor has
-  one stepped cylindrical turret with two ports and no protruding barrels, plus
-  a tiny pilothouse, short stack, two vent boxes, and three signal flags.
+  KM Bismarck, and USS Iowa. The default KM Bismarck skin has a dark grey hull,
+  reddish-brown anti-fouling, a clipper bow, four mirrored twin main turrets,
+  three visible secondary twin mounts, scattered AA guns, one raked funnel, two
+  masts, a massive forward command tower, a smaller aft tower, and deck railings.
+  Iowa has three triple turrets (two forward, one aft), two wide funnels, radar,
+  stern aviation fittings, a dark boot-top over a red underwater hull, and a 61
+  bow marking. Dreadnought has five twin turrets (one forward, two aft, and two
+  wing), two equal funnels, fore and aft pole masts with yards, a black hull, red
+  underwater hull, and a clipper-bow overhang. Virginia has a continuous sloped
+  casemate, two flagpoles, one stack, and a ram. Monitor's deck extends in both
+  directions; its turret has one completely flat roof and two ports with no
+  protruding barrels, plus a tiny pilothouse, short stack, two vent boxes, and
+  three signal flags.
 
 Reference conflicts are resolved in favor of the attached pictures: Iowa shows
 two funnels rather than one, and Dreadnought's top-down view supports one forward,
 two aft, and two wing turrets rather than three forward. Monitor's small stack,
 pilothouse, and second vent box follow the written description where the picture
 is ambiguous. Flags are neutral signal shapes rather than national insignia.
+
+Surface-ship placement is waterline-aligned rather than using a fixed top offset.
+At zero progress, each sprite's internal waterline meets the 52% ocean horizon;
+progress adds at most 8px of downward drift. The offset is 50px on desktop and
+25px on smaller canvases, preserving the alignment as the sprite scales.
 
 Markings are cosmetic. SS-214 follows the requested USS Drum concept; the supplied
 profile alone did not confirm that identity. M-172 is optional historical flavor,
@@ -438,8 +448,9 @@ sm) is tied to score, just as depth is in Dive mode:
 port calls: Brest (2 000 sm, das vs. dass), Dakar (6 500 sm, Fugen-s), and
 Sydney (9 500 sm, Komma bei Infinitivgruppen).
 
-**Visual overhaul** — a side-view battle cruiser (naval grey hull, red turret
-accents, twin funnels) sits on the waterline against a sky-and-sea horizon.
+**Visual overhaul** — a side-view KM Bismarck (dark grey hull, reddish-brown
+anti-fouling, four mirrored twin turrets, one raked funnel) sits on the waterline
+against a sky-and-sea horizon.
 The minimap becomes a horizontal route chart with port markers. The console
 theme shifts from abyssal darkness to naval blue-grey. Particles drift
 horizontally like sea spray instead of rising like bubbles.

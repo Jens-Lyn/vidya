@@ -119,7 +119,7 @@ window.DD.graphics = (function () {
   ];
   const SPRITE_SETS = {
     dive: ["Type IX", "Gato-class", "Kaichū", "V-class", "M-class"],
-    cruise: ["Battlecruiser", "USS Iowa", "HMS Dreadnought", "CSS Virginia", "USS Monitor"],
+    cruise: ["KM Bismarck", "USS Iowa", "HMS Dreadnought", "CSS Virginia", "USS Monitor"],
   };
   const spriteIndexes = { dive: 0, cruise: 0 };
   const FONT = {
@@ -479,91 +479,7 @@ window.DD.graphics = (function () {
   }
 
   function drawShip() {
-    if (!submarineCtx) return;
-    const ctx = submarineCtx;
-    const colors = {
-      outline: "#0a0f14",
-      dark: "#2d3d4d",
-      mid: "#4d5d6d",
-      light: "#8d9daa",
-      deck: "#a8b8c0",
-      hull: "#3d4d5d",
-      hullDark: "#1d2d3d",
-      white: "#d4e0e4",
-      red: "#8d3d3d",
-      stack: "#1d2d3d",
-    };
-    function rect(x, y, w, h, color) {
-      ctx.fillStyle = colors[color] || color;
-      ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
-    }
-    function line(x0, y0, x1, y1, color, thickness) {
-      const size = thickness || 1;
-      const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
-      for (let i = 0; i <= steps; i++) {
-        const t = steps === 0 ? 0 : i / steps;
-        rect(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, size, size, color);
-      }
-    }
-    ctx.clearRect(0, 0, 192, 72);
-    const waterline = 50;
-    rect(4, waterline, 184, 2, "outline");
-    for (let x = 8; x < 188; x += 4) {
-      const wave = Math.round(Math.sin(x * 0.15 + frame * 0.1) * 1.5);
-      rect(x, waterline + wave, 3, 1, "light");
-    }
-    const hullTop = 38;
-    const hullBottom = waterline;
-    for (let y = hullTop; y <= hullBottom; y++) {
-      const t = (y - hullTop) / (hullBottom - hullTop);
-      const inset = Math.round(t * t * 12);
-      const bowInset = y < hullTop + 4 ? Math.round((hullTop + 4 - y) * 3) : 0;
-      rect(8 + inset + bowInset, y, 176 - inset * 2 - bowInset * 2, 1, y < hullTop + 3 ? "deck" : (y < waterline - 4 ? "hull" : "hullDark"));
-    }
-    rect(6, hullTop, 4, hullBottom - hullTop, "outline");
-    rect(182, hullTop + 4, 4, hullBottom - hullTop - 4, "outline");
-    rect(10, hullTop - 2, 172, 2, "outline");
-    rect(12, hullTop - 2, 168, 1, "deck");
-    rect(70, 20, 52, 18, "outline");
-    rect(73, 22, 46, 14, "mid");
-    rect(76, 24, 40, 10, "dark");
-    rect(80, 14, 32, 8, "outline");
-    rect(83, 16, 26, 5, "mid");
-    rect(88, 8, 16, 8, "outline");
-    rect(90, 10, 12, 5, "light");
-    rect(95, 4, 2, 6, "mid");
-    rect(92, 2, 8, 2, "outline");
-    rect(96, 0, 1, 4, "light");
-    rect(74, 26, 8, 6, "dark");
-    rect(110, 26, 8, 6, "dark");
-    rect(84, 28, 24, 6, "stack");
-    rect(86, 26, 20, 2, "outline");
-    if (frame % 4 < 2) {
-      rect(88, 22, 3, 4, "light");
-      rect(96, 20, 3, 6, "light");
-      rect(104, 22, 3, 4, "light");
-    }
-    rect(30, 30, 20, 6, "outline");
-    rect(32, 31, 16, 4, "mid");
-    rect(36, 26, 8, 5, "mid");
-    line(40, 27, 22, 22, "outline", 2);
-    rect(20, 20, 2, 4, "outline");
-    rect(142, 30, 20, 6, "outline");
-    rect(144, 31, 16, 4, "mid");
-    rect(148, 26, 8, 5, "mid");
-    line(152, 27, 170, 22, "outline", 2);
-    rect(170, 20, 2, 4, "outline");
-    rect(56, 32, 8, 4, "outline");
-    rect(58, 33, 4, 2, "red");
-    rect(128, 32, 8, 4, "outline");
-    rect(130, 33, 4, 2, "red");
-    for (const x of [20, 36, 52, 68, 124, 140, 156, 172]) {
-      rect(x, hullTop + 1, 3, 2, "outline");
-    }
-    rect(14, hullTop + 2, 2, 6, "mid");
-    rect(176, hullTop + 6, 2, 6, "mid");
-    drawPixelText(ctx, "D", 92, 17, colors.white, 1);
-    drawPixelText(ctx, "C", 100, 17, colors.white, 1);
+    drawCruiseConfig(BISMARCK_CONFIG);
   }
 
   function paintVariant(ctx, colors, paint) {
@@ -723,6 +639,24 @@ window.DD.graphics = (function () {
     }
   }
 
+  const BISMARCK_CONFIG = {
+    colors: { outline: "#101214", dark: "#343a3d", mid: "#626b6e", light: "#8d9494", deck: "#747b7d", hull: "#3b3f42", hullDark: "#24282b", lower: "#6b3528", lowerDark: "#3d211c", bootTop: "#17191b", accent: "#8d3d3d", white: "#d4d7d8" },
+    hullLeft: 4, hullRight: 178, hullTop: 38, waterline: 50, profile: "standard", underwater: { keelY: 66, bootTop: 2 }, clipperBow: true, funnelRake: 4, railedDeck: true,
+    mast: [[142,6,142,28],[134,10,150,10],[136,14,148,14],[70,14,70,38],[64,20,76,20],[66,26,74,26]],
+    towers: [[112,24,24,14],[116,16,18,10],[118,8,12,10],[120,2,8,8],[56,28,20,10],[62,22,12,8]], armor: [],
+    funnels: [[92,20,14,18]],
+    turrets: [
+      { x: 24, y: 33, w: 18, h: 6, barrels: [[32,34,12,29],[32,37,12,40]] },
+      { x: 42, y: 26, w: 18, h: 6, barrels: [[50,27,28,22],[50,30,28,33]] },
+      { x: 132, y: 26, w: 18, h: 6, barrels: [[142,27,164,22],[142,30,164,33]] },
+      { x: 150, y: 33, w: 18, h: 6, barrels: [[160,34,180,29],[160,37,180,40]] },
+    ],
+    secondaryTurrets: [[76,39,9],[90,39,9],[104,39,9]],
+    aaGuns: [[18,36,1],[36,34,-1],[54,36,1],[72,34,-1],[88,36,1],[110,34,-1],[128,36,1],[146,34,-1],[164,36,-1],[178,36,-1]],
+    boats: [], aircraft: [], flags: [], markings: [],
+    details: [[138,6,10,4,"dark"],[140,7,6,1,"light"],[118,12,12,4,"dark"],[122,4,4,3,"light"],[64,24,8,3,"dark"],[16,40,3,2,"outline"],[40,40,3,2,"outline"],[80,40,3,2,"outline"],[120,40,3,2,"outline"],[160,40,3,2,"outline"],[176,40,3,2,"outline"]], ram: false,
+  };
+
   const CRUISE_VARIANTS = [
     {
       colors: { outline: "#0a0f14", dark: "#2d3d4d", mid: "#5d6f7d", light: "#8d9daa", deck: "#27465e", hull: "#3d4d5d", hullDark: "#2c3f50", lower: "#a33b3f", lowerDark: "#6e272d", bootTop: "#10151a", accent: "#8d3d3d", white: "#d4e0e4" },
@@ -768,17 +702,16 @@ window.DD.graphics = (function () {
     },
     {
       colors: { outline: "#100d0c", dark: "#2d2525", mid: "#55504a", light: "#767068", deck: "#3a2928", hull: "#5d2828", hullDark: "#3d1c1f", lower: "#8a4a3c", lowerDark: "#5d322c", bootTop: "#241d1d", accent: "#5f8b83", signal: "#b34a4a", white: "#d8c7a8" },
-      hullLeft: 60, hullRight: 124, hullTop: 46, waterline: 52, profile: "low", underwater: { keelY: 62, bootTop: 2 },
-      mast: [], towers: [[108,38,10,8]],
-      armor: [[86,26,14,4],[82,29,22,5],[78,32,30,4]], funnels: [[68,34,7,12]],
-      turrets: [{ x: 78, y: 34, w: 30, h: 10, barrels: [] }], aaGuns: [], boats: [], aircraft: [], markings: [],
-      flags: [{ x: 60, y: 24, w: 5, h: 3, color: "white", pole: 28 }, { x: 92, y: 14, w: 8, h: 2, color: "signal", pole: 20 }, { x: 120, y: 24, w: 5, h: 3, color: "accent", pole: 28 }],
-      details: [[88,36,3,5,"outline"],[98,36,3,5,"outline"],[62,45,5,4,"dark"],[116,45,5,4,"dark"],[63,46,3,2,"mid"],[117,46,3,2,"mid"],[111,40,4,2,"dark"],[88,27,10,1,"light"]], ram: false,
+      hullLeft: 40, hullRight: 150, hullTop: 46, waterline: 52, profile: "low", underwater: { keelY: 62, bootTop: 2 },
+      mast: [], towers: [[130,38,10,8]],
+      armor: [[80,28,30,4]], funnels: [[54,34,7,12]],
+      turrets: [{ x: 78, y: 32, w: 30, h: 12, barrels: [] }], aaGuns: [], boats: [], aircraft: [], markings: [],
+      flags: [{ x: 42, y: 24, w: 5, h: 3, color: "white", pole: 28 }, { x: 92, y: 14, w: 8, h: 2, color: "signal", pole: 20 }, { x: 146, y: 24, w: 5, h: 3, color: "accent", pole: 28 }],
+      details: [[88,36,3,5,"outline"],[98,36,3,5,"outline"],[46,45,5,4,"dark"],[136,45,5,4,"dark"],[47,46,3,2,"mid"],[137,46,3,2,"mid"],[133,40,4,2,"dark"],[82,28,26,1,"light"]], ram: false,
     },
   ];
 
-  function drawCruiseVariant(index) {
-    const c = CRUISE_VARIANTS[index - 1];
+  function drawCruiseConfig(c) {
     if (!c || !submarineCtx) return;
     const ctx = submarineCtx;
     ctx.clearRect(0, 0, 192, 72);
@@ -819,6 +752,10 @@ window.DD.graphics = (function () {
       rect(deckRight - 2, c.hullTop + 4, 4, waterline - c.hullTop - 4, "outline");
       rect(c.hullLeft + 2, c.hullTop - 2, deckRight - c.hullLeft - 4, 2, "outline");
       rect(c.hullLeft + 4, c.hullTop - 2, deckRight - c.hullLeft - 8, 1, "deck");
+      if (c.railedDeck) {
+        line(c.hullLeft + 6, c.hullTop - 4, c.hullRight - 6, c.hullTop - 4, "light", 1);
+        for (let x = c.hullLeft + 6; x <= c.hullRight - 6; x += 8) rect(x, c.hullTop - 4, 1, 4, "mid");
+      }
       for (const mast of c.mast) line(mast[0], mast[1], mast[2], mast[3], "mid", 1);
       if (c.casemate) {
         const armor = c.casemate;
@@ -838,15 +775,30 @@ window.DD.graphics = (function () {
         });
       }
       for (const [x, y, w, h] of c.funnels) {
-        rect(x, y, w, h, "outline");
-        rect(x + 2, y + 2, w - 4, h - 2, "mid");
-        rect(x, y, w, 2, c.funnelCap || "dark");
-        if (c.funnelRim) rect(x, y, w, 1, c.funnelRim);
+        if (c.funnelRake) {
+          for (let row = 0; row < h; row++) {
+            const offset = Math.round((h - 1 - row) / Math.max(1, h - 1) * c.funnelRake);
+            rect(x + offset, y + row, w, 1, row < 2 ? (c.funnelCap || "dark") : "outline");
+            if (row >= 2 && row < h - 1) rect(x + offset + 2, y + row, w - 4, 1, "mid");
+          }
+          if (c.funnelRim) rect(x + c.funnelRake, y, w, 1, c.funnelRim);
+        } else {
+          rect(x, y, w, h, "outline");
+          rect(x + 2, y + 2, w - 4, h - 2, "mid");
+          rect(x, y, w, 2, c.funnelCap || "dark");
+          if (c.funnelRim) rect(x, y, w, 1, c.funnelRim);
+        }
       }
       for (const turret of c.turrets) {
         rect(turret.x, turret.y, turret.w, turret.h, "outline");
         rect(turret.x + 2, turret.y + 2, turret.w - 4, Math.max(1, turret.h - 4), "mid");
         for (const barrel of turret.barrels || []) line(barrel[0], barrel[1], barrel[2], barrel[3], "outline", 2);
+      }
+      for (const [x, y, w] of c.secondaryTurrets || []) {
+        rect(x, y, w, 4, "outline");
+        rect(x + 2, y + 1, w - 4, 2, "dark");
+        line(x + 3, y + 4, x + 3, y + 7, "outline", 1);
+        line(x + w - 3, y + 4, x + w - 3, y + 7, "outline", 1);
       }
       for (const [x, y, direction] of c.aaGuns || []) {
         rect(x, y, 4, 2, "dark");
@@ -876,6 +828,10 @@ window.DD.graphics = (function () {
     for (const marking of c.markings || []) {
       drawPixelText(ctx, marking.text, marking.x, marking.y, c.colors[marking.color] || marking.color, marking.scale || 1);
     }
+  }
+
+  function drawCruiseVariant(index) {
+    drawCruiseConfig(CRUISE_VARIANTS[index - 1]);
   }
 
   function drawDiveSprite() {

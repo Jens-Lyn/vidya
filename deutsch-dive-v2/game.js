@@ -361,7 +361,7 @@ const el = {
 
 function currentSpriteName() {
   if (window.DD && DD.graphics && DD.graphics.getSpriteName) return DD.graphics.getSpriteName();
-  return state.gameMode === "cruise" ? "Battlecruiser" : "Type IX";
+  return state.gameMode === "cruise" ? "KM Bismarck" : "Type IX";
 }
 
 function updateSpriteLabels() {
@@ -528,7 +528,9 @@ function updateDepth() {
   }
   document.body.dataset.zone = String(zoneIndex);
   document.body.dataset.gameMode = state.gameMode;
-  if (el.submarine) el.submarine.style.top = isCruise ? (30 + f * 10) + "%" : (6 + f * 68) + "%";
+  if (el.submarine) {
+    el.submarine.style.top = isCruise ? "calc(52% - var(--waterline-offset) + " + Math.round(f * 8) + "px)" : (6 + f * 68) + "%";
+  }
   if (el.depthReadout) el.depthReadout.textContent = label;
   if (el.depthMarker) el.depthMarker.style.top = (f * 100) + "%";
   if (el.depthGauge) el.depthGauge.setAttribute("aria-label", (isCruise ? "Entfernung " : "Tauchtiefe ") + label);

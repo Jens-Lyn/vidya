@@ -48,6 +48,10 @@ function rightEdge(calls) {
   return Math.max(...calls.map((call) => call.x + call.w));
 }
 
+function leftEdge(calls) {
+  return Math.min(...calls.map((call) => call.x));
+}
+
 function countColor(calls, color) {
   return calls.filter((call) => call.color === color).length;
 }
@@ -192,10 +196,10 @@ const cruiseMinimap = makeCanvas(176, 104);
 graphics.init({ sea: cruiseSea, submarine: cruiseShip, minimap: cruiseMinimap });
 graphics.setMode("cruise");
 assert(cruiseShip.ctx.calls.fillRect.length > 40, "cruise ship sprite is drawn from pixel rectangles");
-assert(cruiseShip.ctx.calls.fillRect.some((call) => call.color === "#3d4d5d"), "cruise ship uses naval hull grey");
-assert(cruiseShip.ctx.calls.fillRect.some((call) => call.color === "#8d3d3d"), "cruise ship has red turret accents");
+assert(cruiseShip.ctx.calls.fillRect.some((call) => call.color === "#3b3f42"), "KM Bismarck uses a dark Kriegsmarine hull grey");
+assert(cruiseShip.ctx.calls.fillRect.some((call) => call.color === "#6b3528"), "KM Bismarck uses reddish-brown anti-fouling");
 assert(cruiseShip.ctx.calls.fillRect.some((call) => call.y <= 50 && call.h >= 1), "cruise ship sits at the waterline");
-const cruiseOrder = ["USS Iowa", "HMS Dreadnought", "CSS Virginia", "USS Monitor", "Battlecruiser"];
+const cruiseOrder = ["USS Iowa", "HMS Dreadnought", "CSS Virginia", "USS Monitor", "KM Bismarck"];
 cruiseShip.ctx.calls.fillRect = [];
 graphics.setMode("cruise");
 const cruiseSignatures = new Set([JSON.stringify(cruiseShip.ctx.calls.fillRect)]);
@@ -209,9 +213,14 @@ for (const expected of cruiseOrder) {
   cruiseSignatures.add(JSON.stringify(cruiseFrames[expected]));
 }
 assert(cruiseSignatures.size === 5, "all five Cruise sprites have distinct pixel output");
-assert(graphics.getSpriteName() === "Battlecruiser", "Cruise cycle wraps to the original sprite");
+assert(graphics.getSpriteName() === "KM Bismarck", "Cruise cycle wraps to the original sprite");
 assert(rightEdge(cruiseFrames["USS Monitor"]) < rightEdge(cruiseFrames["CSS Virginia"]) && rightEdge(cruiseFrames["CSS Virginia"]) < rightEdge(cruiseFrames["HMS Dreadnought"]) && rightEdge(cruiseFrames["HMS Dreadnought"]) < rightEdge(cruiseFrames["USS Iowa"]), "Cruise skins follow the shared-scale hull-length order");
 assert(Object.values(cruiseFrames).every((calls) => calls.every((call) => call.x >= 0 && call.y >= 0 && call.x + call.w <= 192 && call.y + call.h <= 72)), "Cruise skins stay inside the native sprite canvas");
+assert([[24,33,18,6],[42,26,18,6],[132,26,18,6],[150,33,18,6]].every(([x,y,w,h]) => hasRect(cruiseFrames["KM Bismarck"], x, y, w, h, "#101214")), "Bismarck renders two mirrored twin-turret pairs");
+assert([[76,39,9,4],[90,39,9,4],[104,39,9,4]].every(([x,y,w,h]) => hasRect(cruiseFrames["KM Bismarck"], x, y, w, h, "#101214")), "Bismarck renders three visible secondary twin mounts");
+assert(hasRect(cruiseFrames["KM Bismarck"], 96, 20, 14, 1, "#343a3d") && hasRect(cruiseFrames["KM Bismarck"], 92, 37, 14, 1, "#101214"), "Bismarck renders one slightly raked funnel");
+assert(hasRect(cruiseFrames["KM Bismarck"], 120, 2, 8, 8, "#101214") && hasRect(cruiseFrames["KM Bismarck"], 62, 22, 12, 8, "#101214") && hasRect(cruiseFrames["KM Bismarck"], 138, 6, 10, 4, "#343a3d") && hasRect(cruiseFrames["KM Bismarck"], 142, 6, 1, 1, "#626b6e") && hasRect(cruiseFrames["KM Bismarck"], 70, 14, 1, 1, "#626b6e"), "Bismarck renders a peak forward tower, smaller aft tower, and two visible masts");
+assert(hasRect(cruiseFrames["KM Bismarck"], 10, 34, 1, 1, "#8d9494") && hasRect(cruiseFrames["KM Bismarck"], 18, 34, 1, 4, "#626b6e") && countColor(cruiseFrames["KM Bismarck"], "#6b3528") > 8 && hasRect(cruiseFrames["KM Bismarck"], 184, 42, 4, 8, "#101214"), "Bismarck renders deck railings, reddish-brown anti-fouling, and its clipper bow");
 assert(hasRect(cruiseFrames["USS Iowa"], 44, 30, 20, 6, "#0a0f14") && hasRect(cruiseFrames["USS Iowa"], 122, 33, 20, 5, "#0a0f14") && hasRect(cruiseFrames["USS Iowa"], 140, 25, 20, 6, "#0a0f14"), "Iowa renders one aft and two forward triple-turret mounts");
 assert(hasRect(cruiseFrames["USS Iowa"], 72, 25, 12, 8, "#0a0f14") && hasRect(cruiseFrames["USS Iowa"], 100, 25, 12, 8, "#0a0f14"), "Iowa keeps two wide, short funnels");
 assert(countColor(cruiseFrames["USS Iowa"], "#a33b3f") > 8 && countColor(cruiseFrames["USS Iowa"], "#10151a") >= 2 && countColor(cruiseFrames["USS Iowa"], "#d4e0e4") > 5, "Iowa renders its red underwater hull, dark boot-top, and 61 marking");
@@ -223,10 +232,11 @@ assert(hasRect(cruiseFrames["HMS Dreadnought"], 110, 0, 1, 1, "#6f7776") && hasR
 assert(countColor(cruiseFrames["HMS Dreadnought"], "#151619") > 4 && countColor(cruiseFrames["HMS Dreadnought"], "#7d2c32") > 8 && hasRect(cruiseFrames["HMS Dreadnought"], 172, 42, 4, 8, "#11100e"), "Dreadnought renders its black hull, red underwater hull, and clipper-bow overhang");
 assert(hasRect(cruiseFrames["CSS Virginia"], 66, 28, 56, 1, "#101214") && hasRect(cruiseFrames["CSS Virginia"], 50, 42, 88, 1, "#101214") && hasRect(cruiseFrames["CSS Virginia"], 148, 47, 6, 2, "#626a6d"), "Virginia renders a continuous sloped casemate and ram");
 assert(hasRect(cruiseFrames["CSS Virginia"], 88, 14, 12, 16, "#101214") && hasRect(cruiseFrames["CSS Virginia"], 59, 12, 5, 3, "#d4d7d8") && hasRect(cruiseFrames["CSS Virginia"], 135, 12, 5, 3, "#8a5a40"), "Virginia renders one stack and two flagpoles");
-assert(hasRect(cruiseFrames["USS Monitor"], 78, 34, 30, 10, "#100d0c") && hasRect(cruiseFrames["USS Monitor"], 86, 26, 14, 4, "#100d0c") && hasRect(cruiseFrames["USS Monitor"], 88, 36, 3, 5, "#100d0c") && hasRect(cruiseFrames["USS Monitor"], 98, 36, 3, 5, "#100d0c"), "Monitor renders a stepped cylindrical turret with two ports");
-assert(!hasRect(cruiseFrames["USS Monitor"], 94, 34, 2, 2, "#100d0c") && !hasRect(cruiseFrames["USS Monitor"], 94, 39, 2, 2, "#100d0c"), "Monitor does not render protruding gun barrels");
-assert(hasRect(cruiseFrames["USS Monitor"], 68, 34, 7, 12, "#100d0c") && hasRect(cruiseFrames["USS Monitor"], 108, 38, 10, 8, "#100d0c") && hasRect(cruiseFrames["USS Monitor"], 62, 45, 5, 4, "#2d2525") && hasRect(cruiseFrames["USS Monitor"], 116, 45, 5, 4, "#2d2525"), "Monitor renders its small stack, pilothouse, and two vent boxes");
-assert(hasRect(cruiseFrames["USS Monitor"], 61, 24, 5, 3, "#d8c7a8") && hasRect(cruiseFrames["USS Monitor"], 93, 14, 8, 2, "#b34a4a") && hasRect(cruiseFrames["USS Monitor"], 121, 24, 5, 3, "#5f8b83") && countColor(cruiseFrames["USS Monitor"], "#8a4a3c") >= 4, "Monitor renders three signal flags and its lighter underwater hull");
+assert(leftEdge(cruiseFrames["USS Monitor"]) === 38 && rightEdge(cruiseFrames["USS Monitor"]) === 152, "Monitor deck extends in both directions");
+assert(hasRect(cruiseFrames["USS Monitor"], 80, 28, 30, 4, "#100d0c") && hasRect(cruiseFrames["USS Monitor"], 82, 28, 26, 1, "#767068") && hasRect(cruiseFrames["USS Monitor"], 78, 32, 30, 12, "#100d0c") && hasRect(cruiseFrames["USS Monitor"], 88, 36, 3, 5, "#100d0c") && hasRect(cruiseFrames["USS Monitor"], 98, 36, 3, 5, "#100d0c"), "Monitor renders one completely flat turret roof and two ports");
+assert(!hasRect(cruiseFrames["USS Monitor"], 86, 26, 14, 4, "#100d0c") && !hasRect(cruiseFrames["USS Monitor"], 82, 29, 22, 5, "#100d0c") && !hasRect(cruiseFrames["USS Monitor"], 94, 34, 2, 2, "#100d0c") && !hasRect(cruiseFrames["USS Monitor"], 94, 39, 2, 2, "#100d0c"), "Monitor removes stepped roof layers and protruding barrels");
+assert(hasRect(cruiseFrames["USS Monitor"], 54, 34, 7, 12, "#100d0c") && hasRect(cruiseFrames["USS Monitor"], 130, 38, 10, 8, "#100d0c") && hasRect(cruiseFrames["USS Monitor"], 46, 45, 5, 4, "#2d2525") && hasRect(cruiseFrames["USS Monitor"], 136, 45, 5, 4, "#2d2525"), "Monitor renders its small stack, pilothouse, and two vent boxes");
+assert(hasRect(cruiseFrames["USS Monitor"], 43, 24, 5, 3, "#d8c7a8") && hasRect(cruiseFrames["USS Monitor"], 93, 14, 8, 2, "#b34a4a") && hasRect(cruiseFrames["USS Monitor"], 147, 24, 5, 3, "#5f8b83") && countColor(cruiseFrames["USS Monitor"], "#8a4a3c") >= 4, "Monitor renders three signal flags and its lighter underwater hull");
 assert(cruiseMinimap.ctx.calls.fillRect.length > 30, "cruise minimap renders horizontal route");
 graphics.setDepth(6000, 12000);
 assert(cruiseSea.ctx.calls.drawImage.length >= 1, "cruise ocean background is rendered");
@@ -234,7 +244,7 @@ graphics.setMode("dive");
 assert(typeof graphics.setMode === "function", "mode can switch back to dive");
 graphics.cycleSprite();
 graphics.setMode("cruise");
-assert(graphics.getSpriteName() === "Battlecruiser", "Cruise keeps an independent sprite position");
+assert(graphics.getSpriteName() === "KM Bismarck", "Cruise keeps an independent sprite position");
 graphics.cycleSprite();
 graphics.setMode("dive");
 assert(graphics.getSpriteName() === "Gato-class", "Dive remembers its sprite after a mode switch");
@@ -264,6 +274,8 @@ assert(html.indexOf('src="save.js"') < html.indexOf('src="audio.js"'), "save sto
 assert(game.includes("DD.audio.sfx.milestone()"), "milestones invoke the chiptune sonar cue");
 assert(game.includes('el.btnMute.setAttribute("aria-pressed"'), "mute button exposes its pressed state");
 const css = fs.readFileSync(path.join(__dirname, "style.css"), "utf8");
+assert(game.includes("calc(52% - var(--waterline-offset)"), "cruiser placement aligns the sprite waterline with the ocean horizon");
+assert(css.includes("--waterline-offset: 50px") && css.includes("--waterline-offset: 25px"), "waterline offset scales for desktop and small canvases");
 assert(css.includes("@keyframes scorePop") && css.includes("steps(5, end)"), "score feedback uses stepped pixel animation");
 assert(!css.includes("rotate(-0.5deg)") && !css.includes("rotate(0.5deg)"), "ship bob no longer uses subpixel rotation");
 const readme = fs.readFileSync(path.join(__dirname, "README.md"), "utf8");
