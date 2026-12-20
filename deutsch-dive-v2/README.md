@@ -123,7 +123,8 @@ not a marking visible in the supplied M-class reference.
 
 ## Answer validation
 
-- Case-insensitive, whitespace-tolerant.
+- Case-insensitive, whitespace-tolerant, and NFC-normalized before folding, so
+  composed and decomposed Unicode input match consistently.
 - Umlauts are folded: `ä→ae`, `ö→oe`, `ü→ue`, `ß→ss`, so `schön` and `schoen`
   both match.
 - Article prompts (`der/die/das`) require the article in the answer; a bare
@@ -136,10 +137,10 @@ not a marking visible in the supplied M-class reference.
 
 Run `node test-recognition.js` for synthetic grader cases, canonical and negative
 smoke tests across all 22 categories, every bank alias, and compound parsing.
-Its five characterization cases record current non-infinitive verb stemming,
-first-match ambiguous stemming, plural stemming, decomposed Unicode rejection,
-and wrong-article feedback. These are baseline observations, not approved
-policy; changing them requires a separate reviewed recognition batch.
+Its four characterization cases record current non-infinitive verb stemming,
+first-match ambiguous stemming, plural stemming, and wrong-article feedback.
+These are baseline observations, not approved policy; changing them requires a
+separate reviewed recognition batch.
 
 ## Data format
 

@@ -30,6 +30,8 @@ function createGrader(prompt, gameMode = "dive") {
 {
   const grader = createGrader({ pack: "schoen:60|weiss:30|strasse:15" });
   assert.deepEqual(grader.grade("Schön"), { points: 60, accepted: "schoen" });
+  assert.deepEqual(grader.grade("scho\u0308n"), { points: 60, accepted: "schoen" });
+  assert.deepEqual(grader.grade("SCHO\u0308N"), { points: 60, accepted: "schoen" });
   assert.deepEqual(grader.grade("Weiß"), { points: 30, accepted: "weiss" });
   assert.deepEqual(grader.grade("STRASSE"), { points: 15, accepted: "strasse" });
 }
@@ -81,11 +83,6 @@ characterize(
   { points: 30, accepted: "hunde", stem: "hund" }
 );
 characterize(
-  { pack: "schoen:60" },
-  "scho\u0308n",
-  { points: 0, accepted: null, reason: "unknown", suggestion: "schoen" }
-);
-characterize(
   { article: "der", pack: "der tisch:10" },
   "die tisch",
   { points: 0, accepted: null, reason: "unknown", suggestion: "der tisch" }
@@ -126,5 +123,5 @@ for (const category of bank.categories) {
 }
 assert.equal(aliasCases, 2);
 assert.ok(compoundCases > 0);
-assert.equal(characterizationCases, 5);
+assert.equal(characterizationCases, 4);
 console.log("Answer recognition tests passed: " + canonicalCases + " canonical, " + negativeCases + " negative, " + aliasCases + " alias, " + compoundCases + " compound, and " + characterizationCases + " characterization cases");
