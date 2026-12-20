@@ -27,6 +27,9 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `audit-game-bank.js` — full structural, scoring, overlap, and content-review audit
 - `balance-simulator.js` — deterministic daily/practice and Dive/Cruise balance simulations
 - `entry-pipeline.js` — aggregation, entity resolution, cleaning, rarity, and tiering
+- `medizin-import.js` — deterministic bulk-list cleaning, POS/gender inference, target deduplication, and dry-run reports
+- `manual-entries.js` / `src/manual-entries.csv` — validated explicit answers that bypass automatic derivation
+- `reports/medizin-import-summary.json` — bulk-import counts and every unplaced row
 - `people-entry-policy.js` / `PEOPLE_ENTRY_RULES.md` — conservative nationality/birthplace rules, identity deduplication, and no-apply people review
 - `adapters/` — read-only dictionary, taxonomy, place, thesaurus, and PhonD2 source adapters
 - `pipeline-plan.js` — dry-run impact reports and validation gates between stages
@@ -36,6 +39,8 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `test-adapter-cli.js` — fetch CLI, snapshot-output, and credential-safety tests
 - `test-phond2.js` — PhonD2 parsing, filtering, deduplication, and pagination tests
 - `test-pipeline.js` — pipeline, CLI, generated-data, and alias-scoring tests
+- `test-medizin-import.js` — bulk-list cleaning, classification, deduplication, determinism, and overwrite-safety tests
+- `test-manual-entries.js` — manual-entry validation and generated-bank synchronization tests
 - `test-recognition.js` — golden grader cases, all-category smoke tests, and stemming/suggestion boundaries
 - `test-graphics.js` — headless canvas, pixel-effect, and DOM smoke tests (dive + cruise)
 - `test-game-bank.js` — adversarial validator, audit, CLI, and legacy-regression fixtures
@@ -183,9 +188,9 @@ automatically mapped onto the existing Zipf thresholds.
 
 ## Open-licence entry additions
 
-The attached books, library titles, and word lists were used as candidate leads
-only. No definitions or other expressive text from all-rights-reserved editions
-are copied. Every imported form below was independently checked for meaning and POS
+The attached books, library titles, and earlier candidate lists were used as
+candidate leads only. No definitions or other expressive text from
+all-rights-reserved editions are copied. Every imported form below was independently checked for meaning and POS
 against these open pages, and for category compatibility and absence from the bank:
 
 | Form | Bank placement | Open evidence |
@@ -208,6 +213,72 @@ same licence, with attribution to Wikimedia contributors. Candidates without
 open evidence, reliable spelling, compatible categorization, or a clear sense
 relationship were excluded.
 
+## User-confirmed bulk list import
+
+The user supplied `Medizin.txt` and explicitly confirmed both form validity and
+permission to reuse the list for a bulk import. This is separate from the
+open-evidence additions above: the bulk classifier uses deterministic surface
+rules and does **not** claim independent lexical verification.
+
+`medizin-import.js` defaults to a dry run and writes a JSON report without
+changing the bank. `--write deutsch-dive-v2/src/manual-entries.csv` applies the
+same report to the explicit manual-entry source. Overwriting an existing manual
+file requires explicit `--force`; even with `--force`, an empty plan cannot replace
+a non-empty file. The raw upload is not committed; the resulting
+[manual entries](src/manual-entries.csv) and [compact review
+report](reports/medizin-import-summary.json) are checked in.
+
+| Metric | Count |
+| --- | ---: |
+| Input rows | 25,593 |
+| Rejected rows | 7,102 |
+| Forms with new placements | 16,335 |
+| New category placements | 29,491 |
+| Existing placements skipped | 1,262 |
+| Existing-only forms | 582 |
+| Forms left unplaced | 1,571 |
+
+Rejections comprise 1,354 abbreviations, 1,868 direct-Latin candidates, 2,297
+multiword rows, 1,410 multi-form rows, 91 affixes, and 82 other formatting or
+alternative rows. Exact forms already attested in the curated noun bank and
+recognized German medical suffixes are not rejected merely for having Latin-looking
+endings.
+
+| Category | New answers |
+| --- | ---: |
+| `b` | 748 |
+| `s` | 1,513 |
+| `lang` | 6,936 |
+| `der` | 1,742 |
+| `die` | 9,274 |
+| `das` | 1,492 |
+| `verben` | 69 |
+| `adjektive` | 2,411 |
+| `sch` | 964 |
+| `umlaut` | 2,448 |
+| `kompositum` | 1,894 |
+
+Classification rules:
+
+- Explicit `m`/`f`/`nt`/`n`/`pl`/`adj`/`v` labels take precedence over inference.
+- Verb/adjective suffix models and noun-gender suffix models are learned from the
+  existing curated CSVs. High-precision gender rules and nominalized verbs such as
+  `Atmen` are applied before the statistical backoff; unknown genders stay unassigned.
+- Comparatives require a curated exception or a positive adjective stem with regular
+  or umlaut formation. Separable-verb placement requires an explicit verb label or an
+  unambiguous `-ieren` infinitive. No unsupported `steigerung` or `trennbar` rows were added.
+- OCR emphasis markers and unambiguous syllabification slashes are removed. Abbreviations,
+  direct-Latin candidates, multiword/multi-form rows, affixes, and unsafe formatting are excluded.
+- Every placement is checked with `categoryViolation` and deduplicated against the
+  answers and aliases in its target category. For example, `adlreinolstaltisch` is included
+  in `adjektive`, `lang`, and `sch` under the confirmed surface rules.
+
+Only explicit submitted forms are present in `manual-entries.csv`; these rows do not
+trigger automatic plurals, declensions, comparatives, or participles. The build validates
+their categories, points, displays, and normalized uniqueness, and repeated rebuilds are
+byte-identical. The 1,571 rows that fit no category without guessing a gender or meaning
+are listed individually in the compact report rather than silently imported or discarded.
+
 ## Game-bank quality tools
 
 ```sh
@@ -224,9 +295,9 @@ banks and requires the generated files to remain unchanged.
 
 `audit:bank` scans every answer and writes [GAME_BANK_AUDIT.md](GAME_BANK_AUDIT.md)
 plus [reports/game-bank-audit.json](reports/game-bank-audit.json). The current
-scan covers 492,060 answers with zero structural errors or warnings. It records
-42,605 intentional cross-category shared keys, 20,699 category-specific score
-conflicts for review, and 61 non-blocking content/corpus review cues: 47
+scan covers 521,551 answers with zero structural errors or warnings. It records
+46,981 intentional cross-category shared keys, 23,619 category-specific score
+conflicts for review, and 63 non-blocking content/corpus review cues: 49
 reconstructed-display checks, 11 corpus-coverage checks, and three single-tier
 categories. Shared master-word answers are not automatically duplicates.
 

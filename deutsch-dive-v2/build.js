@@ -4,6 +4,8 @@ const fs = require("fs");
 const path = require("path");
 const { applyAliasMap, approvedGemKey, normalize, reviewedPoints } = require("./entry-pipeline");
 const { bareKey, displayBare, letterLength, createLengthScorer, hasActualUmlaut, spellingRank, preferredDisplay, displayForm, showFor } = require("./scoring");
+const { categoryViolation } = require("./game-bank");
+const { readManualEntries, groupManualEntries } = require("./manual-entries");
 
 const SRC = path.join(__dirname, "src");
 const DATA = path.join(__dirname, "data");
@@ -84,6 +86,8 @@ const CATEGORIES = [
   { slug: "verbpraep", text: "Nenne ein Verb mit Präposition (z. B. „warten auf“)!" },
   { slug: "dativplural", text: "Nenne ein Nomen im Dativ Plural mit -n (z. B. „den Kindern“)!" },
 ];
+const manualEntries = readManualEntries(__dirname, new Set(CATEGORIES.map((category) => category.slug)));
+const manualBySlug = groupManualEntries(manualEntries);
 
 // Load existing banks as base so regeneration never loses hand-added entries.
 // Base = data/*.js if present, else legacy data.js.
@@ -800,6 +804,19 @@ for (const cat of CATEGORIES) {
   for (const [key, display] of compoundDisplays) {
     if (Object.prototype.hasOwnProperty.call(answers, key)) setShow(key, display, true);
   }
+  const manualPoints = new Map();
+  for (const entry of manualBySlug.get(cat.slug) || []) {
+    const display = preferredDisplay(entry.key, [entry.display]);
+    const violation = categoryViolation(cat.slug, entry.key, display);
+    if (violation) throw new Error("Manual entry violates category " + cat.slug + ": " + entry.key + " (" + violation + ")");
+    if (!Object.prototype.hasOwnProperty.call(answers, entry.key)) {
+      answers[entry.key] = entry.points;
+      added++;
+    }
+    seen.add(entry.key);
+    setShow(entry.key, display, true);
+    manualPoints.set(entry.key, entry.points);
+  }
   if (cat.filter) {
     for (const key of Object.keys(answers)) if (!cat.filter(key, displayFor(key))) delete answers[key];
     for (const key of Object.keys(aliases)) {
@@ -826,6 +843,7 @@ for (const cat of CATEGORIES) {
   }
   // Rescore everything (incl. preserved base entries) so stale scores never survive
   if (scoreFn) for (const k of Object.keys(answers)) answers[k] = scoreFn(k, displayFor(k));
+  for (const [key, points] of manualPoints) if (Object.prototype.hasOwnProperty.call(answers, key)) answers[key] = points;
   for (const k of Object.keys(answers)) if (LEGENDARY_WORDS.has(k)) answers[k] = 100;
   const rarityReviews = (ENTRY_REVIEWS.rarity || {})[cat.slug] || {};
   for (const [rawKey, decision] of Object.entries(rarityReviews)) {

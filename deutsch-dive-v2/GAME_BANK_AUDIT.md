@@ -1,42 +1,42 @@
 # DeutschDive game-bank audit
 
-Generated: 2026-12-20T20:29:30.264Z
+Generated: 2026-12-20T21:26:15.191Z
 
 ## Scope and result
 
 Every generated answer, alias, compound, display form, manifest row, and category rule was scanned. This audit applied no content decisions.
 
 - Categories: **22**
-- Canonical answers: **492060**
+- Canonical answers: **521551**
 - Aliases: **3**
 - Structural validation: **0 errors**, **0 warnings**
-- Unique answer keys across categories: **438500**
-- Keys shared by multiple categories: **42605**
-- Shared keys with category-specific scores: **20699**
-- Answers without direct corpus frequency: **452666 (91.99%)**
-- Linguistic/content review findings: **61**
+- Unique answer keys across categories: **462415**
+- Keys shared by multiple categories: **46981**
+- Shared keys with category-specific scores: **23619**
+- Answers without direct corpus frequency: **482062 (92.43%)**
+- Linguistic/content review findings: **63**
 - Source spelling conflicts: **12** (12 quarantined)
 
 ## Categories
 
 | Category | Answers | Unknown freq. | Dive avg. | Cruise avg. | Shared keys | Score conflicts |
 |---|---:|---:|---:|---:|---:|---:|
-| tiere | 971 | 73.53% | 51.73 | 45.14 | 434 | 52 |
+| tiere | 971 | 73.53% | 51.73 | 45.14 | 435 | 52 |
 | obst | 315 | 85.08% | 36.41 | 59.84 | 88 | 15 |
-| b | 9312 | 82.69% | 52.64 | 44.88 | 5533 | 2438 |
-| s | 15216 | 85.23% | 55.83 | 42.52 | 9531 | 3018 |
-| lang | 20949 | 97.74% | 63.62 | 37.13 | 11116 | 9180 |
-| der | 35968 | 85.43% | 56.85 | 41.65 | 0 | 0 |
-| die | 148413 | 94.73% | 62.42 | 37.58 | 0 | 0 |
-| das | 25690 | 89.39% | 60.88 | 38.67 | 0 | 0 |
+| b | 10060 | 83.93% | 53.72 | 44.07 | 6055 | 2783 |
+| s | 16729 | 86.54% | 56.75 | 41.83 | 10583 | 3671 |
+| lang | 27885 | 98.3% | 65.01 | 36.06 | 14207 | 11752 |
+| der | 37710 | 86.07% | 57.3 | 41.32 | 0 | 0 |
+| die | 157687 | 95.03% | 62.94 | 37.19 | 0 | 0 |
+| das | 27182 | 89.96% | 61.4 | 38.29 | 0 | 0 |
 | personen | 2959 | 98.24% | 42.36 | 51.91 | 1143 | 582 |
 | staedte | 9510 | 97% | 52.56 | 44.64 | 3884 | 2161 |
-| lebensmittel | 1173 | 75.87% | 48.72 | 48.3 | 572 | 126 |
-| verben | 14221 | 72.99% | 69.04 | 32.83 | 8257 | 5407 |
-| adjektive | 85036 | 93.06% | 60.3 | 39.23 | 12939 | 4670 |
-| sch | 20477 | 88.36% | 63.12 | 36.94 | 16041 | 6399 |
-| umlaut | 35999 | 90.68% | 61.21 | 38.67 | 15245 | 7568 |
-| kompositum | 6002 | 94.64% | 52.54 | 44.59 | 3345 | 1557 |
+| lebensmittel | 1173 | 75.87% | 48.72 | 48.3 | 573 | 126 |
+| verben | 14290 | 73.12% | 69.03 | 32.84 | 8273 | 5421 |
+| adjektive | 87447 | 93.24% | 60.34 | 39.2 | 14247 | 5395 |
+| sch | 21441 | 88.88% | 63.61 | 36.57 | 16942 | 6923 |
+| umlaut | 38447 | 91.27% | 62.06 | 38.01 | 17104 | 8982 |
+| kompositum | 7896 | 95.29% | 53.61 | 43.77 | 4546 | 2152 |
 | steigerung | 25145 | 97.15% | 45.76 | 49.42 | 4020 | 2136 |
 | trennbar | 4000 | 79.65% | 40.59 | 52.39 | 4000 | 3186 |
 | modalverb | 7 | 0% | 10 | 100 | 7 | 0 |
@@ -48,12 +48,12 @@ Every generated answer, alias, compound, display form, manifest row, and categor
 
 | Points | Answers |
 |---:|---:|
-| 10 | 914 |
-| 15 | 6293 |
-| 30 | 91687 |
-| 60 | 282433 |
-| 85 | 99631 |
-| 100 | 11102 |
+| 10 | 919 |
+| 15 | 6397 |
+| 30 | 94158 |
+| 60 | 297394 |
+| 85 | 108995 |
+| 100 | 13688 |
 
 ## Largest cross-category groups
 
@@ -128,7 +128,7 @@ Conflicting source spellings are excluded across all categories until reviewed; 
 |---|---:|
 | frequency-coverage | 11 |
 | single-tier | 3 |
-| umlaut-boundary | 47 |
+| umlaut-boundary | 49 |
 
 ### Samples
 
@@ -157,6 +157,8 @@ Conflicting source spellings are excluded across all categories until reviewed; 
 - **umlaut-boundary** [die] `die soziooekonomischheit`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Sozioökonomischheit
 - **umlaut-boundary** [die] `die maeanderung`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mäanderung
 - **umlaut-boundary** [die] `die maeandrierung`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mäandrierung
+- **umlaut-boundary** [die] `die praealdolleszenz`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Präaldolleszenz
+- **umlaut-boundary** [die] `die praearthrose`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Präarthrose
 - **frequency-coverage** [die]: At least 90% of answers have no direct corpus frequency
 - **umlaut-boundary** [das] `das aramaeachen`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: das Aramäachen
 - **frequency-coverage** [personen]: At least 90% of answers have no direct corpus frequency
@@ -180,8 +182,6 @@ Conflicting source spellings are excluded across all categories until reviewed; 
 - **umlaut-boundary** [steigerung] `homoeostatischer`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöostatischer
 - **umlaut-boundary** [steigerung] `homoeothermer`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöothermer
 - **umlaut-boundary** [steigerung] `maeandrischer`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: mäandrischer
-- **umlaut-boundary** [steigerung] `am homoeomorphsten`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: am homöomorphsten
-- **umlaut-boundary** [steigerung] `am homoeopolarsten`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: am homöopolarsten
 
 ## Review boundaries
 
