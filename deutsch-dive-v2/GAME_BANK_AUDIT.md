@@ -1,19 +1,19 @@
 # DeutschDive game-bank audit
 
-Generated: 2026-12-20T20:18:39.447Z
+Generated: 2026-12-20T20:29:30.264Z
 
 ## Scope and result
 
 Every generated answer, alias, compound, display form, manifest row, and category rule was scanned. This audit applied no content decisions.
 
 - Categories: **22**
-- Canonical answers: **492057**
+- Canonical answers: **492060**
 - Aliases: **3**
 - Structural validation: **0 errors**, **0 warnings**
-- Unique answer keys across categories: **438497**
+- Unique answer keys across categories: **438500**
 - Keys shared by multiple categories: **42605**
 - Shared keys with category-specific scores: **20699**
-- Answers without direct corpus frequency: **452663 (91.99%)**
+- Answers without direct corpus frequency: **452666 (91.99%)**
 - Linguistic/content review findings: **61**
 - Source spelling conflicts: **12** (12 quarantined)
 
@@ -27,7 +27,7 @@ Every generated answer, alias, compound, display form, manifest row, and categor
 | s | 15216 | 85.23% | 55.83 | 42.52 | 9531 | 3018 |
 | lang | 20949 | 97.74% | 63.62 | 37.13 | 11116 | 9180 |
 | der | 35968 | 85.43% | 56.85 | 41.65 | 0 | 0 |
-| die | 148410 | 94.73% | 62.42 | 37.58 | 0 | 0 |
+| die | 148413 | 94.73% | 62.42 | 37.58 | 0 | 0 |
 | das | 25690 | 89.39% | 60.88 | 38.67 | 0 | 0 |
 | personen | 2959 | 98.24% | 42.36 | 51.91 | 1143 | 582 |
 | staedte | 9510 | 97% | 52.56 | 44.64 | 3884 | 2161 |
@@ -50,8 +50,8 @@ Every generated answer, alias, compound, display form, manifest row, and categor
 |---:|---:|
 | 10 | 914 |
 | 15 | 6293 |
-| 30 | 91686 |
-| 60 | 282431 |
+| 30 | 91687 |
+| 60 | 282433 |
 | 85 | 99631 |
 | 100 | 11102 |
 
