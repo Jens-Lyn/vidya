@@ -91,10 +91,20 @@ Relative hull lengths are stylized for readability, not exact meter scaling.
   and the optional M-172 marking. The British HMS M-1 guide is not used as a
   Soviet Malyutka reference.
 - **Cruise:** USS Monitor is shortest, followed by CSS Virginia, HMS Dreadnought,
-  and USS Iowa. Iowa has three triple turrets (two forward, one aft). Dreadnought
-  has five twin turrets and a tripod mast. Virginia has a sloped casemate and ram
-  without a rotating turret. Monitor has one cylindrical two-gun turret and minimal
-  superstructure.
+  and USS Iowa. Iowa has three triple turrets (two forward, one aft), two wide
+  funnels, radar, stern aviation fittings, a dark boot-top over a red underwater
+  hull, and a 61 bow marking. Dreadnought has five twin turrets (one forward,
+  two aft, and two wing), two equal funnels, fore and aft pole masts with yards,
+  a black hull, red underwater hull, and a clipper-bow overhang. Virginia has a
+  continuous sloped casemate, two flagpoles, one stack, and a ram. Monitor has
+  one stepped cylindrical turret with two ports and no protruding barrels, plus
+  a tiny pilothouse, short stack, two vent boxes, and three signal flags.
+
+Reference conflicts are resolved in favor of the attached pictures: Iowa shows
+two funnels rather than one, and Dreadnought's top-down view supports one forward,
+two aft, and two wing turrets rather than three forward. Monitor's small stack,
+pilothouse, and second vent box follow the written description where the picture
+is ambiguous. Flags are neutral signal shapes rather than national insignia.
 
 Markings are cosmetic. SS-214 follows the requested USS Drum concept; the supplied
 profile alone did not confirm that identity. M-172 is optional historical flavor,
