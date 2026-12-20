@@ -36,7 +36,7 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `test-adapter-cli.js` — fetch CLI, snapshot-output, and credential-safety tests
 - `test-phond2.js` — PhonD2 parsing, filtering, deduplication, and pagination tests
 - `test-pipeline.js` — pipeline, CLI, generated-data, and alias-scoring tests
-- `test-recognition.js` — golden grader cases, all-category smoke tests, and current-behavior characterization
+- `test-recognition.js` — golden grader cases, all-category smoke tests, and stemming/suggestion boundaries
 - `test-graphics.js` — headless canvas, pixel-effect, and DOM smoke tests (dive + cruise)
 - `test-game-bank.js` — adversarial validator, audit, CLI, and legacy-regression fixtures
 - `test-balance-simulator.js` — deterministic simulation, sampling, and real-bank tests
@@ -134,16 +134,15 @@ not a marking visible in the supplied M-class reference.
 - Reviewed aliases resolve to one canonical answer, inherit its points, and are
   displayed as that canonical answer. For example, `Orca` and `Killerwal` both
   resolve to `Schwertwal`.
-- Other non-article prompts currently allow some stem/prefix matches.
+- Other non-article prompts allow unique suffix-based stem matches; bare
+  prefixes and ambiguous stem matches are rejected.
 - Typo suggestions require at least four characters and one unique best
   candidate. Maximum edit distance is 1 below eight characters and 2 from eight
   characters; suggestions never award direct points.
 
 Run `node test-recognition.js` for synthetic grader cases, canonical and negative
-smoke tests across all 22 categories, every bank alias, and compound parsing.
-Its remaining characterization case records current plural stemming. This is a
-baseline observation, not approved policy; changing it requires a separate
-reviewed recognition batch.
+smoke tests across all 22 categories, every bank alias, compound parsing, unique
+suffix stems, and bare-prefix/ambiguous-stem rejection.
 
 ## Data format
 
