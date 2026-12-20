@@ -1,20 +1,20 @@
 # DeutschDive game-bank audit
 
-Generated: 2026-12-19T23:01:15.409Z
+Generated: 2026-12-20T14:40:59.201Z
 
 ## Scope and result
 
 Every generated answer, alias, compound, display form, manifest row, and category rule was scanned. This audit applied no content decisions.
 
 - Categories: **22**
-- Canonical answers: **519650**
+- Canonical answers: **492049**
 - Aliases: **2**
 - Structural validation: **0 errors**, **0 warnings**
-- Unique answer keys across categories: **466092**
+- Unique answer keys across categories: **438491**
 - Keys shared by multiple categories: **42603**
 - Shared keys with category-specific scores: **20697**
-- Answers without direct corpus frequency: **480197 (92.41%)**
-- Linguistic/content review findings: **63**
+- Answers without direct corpus frequency: **452655 (91.99%)**
+- Linguistic/content review findings: **61**
 - Source spelling conflicts: **12** (12 quarantined)
 
 ## Categories
@@ -27,7 +27,7 @@ Every generated answer, alias, compound, display form, manifest row, and categor
 | s | 15215 | 85.23% | 55.83 | 42.52 | 9531 | 3018 |
 | lang | 20945 | 97.74% | 63.62 | 37.13 | 11114 | 9178 |
 | der | 35967 | 85.43% | 56.85 | 41.65 | 0 | 0 |
-| die | 162384 | 95.14% | 61.24 | 38.48 | 0 | 0 |
+| die | 148410 | 94.73% | 62.42 | 37.58 | 0 | 0 |
 | das | 25690 | 89.39% | 60.88 | 38.67 | 0 | 0 |
 | personen | 2959 | 98.24% | 42.36 | 51.91 | 1143 | 582 |
 | staedte | 9510 | 97% | 52.56 | 44.64 | 3884 | 2161 |
@@ -35,25 +35,25 @@ Every generated answer, alias, compound, display form, manifest row, and categor
 | verben | 14221 | 72.99% | 69.04 | 32.83 | 8257 | 5407 |
 | adjektive | 85036 | 93.06% | 60.3 | 39.23 | 12939 | 4670 |
 | sch | 20477 | 88.36% | 63.12 | 36.94 | 16041 | 6399 |
-| umlaut | 39006 | 91.4% | 59.98 | 39.7 | 15243 | 7566 |
+| umlaut | 35997 | 90.68% | 61.21 | 38.67 | 15243 | 7566 |
 | kompositum | 6002 | 94.64% | 52.54 | 44.59 | 3345 | 1557 |
 | steigerung | 25145 | 97.15% | 45.76 | 49.42 | 4020 | 2136 |
 | trennbar | 4000 | 79.65% | 40.59 | 52.39 | 4000 | 3186 |
 | modalverb | 7 | 0% | 10 | 100 | 7 | 0 |
 | reflexiv | 26 | 100% | 30 | 60 | 10 | 10 |
 | verbpraep | 41 | 100% | 30 | 60 | 0 | 0 |
-| dativplural | 41248 | 97.57% | 60.41 | 39.68 | 0 | 0 |
+| dativplural | 30630 | 96.73% | 60.55 | 39.56 | 0 | 0 |
 
 ## Tier distribution
 
 | Points | Answers |
 |---:|---:|
-| 10 | 1095 |
-| 15 | 7769 |
-| 30 | 97234 |
-| 60 | 301247 |
-| 85 | 101124 |
-| 100 | 11181 |
+| 10 | 914 |
+| 15 | 6293 |
+| 30 | 91686 |
+| 60 | 282426 |
+| 85 | 99629 |
+| 100 | 11101 |
 
 ## Largest cross-category groups
 
@@ -128,7 +128,7 @@ Conflicting source spellings are excluded across all categories until reviewed; 
 |---|---:|
 | frequency-coverage | 11 |
 | single-tier | 3 |
-| umlaut-boundary | 49 |
+| umlaut-boundary | 47 |
 
 ### Samples
 
@@ -140,7 +140,6 @@ Conflicting source spellings are excluded across all categories until reviewed; 
 - **umlaut-boundary** [die] `die klimaaenderungen`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Klimaänderungen
 - **umlaut-boundary** [die] `die makrooekonomien`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Makroökonomien
 - **umlaut-boundary** [die] `die mikrooekonomien`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mikroökonomien
-- **umlaut-boundary** [die] `die maeandr`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mäandr
 - **umlaut-boundary** [die] `die maeanderbande`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mäanderbande
 - **umlaut-boundary** [die] `die neuuebersetzungen`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Neuübersetzungen
 - **umlaut-boundary** [die] `die palaearktisen`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Paläarktisen
@@ -182,6 +181,7 @@ Conflicting source spellings are excluded across all categories until reviewed; 
 - **umlaut-boundary** [steigerung] `homoeothermer`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: homöothermer
 - **umlaut-boundary** [steigerung] `maeandrischer`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: mäandrischer
 - **umlaut-boundary** [steigerung] `am homoeomorphsten`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: am homöomorphsten
+- **umlaut-boundary** [steigerung] `am homoeopolarsten`: Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: am homöopolarsten
 
 ## Review boundaries
 

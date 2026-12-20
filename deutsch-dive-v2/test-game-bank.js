@@ -204,7 +204,7 @@ withFixture(null, (root) => {
   const report = validateGameBank(__dirname);
   assert.equal(report.ok, true, JSON.stringify(report.issues.slice(0, 20), null, 2));
   assert.equal(report.summary.categories, 22);
-  assert.ok(report.summary.answers > 500000);
+  assert.ok(report.summary.answers > 490000);
   const conflicts = reviewSourceConflicts(__dirname);
   assert.equal(conflicts.length, 12);
   assert.ok(conflicts.every((conflict) => conflict.quarantined));

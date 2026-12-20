@@ -215,13 +215,18 @@ function loadPluralExceptions() {
   return map;
 }
 
+function hasUncuratedEDeletion(noun, article, exceptions) {
+  const n = normalize(noun);
+  return (article === "der" || article === "das") && !exceptions[n] && /e(l|n|r)$/.test(n);
+}
+
 function pluralOf(noun, article, exceptions) {
   const n = normalize(noun);
   if (exceptions[n]) return exceptions[n];
   if (article === "die") return noun.replace(/e$/, "") + "en"; // E2/E4 fem -> -en
   if (/[aeiou]$/.test(n) && !n.endsWith("e")) return noun + "s"; // E5 -> -s
   if (n.endsWith("e")) return noun.slice(0, -1) + "en"; // E4 -> -en
-  if (/e(l|n|r)$/.test(n)) return noun.replace(/e(l|n|r)$/, "$1"); // E3 e-deletion
+  if (hasUncuratedEDeletion(noun, article, exceptions)) return null;
   return noun + "e"; // E1 default masc/neut -> -e (umlaut cases in exceptions)
 }
 
@@ -236,6 +241,7 @@ function buildPlurals() {
     const art = parts[parts.length - 1].trim().toLowerCase();
     if (!["der", "die", "das"].includes(art)) continue;
     const plural = pluralOf(noun, art, exceptions);
+    if (!plural) continue;
     const key = normalize("die " + plural);
     if (seenP.has(key)) continue;
     seenP.add(key);
@@ -381,6 +387,23 @@ function buildDativPlural() {
     out.push({ key, show: "den " + d, score: freqScoreOr(key, 60), priority: true });
   }
   return out;
+}
+
+function legacyEDeletionKeys() {
+  const exceptions = loadPluralExceptions();
+  const keys = { die: new Set(), dativplural: new Set(), umlaut: new Set() };
+  for (const line of readCsvLines("substantive.csv")) {
+    const parts = line.split(",");
+    if (parts.length < 2) continue;
+    const noun = parts.slice(0, -1).join(",").trim();
+    const article = parts[parts.length - 1].trim().toLowerCase();
+    if (!hasUncuratedEDeletion(noun, article, exceptions)) continue;
+    const plural = noun.replace(/e(l|n|r)$/, "$1");
+    keys.die.add(normalize("die " + plural));
+    keys.umlaut.add(normalize(plural));
+    if (!/[ns]$/i.test(plural)) keys.dativplural.add(normalize("den " + plural + "n"));
+  }
+  return keys;
 }
 
 // --- Master wordlist: union of every word source, used to derive the
@@ -619,6 +642,19 @@ const LEGENDARY_WORDS = new Set([
 ].map(normalize));
 
 const EXTRA_INTO = { die: [...deriv.heit, ...deriv.ung], adjektive: [...deriv.lich, ...adjectiveForms], der: agentNouns, das: diminutives };
+const legacyPluralKeys = legacyEDeletionKeys();
+const currentDieKeys = new Set(pluralEntries.map((entry) => entry.key));
+const currentDativKeys = new Set(dativPlural.map((entry) => entry.key));
+const currentUmlautKeys = new Set([
+  ...masterList.map((entry) => entry.key),
+  ...pluralEntries.map((entry) => normalize(entry.show.replace(/^die /, ""))),
+]);
+const staleEDeletionKeys = {
+  die: new Set([...legacyPluralKeys.die].filter((key) => !currentDieKeys.has(key))),
+  dativplural: new Set([...legacyPluralKeys.dativplural].filter((key) => !currentDativKeys.has(key))),
+  umlaut: new Set([...legacyPluralKeys.umlaut].filter((key) => !currentUmlautKeys.has(key))),
+};
+console.log("staleEDeletionForms=" + Object.values(staleEDeletionKeys).reduce((sum, keys) => sum + keys.size, 0));
 console.log("generated: komposita=" + komposita.length + " heit=" + deriv.heit.length + " lich=" + deriv.lich.length + " ung=" + deriv.ung.length + " comp=" + kompar.comp.length + " sup=" + kompar.sup.length + " trennbar=" + verbcats.trennbar.length + " dativPl=" + dativPlural.length);
 const participles = readCsvLines("verben.csv")
   .map((raw) => {
@@ -643,6 +679,20 @@ for (const cat of CATEGORIES) {
     const old = base.find((p) => p.text === cat.text);
     if (old) {
       const preserved = needsCanonicalMigration(cat, old) ? canonicalBasePrompt(cat, old) : old;
+      const staleKeys = staleEDeletionKeys[cat.slug];
+      if (staleKeys) {
+        preserved.answers = { ...preserved.answers };
+        preserved.aliases = { ...preserved.aliases };
+        preserved.show = { ...preserved.show };
+        for (const key of staleKeys) {
+          delete preserved.answers[key];
+          delete preserved.aliases[key];
+          delete preserved.show[key];
+        }
+        for (const [alias, target] of Object.entries(preserved.aliases)) {
+          if (staleKeys.has(target)) delete preserved.aliases[alias];
+        }
+      }
       if (cat.slug === "adjektive") {
         preserved.answers = { ...preserved.answers };
         preserved.aliases = { ...preserved.aliases };

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-19T23:03:48.512Z",
+  "generatedAt": "2026-12-20T14:41:08.448Z",
   "seed": 424242,
   "roundsPerScenario": 1000,
   "startDate": "2026-01-01",
@@ -101,40 +101,40 @@
       "profile": "random",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 364.36,
+      "averageScore": 364.87,
       "medianScore": 365,
       "p10Score": 295,
-      "p90Score": 440,
-      "minScore": 190,
+      "p90Score": 435,
+      "minScore": 200,
       "maxScore": 550,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 5725.66,
+      "averageProgress": 5733.61,
       "medianProgress": 5736,
-      "p90Progress": 6914,
+      "p90Progress": 6836,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 100,
-        "4000": 98,
+        "4000": 97.9,
         "10000": 0
       },
       "categoryAppearanceRates": {
         "tiere": 85.6,
         "obst": 95.2,
-        "b": 45.5,
-        "s": 43.6,
+        "b": 45,
+        "s": 43,
         "lang": 33.6,
-        "der": 30.2,
-        "die": 13.3,
-        "das": 33.1,
-        "personen": 69.9,
-        "staedte": 47.3,
-        "lebensmittel": 84.6,
-        "verben": 38.3,
-        "adjektive": 18.9,
-        "sch": 33.9,
-        "umlaut": 27,
+        "der": 29.9,
+        "die": 14.7,
+        "das": 32.8,
+        "personen": 69.5,
+        "staedte": 47.6,
+        "lebensmittel": 84.4,
+        "verben": 38.1,
+        "adjektive": 19,
+        "sch": 34.3,
+        "umlaut": 27.3,
         "kompositum": 0,
         "steigerung": 0,
         "trennbar": 0,
@@ -145,54 +145,54 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 192,
-          "percent": 2.74
+          "count": 189,
+          "percent": 2.7
         },
         "15": {
-          "count": 213,
-          "percent": 3.04
+          "count": 207,
+          "percent": 2.96
         },
         "30": {
-          "count": 2424,
-          "percent": 34.63
+          "count": 2428,
+          "percent": 34.69
         },
         "60": {
-          "count": 2835,
-          "percent": 40.5
+          "count": 2833,
+          "percent": 40.47
         },
         "85": {
-          "count": 1145,
-          "percent": 16.36
+          "count": 1150,
+          "percent": 16.43
         },
         "100": {
-          "count": 191,
-          "percent": 2.73
+          "count": 193,
+          "percent": 2.76
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 192,
-          "percent": 2.74
+          "count": 189,
+          "percent": 2.7
         },
         "15": {
-          "count": 213,
-          "percent": 3.04
+          "count": 207,
+          "percent": 2.96
         },
         "30": {
-          "count": 2424,
-          "percent": 34.63
+          "count": 2428,
+          "percent": 34.69
         },
         "60": {
-          "count": 2835,
-          "percent": 40.5
+          "count": 2833,
+          "percent": 40.47
         },
         "85": {
-          "count": 1145,
-          "percent": 16.36
+          "count": 1150,
+          "percent": 16.43
         },
         "100": {
-          "count": 191,
-          "percent": 2.73
+          "count": 193,
+          "percent": 2.76
         }
       },
       "knowledgeAssumption": 1
@@ -204,7 +204,7 @@
       "profile": "casual",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 187.49,
+      "averageScore": 187.62,
       "medianScore": 185,
       "p10Score": 100,
       "p90Score": 270,
@@ -213,31 +213,31 @@
       "zeroScoreRounds": 0.1,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0.1,
-      "averageProgress": 2946.26,
+      "averageProgress": 2948.24,
       "medianProgress": 2907,
       "p90Progress": 4243,
       "progressUnit": "m",
       "milestoneRates": {
-        "1000": 97.3,
-        "4000": 15.4,
+        "1000": 97.4,
+        "4000": 15.5,
         "10000": 0
       },
       "categoryAppearanceRates": {
         "tiere": 85.6,
         "obst": 95.2,
-        "b": 45.5,
-        "s": 43.6,
+        "b": 45,
+        "s": 43,
         "lang": 33.6,
-        "der": 30.2,
-        "die": 13.3,
-        "das": 33.1,
-        "personen": 69.9,
-        "staedte": 47.3,
-        "lebensmittel": 84.6,
-        "verben": 38.3,
-        "adjektive": 18.9,
-        "sch": 33.9,
-        "umlaut": 27,
+        "der": 29.9,
+        "die": 14.7,
+        "das": 32.8,
+        "personen": 69.5,
+        "staedte": 47.6,
+        "lebensmittel": 84.4,
+        "verben": 38.1,
+        "adjektive": 19,
+        "sch": 34.3,
+        "umlaut": 27.3,
         "kompositum": 0,
         "steigerung": 0,
         "trennbar": 0,
@@ -248,54 +248,54 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 475,
-          "percent": 6.79
+          "count": 479,
+          "percent": 6.84
         },
         "15": {
-          "count": 551,
-          "percent": 7.87
+          "count": 546,
+          "percent": 7.8
         },
         "30": {
-          "count": 3173,
-          "percent": 45.33
+          "count": 3131,
+          "percent": 44.73
         },
         "60": {
-          "count": 2267,
-          "percent": 32.39
+          "count": 2314,
+          "percent": 33.06
         },
         "85": {
-          "count": 487,
-          "percent": 6.96
+          "count": 486,
+          "percent": 6.94
         },
         "100": {
-          "count": 47,
-          "percent": 0.67
+          "count": 44,
+          "percent": 0.63
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 305,
-          "percent": 4.36
+          "count": 310,
+          "percent": 4.43
         },
         "15": {
           "count": 348,
           "percent": 4.97
         },
         "30": {
-          "count": 2074,
-          "percent": 29.63
+          "count": 2051,
+          "percent": 29.3
         },
         "60": {
-          "count": 1453,
-          "percent": 20.76
+          "count": 1483,
+          "percent": 21.19
         },
         "85": {
-          "count": 312,
-          "percent": 4.46
+          "count": 301,
+          "percent": 4.3
         },
         "100": {
-          "count": 33,
-          "percent": 0.47
+          "count": 32,
+          "percent": 0.46
         },
         "miss": {
           "count": 2475,
@@ -311,40 +311,40 @@
       "profile": "strategic",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 386.4,
+      "averageScore": 385.69,
       "medianScore": 385,
-      "p10Score": 275,
+      "p10Score": 270,
       "p90Score": 490.5,
       "minScore": 90,
       "maxScore": 610,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
-      "repeatAnswerRounds": 0,
-      "averageProgress": 6072.07,
+      "repeatAnswerRounds": 0.1,
+      "averageProgress": 6060.76,
       "medianProgress": 6050,
       "p90Progress": 7707.9,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 100,
-        "4000": 93.7,
+        "4000": 93,
         "10000": 0
       },
       "categoryAppearanceRates": {
         "tiere": 85.6,
         "obst": 95.2,
-        "b": 45.5,
-        "s": 43.6,
+        "b": 45,
+        "s": 43,
         "lang": 33.6,
-        "der": 30.2,
-        "die": 13.3,
-        "das": 33.1,
-        "personen": 69.9,
-        "staedte": 47.3,
-        "lebensmittel": 84.6,
-        "verben": 38.3,
-        "adjektive": 18.9,
-        "sch": 33.9,
-        "umlaut": 27,
+        "der": 29.9,
+        "die": 14.7,
+        "das": 32.8,
+        "personen": 69.5,
+        "staedte": 47.6,
+        "lebensmittel": 84.4,
+        "verben": 38.1,
+        "adjektive": 19,
+        "sch": 34.3,
+        "umlaut": 27.3,
         "kompositum": 0,
         "steigerung": 0,
         "trennbar": 0,
@@ -359,24 +359,24 @@
           "percent": 0.31
         },
         "15": {
-          "count": 71,
-          "percent": 1.01
+          "count": 68,
+          "percent": 0.97
         },
         "30": {
-          "count": 1332,
-          "percent": 19.03
+          "count": 1342,
+          "percent": 19.17
         },
         "60": {
           "count": 2861,
           "percent": 40.87
         },
         "85": {
-          "count": 2091,
-          "percent": 29.87
+          "count": 2087,
+          "percent": 29.81
         },
         "100": {
-          "count": 623,
-          "percent": 8.9
+          "count": 620,
+          "percent": 8.86
         }
       },
       "awardedTiers": {
@@ -385,24 +385,24 @@
           "percent": 0.26
         },
         "15": {
-          "count": 64,
-          "percent": 0.91
+          "count": 61,
+          "percent": 0.87
         },
         "30": {
-          "count": 1142,
-          "percent": 16.31
+          "count": 1152,
+          "percent": 16.46
         },
         "60": {
-          "count": 2443,
-          "percent": 34.9
+          "count": 2454,
+          "percent": 35.06
         },
         "85": {
-          "count": 1765,
-          "percent": 25.21
+          "count": 1754,
+          "percent": 25.06
         },
         "100": {
-          "count": 544,
-          "percent": 7.77
+          "count": 537,
+          "percent": 7.67
         },
         "miss": {
           "count": 1024,
@@ -418,16 +418,16 @@
       "profile": "expert",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 460.18,
+      "averageScore": 460.74,
       "medianScore": 465,
-      "p10Score": 375,
+      "p10Score": 365,
       "p90Score": 550,
       "minScore": 190,
       "maxScore": 630,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0.1,
-      "averageProgress": 7231.39,
+      "averageProgress": 7240.2,
       "medianProgress": 7307,
       "p90Progress": 8643,
       "progressUnit": "m",
@@ -439,19 +439,19 @@
       "categoryAppearanceRates": {
         "tiere": 85.6,
         "obst": 95.2,
-        "b": 45.5,
-        "s": 43.6,
+        "b": 45,
+        "s": 43,
         "lang": 33.6,
-        "der": 30.2,
-        "die": 13.3,
-        "das": 33.1,
-        "personen": 69.9,
-        "staedte": 47.3,
-        "lebensmittel": 84.6,
-        "verben": 38.3,
-        "adjektive": 18.9,
-        "sch": 33.9,
-        "umlaut": 27,
+        "der": 29.9,
+        "die": 14.7,
+        "das": 32.8,
+        "personen": 69.5,
+        "staedte": 47.6,
+        "lebensmittel": 84.4,
+        "verben": 38.1,
+        "adjektive": 19,
+        "sch": 34.3,
+        "umlaut": 27.3,
         "kompositum": 0,
         "steigerung": 0,
         "trennbar": 0,
@@ -462,24 +462,24 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 25,
-          "percent": 0.36
+          "count": 26,
+          "percent": 0.37
         },
         "15": {
-          "count": 53,
-          "percent": 0.76
+          "count": 49,
+          "percent": 0.7
         },
         "30": {
-          "count": 905,
-          "percent": 12.93
+          "count": 900,
+          "percent": 12.86
         },
         "60": {
-          "count": 2696,
-          "percent": 38.51
+          "count": 2686,
+          "percent": 38.37
         },
         "85": {
-          "count": 2427,
-          "percent": 34.67
+          "count": 2445,
+          "percent": 34.93
         },
         "100": {
           "count": 894,
@@ -488,28 +488,28 @@
       },
       "awardedTiers": {
         "10": {
-          "count": 23,
-          "percent": 0.33
+          "count": 24,
+          "percent": 0.34
         },
         "15": {
-          "count": 53,
-          "percent": 0.76
+          "count": 49,
+          "percent": 0.7
         },
         "30": {
-          "count": 871,
-          "percent": 12.44
+          "count": 866,
+          "percent": 12.37
         },
         "60": {
-          "count": 2551,
-          "percent": 36.44
+          "count": 2546,
+          "percent": 36.37
         },
         "85": {
-          "count": 2289,
-          "percent": 32.7
+          "count": 2305,
+          "percent": 32.93
         },
         "100": {
-          "count": 854,
-          "percent": 12.2
+          "count": 851,
+          "percent": 12.16
         },
         "miss": {
           "count": 359,
@@ -525,40 +525,40 @@
       "profile": "random",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 319,
+      "averageScore": 317.82,
       "medianScore": 320,
       "p10Score": 260,
       "p90Score": 380,
-      "minScore": 200,
+      "minScore": 190,
       "maxScore": 480,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 5468.6,
+      "averageProgress": 5448.37,
       "medianProgress": 5486,
       "p90Progress": 6514,
       "progressUnit": "sm",
       "milestoneRates": {
         "2000": 100,
-        "6500": 13.2,
+        "6500": 12.5,
         "9500": 0
       },
       "categoryAppearanceRates": {
         "tiere": 85.6,
         "obst": 95.2,
-        "b": 45.5,
-        "s": 43.6,
+        "b": 45,
+        "s": 43,
         "lang": 33.6,
-        "der": 30.2,
-        "die": 13.3,
-        "das": 33.1,
-        "personen": 69.9,
-        "staedte": 47.3,
-        "lebensmittel": 84.6,
-        "verben": 38.3,
-        "adjektive": 18.9,
-        "sch": 33.9,
-        "umlaut": 27,
+        "der": 29.9,
+        "die": 14.7,
+        "das": 32.8,
+        "personen": 69.5,
+        "staedte": 47.6,
+        "lebensmittel": 84.4,
+        "verben": 38.1,
+        "adjektive": 19,
+        "sch": 34.3,
+        "umlaut": 27.3,
         "kompositum": 0,
         "steigerung": 0,
         "trennbar": 0,
@@ -569,24 +569,24 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 153,
-          "percent": 2.19
+          "count": 150,
+          "percent": 2.14
         },
         "15": {
-          "count": 230,
-          "percent": 3.29
+          "count": 227,
+          "percent": 3.24
         },
         "30": {
-          "count": 2425,
-          "percent": 34.64
+          "count": 2418,
+          "percent": 34.54
         },
         "60": {
-          "count": 2896,
-          "percent": 41.37
+          "count": 2872,
+          "percent": 41.03
         },
         "85": {
-          "count": 1100,
-          "percent": 15.71
+          "count": 1137,
+          "percent": 16.24
         },
         "100": {
           "count": 196,
@@ -599,24 +599,24 @@
           "percent": 2.8
         },
         "20": {
-          "count": 1100,
-          "percent": 15.71
+          "count": 1137,
+          "percent": 16.24
         },
         "40": {
-          "count": 2896,
-          "percent": 41.37
+          "count": 2872,
+          "percent": 41.03
         },
         "60": {
-          "count": 2425,
-          "percent": 34.64
+          "count": 2418,
+          "percent": 34.54
         },
         "80": {
-          "count": 230,
-          "percent": 3.29
+          "count": 227,
+          "percent": 3.24
         },
         "100": {
-          "count": 153,
-          "percent": 2.19
+          "count": 150,
+          "percent": 2.14
         }
       },
       "knowledgeAssumption": 1
@@ -628,8 +628,8 @@
       "profile": "casual",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 248.96,
-      "medianScore": 245,
+      "averageScore": 247.89,
+      "medianScore": 240,
       "p10Score": 140,
       "p90Score": 340,
       "minScore": 0,
@@ -637,31 +637,31 @@
       "zeroScoreRounds": 0.1,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 4267.89,
-      "medianProgress": 4200,
+      "averageProgress": 4249.54,
+      "medianProgress": 4114,
       "p90Progress": 5829,
       "progressUnit": "sm",
       "milestoneRates": {
-        "2000": 96,
-        "6500": 5.8,
+        "2000": 96.1,
+        "6500": 5.7,
         "9500": 0
       },
       "categoryAppearanceRates": {
         "tiere": 85.6,
         "obst": 95.2,
-        "b": 45.5,
-        "s": 43.6,
+        "b": 45,
+        "s": 43,
         "lang": 33.6,
-        "der": 30.2,
-        "die": 13.3,
-        "das": 33.1,
-        "personen": 69.9,
-        "staedte": 47.3,
-        "lebensmittel": 84.6,
-        "verben": 38.3,
-        "adjektive": 18.9,
-        "sch": 33.9,
-        "umlaut": 27,
+        "der": 29.9,
+        "die": 14.7,
+        "das": 32.8,
+        "personen": 69.5,
+        "staedte": 47.6,
+        "lebensmittel": 84.4,
+        "verben": 38.1,
+        "adjektive": 19,
+        "sch": 34.3,
+        "umlaut": 27.3,
         "kompositum": 0,
         "steigerung": 0,
         "trennbar": 0,
@@ -672,54 +672,54 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 456,
-          "percent": 6.51
+          "count": 451,
+          "percent": 6.44
         },
         "15": {
-          "count": 540,
-          "percent": 7.71
+          "count": 532,
+          "percent": 7.6
         },
         "30": {
-          "count": 3163,
-          "percent": 45.19
+          "count": 3154,
+          "percent": 45.06
         },
         "60": {
-          "count": 2364,
-          "percent": 33.77
+          "count": 2382,
+          "percent": 34.03
         },
         "85": {
-          "count": 443,
-          "percent": 6.33
+          "count": 449,
+          "percent": 6.41
         },
         "100": {
-          "count": 34,
-          "percent": 0.49
+          "count": 32,
+          "percent": 0.46
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 20,
-          "percent": 0.29
+          "count": 21,
+          "percent": 0.3
         },
         "20": {
-          "count": 272,
-          "percent": 3.89
+          "count": 279,
+          "percent": 3.99
         },
         "40": {
-          "count": 1590,
-          "percent": 22.71
+          "count": 1610,
+          "percent": 23
         },
         "60": {
-          "count": 2025,
-          "percent": 28.93
+          "count": 2007,
+          "percent": 28.67
         },
         "80": {
-          "count": 354,
-          "percent": 5.06
+          "count": 351,
+          "percent": 5.01
         },
         "100": {
-          "count": 299,
-          "percent": 4.27
+          "count": 292,
+          "percent": 4.17
         },
         "miss": {
           "count": 2440,
@@ -735,7 +735,7 @@
       "profile": "strategic",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 329.43,
+      "averageScore": 329.2,
       "medianScore": 340,
       "p10Score": 240,
       "p90Score": 420,
@@ -744,31 +744,31 @@
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 5647.36,
+      "averageProgress": 5643.42,
       "medianProgress": 5829,
       "p90Progress": 7200,
       "progressUnit": "sm",
       "milestoneRates": {
         "2000": 99.7,
-        "6500": 27.3,
+        "6500": 27.7,
         "9500": 0
       },
       "categoryAppearanceRates": {
         "tiere": 85.6,
         "obst": 95.2,
-        "b": 45.5,
-        "s": 43.6,
+        "b": 45,
+        "s": 43,
         "lang": 33.6,
-        "der": 30.2,
-        "die": 13.3,
-        "das": 33.1,
-        "personen": 69.9,
-        "staedte": 47.3,
-        "lebensmittel": 84.6,
-        "verben": 38.3,
-        "adjektive": 18.9,
-        "sch": 33.9,
-        "umlaut": 27,
+        "der": 29.9,
+        "die": 14.7,
+        "das": 32.8,
+        "personen": 69.5,
+        "staedte": 47.6,
+        "lebensmittel": 84.4,
+        "verben": 38.1,
+        "adjektive": 19,
+        "sch": 34.3,
+        "umlaut": 27.3,
         "kompositum": 0,
         "steigerung": 0,
         "trennbar": 0,
@@ -779,54 +779,54 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 511,
-          "percent": 7.3
+          "count": 505,
+          "percent": 7.21
         },
         "15": {
-          "count": 533,
-          "percent": 7.61
+          "count": 534,
+          "percent": 7.63
         },
         "30": {
-          "count": 3101,
-          "percent": 44.3
+          "count": 3108,
+          "percent": 44.4
         },
         "60": {
-          "count": 2358,
-          "percent": 33.69
+          "count": 2346,
+          "percent": 33.51
         },
         "85": {
-          "count": 471,
-          "percent": 6.73
+          "count": 480,
+          "percent": 6.86
         },
         "100": {
-          "count": 26,
-          "percent": 0.37
+          "count": 27,
+          "percent": 0.39
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 23,
-          "percent": 0.33
+          "count": 24,
+          "percent": 0.34
         },
         "20": {
-          "count": 423,
-          "percent": 6.04
+          "count": 426,
+          "percent": 6.09
         },
         "40": {
-          "count": 2016,
-          "percent": 28.8
+          "count": 2007,
+          "percent": 28.67
         },
         "60": {
-          "count": 2654,
-          "percent": 37.91
+          "count": 2664,
+          "percent": 38.06
         },
         "80": {
-          "count": 457,
-          "percent": 6.53
+          "count": 459,
+          "percent": 6.56
         },
         "100": {
-          "count": 443,
-          "percent": 6.33
+          "count": 436,
+          "percent": 6.23
         },
         "miss": {
           "count": 984,
@@ -842,40 +842,40 @@
       "profile": "expert",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 368.44,
+      "averageScore": 367.54,
       "medianScore": 360,
       "p10Score": 300,
       "p90Score": 440,
       "minScore": 180,
-      "maxScore": 560,
+      "maxScore": 520,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 6316.1,
+      "averageProgress": 6300.67,
       "medianProgress": 6171,
       "p90Progress": 7543,
       "progressUnit": "sm",
       "milestoneRates": {
         "2000": 100,
-        "6500": 49.3,
-        "9500": 0.1
+        "6500": 48.5,
+        "9500": 0
       },
       "categoryAppearanceRates": {
         "tiere": 85.6,
         "obst": 95.2,
-        "b": 45.5,
-        "s": 43.6,
+        "b": 45,
+        "s": 43,
         "lang": 33.6,
-        "der": 30.2,
-        "die": 13.3,
-        "das": 33.1,
-        "personen": 69.9,
-        "staedte": 47.3,
-        "lebensmittel": 84.6,
-        "verben": 38.3,
-        "adjektive": 18.9,
-        "sch": 33.9,
-        "umlaut": 27,
+        "der": 29.9,
+        "die": 14.7,
+        "das": 32.8,
+        "personen": 69.5,
+        "staedte": 47.6,
+        "lebensmittel": 84.4,
+        "verben": 38.1,
+        "adjektive": 19,
+        "sch": 34.3,
+        "umlaut": 27.3,
         "kompositum": 0,
         "steigerung": 0,
         "trennbar": 0,
@@ -886,54 +886,54 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 481,
-          "percent": 6.87
+          "count": 479,
+          "percent": 6.84
         },
         "15": {
-          "count": 548,
-          "percent": 7.83
+          "count": 535,
+          "percent": 7.64
         },
         "30": {
-          "count": 3164,
-          "percent": 45.2
+          "count": 3157,
+          "percent": 45.1
         },
         "60": {
-          "count": 2454,
-          "percent": 35.06
+          "count": 2466,
+          "percent": 35.23
         },
         "85": {
-          "count": 341,
-          "percent": 4.87
+          "count": 349,
+          "percent": 4.99
         },
         "100": {
-          "count": 12,
-          "percent": 0.17
+          "count": 14,
+          "percent": 0.2
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 12,
-          "percent": 0.17
+          "count": 14,
+          "percent": 0.2
         },
         "20": {
-          "count": 321,
-          "percent": 4.59
+          "count": 327,
+          "percent": 4.67
         },
         "40": {
-          "count": 2323,
-          "percent": 33.19
+          "count": 2336,
+          "percent": 33.37
         },
         "60": {
-          "count": 3016,
-          "percent": 43.09
+          "count": 3009,
+          "percent": 42.99
         },
         "80": {
-          "count": 529,
-          "percent": 7.56
+          "count": 516,
+          "percent": 7.37
         },
         "100": {
-          "count": 457,
-          "percent": 6.53
+          "count": 456,
+          "percent": 6.51
         },
         "miss": {
           "count": 342,
@@ -949,98 +949,98 @@
       "profile": "random",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 271.62,
+      "averageScore": 271.34,
       "medianScore": 275,
       "p10Score": 220,
       "p90Score": 330,
-      "minScore": 155,
-      "maxScore": 445,
+      "minScore": 170,
+      "maxScore": 410,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 4268.25,
+      "averageProgress": 4263.92,
       "medianProgress": 4321,
       "p90Progress": 5186,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 100,
-        "4000": 60.8,
+        "4000": 60.9,
         "10000": 0
       },
       "categoryAppearanceRates": {
-        "tiere": 48.9,
+        "tiere": 48.6,
         "obst": 69.9,
-        "b": 17.4,
-        "s": 15.2,
-        "lang": 12.9,
+        "b": 17.6,
+        "s": 14.5,
+        "lang": 13.4,
         "der": 10.5,
-        "die": 5.2,
-        "das": 12,
-        "personen": 32.2,
-        "staedte": 21.7,
-        "lebensmittel": 45.7,
-        "verben": 15.2,
-        "adjektive": 7.4,
-        "sch": 10.7,
-        "umlaut": 9.3,
-        "kompositum": 22.7,
-        "steigerung": 14,
-        "trennbar": 28.1,
+        "die": 4.7,
+        "das": 12.5,
+        "personen": 31.9,
+        "staedte": 21.6,
+        "lebensmittel": 45.5,
+        "verben": 14.5,
+        "adjektive": 8.2,
+        "sch": 10.9,
+        "umlaut": 9,
+        "kompositum": 22.2,
+        "steigerung": 14.2,
+        "trennbar": 28.2,
         "modalverb": 99.7,
-        "reflexiv": 96.3,
-        "verbpraep": 94.9,
-        "dativplural": 10.1
+        "reflexiv": 96.4,
+        "verbpraep": 94.8,
+        "dativplural": 11.2
       },
       "selectedTiers": {
         "10": {
-          "count": 1109,
-          "percent": 15.84
+          "count": 1108,
+          "percent": 15.83
         },
         "15": {
-          "count": 131,
-          "percent": 1.87
+          "count": 130,
+          "percent": 1.86
         },
         "30": {
-          "count": 3522,
-          "percent": 50.31
+          "count": 3532,
+          "percent": 50.46
         },
         "60": {
-          "count": 1555,
-          "percent": 22.21
+          "count": 1551,
+          "percent": 22.16
         },
         "85": {
-          "count": 580,
-          "percent": 8.29
+          "count": 574,
+          "percent": 8.2
         },
         "100": {
-          "count": 103,
-          "percent": 1.47
+          "count": 105,
+          "percent": 1.5
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 1109,
-          "percent": 15.84
+          "count": 1108,
+          "percent": 15.83
         },
         "15": {
-          "count": 131,
-          "percent": 1.87
+          "count": 130,
+          "percent": 1.86
         },
         "30": {
-          "count": 3522,
-          "percent": 50.31
+          "count": 3532,
+          "percent": 50.46
         },
         "60": {
-          "count": 1555,
-          "percent": 22.21
+          "count": 1551,
+          "percent": 22.16
         },
         "85": {
-          "count": 580,
-          "percent": 8.29
+          "count": 574,
+          "percent": 8.2
         },
         "100": {
-          "count": 103,
-          "percent": 1.47
+          "count": 105,
+          "percent": 1.5
         }
       },
       "knowledgeAssumption": 1
@@ -1052,98 +1052,98 @@
       "profile": "casual",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 149.21,
+      "averageScore": 149.6,
       "medianScore": 145,
       "p10Score": 85,
       "p90Score": 220,
       "minScore": 20,
-      "maxScore": 330,
+      "maxScore": 360,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
-      "repeatAnswerRounds": 0.1,
-      "averageProgress": 2344.64,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 2350.85,
       "medianProgress": 2279,
       "p90Progress": 3457,
       "progressUnit": "m",
       "milestoneRates": {
-        "1000": 95.8,
-        "4000": 2.7,
+        "1000": 95.7,
+        "4000": 3.4,
         "10000": 0
       },
       "categoryAppearanceRates": {
-        "tiere": 48.9,
+        "tiere": 48.6,
         "obst": 69.9,
-        "b": 17.4,
-        "s": 15.2,
-        "lang": 12.9,
+        "b": 17.6,
+        "s": 14.5,
+        "lang": 13.4,
         "der": 10.5,
-        "die": 5.2,
-        "das": 12,
-        "personen": 32.2,
-        "staedte": 21.7,
-        "lebensmittel": 45.7,
-        "verben": 15.2,
-        "adjektive": 7.4,
-        "sch": 10.7,
-        "umlaut": 9.3,
-        "kompositum": 22.7,
-        "steigerung": 14,
-        "trennbar": 28.1,
+        "die": 4.7,
+        "das": 12.5,
+        "personen": 31.9,
+        "staedte": 21.6,
+        "lebensmittel": 45.5,
+        "verben": 14.5,
+        "adjektive": 8.2,
+        "sch": 10.9,
+        "umlaut": 9,
+        "kompositum": 22.2,
+        "steigerung": 14.2,
+        "trennbar": 28.2,
         "modalverb": 99.7,
-        "reflexiv": 96.3,
-        "verbpraep": 94.9,
-        "dativplural": 10.1
+        "reflexiv": 96.4,
+        "verbpraep": 94.8,
+        "dativplural": 11.2
       },
       "selectedTiers": {
         "10": {
-          "count": 1289,
-          "percent": 18.41
+          "count": 1291,
+          "percent": 18.44
         },
         "15": {
           "count": 281,
           "percent": 4.01
         },
         "30": {
-          "count": 3977,
-          "percent": 56.81
+          "count": 3953,
+          "percent": 56.47
         },
         "60": {
-          "count": 1206,
-          "percent": 17.23
+          "count": 1228,
+          "percent": 17.54
         },
         "85": {
-          "count": 228,
-          "percent": 3.26
+          "count": 229,
+          "percent": 3.27
         },
         "100": {
-          "count": 19,
-          "percent": 0.27
+          "count": 18,
+          "percent": 0.26
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 866,
-          "percent": 12.37
+          "count": 865,
+          "percent": 12.36
         },
         "15": {
-          "count": 177,
-          "percent": 2.53
+          "count": 179,
+          "percent": 2.56
         },
         "30": {
-          "count": 2599,
-          "percent": 37.13
+          "count": 2584,
+          "percent": 36.91
         },
         "60": {
-          "count": 773,
-          "percent": 11.04
+          "count": 787,
+          "percent": 11.24
         },
         "85": {
-          "count": 144,
-          "percent": 2.06
+          "count": 145,
+          "percent": 2.07
         },
         "100": {
-          "count": 13,
-          "percent": 0.19
+          "count": 12,
+          "percent": 0.17
         },
         "miss": {
           "count": 2428,
@@ -1159,7 +1159,7 @@
       "profile": "strategic",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 276.16,
+      "averageScore": 276.04,
       "medianScore": 275,
       "p10Score": 190,
       "p90Score": 360,
@@ -1168,89 +1168,89 @@
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 4339.66,
+      "averageProgress": 4337.77,
       "medianProgress": 4321,
       "p90Progress": 5657,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 99.9,
-        "4000": 62,
+        "4000": 62.1,
         "10000": 0
       },
       "categoryAppearanceRates": {
-        "tiere": 48.9,
+        "tiere": 48.6,
         "obst": 69.9,
-        "b": 17.4,
-        "s": 15.2,
-        "lang": 12.9,
+        "b": 17.6,
+        "s": 14.5,
+        "lang": 13.4,
         "der": 10.5,
-        "die": 5.2,
-        "das": 12,
-        "personen": 32.2,
-        "staedte": 21.7,
-        "lebensmittel": 45.7,
-        "verben": 15.2,
-        "adjektive": 7.4,
-        "sch": 10.7,
-        "umlaut": 9.3,
-        "kompositum": 22.7,
-        "steigerung": 14,
-        "trennbar": 28.1,
+        "die": 4.7,
+        "das": 12.5,
+        "personen": 31.9,
+        "staedte": 21.6,
+        "lebensmittel": 45.5,
+        "verben": 14.5,
+        "adjektive": 8.2,
+        "sch": 10.9,
+        "umlaut": 9,
+        "kompositum": 22.2,
+        "steigerung": 14.2,
+        "trennbar": 28.2,
         "modalverb": 99.7,
-        "reflexiv": 96.3,
-        "verbpraep": 94.9,
-        "dativplural": 10.1
+        "reflexiv": 96.4,
+        "verbpraep": 94.8,
+        "dativplural": 11.2
       },
       "selectedTiers": {
         "10": {
-          "count": 1020,
-          "percent": 14.57
+          "count": 1021,
+          "percent": 14.59
         },
         "15": {
-          "count": 31,
-          "percent": 0.44
+          "count": 34,
+          "percent": 0.49
         },
         "30": {
-          "count": 2884,
-          "percent": 41.2
+          "count": 2882,
+          "percent": 41.17
         },
         "60": {
-          "count": 1632,
-          "percent": 23.31
+          "count": 1639,
+          "percent": 23.41
         },
         "85": {
-          "count": 1111,
-          "percent": 15.87
+          "count": 1103,
+          "percent": 15.76
         },
         "100": {
-          "count": 322,
-          "percent": 4.6
+          "count": 321,
+          "percent": 4.59
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 862,
-          "percent": 12.31
+          "count": 863,
+          "percent": 12.33
         },
         "15": {
-          "count": 26,
-          "percent": 0.37
+          "count": 29,
+          "percent": 0.41
         },
         "30": {
-          "count": 2484,
-          "percent": 35.49
+          "count": 2480,
+          "percent": 35.43
         },
         "60": {
-          "count": 1405,
-          "percent": 20.07
+          "count": 1409,
+          "percent": 20.13
         },
         "85": {
-          "count": 958,
-          "percent": 13.69
+          "count": 951,
+          "percent": 13.59
         },
         "100": {
-          "count": 269,
-          "percent": 3.84
+          "count": 272,
+          "percent": 3.89
         },
         "miss": {
           "count": 996,
@@ -1266,47 +1266,47 @@
       "profile": "expert",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 330.73,
+      "averageScore": 331.5,
       "medianScore": 335,
       "p10Score": 250,
       "p90Score": 400,
       "minScore": 70,
-      "maxScore": 510,
+      "maxScore": 495,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 5197.18,
+      "averageProgress": 5209.36,
       "medianProgress": 5264,
       "p90Progress": 6286,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 100,
-        "4000": 89.3,
+        "4000": 89.4,
         "10000": 0
       },
       "categoryAppearanceRates": {
-        "tiere": 48.9,
+        "tiere": 48.6,
         "obst": 69.9,
-        "b": 17.4,
-        "s": 15.2,
-        "lang": 12.9,
+        "b": 17.6,
+        "s": 14.5,
+        "lang": 13.4,
         "der": 10.5,
-        "die": 5.2,
-        "das": 12,
-        "personen": 32.2,
-        "staedte": 21.7,
-        "lebensmittel": 45.7,
-        "verben": 15.2,
-        "adjektive": 7.4,
-        "sch": 10.7,
-        "umlaut": 9.3,
-        "kompositum": 22.7,
-        "steigerung": 14,
-        "trennbar": 28.1,
+        "die": 4.7,
+        "das": 12.5,
+        "personen": 31.9,
+        "staedte": 21.6,
+        "lebensmittel": 45.5,
+        "verben": 14.5,
+        "adjektive": 8.2,
+        "sch": 10.9,
+        "umlaut": 9,
+        "kompositum": 22.2,
+        "steigerung": 14.2,
+        "trennbar": 28.2,
         "modalverb": 99.7,
-        "reflexiv": 96.3,
-        "verbpraep": 94.9,
-        "dativplural": 10.1
+        "reflexiv": 96.4,
+        "verbpraep": 94.8,
+        "dativplural": 11.2
       },
       "selectedTiers": {
         "10": {
@@ -1314,24 +1314,24 @@
           "percent": 14.4
         },
         "15": {
-          "count": 21,
-          "percent": 0.3
+          "count": 20,
+          "percent": 0.29
         },
         "30": {
-          "count": 2548,
-          "percent": 36.4
+          "count": 2541,
+          "percent": 36.3
         },
         "60": {
-          "count": 1551,
-          "percent": 22.16
+          "count": 1552,
+          "percent": 22.17
         },
         "85": {
           "count": 1319,
           "percent": 18.84
         },
         "100": {
-          "count": 553,
-          "percent": 7.9
+          "count": 560,
+          "percent": 8
         }
       },
       "awardedTiers": {
@@ -1340,24 +1340,24 @@
           "percent": 13.7
         },
         "15": {
-          "count": 20,
-          "percent": 0.29
+          "count": 19,
+          "percent": 0.27
         },
         "30": {
-          "count": 2438,
-          "percent": 34.83
+          "count": 2429,
+          "percent": 34.7
         },
         "60": {
-          "count": 1471,
-          "percent": 21.01
+          "count": 1468,
+          "percent": 20.97
         },
         "85": {
-          "count": 1264,
-          "percent": 18.06
+          "count": 1268,
+          "percent": 18.11
         },
         "100": {
-          "count": 520,
-          "percent": 7.43
+          "count": 529,
+          "percent": 7.56
         },
         "miss": {
           "count": 328,
@@ -1373,7 +1373,7 @@
       "profile": "random",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 406.87,
+      "averageScore": 406.99,
       "medianScore": 400,
       "p10Score": 360,
       "p90Score": 460,
@@ -1382,38 +1382,38 @@
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 6974.9,
+      "averageProgress": 6976.95,
       "medianProgress": 6857,
       "p90Progress": 7886,
       "progressUnit": "sm",
       "milestoneRates": {
         "2000": 100,
-        "6500": 84.8,
+        "6500": 84.3,
         "9500": 0
       },
       "categoryAppearanceRates": {
-        "tiere": 48.9,
+        "tiere": 48.6,
         "obst": 69.9,
-        "b": 17.4,
-        "s": 15.2,
-        "lang": 12.9,
+        "b": 17.6,
+        "s": 14.5,
+        "lang": 13.4,
         "der": 10.5,
-        "die": 5.2,
-        "das": 12,
-        "personen": 32.2,
-        "staedte": 21.7,
-        "lebensmittel": 45.7,
-        "verben": 15.2,
-        "adjektive": 7.4,
-        "sch": 10.7,
-        "umlaut": 9.3,
-        "kompositum": 22.7,
-        "steigerung": 14,
-        "trennbar": 28.1,
+        "die": 4.7,
+        "das": 12.5,
+        "personen": 31.9,
+        "staedte": 21.6,
+        "lebensmittel": 45.5,
+        "verben": 14.5,
+        "adjektive": 8.2,
+        "sch": 10.9,
+        "umlaut": 9,
+        "kompositum": 22.2,
+        "steigerung": 14.2,
+        "trennbar": 28.2,
         "modalverb": 99.7,
-        "reflexiv": 96.3,
-        "verbpraep": 94.9,
-        "dativplural": 10.1
+        "reflexiv": 96.4,
+        "verbpraep": 94.8,
+        "dativplural": 11.2
       },
       "selectedTiers": {
         "10": {
@@ -1421,46 +1421,46 @@
           "percent": 15.63
         },
         "15": {
-          "count": 112,
-          "percent": 1.6
+          "count": 111,
+          "percent": 1.59
         },
         "30": {
-          "count": 3564,
-          "percent": 50.91
+          "count": 3562,
+          "percent": 50.89
         },
         "60": {
-          "count": 1555,
-          "percent": 22.21
+          "count": 1570,
+          "percent": 22.43
         },
         "85": {
-          "count": 572,
-          "percent": 8.17
+          "count": 556,
+          "percent": 7.94
         },
         "100": {
-          "count": 103,
-          "percent": 1.47
+          "count": 107,
+          "percent": 1.53
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 103,
-          "percent": 1.47
+          "count": 107,
+          "percent": 1.53
         },
         "20": {
-          "count": 572,
-          "percent": 8.17
+          "count": 556,
+          "percent": 7.94
         },
         "40": {
-          "count": 1555,
-          "percent": 22.21
+          "count": 1570,
+          "percent": 22.43
         },
         "60": {
-          "count": 3564,
-          "percent": 50.91
+          "count": 3562,
+          "percent": 50.89
         },
         "80": {
-          "count": 112,
-          "percent": 1.6
+          "count": 111,
+          "percent": 1.59
         },
         "100": {
           "count": 1094,
@@ -1476,7 +1476,7 @@
       "profile": "casual",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 290.53,
+      "averageScore": 290.12,
       "medianScore": 300,
       "p10Score": 180,
       "p90Score": 400,
@@ -1485,89 +1485,89 @@
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 4980.51,
+      "averageProgress": 4973.48,
       "medianProgress": 5143,
       "p90Progress": 6857,
       "progressUnit": "sm",
       "milestoneRates": {
         "2000": 98.1,
-        "6500": 18.5,
+        "6500": 17.8,
         "9500": 0
       },
       "categoryAppearanceRates": {
-        "tiere": 48.9,
+        "tiere": 48.6,
         "obst": 69.9,
-        "b": 17.4,
-        "s": 15.2,
-        "lang": 12.9,
+        "b": 17.6,
+        "s": 14.5,
+        "lang": 13.4,
         "der": 10.5,
-        "die": 5.2,
-        "das": 12,
-        "personen": 32.2,
-        "staedte": 21.7,
-        "lebensmittel": 45.7,
-        "verben": 15.2,
-        "adjektive": 7.4,
-        "sch": 10.7,
-        "umlaut": 9.3,
-        "kompositum": 22.7,
-        "steigerung": 14,
-        "trennbar": 28.1,
+        "die": 4.7,
+        "das": 12.5,
+        "personen": 31.9,
+        "staedte": 21.6,
+        "lebensmittel": 45.5,
+        "verben": 14.5,
+        "adjektive": 8.2,
+        "sch": 10.9,
+        "umlaut": 9,
+        "kompositum": 22.2,
+        "steigerung": 14.2,
+        "trennbar": 28.2,
         "modalverb": 99.7,
-        "reflexiv": 96.3,
-        "verbpraep": 94.9,
-        "dativplural": 10.1
+        "reflexiv": 96.4,
+        "verbpraep": 94.8,
+        "dativplural": 11.2
       },
       "selectedTiers": {
         "10": {
-          "count": 1288,
-          "percent": 18.4
+          "count": 1284,
+          "percent": 18.34
         },
         "15": {
-          "count": 290,
-          "percent": 4.14
+          "count": 288,
+          "percent": 4.11
         },
         "30": {
-          "count": 3966,
-          "percent": 56.66
+          "count": 3948,
+          "percent": 56.4
         },
         "60": {
-          "count": 1222,
-          "percent": 17.46
+          "count": 1244,
+          "percent": 17.77
         },
         "85": {
-          "count": 220,
-          "percent": 3.14
+          "count": 223,
+          "percent": 3.19
         },
         "100": {
-          "count": 14,
-          "percent": 0.2
+          "count": 13,
+          "percent": 0.19
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 11,
-          "percent": 0.16
+          "count": 10,
+          "percent": 0.14
         },
         "20": {
-          "count": 147,
-          "percent": 2.1
+          "count": 146,
+          "percent": 2.09
         },
         "40": {
-          "count": 795,
-          "percent": 11.36
+          "count": 814,
+          "percent": 11.63
         },
         "60": {
-          "count": 2597,
-          "percent": 37.1
+          "count": 2582,
+          "percent": 36.89
         },
         "80": {
-          "count": 167,
-          "percent": 2.39
+          "count": 169,
+          "percent": 2.41
         },
         "100": {
-          "count": 865,
-          "percent": 12.36
+          "count": 861,
+          "percent": 12.3
         },
         "miss": {
           "count": 2418,
@@ -1583,7 +1583,7 @@
       "profile": "strategic",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 376.58,
+      "averageScore": 376.17,
       "medianScore": 380,
       "p10Score": 280,
       "p90Score": 460,
@@ -1592,59 +1592,59 @@
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0.1,
-      "averageProgress": 6455.65,
+      "averageProgress": 6448.63,
       "medianProgress": 6514,
       "p90Progress": 7886,
       "progressUnit": "sm",
       "milestoneRates": {
         "2000": 100,
-        "6500": 57.4,
+        "6500": 57,
         "9500": 0
       },
       "categoryAppearanceRates": {
-        "tiere": 48.9,
+        "tiere": 48.6,
         "obst": 69.9,
-        "b": 17.4,
-        "s": 15.2,
-        "lang": 12.9,
+        "b": 17.6,
+        "s": 14.5,
+        "lang": 13.4,
         "der": 10.5,
-        "die": 5.2,
-        "das": 12,
-        "personen": 32.2,
-        "staedte": 21.7,
-        "lebensmittel": 45.7,
-        "verben": 15.2,
-        "adjektive": 7.4,
-        "sch": 10.7,
-        "umlaut": 9.3,
-        "kompositum": 22.7,
-        "steigerung": 14,
-        "trennbar": 28.1,
+        "die": 4.7,
+        "das": 12.5,
+        "personen": 31.9,
+        "staedte": 21.6,
+        "lebensmittel": 45.5,
+        "verben": 14.5,
+        "adjektive": 8.2,
+        "sch": 10.9,
+        "umlaut": 9,
+        "kompositum": 22.2,
+        "steigerung": 14.2,
+        "trennbar": 28.2,
         "modalverb": 99.7,
-        "reflexiv": 96.3,
-        "verbpraep": 94.9,
-        "dativplural": 10.1
+        "reflexiv": 96.4,
+        "verbpraep": 94.8,
+        "dativplural": 11.2
       },
       "selectedTiers": {
         "10": {
-          "count": 1306,
-          "percent": 18.66
+          "count": 1298,
+          "percent": 18.54
         },
         "15": {
-          "count": 274,
-          "percent": 3.91
+          "count": 279,
+          "percent": 3.99
         },
         "30": {
-          "count": 3949,
-          "percent": 56.41
+          "count": 3957,
+          "percent": 56.53
         },
         "60": {
-          "count": 1239,
-          "percent": 17.7
+          "count": 1229,
+          "percent": 17.56
         },
         "85": {
-          "count": 212,
-          "percent": 3.03
+          "count": 217,
+          "percent": 3.1
         },
         "100": {
           "count": 20,
@@ -1653,28 +1653,28 @@
       },
       "awardedTiers": {
         "10": {
-          "count": 18,
-          "percent": 0.26
+          "count": 19,
+          "percent": 0.27
         },
         "20": {
-          "count": 179,
-          "percent": 2.56
+          "count": 185,
+          "percent": 2.64
         },
         "40": {
-          "count": 1043,
-          "percent": 14.9
+          "count": 1030,
+          "percent": 14.71
         },
         "60": {
-          "count": 3356,
-          "percent": 47.94
+          "count": 3371,
+          "percent": 48.16
         },
         "80": {
-          "count": 228,
-          "percent": 3.26
+          "count": 229,
+          "percent": 3.27
         },
         "100": {
-          "count": 1115,
-          "percent": 15.93
+          "count": 1105,
+          "percent": 15.79
         },
         "miss": {
           "count": 1061,
@@ -1690,8 +1690,8 @@
       "profile": "expert",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 424.5,
-      "medianScore": 440,
+      "averageScore": 424.73,
+      "medianScore": 420,
       "p10Score": 360,
       "p90Score": 480,
       "minScore": 190,
@@ -1699,38 +1699,38 @@
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 7277.19,
-      "medianProgress": 7543,
+      "averageProgress": 7281.12,
+      "medianProgress": 7200,
       "p90Progress": 8229,
       "progressUnit": "sm",
       "milestoneRates": {
         "2000": 100,
-        "6500": 87.7,
+        "6500": 87.8,
         "9500": 0.2
       },
       "categoryAppearanceRates": {
-        "tiere": 48.9,
+        "tiere": 48.6,
         "obst": 69.9,
-        "b": 17.4,
-        "s": 15.2,
-        "lang": 12.9,
+        "b": 17.6,
+        "s": 14.5,
+        "lang": 13.4,
         "der": 10.5,
-        "die": 5.2,
-        "das": 12,
-        "personen": 32.2,
-        "staedte": 21.7,
-        "lebensmittel": 45.7,
-        "verben": 15.2,
-        "adjektive": 7.4,
-        "sch": 10.7,
-        "umlaut": 9.3,
-        "kompositum": 22.7,
-        "steigerung": 14,
-        "trennbar": 28.1,
+        "die": 4.7,
+        "das": 12.5,
+        "personen": 31.9,
+        "staedte": 21.6,
+        "lebensmittel": 45.5,
+        "verben": 14.5,
+        "adjektive": 8.2,
+        "sch": 10.9,
+        "umlaut": 9,
+        "kompositum": 22.2,
+        "steigerung": 14.2,
+        "trennbar": 28.2,
         "modalverb": 99.7,
-        "reflexiv": 96.3,
-        "verbpraep": 94.9,
-        "dativplural": 10.1
+        "reflexiv": 96.4,
+        "verbpraep": 94.8,
+        "dativplural": 11.2
       },
       "selectedTiers": {
         "10": {
@@ -1738,50 +1738,50 @@
           "percent": 18.71
         },
         "15": {
-          "count": 292,
-          "percent": 4.17
+          "count": 294,
+          "percent": 4.2
         },
         "30": {
-          "count": 4003,
-          "percent": 57.19
+          "count": 4010,
+          "percent": 57.29
         },
         "60": {
-          "count": 1246,
-          "percent": 17.8
+          "count": 1241,
+          "percent": 17.73
         },
         "85": {
-          "count": 142,
-          "percent": 2.03
+          "count": 139,
+          "percent": 1.99
         },
         "100": {
-          "count": 7,
-          "percent": 0.1
+          "count": 6,
+          "percent": 0.09
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 6,
-          "percent": 0.09
+          "count": 5,
+          "percent": 0.07
         },
         "20": {
-          "count": 136,
-          "percent": 1.94
+          "count": 134,
+          "percent": 1.91
         },
         "40": {
-          "count": 1197,
-          "percent": 17.1
+          "count": 1190,
+          "percent": 17
         },
         "60": {
-          "count": 3790,
-          "percent": 54.14
+          "count": 3800,
+          "percent": 54.29
         },
         "80": {
-          "count": 268,
-          "percent": 3.83
+          "count": 270,
+          "percent": 3.86
         },
         "100": {
-          "count": 1250,
-          "percent": 17.86
+          "count": 1248,
+          "percent": 17.83
         },
         "miss": {
           "count": 353,
@@ -1797,18 +1797,18 @@
       "profile": "random",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 389.34,
+      "averageScore": 390.88,
       "medianScore": 390,
-      "p10Score": 315,
-      "p90Score": 460,
-      "minScore": 225,
-      "maxScore": 550,
+      "p10Score": 325,
+      "p90Score": 465,
+      "minScore": 235,
+      "maxScore": 545,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 6118.21,
+      "averageProgress": 6142.34,
       "medianProgress": 6129,
-      "p90Progress": 7229,
+      "p90Progress": 7307,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 100,
@@ -1845,24 +1845,24 @@
           "percent": 1.56
         },
         "15": {
-          "count": 192,
-          "percent": 2.74
+          "count": 182,
+          "percent": 2.6
         },
         "30": {
-          "count": 1896,
-          "percent": 27.09
+          "count": 1877,
+          "percent": 26.81
         },
         "60": {
-          "count": 3310,
-          "percent": 47.29
+          "count": 3316,
+          "percent": 47.37
         },
         "85": {
-          "count": 1294,
-          "percent": 18.49
+          "count": 1321,
+          "percent": 18.87
         },
         "100": {
-          "count": 199,
-          "percent": 2.84
+          "count": 195,
+          "percent": 2.79
         }
       },
       "awardedTiers": {
@@ -1871,24 +1871,24 @@
           "percent": 1.56
         },
         "15": {
-          "count": 192,
-          "percent": 2.74
+          "count": 182,
+          "percent": 2.6
         },
         "30": {
-          "count": 1896,
-          "percent": 27.09
+          "count": 1877,
+          "percent": 26.81
         },
         "60": {
-          "count": 3310,
-          "percent": 47.29
+          "count": 3316,
+          "percent": 47.37
         },
         "85": {
-          "count": 1294,
-          "percent": 18.49
+          "count": 1321,
+          "percent": 18.87
         },
         "100": {
-          "count": 199,
-          "percent": 2.84
+          "count": 195,
+          "percent": 2.79
         }
       },
       "knowledgeAssumption": 1
@@ -1900,22 +1900,22 @@
       "profile": "casual",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 204.38,
+      "averageScore": 203.82,
       "medianScore": 205,
-      "p10Score": 120,
-      "p90Score": 295.5,
+      "p10Score": 105,
+      "p90Score": 300,
       "minScore": 0,
       "maxScore": 440,
       "zeroScoreRounds": 0.1,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 3211.63,
+      "averageProgress": 3202.98,
       "medianProgress": 3221,
-      "p90Progress": 4643.8,
+      "p90Progress": 4714,
       "progressUnit": "m",
       "milestoneRates": {
-        "1000": 97.1,
-        "4000": 25.2,
+        "1000": 97.5,
+        "4000": 26,
         "10000": 0
       },
       "categoryAppearanceRates": {
@@ -1944,24 +1944,24 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 318,
-          "percent": 4.54
+          "count": 301,
+          "percent": 4.3
         },
         "15": {
-          "count": 426,
-          "percent": 6.09
+          "count": 429,
+          "percent": 6.13
         },
         "30": {
-          "count": 2736,
-          "percent": 39.09
+          "count": 2763,
+          "percent": 39.47
         },
         "60": {
-          "count": 2919,
-          "percent": 41.7
+          "count": 2899,
+          "percent": 41.41
         },
         "85": {
-          "count": 552,
-          "percent": 7.89
+          "count": 559,
+          "percent": 7.99
         },
         "100": {
           "count": 49,
@@ -1970,28 +1970,28 @@
       },
       "awardedTiers": {
         "10": {
-          "count": 228,
-          "percent": 3.26
+          "count": 218,
+          "percent": 3.11
         },
         "15": {
-          "count": 273,
-          "percent": 3.9
+          "count": 280,
+          "percent": 4
         },
         "30": {
-          "count": 1797,
-          "percent": 25.67
+          "count": 1820,
+          "percent": 26
         },
         "60": {
-          "count": 1850,
-          "percent": 26.43
+          "count": 1833,
+          "percent": 26.19
         },
         "85": {
-          "count": 354,
-          "percent": 5.06
+          "count": 349,
+          "percent": 4.99
         },
         "100": {
-          "count": 30,
-          "percent": 0.43
+          "count": 32,
+          "percent": 0.46
         },
         "miss": {
           "count": 2468,
@@ -2007,8 +2007,8 @@
       "profile": "strategic",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 392.44,
-      "medianScore": 395,
+      "averageScore": 393.53,
+      "medianScore": 400,
       "p10Score": 290,
       "p90Score": 495,
       "minScore": 115,
@@ -2016,13 +2016,13 @@
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 6167.01,
-      "medianProgress": 6207,
+      "averageProgress": 6184.04,
+      "medianProgress": 6286,
       "p90Progress": 7779,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 100,
-        "4000": 95.1,
+        "4000": 95.4,
         "10000": 0
       },
       "categoryAppearanceRates": {
@@ -2051,54 +2051,54 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 15,
-          "percent": 0.21
+          "count": 16,
+          "percent": 0.23
         },
         "15": {
-          "count": 53,
-          "percent": 0.76
+          "count": 56,
+          "percent": 0.8
         },
         "30": {
-          "count": 1047,
-          "percent": 14.96
+          "count": 1036,
+          "percent": 14.8
         },
         "60": {
-          "count": 3043,
-          "percent": 43.47
+          "count": 3011,
+          "percent": 43.01
         },
         "85": {
-          "count": 2278,
-          "percent": 32.54
+          "count": 2316,
+          "percent": 33.09
         },
         "100": {
-          "count": 564,
-          "percent": 8.06
+          "count": 565,
+          "percent": 8.07
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 14,
-          "percent": 0.2
+          "count": 15,
+          "percent": 0.21
         },
         "15": {
-          "count": 49,
-          "percent": 0.7
+          "count": 51,
+          "percent": 0.73
         },
         "30": {
-          "count": 884,
-          "percent": 12.63
+          "count": 872,
+          "percent": 12.46
         },
         "60": {
-          "count": 2575,
-          "percent": 36.79
+          "count": 2547,
+          "percent": 36.39
         },
         "85": {
-          "count": 1910,
-          "percent": 27.29
+          "count": 1951,
+          "percent": 27.87
         },
         "100": {
-          "count": 482,
-          "percent": 6.89
+          "count": 478,
+          "percent": 6.83
         },
         "miss": {
           "count": 1086,
@@ -2114,23 +2114,23 @@
       "profile": "expert",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 471.88,
+      "averageScore": 472.55,
       "medianScore": 475,
-      "p10Score": 390,
+      "p10Score": 385,
       "p90Score": 550,
       "minScore": 205,
-      "maxScore": 655,
+      "maxScore": 640,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 7415.25,
+      "averageProgress": 7425.7,
       "medianProgress": 7464,
       "p90Progress": 8643,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 100,
         "4000": 99.8,
-        "10000": 0.3
+        "10000": 0.1
       },
       "categoryAppearanceRates": {
         "tiere": 45.9,
@@ -2158,54 +2158,54 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 19,
-          "percent": 0.27
+          "count": 18,
+          "percent": 0.26
         },
         "15": {
           "count": 43,
           "percent": 0.61
         },
         "30": {
-          "count": 688,
-          "percent": 9.83
+          "count": 697,
+          "percent": 9.96
         },
         "60": {
-          "count": 2771,
-          "percent": 39.59
+          "count": 2725,
+          "percent": 38.93
         },
         "85": {
-          "count": 2642,
-          "percent": 37.74
+          "count": 2675,
+          "percent": 38.21
         },
         "100": {
-          "count": 837,
-          "percent": 11.96
+          "count": 842,
+          "percent": 12.03
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 18,
-          "percent": 0.26
+          "count": 17,
+          "percent": 0.24
         },
         "15": {
           "count": 41,
           "percent": 0.59
         },
         "30": {
-          "count": 653,
-          "percent": 9.33
+          "count": 661,
+          "percent": 9.44
         },
         "60": {
-          "count": 2630,
-          "percent": 37.57
+          "count": 2590,
+          "percent": 37
         },
         "85": {
-          "count": 2507,
-          "percent": 35.81
+          "count": 2538,
+          "percent": 36.26
         },
         "100": {
-          "count": 806,
-          "percent": 11.51
+          "count": 808,
+          "percent": 11.54
         },
         "miss": {
           "count": 345,
@@ -2221,16 +2221,16 @@
       "profile": "random",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 299.83,
+      "averageScore": 298.28,
       "medianScore": 300,
       "p10Score": 240,
       "p90Score": 360,
-      "minScore": 160,
-      "maxScore": 480,
+      "minScore": 170,
+      "maxScore": 440,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 5139.99,
+      "averageProgress": 5113.4,
       "medianProgress": 5143,
       "p90Progress": 6171,
       "progressUnit": "sm",
@@ -2265,54 +2265,54 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 104,
-          "percent": 1.49
+          "count": 102,
+          "percent": 1.46
         },
         "15": {
-          "count": 163,
-          "percent": 2.33
+          "count": 165,
+          "percent": 2.36
         },
         "30": {
-          "count": 1931,
-          "percent": 27.59
+          "count": 1905,
+          "percent": 27.21
         },
         "60": {
-          "count": 3319,
-          "percent": 47.41
+          "count": 3296,
+          "percent": 47.09
         },
         "85": {
-          "count": 1294,
-          "percent": 18.49
+          "count": 1342,
+          "percent": 19.17
         },
         "100": {
-          "count": 189,
-          "percent": 2.7
+          "count": 190,
+          "percent": 2.71
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 189,
-          "percent": 2.7
+          "count": 190,
+          "percent": 2.71
         },
         "20": {
-          "count": 1294,
-          "percent": 18.49
+          "count": 1342,
+          "percent": 19.17
         },
         "40": {
-          "count": 3319,
-          "percent": 47.41
+          "count": 3296,
+          "percent": 47.09
         },
         "60": {
-          "count": 1931,
-          "percent": 27.59
+          "count": 1905,
+          "percent": 27.21
         },
         "80": {
-          "count": 163,
-          "percent": 2.33
+          "count": 165,
+          "percent": 2.36
         },
         "100": {
-          "count": 104,
-          "percent": 1.49
+          "count": 102,
+          "percent": 1.46
         }
       },
       "knowledgeAssumption": 1
@@ -2324,236 +2324,22 @@
       "profile": "casual",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 234.7,
+      "averageScore": 232.18,
       "medianScore": 240,
       "p10Score": 140,
       "p90Score": 340,
       "minScore": 20,
-      "maxScore": 460,
-      "zeroScoreRounds": 0,
-      "perfectScoreRounds": 0,
-      "repeatAnswerRounds": 0,
-      "averageProgress": 4023.42,
-      "medianProgress": 4114,
-      "p90Progress": 5829,
-      "progressUnit": "sm",
-      "milestoneRates": {
-        "2000": 94.7,
-        "6500": 4.3,
-        "9500": 0
-      },
-      "categoryAppearanceRates": {
-        "tiere": 45.9,
-        "obst": 49.3,
-        "b": 49,
-        "s": 45.5,
-        "lang": 45.8,
-        "der": 49.3,
-        "die": 47.1,
-        "das": 43.7,
-        "personen": 46.2,
-        "staedte": 45.8,
-        "lebensmittel": 48.7,
-        "verben": 48.1,
-        "adjektive": 44.6,
-        "sch": 44.8,
-        "umlaut": 46.2,
-        "kompositum": 0,
-        "steigerung": 0,
-        "trennbar": 0,
-        "modalverb": 0,
-        "reflexiv": 0,
-        "verbpraep": 0,
-        "dativplural": 0
-      },
-      "selectedTiers": {
-        "10": {
-          "count": 325,
-          "percent": 4.64
-        },
-        "15": {
-          "count": 465,
-          "percent": 6.64
-        },
-        "30": {
-          "count": 2781,
-          "percent": 39.73
-        },
-        "60": {
-          "count": 2885,
-          "percent": 41.21
-        },
-        "85": {
-          "count": 509,
-          "percent": 7.27
-        },
-        "100": {
-          "count": 35,
-          "percent": 0.5
-        }
-      },
-      "awardedTiers": {
-        "10": {
-          "count": 24,
-          "percent": 0.34
-        },
-        "20": {
-          "count": 345,
-          "percent": 4.93
-        },
-        "40": {
-          "count": 1839,
-          "percent": 26.27
-        },
-        "60": {
-          "count": 1774,
-          "percent": 25.34
-        },
-        "80": {
-          "count": 302,
-          "percent": 4.31
-        },
-        "100": {
-          "count": 234,
-          "percent": 3.34
-        },
-        "miss": {
-          "count": 2482,
-          "percent": 35.46
-        }
-      },
-      "knowledgeAssumption": 0.65
-    },
-    {
-      "schedule": "practice",
-      "diveMode": "schnupper",
-      "gameMode": "cruise",
-      "profile": "strategic",
-      "rounds": 1000,
-      "answers": 7000,
-      "averageScore": 304.25,
-      "medianScore": 300,
-      "p10Score": 220,
-      "p90Score": 380,
-      "minScore": 100,
       "maxScore": 500,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 5215.71,
-      "medianProgress": 5143,
-      "p90Progress": 6514,
+      "averageProgress": 3980.22,
+      "medianProgress": 4114,
+      "p90Progress": 5829,
       "progressUnit": "sm",
       "milestoneRates": {
-        "2000": 99.9,
-        "6500": 14.5,
-        "9500": 0
-      },
-      "categoryAppearanceRates": {
-        "tiere": 45.9,
-        "obst": 49.3,
-        "b": 49,
-        "s": 45.5,
-        "lang": 45.8,
-        "der": 49.3,
-        "die": 47.1,
-        "das": 43.7,
-        "personen": 46.2,
-        "staedte": 45.8,
-        "lebensmittel": 48.7,
-        "verben": 48.1,
-        "adjektive": 44.6,
-        "sch": 44.8,
-        "umlaut": 46.2,
-        "kompositum": 0,
-        "steigerung": 0,
-        "trennbar": 0,
-        "modalverb": 0,
-        "reflexiv": 0,
-        "verbpraep": 0,
-        "dativplural": 0
-      },
-      "selectedTiers": {
-        "10": {
-          "count": 315,
-          "percent": 4.5
-        },
-        "15": {
-          "count": 464,
-          "percent": 6.63
-        },
-        "30": {
-          "count": 2697,
-          "percent": 38.53
-        },
-        "60": {
-          "count": 2872,
-          "percent": 41.03
-        },
-        "85": {
-          "count": 614,
-          "percent": 8.77
-        },
-        "100": {
-          "count": 38,
-          "percent": 0.54
-        }
-      },
-      "awardedTiers": {
-        "10": {
-          "count": 33,
-          "percent": 0.47
-        },
-        "20": {
-          "count": 521,
-          "percent": 7.44
-        },
-        "40": {
-          "count": 2470,
-          "percent": 35.29
-        },
-        "60": {
-          "count": 2294,
-          "percent": 32.77
-        },
-        "80": {
-          "count": 387,
-          "percent": 5.53
-        },
-        "100": {
-          "count": 261,
-          "percent": 3.73
-        },
-        "miss": {
-          "count": 1034,
-          "percent": 14.77
-        }
-      },
-      "knowledgeAssumption": 0.85
-    },
-    {
-      "schedule": "practice",
-      "diveMode": "schnupper",
-      "gameMode": "cruise",
-      "profile": "expert",
-      "rounds": 1000,
-      "answers": 7000,
-      "averageScore": 348.81,
-      "medianScore": 340,
-      "p10Score": 280,
-      "p90Score": 420,
-      "minScore": 200,
-      "maxScore": 520,
-      "zeroScoreRounds": 0,
-      "perfectScoreRounds": 0,
-      "repeatAnswerRounds": 0,
-      "averageProgress": 5979.61,
-      "medianProgress": 5829,
-      "p90Progress": 7200,
-      "progressUnit": "sm",
-      "milestoneRates": {
-        "2000": 100,
-        "6500": 34.1,
+        "2000": 93.9,
+        "6500": 3.5,
         "9500": 0
       },
       "categoryAppearanceRates": {
@@ -2586,24 +2372,238 @@
           "percent": 4.3
         },
         "15": {
-          "count": 493,
-          "percent": 7.04
+          "count": 456,
+          "percent": 6.51
         },
         "30": {
-          "count": 2803,
-          "percent": 40.04
+          "count": 2765,
+          "percent": 39.5
         },
         "60": {
-          "count": 3021,
-          "percent": 43.16
+          "count": 2898,
+          "percent": 41.4
         },
         "85": {
-          "count": 373,
-          "percent": 5.33
+          "count": 539,
+          "percent": 7.7
         },
         "100": {
-          "count": 9,
-          "percent": 0.13
+          "count": 41,
+          "percent": 0.59
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 32,
+          "percent": 0.46
+        },
+        "20": {
+          "count": 365,
+          "percent": 5.21
+        },
+        "40": {
+          "count": 1853,
+          "percent": 26.47
+        },
+        "60": {
+          "count": 1763,
+          "percent": 25.19
+        },
+        "80": {
+          "count": 292,
+          "percent": 4.17
+        },
+        "100": {
+          "count": 213,
+          "percent": 3.04
+        },
+        "miss": {
+          "count": 2482,
+          "percent": 35.46
+        }
+      },
+      "knowledgeAssumption": 0.65
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "schnupper",
+      "gameMode": "cruise",
+      "profile": "strategic",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 303.99,
+      "medianScore": 300,
+      "p10Score": 220,
+      "p90Score": 380,
+      "minScore": 100,
+      "maxScore": 480,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5211.26,
+      "medianProgress": 5143,
+      "p90Progress": 6514,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 99.9,
+        "6500": 13.3,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 45.9,
+        "obst": 49.3,
+        "b": 49,
+        "s": 45.5,
+        "lang": 45.8,
+        "der": 49.3,
+        "die": 47.1,
+        "das": 43.7,
+        "personen": 46.2,
+        "staedte": 45.8,
+        "lebensmittel": 48.7,
+        "verben": 48.1,
+        "adjektive": 44.6,
+        "sch": 44.8,
+        "umlaut": 46.2,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 304,
+          "percent": 4.34
+        },
+        "15": {
+          "count": 459,
+          "percent": 6.56
+        },
+        "30": {
+          "count": 2716,
+          "percent": 38.8
+        },
+        "60": {
+          "count": 2878,
+          "percent": 41.11
+        },
+        "85": {
+          "count": 606,
+          "percent": 8.66
+        },
+        "100": {
+          "count": 37,
+          "percent": 0.53
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 33,
+          "percent": 0.47
+        },
+        "20": {
+          "count": 514,
+          "percent": 7.34
+        },
+        "40": {
+          "count": 2476,
+          "percent": 35.37
+        },
+        "60": {
+          "count": 2306,
+          "percent": 32.94
+        },
+        "80": {
+          "count": 386,
+          "percent": 5.51
+        },
+        "100": {
+          "count": 251,
+          "percent": 3.59
+        },
+        "miss": {
+          "count": 1034,
+          "percent": 14.77
+        }
+      },
+      "knowledgeAssumption": 0.85
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "schnupper",
+      "gameMode": "cruise",
+      "profile": "expert",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 347.47,
+      "medianScore": 340,
+      "p10Score": 280,
+      "p90Score": 420,
+      "minScore": 180,
+      "maxScore": 560,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 5956.63,
+      "medianProgress": 5829,
+      "p90Progress": 7200,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 100,
+        "6500": 32.1,
+        "9500": 0.1
+      },
+      "categoryAppearanceRates": {
+        "tiere": 45.9,
+        "obst": 49.3,
+        "b": 49,
+        "s": 45.5,
+        "lang": 45.8,
+        "der": 49.3,
+        "die": 47.1,
+        "das": 43.7,
+        "personen": 46.2,
+        "staedte": 45.8,
+        "lebensmittel": 48.7,
+        "verben": 48.1,
+        "adjektive": 44.6,
+        "sch": 44.8,
+        "umlaut": 46.2,
+        "kompositum": 0,
+        "steigerung": 0,
+        "trennbar": 0,
+        "modalverb": 0,
+        "reflexiv": 0,
+        "verbpraep": 0,
+        "dativplural": 0
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 287,
+          "percent": 4.1
+        },
+        "15": {
+          "count": 474,
+          "percent": 6.77
+        },
+        "30": {
+          "count": 2824,
+          "percent": 40.34
+        },
+        "60": {
+          "count": 3033,
+          "percent": 43.33
+        },
+        "85": {
+          "count": 372,
+          "percent": 5.31
+        },
+        "100": {
+          "count": 10,
+          "percent": 0.14
         }
       },
       "awardedTiers": {
@@ -2612,24 +2612,24 @@
           "percent": 0.13
         },
         "20": {
-          "count": 354,
-          "percent": 5.06
+          "count": 357,
+          "percent": 5.1
         },
         "40": {
-          "count": 2865,
-          "percent": 40.93
+          "count": 2876,
+          "percent": 41.09
         },
         "60": {
-          "count": 2679,
-          "percent": 38.27
+          "count": 2701,
+          "percent": 38.59
         },
         "80": {
-          "count": 475,
-          "percent": 6.79
+          "count": 453,
+          "percent": 6.47
         },
         "100": {
-          "count": 283,
-          "percent": 4.04
+          "count": 269,
+          "percent": 3.84
         },
         "miss": {
           "count": 335,
@@ -2645,22 +2645,22 @@
       "profile": "random",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 350.69,
+      "averageScore": 352.58,
       "medianScore": 355,
       "p10Score": 280,
       "p90Score": 425,
-      "minScore": 175,
+      "minScore": 190,
       "maxScore": 520,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 5510.84,
+      "averageProgress": 5540.62,
       "medianProgress": 5579,
       "p90Progress": 6679,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 100,
-        "4000": 95.6,
+        "4000": 95.9,
         "10000": 0
       },
       "categoryAppearanceRates": {
@@ -2689,54 +2689,54 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 366,
-          "percent": 5.23
+          "count": 367,
+          "percent": 5.24
         },
         "15": {
-          "count": 133,
-          "percent": 1.9
+          "count": 128,
+          "percent": 1.83
         },
         "30": {
-          "count": 2502,
-          "percent": 35.74
+          "count": 2471,
+          "percent": 35.3
         },
         "60": {
-          "count": 2881,
-          "percent": 41.16
+          "count": 2888,
+          "percent": 41.26
         },
         "85": {
-          "count": 979,
-          "percent": 13.99
+          "count": 1001,
+          "percent": 14.3
         },
         "100": {
-          "count": 139,
-          "percent": 1.99
+          "count": 145,
+          "percent": 2.07
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 366,
-          "percent": 5.23
+          "count": 367,
+          "percent": 5.24
         },
         "15": {
-          "count": 133,
-          "percent": 1.9
+          "count": 128,
+          "percent": 1.83
         },
         "30": {
-          "count": 2502,
-          "percent": 35.74
+          "count": 2471,
+          "percent": 35.3
         },
         "60": {
-          "count": 2881,
-          "percent": 41.16
+          "count": 2888,
+          "percent": 41.26
         },
         "85": {
-          "count": 979,
-          "percent": 13.99
+          "count": 1001,
+          "percent": 14.3
         },
         "100": {
-          "count": 139,
-          "percent": 1.99
+          "count": 145,
+          "percent": 2.07
         }
       },
       "knowledgeAssumption": 1
@@ -2748,22 +2748,22 @@
       "profile": "casual",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 192.14,
+      "averageScore": 192.36,
       "medianScore": 190,
       "p10Score": 100,
-      "p90Score": 285,
-      "minScore": 15,
-      "maxScore": 385,
+      "p90Score": 290,
+      "minScore": 30,
+      "maxScore": 380,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 3019.34,
+      "averageProgress": 3022.8,
       "medianProgress": 2986,
-      "p90Progress": 4479,
+      "p90Progress": 4557,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 97.3,
-        "4000": 18.8,
+        "4000": 19.2,
         "10000": 0
       },
       "categoryAppearanceRates": {
@@ -2792,50 +2792,50 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 512,
-          "percent": 7.31
+          "count": 504,
+          "percent": 7.2
         },
         "15": {
           "count": 312,
           "percent": 4.46
         },
         "30": {
-          "count": 3222,
-          "percent": 46.03
+          "count": 3223,
+          "percent": 46.04
         },
         "60": {
-          "count": 2466,
-          "percent": 35.23
+          "count": 2482,
+          "percent": 35.46
         },
         "85": {
-          "count": 449,
-          "percent": 6.41
+          "count": 443,
+          "percent": 6.33
         },
         "100": {
-          "count": 39,
-          "percent": 0.56
+          "count": 36,
+          "percent": 0.51
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 328,
-          "percent": 4.69
+          "count": 320,
+          "percent": 4.57
         },
         "15": {
-          "count": 197,
-          "percent": 2.81
+          "count": 201,
+          "percent": 2.87
         },
         "30": {
-          "count": 2037,
-          "percent": 29.1
+          "count": 2032,
+          "percent": 29.03
         },
         "60": {
-          "count": 1623,
-          "percent": 23.19
+          "count": 1638,
+          "percent": 23.4
         },
         "85": {
-          "count": 299,
-          "percent": 4.27
+          "count": 293,
+          "percent": 4.19
         },
         "100": {
           "count": 20,
@@ -2855,22 +2855,22 @@
       "profile": "strategic",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 350.83,
+      "averageScore": 352.14,
       "medianScore": 355,
       "p10Score": 245,
-      "p90Score": 450,
+      "p90Score": 455,
       "minScore": 120,
-      "maxScore": 545,
+      "maxScore": 560,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 5513.12,
+      "averageProgress": 5533.7,
       "medianProgress": 5579,
-      "p90Progress": 7071,
+      "p90Progress": 7150,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 100,
-        "4000": 89,
+        "4000": 89.1,
         "10000": 0
       },
       "categoryAppearanceRates": {
@@ -2903,24 +2903,24 @@
           "percent": 4.4
         },
         "15": {
-          "count": 40,
-          "percent": 0.57
+          "count": 42,
+          "percent": 0.6
         },
         "30": {
-          "count": 1717,
-          "percent": 24.53
+          "count": 1707,
+          "percent": 24.39
         },
         "60": {
-          "count": 2740,
-          "percent": 39.14
+          "count": 2711,
+          "percent": 38.73
         },
         "85": {
-          "count": 1779,
-          "percent": 25.41
+          "count": 1800,
+          "percent": 25.71
         },
         "100": {
-          "count": 416,
-          "percent": 5.94
+          "count": 432,
+          "percent": 6.17
         }
       },
       "awardedTiers": {
@@ -2929,24 +2929,24 @@
           "percent": 3.57
         },
         "15": {
-          "count": 34,
-          "percent": 0.49
+          "count": 35,
+          "percent": 0.5
         },
         "30": {
-          "count": 1460,
-          "percent": 20.86
+          "count": 1449,
+          "percent": 20.7
         },
         "60": {
-          "count": 2311,
-          "percent": 33.01
+          "count": 2289,
+          "percent": 32.7
         },
         "85": {
-          "count": 1529,
-          "percent": 21.84
+          "count": 1546,
+          "percent": 22.09
         },
         "100": {
-          "count": 354,
-          "percent": 5.06
+          "count": 369,
+          "percent": 5.27
         },
         "miss": {
           "count": 1062,
@@ -2962,23 +2962,23 @@
       "profile": "expert",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 422.44,
-      "medianScore": 420,
+      "averageScore": 423.81,
+      "medianScore": 425,
       "p10Score": 330,
-      "p90Score": 510,
+      "p90Score": 510.5,
       "minScore": 215,
-      "maxScore": 640,
+      "maxScore": 615,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 6638.43,
-      "medianProgress": 6600,
-      "p90Progress": 8014,
+      "averageProgress": 6659.79,
+      "medianProgress": 6679,
+      "p90Progress": 8021.9,
       "progressUnit": "m",
       "milestoneRates": {
         "1000": 100,
-        "4000": 98.8,
-        "10000": 0.1
+        "4000": 99.1,
+        "10000": 0
       },
       "categoryAppearanceRates": {
         "tiere": 33.7,
@@ -3010,24 +3010,24 @@
           "percent": 4.33
         },
         "15": {
-          "count": 16,
-          "percent": 0.23
+          "count": 14,
+          "percent": 0.2
         },
         "30": {
-          "count": 1345,
-          "percent": 19.21
+          "count": 1334,
+          "percent": 19.06
         },
         "60": {
-          "count": 2515,
-          "percent": 35.93
+          "count": 2505,
+          "percent": 35.79
         },
         "85": {
-          "count": 2142,
-          "percent": 30.6
+          "count": 2144,
+          "percent": 30.63
         },
         "100": {
-          "count": 679,
-          "percent": 9.7
+          "count": 700,
+          "percent": 10
         }
       },
       "awardedTiers": {
@@ -3036,24 +3036,24 @@
           "percent": 4.13
         },
         "15": {
-          "count": 14,
-          "percent": 0.2
+          "count": 11,
+          "percent": 0.16
         },
         "30": {
-          "count": 1274,
-          "percent": 18.2
+          "count": 1262,
+          "percent": 18.03
         },
         "60": {
-          "count": 2394,
-          "percent": 34.2
+          "count": 2387,
+          "percent": 34.1
         },
         "85": {
-          "count": 2041,
-          "percent": 29.16
+          "count": 2042,
+          "percent": 29.17
         },
         "100": {
-          "count": 640,
-          "percent": 9.14
+          "count": 661,
+          "percent": 9.44
         },
         "miss": {
           "count": 348,
@@ -3069,7 +3069,7 @@
       "profile": "random",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 333.87,
+      "averageScore": 333.99,
       "medianScore": 340,
       "p10Score": 280,
       "p90Score": 400,
@@ -3078,13 +3078,13 @@
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 5723.5,
+      "averageProgress": 5725.56,
       "medianProgress": 5829,
       "p90Progress": 6857,
       "progressUnit": "sm",
       "milestoneRates": {
         "2000": 100,
-        "6500": 21.4,
+        "6500": 20.9,
         "9500": 0
       },
       "categoryAppearanceRates": {
@@ -3113,54 +3113,54 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 366,
-          "percent": 5.23
+          "count": 365,
+          "percent": 5.21
         },
         "15": {
-          "count": 124,
-          "percent": 1.77
+          "count": 119,
+          "percent": 1.7
         },
         "30": {
-          "count": 2523,
-          "percent": 36.04
+          "count": 2524,
+          "percent": 36.06
         },
         "60": {
-          "count": 2888,
-          "percent": 41.26
+          "count": 2909,
+          "percent": 41.56
         },
         "85": {
-          "count": 946,
-          "percent": 13.51
+          "count": 934,
+          "percent": 13.34
         },
         "100": {
-          "count": 153,
-          "percent": 2.19
+          "count": 149,
+          "percent": 2.13
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 153,
-          "percent": 2.19
+          "count": 149,
+          "percent": 2.13
         },
         "20": {
-          "count": 946,
-          "percent": 13.51
+          "count": 934,
+          "percent": 13.34
         },
         "40": {
-          "count": 2888,
-          "percent": 41.26
+          "count": 2909,
+          "percent": 41.56
         },
         "60": {
-          "count": 2523,
-          "percent": 36.04
+          "count": 2524,
+          "percent": 36.06
         },
         "80": {
-          "count": 124,
-          "percent": 1.77
+          "count": 119,
+          "percent": 1.7
         },
         "100": {
-          "count": 366,
-          "percent": 5.23
+          "count": 365,
+          "percent": 5.21
         }
       },
       "knowledgeAssumption": 1
@@ -3172,129 +3172,22 @@
       "profile": "casual",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 245.44,
+      "averageScore": 244.72,
       "medianScore": 240,
       "p10Score": 140,
-      "p90Score": 360,
+      "p90Score": 342,
       "minScore": 40,
       "maxScore": 460,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 4207.55,
+      "averageProgress": 4195.2,
       "medianProgress": 4114,
-      "p90Progress": 6171,
+      "p90Progress": 5863.2,
       "progressUnit": "sm",
       "milestoneRates": {
-        "2000": 95.5,
-        "6500": 6.4,
-        "9500": 0
-      },
-      "categoryAppearanceRates": {
-        "tiere": 33.7,
-        "obst": 33.9,
-        "b": 31.6,
-        "s": 29.7,
-        "lang": 29.7,
-        "der": 33.1,
-        "die": 29.8,
-        "das": 31.6,
-        "personen": 32.9,
-        "staedte": 32.5,
-        "lebensmittel": 34,
-        "verben": 33.1,
-        "adjektive": 31.6,
-        "sch": 30.7,
-        "umlaut": 29.2,
-        "kompositum": 32.3,
-        "steigerung": 31,
-        "trennbar": 34.1,
-        "modalverb": 29.7,
-        "reflexiv": 33.7,
-        "verbpraep": 31.6,
-        "dativplural": 30.5
-      },
-      "selectedTiers": {
-        "10": {
-          "count": 524,
-          "percent": 7.49
-        },
-        "15": {
-          "count": 350,
-          "percent": 5
-        },
-        "30": {
-          "count": 3182,
-          "percent": 45.46
-        },
-        "60": {
-          "count": 2519,
-          "percent": 35.99
-        },
-        "85": {
-          "count": 398,
-          "percent": 5.69
-        },
-        "100": {
-          "count": 27,
-          "percent": 0.39
-        }
-      },
-      "awardedTiers": {
-        "10": {
-          "count": 16,
-          "percent": 0.23
-        },
-        "20": {
-          "count": 266,
-          "percent": 3.8
-        },
-        "40": {
-          "count": 1625,
-          "percent": 23.21
-        },
-        "60": {
-          "count": 2045,
-          "percent": 29.21
-        },
-        "80": {
-          "count": 227,
-          "percent": 3.24
-        },
-        "100": {
-          "count": 341,
-          "percent": 4.87
-        },
-        "miss": {
-          "count": 2480,
-          "percent": 35.43
-        }
-      },
-      "knowledgeAssumption": 0.65
-    },
-    {
-      "schedule": "practice",
-      "diveMode": "tief",
-      "gameMode": "cruise",
-      "profile": "strategic",
-      "rounds": 1000,
-      "answers": 7000,
-      "averageScore": 325,
-      "medianScore": 320,
-      "p10Score": 240,
-      "p90Score": 400,
-      "minScore": 100,
-      "maxScore": 480,
-      "zeroScoreRounds": 0,
-      "perfectScoreRounds": 0,
-      "repeatAnswerRounds": 0,
-      "averageProgress": 5571.44,
-      "medianProgress": 5486,
-      "p90Progress": 6857,
-      "progressUnit": "sm",
-      "milestoneRates": {
-        "2000": 99.7,
-        "6500": 23.7,
+        "2000": 95.6,
+        "6500": 6.7,
         "9500": 0
       },
       "categoryAppearanceRates": {
@@ -3327,81 +3220,81 @@
           "percent": 7.4
         },
         "15": {
-          "count": 321,
-          "percent": 4.59
+          "count": 355,
+          "percent": 5.07
         },
         "30": {
-          "count": 3277,
-          "percent": 46.81
+          "count": 3149,
+          "percent": 44.99
         },
         "60": {
-          "count": 2459,
-          "percent": 35.13
+          "count": 2532,
+          "percent": 36.17
         },
         "85": {
-          "count": 404,
-          "percent": 5.77
+          "count": 417,
+          "percent": 5.96
         },
         "100": {
-          "count": 21,
-          "percent": 0.3
+          "count": 29,
+          "percent": 0.41
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 20,
-          "percent": 0.29
+          "count": 18,
+          "percent": 0.26
         },
         "20": {
-          "count": 341,
-          "percent": 4.87
+          "count": 283,
+          "percent": 4.04
         },
         "40": {
-          "count": 2108,
-          "percent": 30.11
+          "count": 1628,
+          "percent": 23.26
         },
         "60": {
-          "count": 2791,
-          "percent": 39.87
+          "count": 2018,
+          "percent": 28.83
         },
         "80": {
-          "count": 280,
-          "percent": 4
+          "count": 231,
+          "percent": 3.3
         },
         "100": {
-          "count": 438,
-          "percent": 6.26
+          "count": 342,
+          "percent": 4.89
         },
         "miss": {
-          "count": 1022,
-          "percent": 14.6
+          "count": 2480,
+          "percent": 35.43
         }
       },
-      "knowledgeAssumption": 0.85
+      "knowledgeAssumption": 0.65
     },
     {
       "schedule": "practice",
       "diveMode": "tief",
       "gameMode": "cruise",
-      "profile": "expert",
+      "profile": "strategic",
       "rounds": 1000,
       "answers": 7000,
-      "averageScore": 366.05,
-      "medianScore": 360,
-      "p10Score": 300,
-      "p90Score": 440,
-      "minScore": 180,
-      "maxScore": 520,
+      "averageScore": 324.21,
+      "medianScore": 320,
+      "p10Score": 240,
+      "p90Score": 400,
+      "minScore": 100,
+      "maxScore": 480,
       "zeroScoreRounds": 0,
       "perfectScoreRounds": 0,
       "repeatAnswerRounds": 0,
-      "averageProgress": 6275.14,
-      "medianProgress": 6171,
-      "p90Progress": 7543,
+      "averageProgress": 5557.9,
+      "medianProgress": 5486,
+      "p90Progress": 6857,
       "progressUnit": "sm",
       "milestoneRates": {
-        "2000": 100,
-        "6500": 47.2,
+        "2000": 99.7,
+        "6500": 23.4,
         "9500": 0
       },
       "categoryAppearanceRates": {
@@ -3430,54 +3323,161 @@
       },
       "selectedTiers": {
         "10": {
-          "count": 502,
-          "percent": 7.17
+          "count": 517,
+          "percent": 7.39
         },
         "15": {
-          "count": 313,
-          "percent": 4.47
+          "count": 309,
+          "percent": 4.41
         },
         "30": {
-          "count": 3374,
-          "percent": 48.2
+          "count": 3283,
+          "percent": 46.9
         },
         "60": {
-          "count": 2537,
-          "percent": 36.24
+          "count": 2448,
+          "percent": 34.97
         },
         "85": {
-          "count": 264,
-          "percent": 3.77
+          "count": 423,
+          "percent": 6.04
         },
         "100": {
-          "count": 10,
-          "percent": 0.14
+          "count": 20,
+          "percent": 0.29
         }
       },
       "awardedTiers": {
         "10": {
-          "count": 9,
-          "percent": 0.13
+          "count": 19,
+          "percent": 0.27
         },
         "20": {
-          "count": 251,
-          "percent": 3.59
+          "count": 364,
+          "percent": 5.2
         },
         "40": {
-          "count": 2415,
-          "percent": 34.5
+          "count": 2096,
+          "percent": 29.94
         },
         "60": {
-          "count": 3213,
-          "percent": 45.9
+          "count": 2790,
+          "percent": 39.86
         },
         "80": {
-          "count": 297,
-          "percent": 4.24
+          "count": 270,
+          "percent": 3.86
         },
         "100": {
-          "count": 478,
-          "percent": 6.83
+          "count": 439,
+          "percent": 6.27
+        },
+        "miss": {
+          "count": 1022,
+          "percent": 14.6
+        }
+      },
+      "knowledgeAssumption": 0.85
+    },
+    {
+      "schedule": "practice",
+      "diveMode": "tief",
+      "gameMode": "cruise",
+      "profile": "expert",
+      "rounds": 1000,
+      "answers": 7000,
+      "averageScore": 364.79,
+      "medianScore": 360,
+      "p10Score": 300,
+      "p90Score": 440,
+      "minScore": 140,
+      "maxScore": 520,
+      "zeroScoreRounds": 0,
+      "perfectScoreRounds": 0,
+      "repeatAnswerRounds": 0,
+      "averageProgress": 6253.54,
+      "medianProgress": 6171,
+      "p90Progress": 7543,
+      "progressUnit": "sm",
+      "milestoneRates": {
+        "2000": 100,
+        "6500": 45.2,
+        "9500": 0
+      },
+      "categoryAppearanceRates": {
+        "tiere": 33.7,
+        "obst": 33.9,
+        "b": 31.6,
+        "s": 29.7,
+        "lang": 29.7,
+        "der": 33.1,
+        "die": 29.8,
+        "das": 31.6,
+        "personen": 32.9,
+        "staedte": 32.5,
+        "lebensmittel": 34,
+        "verben": 33.1,
+        "adjektive": 31.6,
+        "sch": 30.7,
+        "umlaut": 29.2,
+        "kompositum": 32.3,
+        "steigerung": 31,
+        "trennbar": 34.1,
+        "modalverb": 29.7,
+        "reflexiv": 33.7,
+        "verbpraep": 31.6,
+        "dativplural": 30.5
+      },
+      "selectedTiers": {
+        "10": {
+          "count": 492,
+          "percent": 7.03
+        },
+        "15": {
+          "count": 328,
+          "percent": 4.69
+        },
+        "30": {
+          "count": 3339,
+          "percent": 47.7
+        },
+        "60": {
+          "count": 2544,
+          "percent": 36.34
+        },
+        "85": {
+          "count": 285,
+          "percent": 4.07
+        },
+        "100": {
+          "count": 12,
+          "percent": 0.17
+        }
+      },
+      "awardedTiers": {
+        "10": {
+          "count": 11,
+          "percent": 0.16
+        },
+        "20": {
+          "count": 273,
+          "percent": 3.9
+        },
+        "40": {
+          "count": 2423,
+          "percent": 34.61
+        },
+        "60": {
+          "count": 3174,
+          "percent": 45.34
+        },
+        "80": {
+          "count": 317,
+          "percent": 4.53
+        },
+        "100": {
+          "count": 465,
+          "percent": 6.64
         },
         "miss": {
           "count": 337,

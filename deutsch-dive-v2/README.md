@@ -197,9 +197,9 @@ banks and requires the generated files to remain unchanged.
 
 `audit:bank` scans every answer and writes [GAME_BANK_AUDIT.md](GAME_BANK_AUDIT.md)
 plus [reports/game-bank-audit.json](reports/game-bank-audit.json). The current
-scan covers 519,650 answers with zero structural errors or warnings. It records
+scan covers 492,049 answers with zero structural errors or warnings. It records
 42,603 intentional cross-category shared keys, 20,697 category-specific score
-conflicts for review, and 63 non-blocking content/corpus review cues: 49
+conflicts for review, and 61 non-blocking content/corpus review cues: 47
 reconstructed-display checks, 11 corpus-coverage checks, and three single-tier
 categories. Shared master-word answers are not automatically duplicates.
 
@@ -208,7 +208,15 @@ The audit and generator corrections in this change:
 - Canonicalized 28,105 legacy adjective keys and merged 22,190 net duplicate
   entries without inventing new normalized answers. The guarded declension
   migration removed 3,249 stale generated forms and added 3,117 corrected ones.
-- Migrated 41,248 dative-plural answers from `die` to the required `den`.
+- Migrated 41,248 legacy dative-plural answers from `die` to the required `den`
+  before the later e-deletion prune below.
+- Removed 27,601 preserved forms produced by uncurated `-el/-en/-er`
+  e-deletion: 13,974 in `die`, 10,618 in `dativplural`, and 3,009 in `umlaut`.
+  Duden verifies the correct plurals for [Lehrer](https://www.duden.de/rechtschreibung/Lehrer),
+  [Mantel](https://www.duden.de/rechtschreibung/Mantel), and
+  [Mäander](https://www.duden.de/rechtschreibung/Maeander_Windung), unlike the
+  generated `Lehrr`, `Mantl`, and `Mäandr`. No replacement forms were invented;
+  future corrections require attested, reviewed imports.
 - Removed 17 comma-separated list-row occurrences, the invalid verb `sich`, and
   the formal-pronoun entry `achten Sie auf`; deduplicated curated verb lists.
 - Raw CSV spellings now drive display provenance, including umlauts and `ß`;
