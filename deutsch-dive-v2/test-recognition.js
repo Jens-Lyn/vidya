@@ -52,6 +52,9 @@ function createGrader(prompt, gameMode = "dive") {
   const grader = createGrader({ article: "der", pack: "der tisch:10" });
   assert.deepEqual(grader.grade("Der Tisch"), { points: 10, accepted: "der tisch" });
   assert.deepEqual(grader.grade("Tisch"), { points: 0, accepted: null, reason: "article" });
+  assert.deepEqual(grader.grade("die tisch"), { points: 0, accepted: null, reason: "article" });
+  assert.deepEqual(grader.grade("den tisch"), { points: 0, accepted: null, reason: "article" });
+  assert.equal(grader.grade("die unbekannt").reason, "unknown");
 }
 
 {
@@ -101,11 +104,6 @@ characterize(
   "hunde",
   { points: 30, accepted: "hunde", stem: "hund" }
 );
-characterize(
-  { article: "der", pack: "der tisch:10" },
-  "die tisch",
-  { points: 0, accepted: null, reason: "unknown", suggestion: "der tisch" }
-);
 
 const bank = loadGameBank(__dirname);
 assert.equal(bank.categories.length, 22);
@@ -125,6 +123,14 @@ for (const category of bank.categories) {
   assert.equal(rejected.accepted, null, category.slug + " has no accepted unknown answer");
   negativeCases += 1;
   if (category.slug === "verben") assert.equal(grader.grade("mach").points, 0, "verb prompt rejects a non-infinitive stem");
+  if (grader.prompt.article) {
+    const article = grader.prompt.article;
+    const bare = key.slice(article.length + 1);
+    const wrongArticle = article === "der" ? "die" : "der";
+    const wrongResult = grader.grade(wrongArticle + " " + bare);
+    assert.equal(wrongResult.points, 0, category.slug + " rejects a wrong article");
+    assert.equal(wrongResult.reason, "article", category.slug + " explains a wrong article");
+  }
   for (const alias of category.parsed.aliasEntries) {
     assert.deepEqual(grader.grade(alias.alias), {
       points: grader.prompt.answers[alias.target],
@@ -143,5 +149,5 @@ for (const category of bank.categories) {
 }
 assert.equal(aliasCases, 2);
 assert.ok(compoundCases > 0);
-assert.equal(characterizationCases, 2);
+assert.equal(characterizationCases, 1);
 console.log("Answer recognition tests passed: " + canonicalCases + " canonical, " + negativeCases + " negative, " + aliasCases + " alias, " + compoundCases + " compound, and " + characterizationCases + " characterization cases");

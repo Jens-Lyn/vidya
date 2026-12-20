@@ -128,7 +128,7 @@ not a marking visible in the supplied M-class reference.
 - Umlauts are folded: `ä→ae`, `ö→oe`, `ü→ue`, `ß→ss`, so `schön` and `schoen`
   both match.
 - Article prompts (`der/die/das`) require the article in the answer; a bare
-  noun gets a hint instead of points.
+  noun or a wrong article gets a hint instead of points.
 - `verben` prompts require an exact infinitive; non-infinitive stems do not
   receive points.
 - Reviewed aliases resolve to one canonical answer, inherit its points, and are
@@ -141,9 +141,9 @@ not a marking visible in the supplied M-class reference.
 
 Run `node test-recognition.js` for synthetic grader cases, canonical and negative
 smoke tests across all 22 categories, every bank alias, and compound parsing.
-Its two characterization cases record current plural stemming and wrong-article
-feedback. These are baseline observations, not approved policy; changing them
-requires a separate reviewed recognition batch.
+Its remaining characterization case records current plural stemming. This is a
+baseline observation, not approved policy; changing it requires a separate
+reviewed recognition batch.
 
 ## Data format
 
