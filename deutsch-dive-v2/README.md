@@ -129,18 +129,19 @@ not a marking visible in the supplied M-class reference.
   both match.
 - Article prompts (`der/die/das`) require the article in the answer; a bare
   noun gets a hint instead of points.
+- `verben` prompts require an exact infinitive; non-infinitive stems do not
+  receive points.
 - Reviewed aliases resolve to one canonical answer, inherit its points, and are
   displayed as that canonical answer. For example, `Orca` and `Killerwal` both
   resolve to `Schwertwal`.
-- Non-article prompts currently allow some stem/prefix matches. Edit distance is
-  used for suggestions, not direct points.
+- Other non-article prompts currently allow some stem/prefix matches. Edit
+  distance is used for suggestions, not direct points.
 
 Run `node test-recognition.js` for synthetic grader cases, canonical and negative
 smoke tests across all 22 categories, every bank alias, and compound parsing.
-Its four characterization cases record current non-infinitive verb stemming,
-first-match ambiguous stemming, plural stemming, and wrong-article feedback.
-These are baseline observations, not approved policy; changing them requires a
-separate reviewed recognition batch.
+Its two characterization cases record current plural stemming and wrong-article
+feedback. These are baseline observations, not approved policy; changing them
+requires a separate reviewed recognition batch.
 
 ## Data format
 

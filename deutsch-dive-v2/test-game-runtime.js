@@ -191,6 +191,8 @@ async function createRuntime() {
   test.startGame("solo", "");
   assert.equal(test.state.screen, "game");
   assert.equal(test.state.prompts.length, core.PROMPTS_PER_DAY);
+  const manifestSlugs = new Set(runtime.window.DD_MANIFEST.map((entry) => entry.slug));
+  assert.ok(test.state.prompts.every((entry) => manifestSlugs.has(entry.slug)));
   const prompt = test.state.prompts[0];
   const answer = Object.keys(prompt.answers).sort((a, b) => prompt.answers[b] - prompt.answers[a])[0];
   const expectedPoints = prompt.answers[answer];
