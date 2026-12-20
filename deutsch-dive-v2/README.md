@@ -129,12 +129,12 @@ not a marking visible in the supplied M-class reference.
   both match.
 - Article prompts (`der/die/das`) require the article in the answer; a bare
   noun or a wrong article gets a hint instead of points.
-- `verben` prompts require an exact infinitive; non-infinitive stems do not
-  receive points.
+- `verben`, `steigerung`, `modalverb`, `verbpraep`, and `dativplural` require
+  exact category-valid answers; stemming is disabled for these prompts.
 - Reviewed aliases resolve to one canonical answer, inherit its points, and are
   displayed as that canonical answer. For example, `Orca` and `Killerwal` both
   resolve to `Schwertwal`.
-- Other non-article prompts allow unique suffix-based stem matches; bare
+- Remaining non-article prompts allow unique suffix-based stem matches; bare
   prefixes and ambiguous stem matches are rejected.
 - Typo suggestions require at least four characters and one unique best
   candidate. Maximum edit distance is 1 below eight characters and 2 from eight

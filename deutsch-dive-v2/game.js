@@ -794,6 +794,8 @@ function closestAnswer(p, norm) {
   return ambiguous ? null : best;
 }
 
+const EXACT_ONLY_SLUGS = new Set(["verben", "steigerung", "modalverb", "verbpraep", "dativplural"]);
+
 function gradeAnswer(raw) {
   const p = state.prompts[state.index];
   const norm = normalize(raw);
@@ -819,7 +821,7 @@ function gradeAnswer(raw) {
       }
     }
   }
-  if (!p.article && p.slug !== "verben") {
+  if (!p.article && !EXACT_ONLY_SLUGS.has(p.slug)) {
     const stem = stemMatch(p, norm);
     if (stem) return { points: curve(p.answers[stem]), accepted: norm, stem: stem };
   }
