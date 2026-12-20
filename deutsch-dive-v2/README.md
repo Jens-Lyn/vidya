@@ -181,6 +181,28 @@ findings, manual-review candidates, attribution, and before/after report are in
 [SCORING_AUDIT.md](SCORING_AUDIT.md). DWDS/Leipzig disagreements are not
 automatically mapped onto the existing Zipf thresholds.
 
+## Open-licence entry additions
+
+The attached books and library titles were used as candidate leads only. No
+definitions or other expressive text from their all-rights-reserved editions are
+copied. Every imported form below was independently checked for meaning and POS
+against these open pages, and for category compatibility and absence from the bank:
+
+| Form | Bank placement | Open evidence |
+| --- | --- | --- |
+| `Sacklpicker` | `der`, `s` | [Wiktionary: Sacklpicker](https://de.wiktionary.org/wiki/Sacklpicker), masculine; its references include *Der kleine Wappler* |
+| `Akute-Phase-Reaktion` | `lang` | [Wikipedia: Akute-Phase-Reaktion](https://de.wikipedia.org/wiki/Akute-Phase-Reaktion) |
+| `Akute-Phase-Proteine` | `lang` | [Wikipedia: Akute-Phase-Reaktion](https://de.wikipedia.org/wiki/Akute-Phase-Reaktion), including plural usage |
+| `Aktivitätshypertrophie` | `lang`, `umlaut` | [Wikipedia: Hypertrophie, Formen](https://de.wikipedia.org/wiki/Hypertrophie#Formen) |
+| `Allgemeinanästhesie` | `lang`, `umlaut` | [Wiktionary: Allgemeinanästhesie](https://de.wiktionary.org/wiki/Allgemeinan%C3%A4sthesie), feminine |
+| `der Oasch → der Arsch` | `der` alias | [Wiktionary: Arsch](https://de.wiktionary.org/wiki/Arsch), whose translation list includes Viennese `Oasch` |
+
+Wikimedia text is available under [CC BY-SA 4.0](https://foundation.wikimedia.org/wiki/Terms_of_Use/en).
+The new lexical records and adaptations in this section are provided under the
+same licence, with attribution to Wikimedia contributors. Candidates without
+open evidence, reliable spelling, compatible categorization, or a clear sense
+relationship were excluded.
+
 ## Game-bank quality tools
 
 ```sh
@@ -197,8 +219,8 @@ banks and requires the generated files to remain unchanged.
 
 `audit:bank` scans every answer and writes [GAME_BANK_AUDIT.md](GAME_BANK_AUDIT.md)
 plus [reports/game-bank-audit.json](reports/game-bank-audit.json). The current
-scan covers 492,049 answers with zero structural errors or warnings. It records
-42,603 intentional cross-category shared keys, 20,697 category-specific score
+scan covers 492,057 answers with zero structural errors or warnings. It records
+42,605 intentional cross-category shared keys, 20,699 category-specific score
 conflicts for review, and 61 non-blocking content/corpus review cues: 47
 reconstructed-display checks, 11 corpus-coverage checks, and three single-tier
 categories. Shared master-word answers are not automatically duplicates.

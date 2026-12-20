@@ -179,6 +179,6 @@ for (const category of bank.categories) {
     compoundCases += 1;
   }
 }
-assert.equal(aliasCases, 2);
+assert.equal(aliasCases, 3);
 assert.ok(compoundCases > 0);
 console.log("Answer recognition tests passed: " + canonicalCases + " canonical, " + negativeCases + " negative, " + aliasCases + " alias, and " + compoundCases + " compound cases");
