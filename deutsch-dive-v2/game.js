@@ -756,15 +756,15 @@ function stemMatch(p, norm) {
   for (const suf of ["test", "tet", "ten", "te", "st", "et", "en", "t", "e"]) {
     if (norm.endsWith(suf) && norm.length - suf.length >= 4) cands.push(norm.slice(0, -suf.length));
   }
-  cands.push(norm);
+  const matches = new Set();
   for (const c of cands) {
     if (c.length < 4) continue;
     const bucket = p._idx[c[0]] || [];
     for (const key of bucket) {
-      if (key.length >= 4 && (key === c || key.startsWith(c) || c.startsWith(key))) return key;
+      if (key.length >= 4 && (key === c || key.startsWith(c) || c.startsWith(key))) matches.add(key);
     }
   }
-  return null;
+  return matches.size === 1 ? [...matches][0] : null;
 }
 
 function closestAnswer(p, norm) {

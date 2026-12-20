@@ -22,6 +22,7 @@ function createGrader(prompt, gameMode = "dive") {
     api,
     grade: (raw) => api.gradeAnswer(raw),
     closest: (raw) => api.closestAnswer(prompt, api.normalize(raw)),
+    stem: (raw) => api.stemMatch(prompt, api.normalize(raw)),
   };
 }
 
@@ -92,18 +93,21 @@ function createGrader(prompt, gameMode = "dive") {
   assert.equal(ambiguous.grade("mach").reason, "unknown");
 }
 
-let characterizationCases = 0;
-function characterize(prompt, raw, expected) {
-  const grader = createGrader(prompt);
-  assert.deepEqual(grader.grade(raw), expected);
-  characterizationCases += 1;
+{
+  const grader = createGrader({ text: "Nenne ein deutsches Tier!", pack: "hund:30" });
+  assert.equal(grader.stem("hunde"), "hund");
+  assert.deepEqual(grader.grade("hunde"), { points: 30, accepted: "hunde", stem: "hund" });
 }
 
-characterize(
-  { text: "Nenne ein deutsches Tier!", pack: "hund:30" },
-  "hunde",
-  { points: 30, accepted: "hunde", stem: "hund" }
-);
+{
+  const prefix = createGrader({ pack: "schwertwal:30" });
+  assert.equal(prefix.stem("schwertw"), null);
+  assert.deepEqual(prefix.grade("schwertw"), { points: 0, accepted: null, reason: "unknown", suggestion: "schwertwal" });
+  const ambiguous = createGrader({ pack: "machen:10|macht:15" });
+  assert.equal(ambiguous.stem("machten"), null);
+  assert.equal(ambiguous.grade("machten").points, 0);
+  assert.equal(ambiguous.grade("machten").reason, "unknown");
+}
 
 const bank = loadGameBank(__dirname);
 assert.equal(bank.categories.length, 22);
@@ -149,5 +153,4 @@ for (const category of bank.categories) {
 }
 assert.equal(aliasCases, 2);
 assert.ok(compoundCases > 0);
-assert.equal(characterizationCases, 1);
-console.log("Answer recognition tests passed: " + canonicalCases + " canonical, " + negativeCases + " negative, " + aliasCases + " alias, " + compoundCases + " compound, and " + characterizationCases + " characterization cases");
+console.log("Answer recognition tests passed: " + canonicalCases + " canonical, " + negativeCases + " negative, " + aliasCases + " alias, and " + compoundCases + " compound cases");
