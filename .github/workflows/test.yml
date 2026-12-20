@@ -30,6 +30,8 @@ jobs:
           node --check deutsch-dive-v2/scoring.js
           node --check deutsch-dive-v2/audit-scoring.js
           node --check deutsch-dive-v2/entry-pipeline.js
+          node --check deutsch-dive-v2/medizin-import.js
+          node --check deutsch-dive-v2/manual-entries.js
           node --check deutsch-dive-v2/pipeline-plan.js
           node --check deutsch-dive-v2/pipeline-cli.js
           node --check deutsch-dive-v2/people-entry-policy.js
@@ -66,7 +68,10 @@ jobs:
       - name: Pipeline dry-run test
         run: node deutsch-dive-v2/test-pipeline-plan.js
       - name: Entry pipeline test
-        run: node deutsch-dive-v2/test-pipeline.js
+        run: |
+          node deutsch-dive-v2/test-pipeline.js
+          node deutsch-dive-v2/test-medizin-import.js
+          node deutsch-dive-v2/test-manual-entries.js
       - name: Answer recognition test
         run: node deutsch-dive-v2/test-recognition.js
       - name: Audio smoke test

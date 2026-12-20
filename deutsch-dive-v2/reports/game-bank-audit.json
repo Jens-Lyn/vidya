@@ -1,29 +1,29 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T20:29:30.264Z",
+  "generatedAt": "2026-12-20T21:26:15.191Z",
   "dataChangesApplied": false,
   "summary": {
     "categories": 22,
-    "answers": 492060,
+    "answers": 521551,
     "aliases": 3,
     "tiers": {
-      "10": 914,
-      "15": 6293,
-      "30": 91687,
-      "60": 282433,
-      "85": 99631,
-      "100": 11102
+      "10": 919,
+      "15": 6397,
+      "30": 94158,
+      "60": 297394,
+      "85": 108995,
+      "100": 13688
     },
-    "unknownFrequency": 452666,
-    "unknownPercent": 91.99,
+    "unknownFrequency": 482062,
+    "unknownPercent": 92.43,
     "validationErrors": 0,
     "validationWarnings": 0,
-    "contentReviewFindings": 61,
+    "contentReviewFindings": 63,
     "sourceConflicts": 12,
     "quarantinedSourceConflicts": 12,
-    "uniqueKeysAcrossCategories": 438500,
-    "sharedKeysAcrossCategories": 42605,
-    "scoreConflictKeysAcrossCategories": 20699
+    "uniqueKeysAcrossCategories": 462415,
+    "sharedKeysAcrossCategories": 46981,
+    "scoreConflictKeysAcrossCategories": 23619
   },
   "validation": {
     "ok": true,
@@ -53,7 +53,7 @@
       "filterViolations": 0,
       "diveAverage": 51.73,
       "cruiseAverage": 45.14,
-      "sharedKeys": 434,
+      "sharedKeys": 435,
       "scoreConflictKeys": 52
     },
     {
@@ -82,138 +82,138 @@
     {
       "slug": "b",
       "text": "Nenne ein deutsches Wort, das mit „B“ beginnt!",
-      "count": 9312,
+      "count": 10060,
       "aliases": 0,
       "tiers": {
-        "10": 81,
-        "15": 476,
-        "30": 3397,
-        "60": 3209,
-        "85": 1810,
-        "100": 339
+        "10": 82,
+        "15": 484,
+        "30": 3507,
+        "60": 3531,
+        "85": 2022,
+        "100": 434
       },
-      "unknownFrequency": 7700,
-      "unknownPercent": 82.69,
+      "unknownFrequency": 8443,
+      "unknownPercent": 83.93,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 52.64,
-      "cruiseAverage": 44.88,
-      "sharedKeys": 5533,
-      "scoreConflictKeys": 2438
+      "diveAverage": 53.72,
+      "cruiseAverage": 44.07,
+      "sharedKeys": 6055,
+      "scoreConflictKeys": 2783
     },
     {
       "slug": "s",
       "text": "Nenne ein deutsches Wort, das mit „S“ beginnt!",
-      "count": 15216,
+      "count": 16729,
       "aliases": 0,
       "tiers": {
-        "10": 99,
-        "15": 492,
-        "30": 4388,
-        "60": 6762,
-        "85": 2915,
-        "100": 560
+        "10": 100,
+        "15": 512,
+        "30": 4626,
+        "60": 7433,
+        "85": 3328,
+        "100": 730
       },
-      "unknownFrequency": 12968,
-      "unknownPercent": 85.23,
+      "unknownFrequency": 14477,
+      "unknownPercent": 86.54,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 55.83,
-      "cruiseAverage": 42.52,
-      "sharedKeys": 9531,
-      "scoreConflictKeys": 3018
+      "diveAverage": 56.75,
+      "cruiseAverage": 41.83,
+      "sharedKeys": 10583,
+      "scoreConflictKeys": 3671
     },
     {
       "slug": "lang",
       "text": "Nenne ein langes Wort (länger als 15 Buchstaben)",
-      "count": 20949,
+      "count": 27885,
       "aliases": 0,
       "tiers": {
         "10": 0,
         "15": 0,
         "30": 1,
-        "60": 18111,
-        "85": 2502,
-        "100": 335
+        "60": 22814,
+        "85": 4212,
+        "100": 858
       },
-      "unknownFrequency": 20476,
-      "unknownPercent": 97.74,
+      "unknownFrequency": 27411,
+      "unknownPercent": 98.3,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 63.62,
-      "cruiseAverage": 37.13,
-      "sharedKeys": 11116,
-      "scoreConflictKeys": 9180
+      "diveAverage": 65.01,
+      "cruiseAverage": 36.06,
+      "sharedKeys": 14207,
+      "scoreConflictKeys": 11752
     },
     {
       "slug": "der",
       "text": "Nenne ein deutsches Nomen mit dem Artikel „der“!",
-      "count": 35968,
+      "count": 37710,
       "aliases": 1,
       "tiers": {
         "10": 40,
-        "15": 891,
-        "30": 9337,
-        "60": 17887,
-        "85": 6907,
-        "100": 906
+        "15": 898,
+        "30": 9522,
+        "60": 18819,
+        "85": 7404,
+        "100": 1027
       },
-      "unknownFrequency": 30726,
-      "unknownPercent": 85.43,
+      "unknownFrequency": 32458,
+      "unknownPercent": 86.07,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 56.85,
-      "cruiseAverage": 41.65,
+      "diveAverage": 57.3,
+      "cruiseAverage": 41.32,
       "sharedKeys": 0,
       "scoreConflictKeys": 0
     },
     {
       "slug": "die",
       "text": "Nenne ein deutsches Nomen mit dem Artikel „die“!",
-      "count": 148413,
+      "count": 157687,
       "aliases": 0,
       "tiers": {
         "10": 78,
-        "15": 2003,
-        "30": 22106,
-        "60": 81562,
-        "85": 39389,
-        "100": 3275
+        "15": 2019,
+        "30": 22672,
+        "60": 85880,
+        "85": 42839,
+        "100": 4199
       },
-      "unknownFrequency": 140586,
-      "unknownPercent": 94.73,
+      "unknownFrequency": 149850,
+      "unknownPercent": 95.03,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 62.42,
-      "cruiseAverage": 37.58,
+      "diveAverage": 62.94,
+      "cruiseAverage": 37.19,
       "sharedKeys": 0,
       "scoreConflictKeys": 0
     },
     {
       "slug": "das",
       "text": "Nenne ein deutsches Nomen mit dem Artikel „das“!",
-      "count": 25690,
+      "count": 27182,
       "aliases": 0,
       "tiers": {
         "10": 49,
-        "15": 469,
-        "30": 4945,
-        "60": 12739,
-        "85": 7000,
-        "100": 488
+        "15": 474,
+        "30": 5071,
+        "60": 13411,
+        "85": 7549,
+        "100": 628
       },
-      "unknownFrequency": 22965,
-      "unknownPercent": 89.39,
+      "unknownFrequency": 24452,
+      "unknownPercent": 89.96,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 60.88,
-      "cruiseAverage": 38.67,
+      "diveAverage": 61.4,
+      "cruiseAverage": 38.29,
       "sharedKeys": 0,
       "scoreConflictKeys": 0
     },
@@ -283,123 +283,123 @@
       "filterViolations": 0,
       "diveAverage": 48.72,
       "cruiseAverage": 48.3,
-      "sharedKeys": 572,
+      "sharedKeys": 573,
       "scoreConflictKeys": 126
     },
     {
       "slug": "verben",
       "text": "Nenne ein deutsches Verb im Infinitiv!",
-      "count": 14221,
+      "count": 14290,
       "aliases": 0,
       "tiers": {
         "10": 30,
         "15": 16,
         "30": 309,
-        "60": 8682,
-        "85": 4488,
-        "100": 696
+        "60": 8734,
+        "85": 4503,
+        "100": 698
       },
-      "unknownFrequency": 10380,
-      "unknownPercent": 72.99,
+      "unknownFrequency": 10449,
+      "unknownPercent": 73.12,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 69.04,
-      "cruiseAverage": 32.83,
-      "sharedKeys": 8257,
-      "scoreConflictKeys": 5407
+      "diveAverage": 69.03,
+      "cruiseAverage": 32.84,
+      "sharedKeys": 8273,
+      "scoreConflictKeys": 5421
     },
     {
       "slug": "adjektive",
       "text": "Nenne ein deutsches Adjektiv!",
-      "count": 85036,
+      "count": 87447,
       "aliases": 0,
       "tiers": {
         "10": 13,
-        "15": 303,
-        "30": 12161,
-        "60": 57096,
-        "85": 14252,
-        "100": 1211
+        "15": 316,
+        "30": 12540,
+        "60": 58497,
+        "85": 14841,
+        "100": 1240
       },
-      "unknownFrequency": 79133,
-      "unknownPercent": 93.06,
+      "unknownFrequency": 81536,
+      "unknownPercent": 93.24,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 60.3,
-      "cruiseAverage": 39.23,
-      "sharedKeys": 12939,
-      "scoreConflictKeys": 4670
+      "diveAverage": 60.34,
+      "cruiseAverage": 39.2,
+      "sharedKeys": 14247,
+      "scoreConflictKeys": 5395
     },
     {
       "slug": "sch",
       "text": "Nenne ein deutsches Wort mit „sch“!",
-      "count": 20477,
+      "count": 21441,
       "aliases": 0,
       "tiers": {
         "10": 18,
         "15": 97,
-        "30": 3462,
-        "60": 10444,
-        "85": 5682,
-        "100": 774
+        "30": 3514,
+        "60": 10817,
+        "85": 6109,
+        "100": 886
       },
-      "unknownFrequency": 18093,
-      "unknownPercent": 88.36,
+      "unknownFrequency": 19056,
+      "unknownPercent": 88.88,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 63.12,
-      "cruiseAverage": 36.94,
-      "sharedKeys": 16041,
-      "scoreConflictKeys": 6399
+      "diveAverage": 63.61,
+      "cruiseAverage": 36.57,
+      "sharedKeys": 16942,
+      "scoreConflictKeys": 6923
     },
     {
       "slug": "umlaut",
       "text": "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!",
-      "count": 35999,
+      "count": 38447,
       "aliases": 0,
       "tiers": {
-        "10": 370,
-        "15": 1414,
-        "30": 7508,
-        "60": 13792,
-        "85": 11051,
-        "100": 1864
+        "10": 373,
+        "15": 1449,
+        "30": 7733,
+        "60": 14478,
+        "85": 12092,
+        "100": 2322
       },
-      "unknownFrequency": 32645,
-      "unknownPercent": 90.68,
+      "unknownFrequency": 35092,
+      "unknownPercent": 91.27,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 61.21,
-      "cruiseAverage": 38.67,
-      "sharedKeys": 15245,
-      "scoreConflictKeys": 7568
+      "diveAverage": 62.06,
+      "cruiseAverage": 38.01,
+      "sharedKeys": 17104,
+      "scoreConflictKeys": 8982
     },
     {
       "slug": "kompositum",
       "text": "Nenne ein zusammengesetztes deutsches Wort (Kompositum)!",
-      "count": 6002,
+      "count": 7896,
       "aliases": 0,
       "tiers": {
         "10": 3,
         "15": 0,
-        "30": 2131,
-        "60": 3147,
-        "85": 635,
-        "100": 86
+        "30": 2721,
+        "60": 3978,
+        "85": 1096,
+        "100": 98
       },
-      "unknownFrequency": 5680,
-      "unknownPercent": 94.64,
+      "unknownFrequency": 7524,
+      "unknownPercent": 95.29,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 52.54,
-      "cruiseAverage": 44.59,
-      "sharedKeys": 3345,
-      "scoreConflictKeys": 1557
+      "diveAverage": 53.61,
+      "cruiseAverage": 43.77,
+      "sharedKeys": 4546,
+      "scoreConflictKeys": 2152
     },
     {
       "slug": "steigerung",
@@ -542,9 +542,9 @@
   ],
   "crossCategory": {
     "summary": {
-      "uniqueKeys": 438500,
-      "sharedKeys": 42605,
-      "scoreConflictKeys": 20699,
+      "uniqueKeys": 462415,
+      "sharedKeys": 46981,
+      "scoreConflictKeys": 23619,
       "maxCategoriesForOneKey": 5
     },
     "largestGroups": [
@@ -1035,6 +1035,42 @@
         "display": "Hängebauchschwein"
       },
       {
+        "key": "schaedeldachbruch",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Schädeldachbruch"
+      },
+      {
+        "key": "schaedeldachfraktur",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Schädeldachfraktur"
+      },
+      {
         "key": "schaffenskraeftig",
         "categories": [
           "s",
@@ -1161,6 +1197,42 @@
         "display": "schicksalsträchtig"
       },
       {
+        "key": "schilling-zaehlkammer",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 85
+        },
+        "display": "Schilling-Zählkammer"
+      },
+      {
+        "key": "schioetz-tonometer",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Schiötz-Tonometer"
+      },
+      {
         "key": "schlagzeilentraechtig",
         "categories": [
           "s",
@@ -1179,6 +1251,24 @@
         "display": "schlagzeilenträchtig"
       },
       {
+        "key": "schleimhautanaesthesie",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "sch": 85,
+          "umlaut": 100,
+          "kompositum": 85
+        },
+        "display": "Schleimhautanästhesie"
+      },
+      {
         "key": "schlossboeckelheim",
         "categories": [
           "s",
@@ -1195,6 +1285,24 @@
           "umlaut": 85
         },
         "display": "Schloßböckelheim"
+      },
+      {
+        "key": "schmorl-knorpelknoetchen",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "sch": 85,
+          "umlaut": 100,
+          "kompositum": 85
+        },
+        "display": "Schmorl-Knorpelknötchen"
       },
       {
         "key": "schnellstmoeglich",
@@ -1339,114 +1447,6 @@
           "umlaut": 85
         },
         "display": "Schönenberg-Kübelberg"
-      },
-      {
-        "key": "schoenwald im schwarzwald",
-        "categories": [
-          "s",
-          "lang",
-          "staedte",
-          "sch",
-          "umlaut"
-        ],
-        "pointsByCategory": {
-          "s": 100,
-          "lang": 85,
-          "staedte": 85,
-          "sch": 85,
-          "umlaut": 100
-        },
-        "display": "Schönwald im Schwarzwald"
-      },
-      {
-        "key": "schoenwalde am bungsberg",
-        "categories": [
-          "s",
-          "lang",
-          "staedte",
-          "sch",
-          "umlaut"
-        ],
-        "pointsByCategory": {
-          "s": 100,
-          "lang": 85,
-          "staedte": 85,
-          "sch": 85,
-          "umlaut": 100
-        },
-        "display": "Schönwalde am Bungsberg"
-      },
-      {
-        "key": "schonungsbeduerftig",
-        "categories": [
-          "s",
-          "lang",
-          "adjektive",
-          "sch",
-          "umlaut"
-        ],
-        "pointsByCategory": {
-          "s": 85,
-          "lang": 60,
-          "adjektive": 85,
-          "sch": 85,
-          "umlaut": 85
-        },
-        "display": "schonungsbedürftig"
-      },
-      {
-        "key": "schraegen",
-        "categories": [
-          "s",
-          "verben",
-          "adjektive",
-          "sch",
-          "umlaut"
-        ],
-        "pointsByCategory": {
-          "s": 85,
-          "verben": 85,
-          "adjektive": 85,
-          "sch": 85,
-          "umlaut": 85
-        },
-        "display": "schrägen"
-      },
-      {
-        "key": "schrumpfbestaendig",
-        "categories": [
-          "s",
-          "lang",
-          "adjektive",
-          "sch",
-          "umlaut"
-        ],
-        "pointsByCategory": {
-          "s": 85,
-          "lang": 60,
-          "adjektive": 85,
-          "sch": 85,
-          "umlaut": 85
-        },
-        "display": "schrumpfbeständig"
-      },
-      {
-        "key": "schuelp bei nortorf",
-        "categories": [
-          "s",
-          "lang",
-          "staedte",
-          "sch",
-          "umlaut"
-        ],
-        "pointsByCategory": {
-          "s": 85,
-          "lang": 60,
-          "staedte": 60,
-          "sch": 85,
-          "umlaut": 85
-        },
-        "display": "Schülp bei Nortorf"
       }
     ],
     "scoreConflicts": [
@@ -1901,6 +1901,42 @@
         "display": "Hängebauchschwein"
       },
       {
+        "key": "schaedeldachbruch",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Schädeldachbruch"
+      },
+      {
+        "key": "schaedeldachfraktur",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Schädeldachfraktur"
+      },
+      {
         "key": "schaffenskraeftig",
         "categories": [
           "s",
@@ -2027,6 +2063,42 @@
         "display": "schicksalsträchtig"
       },
       {
+        "key": "schilling-zaehlkammer",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 85
+        },
+        "display": "Schilling-Zählkammer"
+      },
+      {
+        "key": "schioetz-tonometer",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Schiötz-Tonometer"
+      },
+      {
         "key": "schlagzeilentraechtig",
         "categories": [
           "s",
@@ -2045,6 +2117,24 @@
         "display": "schlagzeilenträchtig"
       },
       {
+        "key": "schleimhautanaesthesie",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "sch": 85,
+          "umlaut": 100,
+          "kompositum": 85
+        },
+        "display": "Schleimhautanästhesie"
+      },
+      {
         "key": "schlossboeckelheim",
         "categories": [
           "s",
@@ -2061,6 +2151,24 @@
           "umlaut": 85
         },
         "display": "Schloßböckelheim"
+      },
+      {
+        "key": "schmorl-knorpelknoetchen",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "sch": 85,
+          "umlaut": 100,
+          "kompositum": 85
+        },
+        "display": "Schmorl-Knorpelknötchen"
       },
       {
         "key": "schoenau am koenigssee",
@@ -2243,6 +2351,24 @@
         "display": "schrumpfbeständig"
       },
       {
+        "key": "schueller-hand-christian-krankheit",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 100,
+          "sch": 100,
+          "umlaut": 100,
+          "kompositum": 85
+        },
+        "display": "Schüller-Hand-Christian-Krankheit"
+      },
+      {
         "key": "schuelp bei nortorf",
         "categories": [
           "s",
@@ -2297,6 +2423,24 @@
         "display": "schweißüberströmt"
       },
       {
+        "key": "schwellkoerperentzuendung",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "sch": 100,
+          "umlaut": 100,
+          "kompositum": 85
+        },
+        "display": "Schwellkörperentzündung"
+      },
+      {
         "key": "schwerpunktmaessig",
         "categories": [
           "s",
@@ -2313,6 +2457,24 @@
           "umlaut": 85
         },
         "display": "schwerpunktmäßig"
+      },
+      {
+        "key": "schwimmbadkraetze",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 85,
+          "lang": 60,
+          "sch": 85,
+          "umlaut": 85,
+          "kompositum": 60
+        },
+        "display": "Schwimmbadkrätze"
       },
       {
         "key": "selbstmoerderisch",
@@ -2367,6 +2529,24 @@
           "umlaut": 85
         },
         "display": "selbstzerstörerisch"
+      },
+      {
+        "key": "snellen-sehschaerfentest",
+        "categories": [
+          "s",
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "s": 100,
+          "lang": 85,
+          "sch": 85,
+          "umlaut": 100,
+          "kompositum": 85
+        },
+        "display": "Snellen-Sehschärfentest"
       },
       {
         "key": "sonderpaedagogisch",
@@ -2749,6 +2929,22 @@
         "display": "abschwören"
       },
       {
+        "key": "aequilkallolrisch",
+        "categories": [
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "äquilkallolrisch"
+      },
+      {
         "key": "aktivbuergerschaft",
         "categories": [
           "lang",
@@ -2763,6 +2959,22 @@
           "kompositum": 60
         },
         "display": "Aktivbürgerschaft"
+      },
+      {
+        "key": "albers-schoenberg-krankheit",
+        "categories": [
+          "lang",
+          "sch",
+          "umlaut",
+          "kompositum"
+        ],
+        "pointsByCategory": {
+          "lang": 85,
+          "sch": 100,
+          "umlaut": 100,
+          "kompositum": 85
+        },
+        "display": "Albers-Schönberg-Krankheit"
       },
       {
         "key": "altmaerkische hoehe",
@@ -2861,6 +3073,22 @@
         "display": "antäuschen"
       },
       {
+        "key": "antillipidaeimisch",
+        "categories": [
+          "lang",
+          "adjektive",
+          "sch",
+          "umlaut"
+        ],
+        "pointsByCategory": {
+          "lang": 60,
+          "adjektive": 85,
+          "sch": 85,
+          "umlaut": 85
+        },
+        "display": "antillipidäimisch"
+      },
+      {
         "key": "aufhuebschen",
         "categories": [
           "verben",
@@ -2955,214 +3183,6 @@
           "trennbar": 30
         },
         "display": "aufschnüren"
-      },
-      {
-        "key": "aufschuerfen",
-        "categories": [
-          "verben",
-          "sch",
-          "umlaut",
-          "trennbar"
-        ],
-        "pointsByCategory": {
-          "verben": 60,
-          "sch": 60,
-          "umlaut": 60,
-          "trennbar": 30
-        },
-        "display": "aufschürfen"
-      },
-      {
-        "key": "aufschuetteln",
-        "categories": [
-          "verben",
-          "sch",
-          "umlaut",
-          "trennbar"
-        ],
-        "pointsByCategory": {
-          "verben": 60,
-          "sch": 60,
-          "umlaut": 60,
-          "trennbar": 30
-        },
-        "display": "aufschütteln"
-      },
-      {
-        "key": "aufschuetten",
-        "categories": [
-          "verben",
-          "sch",
-          "umlaut",
-          "trennbar"
-        ],
-        "pointsByCategory": {
-          "verben": 60,
-          "sch": 60,
-          "umlaut": 60,
-          "trennbar": 30
-        },
-        "display": "aufschütten"
-      },
-      {
-        "key": "ausfallbuergschaft",
-        "categories": [
-          "lang",
-          "sch",
-          "umlaut",
-          "kompositum"
-        ],
-        "pointsByCategory": {
-          "lang": 60,
-          "sch": 85,
-          "umlaut": 85,
-          "kompositum": 60
-        },
-        "display": "Ausfallbürgschaft"
-      },
-      {
-        "key": "ausfuhrueberschuss",
-        "categories": [
-          "lang",
-          "sch",
-          "umlaut",
-          "kompositum"
-        ],
-        "pointsByCategory": {
-          "lang": 60,
-          "sch": 85,
-          "umlaut": 85,
-          "kompositum": 60
-        },
-        "display": "Ausfuhrüberschuss"
-      },
-      {
-        "key": "ausschaelen",
-        "categories": [
-          "verben",
-          "sch",
-          "umlaut",
-          "trennbar"
-        ],
-        "pointsByCategory": {
-          "verben": 60,
-          "sch": 30,
-          "umlaut": 30,
-          "trennbar": 30
-        },
-        "display": "ausschälen"
-      },
-      {
-        "key": "ausschaeumen",
-        "categories": [
-          "verben",
-          "sch",
-          "umlaut",
-          "trennbar"
-        ],
-        "pointsByCategory": {
-          "verben": 60,
-          "sch": 60,
-          "umlaut": 60,
-          "trennbar": 30
-        },
-        "display": "ausschäumen"
-      },
-      {
-        "key": "ausschluepfen",
-        "categories": [
-          "verben",
-          "sch",
-          "umlaut",
-          "trennbar"
-        ],
-        "pointsByCategory": {
-          "verben": 60,
-          "sch": 60,
-          "umlaut": 60,
-          "trennbar": 30
-        },
-        "display": "ausschlüpfen"
-      },
-      {
-        "key": "ausschluerfen",
-        "categories": [
-          "verben",
-          "sch",
-          "umlaut",
-          "trennbar"
-        ],
-        "pointsByCategory": {
-          "verben": 60,
-          "sch": 60,
-          "umlaut": 60,
-          "trennbar": 30
-        },
-        "display": "ausschlürfen"
-      },
-      {
-        "key": "ausschmuecken",
-        "categories": [
-          "verben",
-          "sch",
-          "umlaut",
-          "trennbar"
-        ],
-        "pointsByCategory": {
-          "verben": 60,
-          "sch": 60,
-          "umlaut": 60,
-          "trennbar": 30
-        },
-        "display": "ausschmücken"
-      },
-      {
-        "key": "ausschnaeuzen",
-        "categories": [
-          "verben",
-          "sch",
-          "umlaut",
-          "trennbar"
-        ],
-        "pointsByCategory": {
-          "verben": 60,
-          "sch": 60,
-          "umlaut": 60,
-          "trennbar": 30
-        },
-        "display": "ausschnäuzen"
-      },
-      {
-        "key": "ausschnueffeln",
-        "categories": [
-          "verben",
-          "sch",
-          "umlaut",
-          "trennbar"
-        ],
-        "pointsByCategory": {
-          "verben": 85,
-          "sch": 60,
-          "umlaut": 60,
-          "trennbar": 30
-        },
-        "display": "ausschnüffeln"
-      },
-      {
-        "key": "ausschuetteln",
-        "categories": [
-          "verben",
-          "sch",
-          "umlaut",
-          "trennbar"
-        ],
-        "pointsByCategory": {
-          "verben": 60,
-          "sch": 60,
-          "umlaut": 60,
-          "trennbar": 30
-        },
-        "display": "ausschütteln"
       }
     ],
     "samplesTruncated": true
@@ -3316,10 +3336,10 @@
     }
   ],
   "contentReview": {
-    "total": 61,
+    "total": 63,
     "counts": {
       "frequency-coverage": 11,
-      "umlaut-boundary": 47,
+      "umlaut-boundary": 49,
       "single-tier": 3
     },
     "findings": [
@@ -3328,7 +3348,7 @@
         "slug": "lang",
         "message": "At least 90% of answers have no direct corpus frequency",
         "details": {
-          "unknownPercent": 97.74
+          "unknownPercent": 98.3
         }
       },
       {
@@ -3476,11 +3496,23 @@
         "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mäandrierung"
       },
       {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die praealdolleszenz",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Präaldolleszenz"
+      },
+      {
+        "code": "umlaut-boundary",
+        "slug": "die",
+        "key": "die praearthrose",
+        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Präarthrose"
+      },
+      {
         "code": "frequency-coverage",
         "slug": "die",
         "message": "At least 90% of answers have no direct corpus frequency",
         "details": {
-          "unknownPercent": 94.73
+          "unknownPercent": 95.03
         }
       },
       {
@@ -3558,7 +3590,7 @@
         "slug": "adjektive",
         "message": "At least 90% of answers have no direct corpus frequency",
         "details": {
-          "unknownPercent": 93.06
+          "unknownPercent": 93.24
         }
       },
       {
@@ -3578,7 +3610,7 @@
         "slug": "umlaut",
         "message": "At least 90% of answers have no direct corpus frequency",
         "details": {
-          "unknownPercent": 90.68
+          "unknownPercent": 91.27
         }
       },
       {
@@ -3586,7 +3618,7 @@
         "slug": "kompositum",
         "message": "At least 90% of answers have no direct corpus frequency",
         "details": {
-          "unknownPercent": 94.64
+          "unknownPercent": 95.29
         }
       },
       {
