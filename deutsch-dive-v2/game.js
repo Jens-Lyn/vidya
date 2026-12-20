@@ -806,19 +806,18 @@ function gradeAnswer(raw) {
     return result;
   }
   if (p.article) {
-    const bare = p.answers;
-    for (const key of Object.keys(bare)) {
-      if (key.endsWith(" " + norm) || key === p.article + " " + norm) {
-        return { points: 0, accepted: null, reason: "article" };
+    const keys = Object.keys(p.answers);
+    for (const key of keys) {
+      if (key.endsWith(" " + norm)) return { points: 0, accepted: null, reason: "article" };
+    }
+    for (const article of ["der", "die", "das", "den"]) {
+      const prefix = article + " ";
+      if (!norm.startsWith(prefix)) continue;
+      const bare = norm.slice(prefix.length);
+      for (const key of keys) {
+        if (key.endsWith(" " + bare)) return { points: 0, accepted: null, reason: "article" };
       }
     }
-    const withArticle = p.article + " " + norm;
-    for (const key of Object.keys(bare)) {
-      if (key.endsWith(" " + norm)) {
-        return { points: 0, accepted: null, reason: "article" };
-      }
-    }
-    void withArticle;
   }
   if (!p.article && p.slug !== "verben") {
     const stem = stemMatch(p, norm);
