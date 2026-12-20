@@ -123,7 +123,12 @@ function loadCategory(slug) {
   return new Promise((resolve, reject) => {
     const s = document.createElement("script");
     s.src = "data/" + slug + ".js";
-    s.onload = resolve;
+    s.onload = () => {
+      for (const prompt of window.PROMPTS || []) {
+        if (!prompt.slug) prompt.slug = slug;
+      }
+      resolve();
+    };
     s.onerror = () => reject(new Error("failed to load data/" + slug + ".js"));
     document.head.appendChild(s);
   });
@@ -809,7 +814,7 @@ function gradeAnswer(raw) {
     }
     void withArticle;
   }
-  if (!p.article) {
+  if (!p.article && p.slug !== "verben") {
     const stem = stemMatch(p, norm);
     if (stem) return { points: curve(p.answers[stem]), accepted: norm, stem: stem };
   }

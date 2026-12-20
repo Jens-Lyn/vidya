@@ -60,6 +60,17 @@ function createGrader(prompt, gameMode = "dive") {
   assert.deepEqual(grader.grade("Orca"), { points: 60, accepted: "schwertwal", alias: "orca" });
 }
 
+{
+  const grader = createGrader({ slug: "verben", text: "Nenne ein deutsches Verb im Infinitiv!", pack: "machen:10|malen:30" });
+  assert.deepEqual(grader.grade("machen"), { points: 10, accepted: "machen" });
+  assert.deepEqual(grader.grade("malen"), { points: 30, accepted: "malen" });
+  assert.deepEqual(grader.grade("mach"), { points: 0, accepted: null, reason: "unknown", suggestion: "machen" });
+  assert.deepEqual(grader.grade("mache"), { points: 0, accepted: null, reason: "unknown", suggestion: "machen" });
+  const ambiguous = createGrader({ slug: "verben", pack: "machen:10|macht:15" });
+  assert.equal(ambiguous.grade("mach").points, 0);
+  assert.equal(ambiguous.grade("mach").reason, "unknown");
+}
+
 let characterizationCases = 0;
 function characterize(prompt, raw, expected) {
   const grader = createGrader(prompt);
@@ -67,16 +78,6 @@ function characterize(prompt, raw, expected) {
   characterizationCases += 1;
 }
 
-characterize(
-  { text: "Nenne ein deutsches Verb im Infinitiv!", pack: "machen:10|malen:30" },
-  "mach",
-  { points: 10, accepted: "mach", stem: "machen" }
-);
-characterize(
-  { text: "Nenne ein deutsches Verb im Infinitiv!", pack: "machen:10|macht:15" },
-  "mach",
-  { points: 10, accepted: "mach", stem: "machen" }
-);
 characterize(
   { text: "Nenne ein deutsches Tier!", pack: "hund:30" },
   "hunde",
@@ -95,7 +96,7 @@ let negativeCases = 0;
 let aliasCases = 0;
 let compoundCases = 0;
 for (const category of bank.categories) {
-  const grader = createGrader(category.prompt);
+  const grader = createGrader({ ...category.prompt, slug: category.slug });
   const keys = Object.keys(grader.prompt.answers);
   assert.ok(keys.length > 0, category.slug + " has answers");
   const key = keys[0];
@@ -105,6 +106,7 @@ for (const category of bank.categories) {
   assert.equal(rejected.points, 0, category.slug + " rejects an unknown answer");
   assert.equal(rejected.accepted, null, category.slug + " has no accepted unknown answer");
   negativeCases += 1;
+  if (category.slug === "verben") assert.equal(grader.grade("mach").points, 0, "verb prompt rejects a non-infinitive stem");
   for (const alias of category.parsed.aliasEntries) {
     assert.deepEqual(grader.grade(alias.alias), {
       points: grader.prompt.answers[alias.target],
@@ -123,5 +125,5 @@ for (const category of bank.categories) {
 }
 assert.equal(aliasCases, 2);
 assert.ok(compoundCases > 0);
-assert.equal(characterizationCases, 4);
+assert.equal(characterizationCases, 2);
 console.log("Answer recognition tests passed: " + canonicalCases + " canonical, " + negativeCases + " negative, " + aliasCases + " alias, " + compoundCases + " compound, and " + characterizationCases + " characterization cases");
