@@ -12,6 +12,7 @@ const POINTS = new Set(TIERS.map((tier) => tier.points));
 function normalize(value) {
   return String(value === null || value === undefined ? "" : value)
     .toLowerCase()
+    .normalize("NFC")
     .trim()
     .replace(/\s+/g, " ")
     .replace(/ß/g, "ss")

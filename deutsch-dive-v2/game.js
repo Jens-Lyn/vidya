@@ -164,6 +164,7 @@ function parsePacks(list) {
 function normalize(s) {
   return s
     .toLowerCase()
+    .normalize("NFC")
     .trim()
     .replace(/\s+/g, " ")
     .replace(/ß/g, "ss")

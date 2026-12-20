@@ -16,6 +16,7 @@ const {
 const { runConfig } = require("./pipeline-cli");
 
 assert.equal(normalize("  Schön   fisk "), "schoen fisk");
+assert.equal(normalize("  SCHO\u0308N  "), "schoen");
 
 const sources = [
   {
