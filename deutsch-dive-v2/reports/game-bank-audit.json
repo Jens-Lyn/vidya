@@ -1,27 +1,27 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-19T23:01:15.409Z",
+  "generatedAt": "2026-12-20T14:40:59.201Z",
   "dataChangesApplied": false,
   "summary": {
     "categories": 22,
-    "answers": 519650,
+    "answers": 492049,
     "aliases": 2,
     "tiers": {
-      "10": 1095,
-      "15": 7769,
-      "30": 97234,
-      "60": 301247,
-      "85": 101124,
-      "100": 11181
+      "10": 914,
+      "15": 6293,
+      "30": 91686,
+      "60": 282426,
+      "85": 99629,
+      "100": 11101
     },
-    "unknownFrequency": 480197,
-    "unknownPercent": 92.41,
+    "unknownFrequency": 452655,
+    "unknownPercent": 91.99,
     "validationErrors": 0,
     "validationWarnings": 0,
-    "contentReviewFindings": 63,
+    "contentReviewFindings": 61,
     "sourceConflicts": 12,
     "quarantinedSourceConflicts": 12,
-    "uniqueKeysAcrossCategories": 466092,
+    "uniqueKeysAcrossCategories": 438491,
     "sharedKeysAcrossCategories": 42603,
     "scoreConflictKeysAcrossCategories": 20697
   },
@@ -174,23 +174,23 @@
     {
       "slug": "die",
       "text": "Nenne ein deutsches Nomen mit dem Artikel „die“!",
-      "count": 162384,
+      "count": 148410,
       "aliases": 0,
       "tiers": {
-        "10": 81,
-        "15": 3140,
-        "30": 26655,
-        "60": 88646,
-        "85": 40529,
-        "100": 3333
+        "10": 78,
+        "15": 2003,
+        "30": 22105,
+        "60": 81560,
+        "85": 39389,
+        "100": 3275
       },
-      "unknownFrequency": 154500,
-      "unknownPercent": 95.14,
+      "unknownFrequency": 140583,
+      "unknownPercent": 94.73,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 61.24,
-      "cruiseAverage": 38.48,
+      "diveAverage": 62.42,
+      "cruiseAverage": 37.58,
       "sharedKeys": 0,
       "scoreConflictKeys": 0
     },
@@ -358,23 +358,23 @@
     {
       "slug": "umlaut",
       "text": "Nenne ein deutsches Wort mit Umlaut (ä, ö oder ü)!",
-      "count": 39006,
+      "count": 35997,
       "aliases": 0,
       "tiers": {
-        "10": 548,
-        "15": 1753,
-        "30": 8506,
-        "60": 14910,
-        "85": 11404,
-        "100": 1885
+        "10": 370,
+        "15": 1414,
+        "30": 7508,
+        "60": 13792,
+        "85": 11050,
+        "100": 1863
       },
-      "unknownFrequency": 35652,
-      "unknownPercent": 91.4,
+      "unknownFrequency": 32643,
+      "unknownPercent": 90.68,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 59.98,
-      "cruiseAverage": 39.7,
+      "diveAverage": 61.21,
+      "cruiseAverage": 38.67,
       "sharedKeys": 15243,
       "scoreConflictKeys": 7566
     },
@@ -519,30 +519,30 @@
     {
       "slug": "dativplural",
       "text": "Nenne ein Nomen im Dativ Plural mit -n (z. B. „den Kindern“)!",
-      "count": 41248,
+      "count": 30630,
       "aliases": 0,
       "tiers": {
         "10": 3,
         "15": 8,
         "30": 85,
-        "60": 40428,
-        "85": 612,
+        "60": 29811,
+        "85": 611,
         "100": 112
       },
-      "unknownFrequency": 40244,
-      "unknownPercent": 97.57,
+      "unknownFrequency": 29628,
+      "unknownPercent": 96.73,
       "frequentHigh": 0,
       "commonMismatch": 0,
       "filterViolations": 0,
-      "diveAverage": 60.41,
-      "cruiseAverage": 39.68,
+      "diveAverage": 60.55,
+      "cruiseAverage": 39.56,
       "sharedKeys": 0,
       "scoreConflictKeys": 0
     }
   ],
   "crossCategory": {
     "summary": {
-      "uniqueKeys": 466092,
+      "uniqueKeys": 438491,
       "sharedKeys": 42603,
       "scoreConflictKeys": 20697,
       "maxCategoriesForOneKey": 5
@@ -3316,10 +3316,10 @@
     }
   ],
   "contentReview": {
-    "total": 63,
+    "total": 61,
     "counts": {
       "frequency-coverage": 11,
-      "umlaut-boundary": 49,
+      "umlaut-boundary": 47,
       "single-tier": 3
     },
     "findings": [
@@ -3372,12 +3372,6 @@
         "slug": "die",
         "key": "die mikrooekonomien",
         "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mikroökonomien"
-      },
-      {
-        "code": "umlaut-boundary",
-        "slug": "die",
-        "key": "die maeandr",
-        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: die Mäandr"
       },
       {
         "code": "umlaut-boundary",
@@ -3486,7 +3480,7 @@
         "slug": "die",
         "message": "At least 90% of answers have no direct corpus frequency",
         "details": {
-          "unknownPercent": 95.14
+          "unknownPercent": 94.73
         }
       },
       {
@@ -3584,7 +3578,7 @@
         "slug": "umlaut",
         "message": "At least 90% of answers have no direct corpus frequency",
         "details": {
-          "unknownPercent": 91.4
+          "unknownPercent": 90.68
         }
       },
       {
@@ -3703,12 +3697,6 @@
       {
         "code": "umlaut-boundary",
         "slug": "dativplural",
-        "key": "den maeandrn",
-        "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: den Mäandrn"
-      },
-      {
-        "code": "umlaut-boundary",
-        "slug": "dativplural",
         "key": "den maeanderbanden",
         "message": "Reconstructed display has an umlaut at a possible morpheme boundary; verify the attested spelling: den Mäanderbanden"
       },
@@ -3717,7 +3705,7 @@
         "slug": "dativplural",
         "message": "At least 90% of answers have no direct corpus frequency",
         "details": {
-          "unknownPercent": 97.57
+          "unknownPercent": 96.73
         }
       }
     ],

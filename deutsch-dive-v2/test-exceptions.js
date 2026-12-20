@@ -84,6 +84,13 @@ for (const line of readCsv("derivation-exceptions.csv")) {
 check(showFor(die, normalize("die Größe")) === "die Größe", "show form keeps umlaut: die Größe");
 check(showFor(steigerung, normalize("größer")) === "größer", "show form keeps umlaut: größer");
 const dativplural = loadAnswers("dativplural");
+for (const key of ["die lehrr", "die mantl", "die maeandr"]) {
+  check(!Object.prototype.hasOwnProperty.call(die.answers, key), "unverified e-deletion plural is removed: " + key);
+}
+check(!Object.prototype.hasOwnProperty.call(umlaut.answers, "maeandr"), "unverified e-deletion umlaut plural is removed: maeandr");
+for (const key of ["den lehrrn", "den mantln", "den maeandrn"]) {
+  check(!Object.prototype.hasOwnProperty.call(dativplural.answers, key), "unverified e-deletion dative plural is removed: " + key);
+}
 check(Object.prototype.hasOwnProperty.call(dativplural.answers, normalize("den Kindern")), "dativ plural uses den: den Kindern");
 check(!Object.prototype.hasOwnProperty.call(dativplural.answers, normalize("die Kindern")), "legacy die dativ plural is removed");
 check(showFor(dativplural, normalize("den Kindern")) === "den Kindern", "dativ plural display keeps den and capitalization");
