@@ -134,8 +134,10 @@ not a marking visible in the supplied M-class reference.
 - Reviewed aliases resolve to one canonical answer, inherit its points, and are
   displayed as that canonical answer. For example, `Orca` and `Killerwal` both
   resolve to `Schwertwal`.
-- Other non-article prompts currently allow some stem/prefix matches. Edit
-  distance is used for suggestions, not direct points.
+- Other non-article prompts currently allow some stem/prefix matches.
+- Typo suggestions require at least four characters and one unique best
+  candidate. Maximum edit distance is 1 below eight characters and 2 from eight
+  characters; suggestions never award direct points.
 
 Run `node test-recognition.js` for synthetic grader cases, canonical and negative
 smoke tests across all 22 categories, every bank alias, and compound parsing.
