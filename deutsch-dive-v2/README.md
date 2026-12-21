@@ -8,8 +8,8 @@ prompt data:
   (and the deeper you dive). Daily prompts are seeded by date, so everyone
   gets the same dive.
 - **DeutschCruise** — inverted scoring: the more common the word, the more
-  points. Sail KM Bismarck and other historical cruisers across oceans, farther
-  and farther from Germany. Switch modes via the button in the lower right corner.
+  points. Sail KM Bismarck, historical cruisers, and joke craft across oceans,
+  farther and farther from Germany. Switch modes via the button in the lower right corner.
 
 ## Run
 
@@ -19,7 +19,7 @@ Open `index.html` in any modern browser. No server, no dependencies.
 
 - `index.html` — screens (start / game / results) and dive/cruise console
 - `style.css` — pixel-art metal console theme, cruise variant, responsive layout
-- `graphics.js` — five Dive and five Cruise sprites, pixel ocean/sea, minimaps, answer effects
+- `graphics.js` — seven Dive and seven Cruise sprites, pixel ocean/sea, minimaps, answer effects
 - `game.js` — prompt bank, timer, answer validation, mode switching, feedback, and save UI
 - `game-core.js` — shared seeded selection, scoring curves, progress, and milestone constants
 - `save.js` / `SAVE_DATA.md` — versioned local saves, migrations, checksums, backup recovery, and export/import
@@ -79,11 +79,11 @@ The canvas is also keyboard-accessible: focus it and press Enter or Space. There
 is no separate sprite selector, and cycling does not affect scoring or movement.
 Each mode remembers its own position while the page is open.
 
-- **Dive:** Type IX → Gato-class → Kaichū → V-class → M-class → Type IX.
-- **Cruise:** KM Bismarck → USS Iowa → HMS Dreadnought → CSS Virginia → USS Monitor → KM Bismarck.
+- **Dive:** Type IX → Gato-class → Kaichū → V-class → M-class → Yellow Submarine → Sperm Whale → Type IX.
+- **Cruise:** KM Bismarck → USS Iowa → HMS Dreadnought → CSS Virginia → USS Monitor → Rubber Duck → Flimsy Raft → KM Bismarck.
 
-The historical skins are stylized pixel-art concepts drawn on the same 192×72
-canvas as the original sprites; they do not change hitboxes or game mechanics.
+The historical and joke skins are stylized pixel-art concepts drawn on the same
+192×72 canvas as the original sprites; they do not change hitboxes or game mechanics.
 
 ### Reference-based skin details
 
@@ -110,6 +110,16 @@ Relative hull lengths are stylized for readability, not exact meter scaling.
   directions; its turret has one completely flat roof and two ports with no
   protruding barrels, plus a tiny pilothouse, short stack, two vent boxes, and
   three signal flags.
+- **Joke Dive:** Yellow Submarine faces right with a yellow hull, cream tower,
+  red rail and stripe, a flower porthole, eight dark portholes, four red-tipped
+  tubes, two lower-hull hatches, and an orange bow oval. Sperm Whale faces left
+  with a squared gray-brown head, small eye, open toothed jaw, one pectoral
+  flipper, a low dorsal hump with knuckle bumps, and broad right-side flukes.
+- **Joke Cruise:** Rubber Duck faces left with a yellow body and head, orange
+  beak, black eye, and raised right tail. Flimsy Raft uses uneven lashed logs,
+  rope bindings and a loose end, one patched pale-blue triangular sail, two tiny
+  passengers, and a small wake. Both joke Cruise sprites use the shared y=50
+  internal waterline.
 
 Reference conflicts are resolved in favor of the attached pictures: Iowa shows
 two funnels rather than one, and Dreadnought's top-down view supports one forward,
