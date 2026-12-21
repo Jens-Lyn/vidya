@@ -1,6 +1,6 @@
 # DeutschDive local save format
 
-DeutschDive stores settings, the personal word vault, and team rankings locally. Active rounds are not serialized or resumed. Class-report export is separate from save export.
+DeutschDive stores settings, the personal word vault/Fundarchiv, and team rankings locally. Active rounds are not serialized or resumed. Class-report export is separate from save export. Wracks und Wörter progress uses the separate `deutschdive2:campaign` record described in [CAMPAIGN.md](CAMPAIGN.md).
 
 ## Current envelope
 
@@ -42,7 +42,7 @@ Version 2 uses one primary record and one backup record in `localStorage`:
 ```
 
 - `gameMode` is `dive` or `cruise`; `diveMode` is `schnupper` or `tief`.
-- Vault entries are limited to 200 and deduplicated per game mode and case-insensitive word.
+- Vault entries are limited to 200 and deduplicated per game mode and case-insensitive word. Zero-point Dive entries are Fundarchiv reviews from missed campaign answers; Üben prioritizes them and a correct answer removes them.
 - Ranking entries are limited to 50 and deduplicated per game mode and case-insensitive team name. Only a higher score replaces an existing result.
 - Ranking scores must be integers from 0 to 700. Progress must be finite and between 0 and 12,000.
 - Dive and Cruise vaults and leaderboards remain separate because their point meanings and progress units differ.
@@ -56,6 +56,7 @@ Keys:
 - `deutschdive2:save` — active envelope.
 - `deutschdive2:save:backup` — previous valid envelope or a recovery copy.
 - `deutschdive2:save:corrupt` — local diagnostic copy of rejected raw data.
+- `deutschdive2:campaign` — separate story-site progress; not included in this envelope.
 
 A valid primary repairs a missing or invalid backup. If the primary is rejected, a valid backup is restored. If both are rejected, valid legacy data is migrated; otherwise a clean default save is created. Rejected raw data is quarantined locally before replacement.
 
@@ -71,7 +72,7 @@ Legacy keys are retained as safety copies and are not deleted automatically. Onc
 
 ## Export and import
 
-The start screen provides **Spielstand exportieren** and **Spielstand importieren**. Export downloads the complete versioned envelope. Import requires confirmation, validates the format, version, timestamp, checksum, and every entry, then backs up the current save before replacement. Future versions, checksum mismatches, malformed collections, and write failures are rejected without applying the import.
+The start screen provides **Spielstand exportieren** and **Spielstand importieren**. Export downloads the complete versioned envelope for settings, vault/Fundarchiv entries, and rankings; separate campaign progress is not included. Import requires confirmation, validates the format, version, timestamp, checksum, and every entry, then backs up the current save before replacement. Future versions, checksum mismatches, malformed collections, and write failures are rejected without applying the import.
 
 Run the persistence tests with:
 

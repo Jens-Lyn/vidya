@@ -145,6 +145,9 @@ async function createRuntime() {
     getItem: (key) => storage.getItem(key),
     setItem: (key, value) => storage.setItem(key, value),
   };
+  window.localStorage = localStorage;
+  new Function("window", fs.readFileSync(path.join(__dirname, "data", "campaign.js"), "utf8"))(window);
+  new Function("window", "module", fs.readFileSync(path.join(__dirname, "campaign.js"), "utf8"))(window, undefined);
   const navigator = { clipboard: { writeText: async (text) => { runtime.clipboard.push(text); } } };
   class BlobStub {
     constructor(parts, options) { this.parts = parts; this.type = options.type; }
@@ -156,7 +159,7 @@ async function createRuntime() {
   const performanceStub = { now: () => 0 };
   let gameCode = fs.readFileSync(path.join(__dirname, "game.js"), "utf8");
   gameCode = gameCode.replace("(async function init() {", "window.__initPromise = (async function init() {");
-  gameCode += "\n;window.__test = { state, el, startGame, submitAnswer, toggleGameMode, renderResults, saveTeamScore, rankingForMode, loadRanking, renderMuteBtn, showFor };";
+  gameCode += "\n;window.__test = { state, el, startGame, submitAnswer, toggleGameMode, renderResults, saveTeamScore, rankingForMode, loadRanking, renderMuteBtn, showFor, openCampaign, startCampaignSite, startUeben, fundarchivPrompts };";
   new Function(
     "window", "document", "localStorage", "navigator", "Blob", "URL", "DD",
     "setTimeout", "setInterval", "clearInterval", "performance", "requestAnimationFrame",
@@ -184,6 +187,7 @@ async function createRuntime() {
   assert.equal(elements["btn-team"].disabled, false);
   assert.equal(elements["btn-ueben"].disabled, false);
   assert.equal(elements["btn-race"].disabled, false);
+  assert.equal(elements["btn-expedition"].disabled, false);
   assert.ok(storage.getItem(save.SAVE_KEY));
   assert.equal(test.showFor({ caps: true, show: { achim: "Achim von Arnim" } }, "achim"), "Achim von Arnim");
   assert.equal(test.showFor({ caps: true }, "bad muenstereifel"), "Bad Münstereifel");
@@ -252,7 +256,81 @@ async function createRuntime() {
   assert.equal(test.loadRanking().length, 2);
   assert.equal(test.rankingForMode(test.loadRanking())[0].gameMode, "cruise");
 
-  console.log("Game controller initialization, answers, effects, modes, and save UI tests passed");
+  {
+    const campaignRuntime = await createRuntime();
+    const { test, elements, saveStore } = campaignRuntime;
+    const content = campaignRuntime.window.DD_CAMPAIGN;
+    const campaignStore = campaignRuntime.window.DD.campaignStore;
+    const firstSite = content.segments[0].sites[0];
+    test.openCampaign();
+    assert.equal(test.state.screen, "campaign");
+    assert.equal(test.state.campaignView, "map");
+    assert.ok(elements["campaign-content"].children.length > 0);
+
+    await test.startCampaignSite(firstSite.id);
+    assert.equal(test.state.screen, "game");
+    assert.equal(test.state.campaignRun, true);
+    assert.equal(test.state.prompts.length, core.PROMPTS_PER_DAY);
+    assert.ok(test.state.prompts.every((prompt) => firstSite.categoryPool.includes(prompt.slug)));
+    assert.equal(elements["campaign-dive-briefing"].classList.contains("hidden"), false);
+    for (let index = 0; index < core.PROMPTS_PER_DAY; index++) {
+      const prompt = test.state.prompts[test.state.index];
+      test.submitAnswer(Object.keys(prompt.answers)[0]);
+      campaignRuntime.runTimeout(1400);
+    }
+    assert.equal(test.state.screen, "campaign");
+    assert.equal(test.state.campaignView, "debrief");
+    assert.equal(campaignStore.get().sites[firstSite.id].bestCorrect, core.PROMPTS_PER_DAY);
+    assert.equal(campaignStore.get().sites[firstSite.id].attempts, 1);
+
+    await test.startCampaignSite(firstSite.id);
+    for (let index = 0; index < core.PROMPTS_PER_DAY; index++) {
+      test.submitAnswer("not-a-valid-german-answer");
+      campaignRuntime.runTimeout(1800);
+    }
+    assert.equal(campaignStore.get().sites[firstSite.id].attempts, 2);
+    assert.equal(campaignStore.get().sites[firstSite.id].lastCorrect, 0);
+    assert.equal(campaignStore.get().sites[firstSite.id].bestCorrect, core.PROMPTS_PER_DAY);
+    const missed = saveStore.get().vault.filter((entry) => entry.gameMode === "dive" && entry.points === 0);
+    assert.ok(missed.length > 0);
+
+    await test.startUeben();
+    const reviews = test.state.prompts.filter((prompt) => prompt.slug === "fundarchiv");
+    assert.equal(reviews.length, Math.min(missed.length, core.PROMPTS_PER_DAY));
+    const beforeReview = saveStore.get().vault.filter((entry) => entry.points === 0).length;
+    test.submitAnswer(reviews[0].reviewKey);
+    const afterReview = saveStore.get().vault.filter((entry) => entry.points === 0).length;
+    assert.equal(afterReview, beforeReview - 1);
+
+    test.toggleGameMode();
+    assert.equal(test.state.gameMode, "cruise");
+    assert.equal(test.state.campaignRun, false);
+    assert.equal(elements["btn-expedition"].classList.contains("hidden"), true);
+    test.openCampaign();
+    assert.equal(test.state.screen, "start");
+    test.toggleGameMode();
+    assert.equal(elements["btn-expedition"].classList.contains("hidden"), false);
+  }
+
+  {
+    const cancellationRuntime = await createRuntime();
+    const { test } = cancellationRuntime;
+    const firstSite = cancellationRuntime.window.DD_CAMPAIGN.segments[0].sites[0];
+    await test.startCampaignSite(firstSite.id);
+    const pendingIndex = test.state.index;
+    test.submitAnswer(Object.keys(test.state.prompts[pendingIndex].answers)[0]);
+    test.openCampaign();
+    cancellationRuntime.runTimeout(1400);
+    assert.equal(test.state.screen, "campaign");
+    assert.equal(test.state.index, pendingIndex, "Leaving a dive must cancel its delayed next prompt");
+    const loading = test.startUeben();
+    test.toggleGameMode();
+    await loading;
+    assert.equal(test.state.gameMode, "cruise");
+    assert.equal(test.state.screen, "start", "A cancelled practice load must not start in Cruise");
+  }
+
+  console.log("Game controller initialization, answers, effects, modes, campaign, Fundarchiv, and save UI tests passed");
 })().catch((error) => {
   console.error(error);
   process.exit(1);

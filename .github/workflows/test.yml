@@ -18,6 +18,7 @@ jobs:
         run: |
           node --check deutsch-dive-v2/game.js
           node --check deutsch-dive-v2/game-core.js
+          node --check deutsch-dive-v2/campaign.js
           node --check deutsch-dive-v2/save.js
           node --check deutsch-dive-v2/game-bank.js
           node --check deutsch-dive-v2/validate-game-bank.js
@@ -48,6 +49,8 @@ jobs:
         run: node deutsch-dive-v2/test-balance-simulator.js
       - name: Save integrity tests
         run: node deutsch-dive-v2/test-save.js
+      - name: Campaign content and progression tests
+        run: node deutsch-dive-v2/test-campaign.js
       - name: Game controller runtime tests
         run: node deutsch-dive-v2/test-game-runtime.js
       - name: Source adapter tests

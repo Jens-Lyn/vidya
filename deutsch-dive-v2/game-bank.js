@@ -129,7 +129,7 @@ function loadGameBank(root) {
   const projectRoot = root || __dirname;
   const manifest = readManifest(projectRoot);
   const files = fs.readdirSync(path.join(projectRoot, "data"))
-    .filter((file) => file.endsWith(".js") && file !== "manifest.js")
+    .filter((file) => file.endsWith(".js") && !["manifest.js", "campaign.js"].includes(file))
     .sort();
   const categories = manifest.map((manifestEntry, index) => {
     const slug = manifestEntry && typeof manifestEntry.slug === "string" ? manifestEntry.slug : "index-" + index;

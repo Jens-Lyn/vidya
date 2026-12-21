@@ -1,0 +1,54 @@
+# Wracks und Wörter — campaign guide
+
+## Player flow
+
+**Wracks und Wörter** is a solo story mode for **DeutschDive only**. Its button sits in the lower-left footer, opposite **Zu DeutschCruise** in the lower-right footer. It is hidden in DeutschCruise, and switching modes leaves the story screen.
+
+Each site uses the existing Dive loop: a Lagebericht and German-only glossary, a Fundbriefing, seven deterministic prompts with the existing 25-second timer and scoring, then a Bergungs-Debriefing. The optional Landgang or Legende card is bundled static content; the game makes no runtime downloads.
+
+There are no lives, fail states, daily locks, or skill gates. Any completed seven-answer survey unlocks the next site, including a survey with zero correct answers. A weak survey shows additional scaffolding and offers a second dive. Replays keep the best per-site correct-answer count.
+
+Every player who surveys every current site receives the same ending. The bonus page requires at least 90% correct assignments across the best attempt at each site. Mythic sites are labelled **Legende** before the dive. Glossaries are German-only.
+
+## Replace segments or sites
+
+Edit `src/campaign/content.json`, then run:
+
+```sh
+npm run build
+```
+
+`data/campaign.js` is generated and must not be hand-edited. The build validates the content, checks category names against the game manifest, and verifies that the easter-egg word is a real 100-point answer in the generated bank.
+
+The controller does **not** hard-code five segments, their names, or their site IDs. `segments` and each segment's `sites` can be replaced, reordered, expanded, or reduced. Each site needs:
+
+- a unique, stable `id` using lowercase letters, digits, and hyphens;
+- `kind: "realistic"` with a `landgang` card, or `kind: "mythic"` with a `legende` card;
+- a non-empty `categoryPool` containing existing game-category slugs;
+- a report, briefing, debrief, story find, exactly three glossary entries, and a sourced reading card with comprehension questions.
+
+Small pools are reused deterministically until seven prompts are selected. Larger pools select without replacement. Every site has its own seed derived from `deutschdive2:campaign:<site-id>`, independent of the daily date.
+
+Use a **new site ID for a new site**. Keeping an ID deliberately keeps its progress when editing text or categories. Removing sites or segments recalculates completion and the easter-egg denominator from the current content. Old records for unknown IDs are ignored.
+
+Story text should stay at A1–A2 and reports should contain 3–6 sentences; these are editorial checks, not automatic language-level claims. Rare answers and etymology notes may be harder. Realistic sites are scenarios and must not imply that a fictional wreck is a verified real wreck. Fictional sources are labelled as part of the game. Card `source` and `license` fields are mandatory so borrowed material is never presented as original.
+
+The current Landgang cards are original vocabulary compilations, not copies of real documents. The repository does not contain the draft's proposed `src/kluge/entries.json`, so the easter egg uses **Ohrwurm**, verified as a 100-point answer in the existing animal bank, with a short original factual summary attributed to the DWDS/Pfeifer entry for *Ohrwurm*. The underlying dictionary text is not copied and remains the BBAW's rights. A future verified Kluge source can replace this content without changing the unlock logic.
+
+## Progress and Fundarchiv
+
+Campaign progress uses the separate localStorage key `deutschdive2:campaign` and is not part of the main save-export envelope. Each current site stores attempts, whether it was surveyed, its latest correct count, and its best correct count.
+
+Missed campaign answers add a valid example with zero points to the existing personal vault as a **Fundarchiv** entry. In DeutschDive, **Üben** prioritizes up to seven of these entries over random category prompts. A correct review answer removes the entry; a missed one keeps it. This is a review pool, not a scheduled SRS algorithm. Positive vault entries keep the existing Dive/Cruise thresholds and remain separate by mode. The vault, including Fundarchiv entries, is covered by the main save export.
+
+## Verification
+
+```sh
+node deutsch-dive-v2/test-campaign.js
+node deutsch-dive-v2/test-game-runtime.js
+npm run build
+node deutsch-dive-v2/validate-game-bank.js --max-warnings 0
+npm test
+```
+
+The tests cover content validation, arbitrary segment counts, deterministic selection, weak-survey unlocking, retries, best-score retention, the shared ending, the easter-egg threshold, generated-data synchronization, a complete runtime survey, Fundarchiv review, and Dive-only mode behavior.

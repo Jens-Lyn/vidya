@@ -2,6 +2,9 @@ var PROMPTS = [];
 
 const CORE = window.DD.core;
 const SAVE = window.DD.save;
+const CAMPAIGN = window.DD.campaign;
+const CAMPAIGN_STORE = window.DD.campaignStore;
+const CAMPAIGN_CONTENT = window.DD_CAMPAIGN;
 const SECONDS_PER_PROMPT = CORE.SECONDS_PER_PROMPT;
 const MAX_TOTAL = CORE.MAX_TOTAL;
 
@@ -216,6 +219,12 @@ const state = {
   ueben: false,
   shownMilestones: new Set(),
   race: null,
+  campaignRun: false,
+  campaignSite: null,
+  campaignView: "map",
+  campaignDebrief: null,
+  campaignLoading: false,
+  campaignRequest: 0,
 };
 
 function updateSave(mutator) {
@@ -231,7 +240,7 @@ function loadPersonalVault() {
 function vaultDescription() {
   return state.gameMode === "cruise"
     ? "Dein Stammwortschatz — häufige Wörter, die du sicher beherrschst."
-    : "Deine seltenen Wörter — Ab 85 Punkten landet eine Antwort hier.";
+    : "Seltene Wörter ab 85 Punkten und verpasste Expeditionswörter im Fundarchiv.";
 }
 
 function vaultMinimumPoints() {
@@ -241,44 +250,100 @@ function vaultMinimumPoints() {
 function addToPersonalVault(show, points, prompt) {
   if (points < vaultMinimumPoints()) return;
   updateSave((data) => {
-    const exists = data.vault.some((entry) => entry.gameMode === state.gameMode && entry.word.toLowerCase() === show.toLowerCase());
-    if (!exists) data.vault.push({ word: show, points, prompt, date: state.dateStr, gameMode: state.gameMode });
+    const existing = data.vault.find((entry) => entry.gameMode === state.gameMode && entry.word.toLowerCase() === show.toLowerCase());
+    if (existing && existing.points === 0) Object.assign(existing, { points, prompt, date: state.dateStr });
+    else if (!existing) data.vault.push({ word: show, points, prompt, date: state.dateStr, gameMode: state.gameMode });
     data.vault = data.vault.slice(-200);
   });
 }
 
+function addCampaignFindsToVault(results) {
+  const missed = results.filter((result) => result.points === 0 && result.example);
+  if (missed.length === 0) return;
+  updateSave((data) => {
+    for (const result of missed) {
+      const existing = data.vault.find((entry) => entry.gameMode === "dive" && entry.word.toLowerCase() === result.example.toLowerCase());
+      if (existing && existing.points === 0) Object.assign(existing, { prompt: result.prompt, date: state.dateStr });
+      else if (!existing) data.vault.push({ word: result.example, points: 0, prompt: result.prompt, date: state.dateStr, gameMode: "dive" });
+    }
+    data.vault = data.vault.slice(-200);
+  });
+}
+
+function resolveFundarchiv(reviewKey) {
+  if (!reviewKey) return;
+  updateSave((data) => {
+    data.vault = data.vault.filter((entry) => !(entry.gameMode === state.gameMode && entry.points === 0 && normalize(entry.word) === reviewKey));
+  });
+}
+
+function fundarchivPrompts() {
+  if (state.gameMode !== "dive") return [];
+  return SAVE.get().vault
+    .filter((entry) => entry.gameMode === state.gameMode && entry.points === 0)
+    .slice(-CORE.PROMPTS_PER_DAY)
+    .reverse()
+    .map((entry) => {
+      const key = normalize(entry.word);
+      const article = entry.word.match(/^(der|die|das|den)\s/i);
+      return {
+        text: "Fundarchiv: " + entry.prompt,
+        slug: "fundarchiv",
+        answers: { [key]: 10 },
+        aliases: {},
+        show: { [key]: entry.word },
+        article: article ? article[1].toLowerCase() : null,
+        reviewKey: key,
+      };
+    });
+}
+
 function renderVault() {
-  const own = loadPersonalVault();
+  const entries = loadPersonalVault();
+  const review = state.gameMode === "dive" ? entries.filter((entry) => entry.points === 0) : [];
+  const own = state.gameMode === "dive" ? entries.filter((entry) => entry.points > 0) : entries;
   el.vaultList.innerHTML = "";
-  if (own.length === 0) {
+  if (entries.length === 0) {
     const p = document.createElement("p");
     p.className = "muted";
     const minimum = vaultMinimumPoints();
     p.textContent = state.gameMode === "cruise"
       ? "Noch keine Einträge. Ab " + minimum + " Punkten landet eine Antwort hier."
-      : "Noch keine eigenen seltenen Wörter. Ab " + minimum + " Punkten landet eine Antwort hier.";
+      : "Noch keine Wörter. Seltene Funde ab " + minimum + " Punkten und verpasste Expeditionswörter erscheinen hier.";
     el.vaultList.appendChild(p);
     return;
   }
-  const g = document.createElement("div");
-  g.className = "vault-group";
-  const h = document.createElement("h4");
-  h.textContent = "Deine Funde (" + own.length + ")";
-  const wrap = document.createElement("div");
-  wrap.className = "vault-words";
-  for (const e of own.slice().reverse()) {
-    const c = document.createElement("span");
-    c.className = "vault-chip own";
-    c.textContent = e.word;
-    const p = document.createElement("span");
-    p.className = "pts";
-    p.textContent = "+" + e.points;
-    c.appendChild(p);
-    wrap.appendChild(c);
-  }
-  g.appendChild(h);
-  g.appendChild(wrap);
-  el.vaultList.appendChild(g);
+  const appendGroup = (title, items, isReview) => {
+    const group = document.createElement("div");
+    group.className = "vault-group";
+    const heading = document.createElement("h4");
+    heading.textContent = title + " (" + items.length + ")";
+    group.appendChild(heading);
+    if (isReview) {
+      const explanation = document.createElement("p");
+      explanation.className = "muted";
+      explanation.textContent = "Diese Wörter kommen in Üben vor. Eine richtige Antwort entfernt sie aus dem Fundarchiv.";
+      group.appendChild(explanation);
+    }
+    const wrap = document.createElement("div");
+    wrap.className = "vault-words";
+    for (const entry of items.slice().reverse()) {
+      const chip = document.createElement("span");
+      chip.className = "vault-chip own";
+      chip.textContent = entry.word;
+      if (!isReview) {
+        const points = document.createElement("span");
+        points.className = "pts";
+        points.textContent = "+" + entry.points;
+        chip.appendChild(points);
+      }
+      wrap.appendChild(chip);
+    }
+    group.appendChild(wrap);
+    el.vaultList.appendChild(group);
+  };
+  if (review.length > 0) appendGroup("Fundarchiv", review, true);
+  if (own.length > 0) appendGroup("Deine Funde", own, false);
 }
 
 var DAILY_PROMPTS = [];
@@ -289,6 +354,13 @@ const el = {
   start: document.getElementById("screen-start"),
   game: document.getElementById("screen-game"),
   result: document.getElementById("screen-result"),
+  campaign: document.getElementById("screen-campaign"),
+  campaignContent: document.getElementById("campaign-content"),
+  campaignStatus: document.getElementById("campaign-status"),
+  btnExpedition: document.getElementById("btn-expedition"),
+  campaignDiveBriefing: document.getElementById("campaign-dive-briefing"),
+  campaignDiveReport: document.getElementById("campaign-dive-report"),
+  campaignDiveGlossary: document.getElementById("campaign-dive-glossary"),
   btnSolo: document.getElementById("btn-solo"),
   btnTeam: document.getElementById("btn-team"),
   btnSchnupper: document.getElementById("btn-schnupper"),
@@ -402,6 +474,7 @@ function applyGameMode() {
   if (el.btnTeam) el.btnTeam.textContent = isCruise ? "TeamCruise" : "TeamDive";
   if (el.btnTeamStart) el.btnTeamStart.textContent = isCruise ? "TeamCruise starten" : "TeamDive starten";
   if (el.btnModeSwitch) el.btnModeSwitch.textContent = isCruise ? "⚓ Zu DeutschDive" : "🚢 Zu DeutschCruise";
+  if (el.btnExpedition) el.btnExpedition.classList.toggle("hidden", isCruise);
   if (el.vaultTitle) el.vaultTitle.textContent = isCruise ? "Stammwortschatz — häufige Wörter" : "Tiefstand — seltene Wörter";
   if (el.vaultDesc) el.vaultDesc.textContent = vaultDescription();
   if (el.depthPanelHeading) el.depthPanelHeading.textContent = isCruise ? "Entfernung" : "Tauchtiefe";
@@ -430,16 +503,21 @@ function applyGameMode() {
 }
 
 function toggleGameMode() {
-  if (state.screen === "game") {
-    stopTimer();
-    state.screen = "start";
-  }
+  stopTimer();
+  el.loadStatus.classList.add("hidden");
+  if (state.screen === "game" || state.screen === "campaign") state.screen = "start";
   state.gameMode = state.gameMode === "dive" ? "cruise" : "dive";
   state.shownMilestones = new Set();
   state.score = 0;
   state.index = 0;
   state.results = [];
   state.race = null;
+  state.campaignRun = false;
+  state.campaignSite = null;
+  state.campaignDebrief = null;
+  state.campaignView = "map";
+  state.campaignLoading = false;
+  state.campaignRequest++;
   updateSave((data) => { data.settings.gameMode = state.gameMode; });
   applyGameMode();
   if (window.DD && DD.audio) DD.audio.sfx.click();
@@ -450,18 +528,23 @@ function render() {
   el.start.classList.toggle("hidden", state.screen !== "start");
   el.game.classList.toggle("hidden", state.screen !== "game");
   el.result.classList.toggle("hidden", state.screen !== "result");
+  el.campaign.classList.toggle("hidden", state.screen !== "campaign");
   const isCruise = state.gameMode === "cruise";
   el.consoleStatus.textContent = state.screen === "game"
-    ? (isCruise ? "Kreuzfahrt aktiv" : "Tauchgang aktiv")
-    : state.screen === "result"
-      ? (isCruise ? "Kreuzfahrt beendet" : "Tauchgang beendet")
-      : "System bereit";
+    ? state.campaignRun ? "Expedition aktiv" : (isCruise ? "Kreuzfahrt aktiv" : "Tauchgang aktiv")
+    : state.screen === "campaign"
+      ? "Expedition // Wracks und Wörter"
+      : state.screen === "result"
+        ? (isCruise ? "Kreuzfahrt beendet" : "Tauchgang beendet")
+        : "System bereit";
   if (state.screen === "game") {
     if (!maybeShowMilestone()) renderPrompt();
   } else if (state.screen === "result") renderResults();
+  else if (state.screen === "campaign") renderCampaignView();
 }
 
 function maybeShowMilestone() {
+  if (state.campaignRun) return false;
   const progress = currentProgress();
   const milestones = activeMilestones();
   const isCruise = state.gameMode === "cruise";
@@ -612,26 +695,45 @@ function renderRanking(olEl, ranking) {
   }
 }
 
-function startGame(mode, team) {
-  state.prompts = (state.ueben ? PRACTICE_PROMPTS : DAILY_PROMPTS).slice();
+function startGame(mode, team, campaign) {
+  const campaignSite = campaign && campaign.site;
+  state.prompts = campaignSite ? campaign.prompts.slice() : (state.ueben ? PRACTICE_PROMPTS : DAILY_PROMPTS).slice();
   state.index = 0;
   state.score = 0;
   state.results = [];
   state.shownMilestones = new Set();
-  state.mode = mode;
+  state.mode = campaignSite ? "campaign" : mode;
   state.team = team || "";
-  state.race = mode === "race" ? [{ name: "Spieler 1", score: 0, time: 0 }, { name: "Spieler 2", score: 0, time: 0 }] : null;
+  state.race = !campaignSite && mode === "race" ? [{ name: "Spieler 1", score: 0, time: 0 }, { name: "Spieler 2", score: 0, time: 0 }] : null;
+  state.campaignRun = Boolean(campaignSite);
+  state.campaignSite = campaignSite || null;
+  state.campaignDebrief = null;
+  if (!campaignSite) state.campaignRequest++;
   const isCruise = state.gameMode === "cruise";
   const diveLabel = isCruise ? "Kreuzfahrt" : "Tauchgang";
   const uebenLabel = isCruise ? "Übungs-Kreuzfahrt" : "Übungs-Tauchgang";
   const depthLabel = isCruise
     ? (state.diveMode === "schnupper" ? "Küstenfahrt" : "Hochsee")
     : (state.diveMode === "schnupper" ? "Schnuppertauchen" : "Tieftauchen");
-  el.diveDate.textContent = state.ueben
-    ? "· " + uebenLabel
-    : mode === "race"
-      ? "· Wettbewerb " + state.dateStr
-      : "· " + diveLabel + " " + state.dateStr + " · " + depthLabel + (mode === "team" && team ? " · Team „" + team + "“" : "");
+  el.diveDate.textContent = campaignSite
+    ? "· Expedition · " + campaignSite.name
+    : state.ueben
+      ? "· " + uebenLabel
+      : mode === "race"
+        ? "· Wettbewerb " + state.dateStr
+        : "· " + diveLabel + " " + state.dateStr + " · " + depthLabel + (mode === "team" && team ? " · Team „" + team + "“" : "");
+  if (el.campaignDiveBriefing) {
+    el.campaignDiveBriefing.classList.toggle("hidden", !campaignSite);
+    if (campaignSite) {
+      el.campaignDiveReport.textContent = campaignSite.report;
+      el.campaignDiveGlossary.innerHTML = "";
+      for (const entry of campaignSite.glossary) {
+        const item = document.createElement("li");
+        item.textContent = entry.word + " — " + entry.hint;
+        el.campaignDiveGlossary.appendChild(item);
+      }
+    }
+  }
   state.screen = "game";
   if (window.DD && DD.audio) {
     DD.audio.unlock();
@@ -643,6 +745,7 @@ function startGame(mode, team) {
 }
 
 async function startUeben() {
+  const request = ++state.campaignRequest;
   if (window.DD && DD.audio) {
     DD.audio.unlock();
     DD.audio.sfx.select();
@@ -652,11 +755,15 @@ async function startUeben() {
   el.loadStatus.classList.remove("hidden");
   const manifest = window.DD_MANIFEST || [];
   const rng = mulberry32((Math.random() * 0xffffffff) >>> 0);
-  const picked = CORE.pickPracticeSlugs(manifest, rng, state.diveMode);
+  const reviewPrompts = fundarchivPrompts();
+  const needed = Math.max(0, CORE.PROMPTS_PER_DAY - reviewPrompts.length);
+  const picked = CORE.pickPracticeSlugs(manifest, rng, state.diveMode).slice(0, needed);
   window.PROMPTS = [];
   await Promise.all(picked.map(loadCategory));
-  PRACTICE_PROMPTS = window.PROMPTS || [];
-  parsePacks(PRACTICE_PROMPTS);
+  if (request !== state.campaignRequest) return;
+  const categoryPrompts = window.PROMPTS || [];
+  parsePacks(categoryPrompts);
+  PRACTICE_PROMPTS = reviewPrompts.concat(categoryPrompts);
   PROMPTS = PRACTICE_PROMPTS;
   el.loadStatus.classList.add("hidden");
   state.ueben = true;
@@ -794,7 +901,7 @@ function closestAnswer(p, norm) {
   return ambiguous ? null : best;
 }
 
-const EXACT_ONLY_SLUGS = new Set(["verben", "steigerung", "modalverb", "verbpraep", "dativplural"]);
+const EXACT_ONLY_SLUGS = new Set(["verben", "steigerung", "modalverb", "verbpraep", "dativplural", "fundarchiv"]);
 
 function gradeAnswer(raw) {
   const p = state.prompts[state.index];
@@ -841,6 +948,7 @@ function submitAnswer(raw) {
   if (g.points > 0) {
     state.score += g.points;
     if (state.race) state.race[state.index % 2].score += g.points;
+    if (p.reviewKey) resolveFundarchiv(p.reviewKey);
     addToPersonalVault(showFor(p, g.accepted), g.points, p.text);
     updateDepth();
     el.hudScore.textContent = state.score + " Punkte";
@@ -848,7 +956,7 @@ function submitAnswer(raw) {
     el.feedback.className = "feedback good";
     const color = tierColor(g.points);
     el.feedback.style.color = color;
-    state.results.push({ prompt: p.text, answer: showFor(p, g.accepted), points: g.points });
+    state.results.push({ prompt: p.text, answer: showFor(p, g.accepted), points: g.points, slug: p.slug });
     showScorePop(g.points, color);
     seaFx.burst(Math.max(4, Math.round(g.points / 10)), { color, shape: g.points >= 85 ? "diamond" : "cross" });
     impact("good");
@@ -856,7 +964,7 @@ function submitAnswer(raw) {
       DD.audio.sfx.correct(g.points);
       DD.audio.speak(showFor(p, g.accepted));
     }
-    setTimeout(next, 1400);
+    scheduleNext(1400);
   } else if (g.reason === "article") {
     el.feedback.textContent = "Fast! Bitte mit Artikel: „" + p.article + " …“";
     el.feedback.className = "feedback bad";
@@ -871,14 +979,14 @@ function submitAnswer(raw) {
     const hint = g.suggestion ? " Vielleicht hast du „" + showFor(p, g.suggestion) + "“ gemeint?" : "";
     el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + showFor(p, example) + "“";
     el.feedback.className = "feedback bad";
-    state.results.push({ prompt: p.text, answer: "—", points: 0 });
+    state.results.push({ prompt: p.text, answer: "—", points: 0, slug: p.slug, example: showFor(p, example) });
     seaFx.burst(8, { element: el.input, color: "#ff8b82", shape: "glitch", gravity: 0 });
     impact("bad");
     if (window.DD && DD.audio) {
       DD.audio.sfx.wrong();
       DD.audio.speak(showFor(p, example));
     }
-    setTimeout(next, 1800);
+    scheduleNext(1800);
   }
 }
 
@@ -888,7 +996,7 @@ function onTimeout() {
   const example = sampleAnswer();
   el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + showFor(p, example) + "“";
   el.feedback.className = "feedback bad";
-  state.results.push({ prompt: p.text, answer: "ZEIT", points: 0 });
+  state.results.push({ prompt: p.text, answer: "ZEIT", points: 0, slug: p.slug, example: showFor(p, example) });
   seaFx.burst(12, { element: el.input, color: "#ff8b82", shape: "glitch", gravity: 0 });
   impact("bad");
   if (window.DD && DD.audio) {
@@ -898,14 +1006,48 @@ function onTimeout() {
   setTimeout(next, 1800);
 }
 
+function scheduleNext(delay) {
+  const request = state.campaignRequest;
+  setTimeout(() => {
+    if (request === state.campaignRequest) next();
+  }, delay);
+}
+
 function next() {
   state.index++;
   if (state.index >= state.prompts.length) {
+    if (state.campaignRun) {
+      finishCampaignSurvey();
+      return;
+    }
     state.screen = "result";
     render();
   } else {
     render();
   }
+}
+
+function finishCampaignSurvey() {
+  const site = state.campaignSite;
+  const entry = CAMPAIGN.flatSites(CAMPAIGN_CONTENT).find((candidate) => candidate.site.id === site.id);
+  const survey = CAMPAIGN_STORE.recordSurvey(site.id, state.results);
+  addCampaignFindsToVault(state.results);
+  state.campaignDebrief = {
+    site,
+    segment: entry.segment,
+    results: state.results.slice(),
+    survey,
+    summary: survey.summary,
+  };
+  state.campaignRun = false;
+  state.campaignView = "debrief";
+  state.screen = "campaign";
+  stopTimer();
+  if (window.DD && DD.audio) {
+    DD.audio.stopAmbient();
+    DD.audio.sfx.fanfare(state.score, MAX_TOTAL);
+  }
+  render();
 }
 
 function renderResults() {
@@ -965,6 +1107,283 @@ function renderResults() {
   } else {
     el.rankingResultWrap.classList.add("hidden");
   }
+}
+
+function campaignNode(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function campaignAction(label, handler, disabled) {
+  const button = campaignNode("button", "btn", label);
+  button.type = "button";
+  button.disabled = Boolean(disabled);
+  button.addEventListener("click", () => {
+    clickSfx();
+    handler();
+  });
+  return button;
+}
+
+function campaignActions(buttons) {
+  const row = campaignNode("div", "mode-row campaign-actions");
+  for (const button of buttons) if (button) row.appendChild(button);
+  return row;
+}
+
+function resetCampaignContent() {
+  el.campaignContent.innerHTML = "";
+  el.campaignStatus.textContent = CAMPAIGN_STORE.getMeta().lastPersisted === false
+    ? "Speichern fehlgeschlagen; der Fortschritt gilt nur für diese Sitzung."
+    : "";
+}
+
+function openCampaign() {
+  if (state.gameMode !== "dive" || !CAMPAIGN_CONTENT) return;
+  state.campaignRequest++;
+  state.campaignLoading = false;
+  stopTimer();
+  state.campaignRun = false;
+  state.campaignSite = null;
+  state.campaignDebrief = null;
+  state.campaignView = "map";
+  state.screen = "campaign";
+  if (window.DD && DD.audio) DD.audio.stopAmbient();
+  render();
+}
+
+function leaveCampaign() {
+  state.campaignRequest++;
+  state.campaignLoading = false;
+  stopTimer();
+  el.loadStatus.classList.add("hidden");
+  state.campaignRun = false;
+  state.campaignSite = null;
+  state.campaignDebrief = null;
+  state.campaignView = "map";
+  state.screen = "start";
+  if (window.DD && DD.audio) DD.audio.stopAmbient();
+  render();
+}
+
+function openCampaignBriefing(siteId) {
+  const status = CAMPAIGN.siteStatuses(CAMPAIGN_CONTENT, CAMPAIGN_STORE.get()).find((entry) => entry.site.id === siteId);
+  if (!status || !status.unlocked) return;
+  state.campaignRequest++;
+  state.campaignLoading = false;
+  state.campaignRun = false;
+  state.campaignSite = status.site;
+  state.campaignDebrief = null;
+  state.campaignView = "briefing";
+  state.screen = "campaign";
+  render();
+}
+
+function renderCampaignView() {
+  if (state.campaignView === "briefing" && state.campaignSite) renderCampaignBriefing(state.campaignSite);
+  else if (state.campaignView === "debrief" && state.campaignDebrief) renderCampaignDebrief(state.campaignDebrief);
+  else renderCampaignMap();
+}
+
+function appendGlossary(container, glossary) {
+  const list = campaignNode("ul", "campaign-glossary");
+  for (const entry of glossary) list.appendChild(campaignNode("li", "", entry.word + " — " + entry.hint));
+  container.appendChild(list);
+}
+
+function appendCampaignEnding(container, summary) {
+  if (!summary.complete) return;
+  const card = campaignNode("section", "campaign-story-card campaign-ending");
+  card.appendChild(campaignNode("h3", "", CAMPAIGN_CONTENT.ending.title));
+  card.appendChild(campaignNode("p", "", CAMPAIGN_CONTENT.ending.text));
+  const egg = CAMPAIGN_CONTENT.easterEgg;
+  if (summary.easterEgg) {
+    card.appendChild(campaignNode("h4", "campaign-egg-title", "Zusatzseite: " + egg.word));
+    card.appendChild(campaignNode("p", "", egg.etymology));
+    card.appendChild(campaignNode("p", "campaign-egg-line", egg.line));
+    card.appendChild(campaignNode("p", "", egg.teaser));
+    card.appendChild(campaignNode("p", "campaign-source", egg.source));
+    card.appendChild(campaignNode("p", "campaign-source", egg.license));
+    if (egg.url) {
+      const link = campaignNode("a", "", "Etymologie bei DWDS nachschlagen");
+      link.href = egg.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      card.appendChild(link);
+    }
+  } else {
+    const threshold = Math.round(CAMPAIGN_CONTENT.easterEggThreshold * 100);
+    const accuracy = Math.round(summary.accuracy * 100);
+    card.appendChild(campaignNode("p", "muted", "Zusatzseite ab " + threshold + " % richtigen Aufgaben: Deine beste Quote ist " + accuracy + " %. Du kannst einzelne Orte wiederholen."));
+  }
+  container.appendChild(card);
+}
+
+function renderCampaignMap() {
+  resetCampaignContent();
+  const progress = CAMPAIGN_STORE.get();
+  const summary = CAMPAIGN.summarize(CAMPAIGN_CONTENT, progress);
+  const statuses = CAMPAIGN.siteStatuses(CAMPAIGN_CONTENT, progress);
+  el.campaignContent.appendChild(campaignNode("h2", "", CAMPAIGN_CONTENT.title));
+  el.campaignContent.appendChild(campaignNode("h3", "", CAMPAIGN_CONTENT.intro.title));
+  el.campaignContent.appendChild(campaignNode("p", "lead", CAMPAIGN_CONTENT.intro.text));
+  el.campaignContent.appendChild(campaignNode("p", "campaign-progress", summary.surveyedSites + "/" + summary.totalSites + " Orte vermessen · " + summary.correctAssignments + "/" + summary.totalAssignments + " Aufgaben in der besten Quote richtig"));
+  const next = CAMPAIGN.nextSite(CAMPAIGN_CONTENT, progress);
+  const reviewCount = SAVE.get().vault.filter((entry) => entry.gameMode === "dive" && entry.points === 0).length;
+  const actions = [next ? campaignAction("Expedition fortsetzen", () => openCampaignBriefing(next.site.id)) : null];
+  actions.push(campaignAction("Fundarchiv üben (" + reviewCount + ")", () => {
+    state.campaignRequest++;
+    state.campaignRun = false;
+    state.campaignSite = null;
+    el.campaignStatus.textContent = "Fundarchiv wird geladen …";
+    startUeben();
+  }, reviewCount === 0));
+  actions.push(campaignAction("Zurück zum Daily Dive", leaveCampaign));
+  el.campaignContent.appendChild(campaignActions(actions));
+  appendCampaignEnding(el.campaignContent, summary);
+  for (const segment of CAMPAIGN_CONTENT.segments) {
+    const section = campaignNode("section", "campaign-segment");
+    section.appendChild(campaignNode("h3", "", segment.name));
+    section.appendChild(campaignNode("p", "muted", segment.depth));
+    const list = campaignNode("div", "campaign-site-list");
+    for (const status of statuses.filter((entry) => entry.segment.id === segment.id)) {
+      const row = campaignNode("div", "campaign-site");
+      const button = campaignAction(status.site.name, () => openCampaignBriefing(status.site.id), !status.unlocked);
+      button.classList.add("campaign-site-button");
+      row.appendChild(button);
+      const stateLabel = !status.unlocked
+        ? "nach dem vorherigen Fund"
+        : status.record.surveyed
+          ? "vermessen · beste Quote " + status.record.bestCorrect + "/" + CAMPAIGN.PROMPTS_PER_SITE + " · " + status.record.attempts + " Versuche"
+          : "bereit";
+      const kind = status.site.kind === "mythic" ? "Legende" : "Realistisches Szenario";
+      row.appendChild(campaignNode("p", "muted", kind + " · " + status.site.depthMeters.toLocaleString("de-DE") + " m · " + stateLabel));
+      list.appendChild(row);
+    }
+    section.appendChild(list);
+    el.campaignContent.appendChild(section);
+  }
+}
+
+function renderCampaignBriefing(site) {
+  resetCampaignContent();
+  const entry = CAMPAIGN.flatSites(CAMPAIGN_CONTENT).find((candidate) => candidate.site.id === site.id);
+  el.campaignContent.appendChild(campaignNode("h2", "", site.name));
+  const kind = site.kind === "mythic" ? "Legende" : "Realistisches Szenario";
+  el.campaignContent.appendChild(campaignNode("p", "campaign-site-meta", entry.segment.name + " · " + kind + " · " + site.depthMeters.toLocaleString("de-DE") + " m"));
+  const report = campaignNode("section", "campaign-briefing-section");
+  report.appendChild(campaignNode("h3", "", "Lagebericht"));
+  report.appendChild(campaignNode("p", "lead", site.report));
+  appendGlossary(report, site.glossary);
+  report.appendChild(campaignActions([campaignAction("Bericht vorlesen", () => {
+    if (window.DD && DD.audio) DD.audio.speak(site.report);
+  })]));
+  el.campaignContent.appendChild(report);
+  const briefing = campaignNode("section", "campaign-briefing-section");
+  briefing.appendChild(campaignNode("h3", "", "Fundbriefing"));
+  briefing.appendChild(campaignNode("p", "", site.briefing));
+  el.campaignContent.appendChild(briefing);
+  const card = campaignNode("details", "campaign-story-card");
+  card.appendChild(campaignNode("summary", "", (site.card.type === "legende" ? "Legende" : "Landgang") + " // " + site.card.title));
+  card.appendChild(campaignNode("p", "", site.card.text));
+  card.appendChild(campaignNode("h4", "", "Fragen zum Text"));
+  const questions = campaignNode("ul", "campaign-glossary");
+  for (const question of site.card.questions) questions.appendChild(campaignNode("li", "", question));
+  card.appendChild(questions);
+  card.appendChild(campaignNode("p", "campaign-source", site.card.source));
+  card.appendChild(campaignNode("p", "campaign-source", site.card.license));
+  if (site.card.url) {
+    const link = campaignNode("a", "", "Quelle zum Kartenthema öffnen");
+    link.href = site.card.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    card.appendChild(link);
+  }
+  el.campaignContent.appendChild(card);
+  el.campaignContent.appendChild(campaignActions([
+    campaignAction("Tauchgang beginnen", () => startCampaignSite(site.id)),
+    campaignAction("Zurück zur Karte", () => {
+      state.campaignView = "map";
+      state.campaignSite = null;
+      render();
+    }),
+  ]));
+}
+
+async function startCampaignSite(siteId) {
+  if (state.campaignLoading || state.gameMode !== "dive") return;
+  const status = CAMPAIGN.siteStatuses(CAMPAIGN_CONTENT, CAMPAIGN_STORE.get()).find((entry) => entry.site.id === siteId);
+  if (!status || !status.unlocked) return;
+  const request = ++state.campaignRequest;
+  state.campaignLoading = true;
+  el.campaignStatus.textContent = "Wortschatz für den Tauchplatz wird geladen …";
+  try {
+    const slugs = CAMPAIGN.pickSiteSlugs(status.site, window.DD_MANIFEST || []);
+    window.PROMPTS = [];
+    await Promise.all([...new Set(slugs)].map(loadCategory));
+    if (request !== state.campaignRequest) return;
+    const loaded = window.PROMPTS || [];
+    parsePacks(loaded);
+    const bySlug = new Map(loaded.map((prompt) => [prompt.slug, prompt]));
+    const prompts = slugs.map((slug) => bySlug.get(slug));
+    if (prompts.some((prompt) => !prompt)) throw new Error("Ein Kategoriepool konnte nicht geladen werden");
+    state.ueben = false;
+    startGame("solo", "", { site: status.site, prompts });
+  } catch (error) {
+    if (request === state.campaignRequest) el.campaignStatus.textContent = "Tauchplatz konnte nicht geladen werden: " + error.message;
+  } finally {
+    if (request === state.campaignRequest) {
+      state.campaignLoading = false;
+      if (state.screen !== "campaign") el.campaignStatus.textContent = "";
+    }
+  }
+}
+
+function renderCampaignDebrief(data) {
+  resetCampaignContent();
+  const { site, segment, results, survey, summary } = data;
+  el.campaignContent.appendChild(campaignNode("h2", "", "Bergungs-Debriefing // " + site.name));
+  el.campaignContent.appendChild(campaignNode("p", "total", survey.correct + "/" + survey.total + " Aufgaben richtig · beste Quote " + survey.bestCorrect + "/" + survey.total));
+  el.campaignContent.appendChild(campaignNode("p", "lead", site.debrief));
+  const find = campaignNode("section", "campaign-story-card");
+  find.appendChild(campaignNode("h3", "", "Fund // " + site.find.title));
+  find.appendChild(campaignNode("p", "", site.find.text));
+  el.campaignContent.appendChild(find);
+  const list = campaignNode("ul", "results campaign-results");
+  for (const result of results) {
+    const item = campaignNode("li");
+    const left = campaignNode("span");
+    left.textContent = result.prompt + " → " + result.answer + (result.points === 0 && result.example ? " · Fund: " + result.example : "");
+    const explanation = site.explanations && site.explanations[result.slug] || segment.explanations[result.slug] || site.debrief;
+    left.appendChild(campaignNode("span", "campaign-explanation", explanation));
+    const right = campaignNode("span", "pts", "+" + result.points);
+    right.appendChild(campaignNode("span", "tier", result.points > 0 ? tierFor(result.points) : "im Fundarchiv"));
+    item.appendChild(left);
+    item.appendChild(right);
+    list.appendChild(item);
+  }
+  el.campaignContent.appendChild(list);
+  if (survey.correct < survey.total) {
+    const scaffold = campaignNode("section", "campaign-story-card campaign-scaffold");
+    scaffold.appendChild(campaignNode("h3", "", "Stütze für den zweiten Tauchgang"));
+    scaffold.appendChild(campaignNode("p", "", site.briefing));
+    appendGlossary(scaffold, site.glossary);
+    el.campaignContent.appendChild(scaffold);
+  }
+  appendCampaignEnding(el.campaignContent, summary);
+  const next = CAMPAIGN.nextSite(CAMPAIGN_CONTENT, CAMPAIGN_STORE.get());
+  el.campaignContent.appendChild(campaignActions([
+    campaignAction(survey.correct < survey.total ? "Zweiter Tauchgang mit Lagebericht" : "Tauchplatz wiederholen", () => openCampaignBriefing(site.id)),
+    next ? campaignAction("Nächsten Tauchplatz öffnen", () => openCampaignBriefing(next.site.id)) : null,
+    campaignAction("Expeditionskarte", () => {
+      state.campaignView = "map";
+      state.campaignSite = null;
+      state.campaignDebrief = null;
+      render();
+    }),
+  ]));
 }
 
 function clickSfx() {
@@ -1063,6 +1482,7 @@ el.btnExport.addEventListener("click", async () => {
 });
 el.btnAgain.addEventListener("click", () => {
   clickSfx();
+  state.campaignRequest++;
   state.prompts = state.prompts.slice();
   state.index = 0;
   state.score = 0;
@@ -1095,6 +1515,12 @@ if (el.submarineSprite) {
 }
 if (el.btnModeSwitch) {
   el.btnModeSwitch.addEventListener("click", toggleGameMode);
+}
+if (el.btnExpedition) {
+  el.btnExpedition.addEventListener("click", () => {
+    clickSfx();
+    openCampaign();
+  });
 }
 el.form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -1243,5 +1669,6 @@ el.saveImportFile.addEventListener("change", async () => {
   el.btnTeam.disabled = false;
   el.btnUeben.disabled = false;
   el.btnRace.disabled = false;
+  el.btnExpedition.disabled = false;
   updateDepth();
 })();

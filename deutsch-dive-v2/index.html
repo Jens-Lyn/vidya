@@ -61,6 +61,12 @@
         </div>
       </section>
 
+      <section id="screen-campaign" class="screen hidden">
+        <div class="section-label">EXPEDITION // WRACKS UND WÖRTER</div>
+        <div id="campaign-content"></div>
+        <p id="campaign-status" class="muted" aria-live="polite"></p>
+      </section>
+
       <section id="screen-game" class="screen hidden">
         <div class="hud">
           <span id="hud-round">Aufgabe 1/7</span>
@@ -68,6 +74,11 @@
           <span id="hud-score">0 Punkte</span>
         </div>
         <div class="timer" aria-hidden="true"><div id="timer-fill"></div></div>
+        <details id="campaign-dive-briefing" class="campaign-dive-briefing hidden">
+          <summary>Lagebericht</summary>
+          <p id="campaign-dive-report"></p>
+          <ul id="campaign-dive-glossary"></ul>
+        </details>
         <div class="card">
           <div class="section-label">EINGABE // ANTWORT</div>
           <p id="prompt-text" class="prompt"></p>
@@ -129,7 +140,10 @@
     </aside>
   </div>
   <footer class="console-footer">
-    <span><i class="status-light" aria-hidden="true"></i><span id="console-status">System bereit</span></span>
+    <div class="footer-left">
+      <span><i class="status-light" aria-hidden="true"></i><span id="console-status">System bereit</span></span>
+      <button id="btn-expedition" class="btn btn-small expedition-btn" type="button" disabled>⚒ Wracks und Wörter</button>
+    </div>
     <span id="footer-brand">8-BIT // Tauchsystem TYPE IX</span>
     <button id="btn-mode-switch" class="btn mode-switch-btn" type="button" title="Spielmodus wechseln">🚢 Zu DeutschCruise</button>
   </footer>
@@ -159,8 +173,10 @@
 <script src="game-core.js"></script>
 <script src="save.js"></script>
 <script src="data/manifest.js"></script>
+<script src="data/campaign.js"></script>
 <script src="audio.js"></script>
 <script src="graphics.js"></script>
+<script src="campaign.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
