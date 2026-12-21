@@ -1258,8 +1258,7 @@ function renderCampaignMap() {
         : status.record.surveyed
           ? "vermessen · beste Quote " + status.record.bestCorrect + "/" + CAMPAIGN.PROMPTS_PER_SITE + " · " + status.record.attempts + " Versuche"
           : "bereit";
-      const kind = status.site.kind === "mythic" ? "Legende" : "Realistisches Szenario";
-      row.appendChild(campaignNode("p", "muted", kind + " · " + status.site.depthMeters.toLocaleString("de-DE") + " m · " + stateLabel));
+      row.appendChild(campaignNode("p", "muted", status.site.depthMeters.toLocaleString("de-DE") + " m · " + stateLabel));
       list.appendChild(row);
     }
     section.appendChild(list);
@@ -1271,8 +1270,7 @@ function renderCampaignBriefing(site) {
   resetCampaignContent();
   const entry = CAMPAIGN.flatSites(CAMPAIGN_CONTENT).find((candidate) => candidate.site.id === site.id);
   el.campaignContent.appendChild(campaignNode("h2", "", site.name));
-  const kind = site.kind === "mythic" ? "Legende" : "Realistisches Szenario";
-  el.campaignContent.appendChild(campaignNode("p", "campaign-site-meta", entry.segment.name + " · " + kind + " · " + site.depthMeters.toLocaleString("de-DE") + " m"));
+  el.campaignContent.appendChild(campaignNode("p", "campaign-site-meta", entry.segment.name + " · " + site.depthMeters.toLocaleString("de-DE") + " m"));
   const report = campaignNode("section", "campaign-briefing-section");
   report.appendChild(campaignNode("h3", "", "Lagebericht"));
   report.appendChild(campaignNode("p", "lead", site.report));
@@ -1286,7 +1284,7 @@ function renderCampaignBriefing(site) {
   briefing.appendChild(campaignNode("p", "", site.briefing));
   el.campaignContent.appendChild(briefing);
   const card = campaignNode("details", "campaign-story-card");
-  card.appendChild(campaignNode("summary", "", (site.card.type === "legende" ? "Legende" : "Landgang") + " // " + site.card.title));
+  card.appendChild(campaignNode("summary", "", site.card.title));
   card.appendChild(campaignNode("p", "", site.card.text));
   card.appendChild(campaignNode("h4", "", "Fragen zum Text"));
   const questions = campaignNode("ul", "campaign-glossary");

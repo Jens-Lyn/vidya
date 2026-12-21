@@ -4,11 +4,11 @@
 
 **Wracks und Wörter** is a solo story mode for **DeutschDive only**. Its button sits in the lower-left footer, opposite **Zu DeutschCruise** in the lower-right footer. It is hidden in DeutschCruise, and switching modes leaves the story screen.
 
-Each site uses the existing Dive loop: a Lagebericht and German-only glossary, a Fundbriefing, seven deterministic prompts with the existing 25-second timer and scoring, then a Bergungs-Debriefing. The optional Landgang or Legende card is bundled static content; the game makes no runtime downloads.
+Each site uses the existing Dive loop: a Lagebericht and German-only glossary, a Fundbriefing, seven deterministic prompts with the existing 25-second timer and scoring, then a Bergungs-Debriefing. The optional reading card is bundled static content; the game makes no runtime downloads.
 
 There are no lives, fail states, daily locks, or skill gates. Any completed seven-answer survey unlocks the next site, including a survey with zero correct answers. A weak survey shows additional scaffolding and offers a second dive. Replays keep the best per-site correct-answer count.
 
-Every player who surveys every current site receives the same ending. The bonus page requires at least 90% correct assignments across the best attempt at each site. Mythic sites are labelled **Legende** before the dive. Glossaries are German-only.
+Every player who surveys every current site receives the same ending. The bonus page requires at least 90% correct assignments across the best attempt at each site. Sites do not display realism or legend labels. Glossaries are German-only.
 
 ## Replace segments or sites
 
@@ -23,7 +23,7 @@ npm run build
 The controller does **not** hard-code five segments, their names, or their site IDs. `segments` and each segment's `sites` can be replaced, reordered, expanded, or reduced. Each site needs:
 
 - a unique, stable `id` using lowercase letters, digits, and hyphens;
-- `kind: "realistic"` with a `landgang` card, or `kind: "mythic"` with a `legende` card;
+- an internal `kind` and matching card type for content validation; these genre labels are not shown in the player UI;
 - a non-empty `categoryPool` containing existing game-category slugs;
 - a report, briefing, debrief, story find, exactly three glossary entries, and a sourced reading card with comprehension questions.
 

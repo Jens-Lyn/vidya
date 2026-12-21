@@ -7,8 +7,8 @@
     "text": "Ein Brief mit einer alten Karte führt dich zu den Tauchplätzen von Dr. Luise Brandt. Sie ist verschwunden. Nur ihr Tauchbuch und viele Wörter sind geblieben. Tauche von Ort zu Ort und bringe die Funde ins Archiv."
   },
   "ending": {
-    "title": "Das Archiv von Ralswiek",
-    "text": "Im Archiv findest du nicht Dr. Brandt, sondern deine eigene Sammlung. Der Sprachschatz ist dein Fundarchiv: jedes Wort, das du auf der Expedition gerettet hast. Alle Taucherinnen und Taucher erreichen dieses Ende."
+    "title": "Der Marianengraben",
+    "text": "Am Grund des Marianengrabens findest du nicht Dr. Brandt, sondern deine eigene Sammlung. Der Sprachschatz ist dein Fundarchiv: jedes Wort, das du auf der Expedition gerettet hast. Alle Taucherinnen und Taucher erreichen dieses Ende."
   },
   "easterEgg": {
     "word": "Ohrwurm",
@@ -156,30 +156,30 @@
           }
         },
         {
-          "id": "versunkenes-dorf",
-          "name": "Das versunkene Dorf",
-          "kind": "realistic",
+          "id": "atlantis",
+          "name": "Atlantis",
+          "kind": "mythic",
           "depthMeters": 420,
           "categoryPool": ["der", "die", "das", "umlaut", "dativplural"],
-          "report": "Vor dir stehen die Reste von vier kleinen Häusern. Zwischen den Häusern wächst Seegras. Auf einem Tisch liegt noch eine Tasse. An einem Haus hängt ein Schild. Der Wind bewegt die alte Tür.",
+          "report": "Vor dir liegen die Reste von Atlantis. Breite Straßen führen zu runden Häusern. Auf einem Markt stehen noch Kisten und Tassen. An einem Turm hängt ein Schild. Das Wasser bewegt die alten Türen.",
           "glossary": [
-            { "word": "das Dorf", "hint": "ein kleiner Ort mit wenigen Häusern" },
-            { "word": "die Tasse", "hint": "daraus trinkt man Tee oder Kaffee" },
-            { "word": "das Schild", "hint": "darauf steht oft ein Name oder eine Information" }
+            { "word": "die Straße", "hint": "ein Weg zwischen den Häusern" },
+            { "word": "der Markt", "hint": "ein Platz zum Handeln" },
+            { "word": "der Turm", "hint": "ein hohes Gebäude" }
           ],
-          "briefing": "Die Häuser haben ihre Namen verloren. Gib jedem Fund seinen Artikel und achte auf Wörter mit Umlaut.",
+          "briefing": "In Atlantis sind viele Funde beschriftet. Gib jedem Nomen seinen Artikel und achte auf Wörter mit Umlaut.",
           "find": {
-            "title": "Das Schild des Bäckers",
-            "text": "„Der Bäcker und die Bäckerin wohnten hier.“ Der und die zeigen das Geschlecht der Personen. Das gehört immer zum Nomen."
+            "title": "Der Stein am Turm",
+            "text": "„Der König und die Königin wohnten hier.“ Der und die gehören zu den Nomen. Artikel und Nomen werden zusammen gelernt."
           },
-          "debrief": "Das Dorf ist jetzt ein Wortfeld. Du hast nicht nur Dinge gefunden, sondern auch ihre Artikel.",
+          "debrief": "Atlantis ist jetzt ein Wortfeld. Du hast nicht nur Dinge gefunden, sondern auch ihre Artikel.",
           "card": {
-            "type": "landgang",
-            "title": "Ladenschilder im Dorf",
-            "text": "Bäckerei · Metzgerei · Apotheke. „Die Bäckerei ist offen.“ „Die Apotheke ist gegenüber.“ Auf dem Land sieht man solche Wörter oft über der Tür.",
-            "source": "Eigener Lerntext mit verbreiteten deutschen Ladenschildern; kein Originalfoto oder Originaltext übernommen.",
-            "license": "Eigener Lerntext für DeutschDive.",
-            "questions": ["Wo kaufst du Brot?", "Welcher Laden ist gegenüber der Bäckerei?"]
+            "type": "legende",
+            "title": "Der Bericht über Atlantis",
+            "text": "„Atlantis hatte breite Straßen und große Häuser. Die Menschen kamen mit Schiffen zum Markt. Später bedeckte das Wasser die Stadt.“",
+            "source": "Fiktive Spielquelle: ein alter Bericht über Atlantis.",
+            "license": "Eigener Text; die Quelle gehört ausdrücklich zur Spielhandlung.",
+            "questions": ["Was bedeckte später die Stadt?", "Wohin kamen die Menschen mit Schiffen?"]
           }
         },
         {
@@ -249,30 +249,30 @@
           }
         },
         {
-          "id": "muehle-am-meeresgrund",
-          "name": "Die Mühle am Meeresgrund",
+          "id": "seegras-muehle",
+          "name": "Die Seegras-Mühle",
           "kind": "mythic",
           "depthMeters": 2800,
           "categoryPool": ["kompositum", "steigerung", "adjektive"],
-          "report": "Die Mühle dreht sich ohne Wind. Ihr Wasser kommt aus einem Rohr aus Glas. In den Säcken liegen alte Adjektive. Der Müller ist nicht da. Auf dem Tisch liegt ein offenes Buch.",
+          "report": "Meeresleute bauen eine echte Mühle am Meeresgrund. Sie ziehen Seegras auf kleinen Feldern. Sie ernten die Pflanzen und füllen die Säcke. Die Mühle mahlt das Seegras zu feinem Pulver. Aus dem Pulver backen die Meeresleute Brot.",
           "glossary": [
-            { "word": "die Mühle", "hint": "hier werden Wörter wie Körner verarbeitet" },
-            { "word": "der Sack", "hint": "ein großer Beutel" },
-            { "word": "der Müller", "hint": "er arbeitet in der Mühle" }
+            { "word": "die Meeresleute", "hint": "Menschen, die im Meer leben" },
+            { "word": "das Seegrasfeld", "hint": "ein Feld mit Seegras" },
+            { "word": "mahlen", "hint": "zu kleinen Stücken oder Pulver machen" }
           ],
-          "briefing": "Die Mühle vergleicht und verbindet Wörter. Such eine Steigerungsform, ein Adjektiv oder ein neues Kompositum.",
+          "briefing": "Die Meeresleute verarbeiten ihr Seegras in einer echten Mühle. Bilde ein Kompositum, eine Steigerungsform oder nenne ein Adjektiv.",
           "find": {
-            "title": "Die Seite über die Steigerung",
-            "text": "Im Buch steht: „klein – kleiner – am kleinsten“. Darunter hat jemand geschrieben: „Auch Wörter können wachsen.“"
+            "title": "Das Mühlbuch",
+            "text": "Im Buch stehen die Arbeitsschritte: „Feld – Ernte – Sack – Mühle – Brot.“ Daneben steht: „klein – kleiner – am kleinsten“."
           },
-          "debrief": "Die Mühle mahlt weiter. Deine Antworten haben ihre alten Worträder in Bewegung gehalten.",
+          "debrief": "Die Mühle mahlt jetzt Seegras. Du hast den Weg vom Feld bis zum Brot mit deutschen Wörtern begleitet.",
           "card": {
             "type": "legende",
-            "title": "Der Müller und die Wörter",
-            "text": "„Der Müller lud drei Säcke ein: groß, größer und am größten. Doch ein vierter Sack war leer. Darin sollte ein neues Wort wachsen.“",
-            "source": "Fiktive Spielquelle: eine Müllererzählung vom Meeresgrund.",
-            "license": "Eigener Text; die Quelle gehört ausdrücklich zur Spielhandlung.",
-            "questions": ["Wie viele Säcke lud der Müller ein?", "Welcher Sack war leer?"]
+            "title": "Vom Seegrasfeld zum Brot",
+            "text": "„Zuerst pflanzen wir das Seegras. Dann ernten wir es und tragen die Säcke zur Mühle. Das Pulver wird zu Teig. Am Ende backen wir Brot.“",
+            "source": "Eigener Lerntext über die fiktiven Meeresleute; keine reale Kultur behauptet.",
+            "license": "Eigener Text für DeutschDive.",
+            "questions": ["Was machen die Meeresleute mit dem Seegras?", "Was backen sie aus dem Pulver?"]
           }
         }
       ]
@@ -351,62 +351,35 @@
       "depth": "Die ältesten Wortfunde",
       "explanations": {
         "lang": "Hier sind lange Wörter willkommen. Zähle die Buchstaben und setze die Wortteile richtig zusammen.",
-        "staedte": "Nenne eine Stadt in Deutschland. Am Archiv hängen viele alte Stadtnamen.",
+        "staedte": "Nenne eine Stadt in Deutschland. Im Graben liegen viele alte Stadtnamen.",
         "personen": "Nenne eine Person aus dem deutschen Sprachraum. Auch historische Personen passen hier."
       },
       "sites": [
         {
-          "id": "wortfossil-hoehle",
-          "name": "Die Wortfossil-Höhle",
-          "kind": "mythic",
-          "depthMeters": 7000,
+          "id": "marianengraben",
+          "name": "Der Marianengraben",
+          "kind": "realistic",
+          "depthMeters": 10994,
           "categoryPool": ["lang", "staedte", "personen"],
-          "report": "Die Höhle ist kalt und sehr alt. In den Wänden stecken Wörter wie Fossilien. Dein Licht zeigt lange Buchstaben. Aus einer Spalte fällt leiser Staub. Am Ende des Gangs wartet eine schwere Tür.",
+          "report": "Der Marianengraben liegt im Pazifik. Er ist der tiefste bekannte Graben im Meer. Dein Licht erreicht den Boden. Zwischen den Steinen liegen alte Wörter. Auf einem Tisch steht Dr. Brandts Tauchbuch.",
           "glossary": [
-            { "word": "die Höhle", "hint": "ein großer natürlicher Raum im Berg" },
-            { "word": "das Fossil", "hint": "ein sehr alter Rest aus Stein" },
-            { "word": "die Spalte", "hint": "ein schmaler Riss im Gestein" }
+            { "word": "der Graben", "hint": "eine tiefe Senke im Meeresboden" },
+            { "word": "der Pazifik", "hint": "ein großer Ozean" },
+            { "word": "der Boden", "hint": "die unterste Fläche" }
           ],
-          "briefing": "Hier liegen die alten und schweren Wörter. Such ein langes Wort, eine deutsche Stadt oder eine Person.",
-          "find": {
-            "title": "Das Wort im Stein",
-            "text": "Ein Wort liegt wie ein Fossil im Stein. Es ist lang und alt. Du darfst es laut lesen. Hinter dir öffnet sich die schwere Tür."
-          },
-          "debrief": "Die Höhle gibt ihre Funde frei. Du musst nicht jedes Wort kennen, um weiterzugehen.",
-          "card": {
-            "type": "legende",
-            "title": "Die Inschrift an der Höhle",
-            "text": "„Was heute schwer ist, war einmal neu. Was heute alt ist, hat einmal jemand gesprochen. Die Höhle behält beides.“",
-            "source": "Fiktive Spielquelle: Inschrift über dem Eingang der Wortfossil-Höhle.",
-            "license": "Eigener Text; die Quelle gehört ausdrücklich zur Spielhandlung.",
-            "questions": ["Was behält die Höhle?", "Was war einmal neu?"]
-          }
-        },
-        {
-          "id": "archiv-von-ralswiek",
-          "name": "Das Archiv von Ralswiek",
-          "kind": "mythic",
-          "depthMeters": 10500,
-          "categoryPool": ["lang", "staedte", "personen"],
-          "report": "Die versunkene Stadt liegt still unter dir. Vor dem Archiv stehen Säulen aus dunklem Stein. Auf den Regalen liegen Bücher ohne Titel. In der Mitte steht ein leerer Tisch. Auf ihm liegt Dr. Brandts Tauchbuch.",
-          "glossary": [
-            { "word": "das Archiv", "hint": "ein Ort für alte und wichtige Dokumente" },
-            { "word": "die Säule", "hint": "eine hohe Stütze aus Stein" },
-            { "word": "das Regal", "hint": "darauf liegen oder stehen Dinge" }
-          ],
-          "briefing": "Das ist der letzte Tauchplatz. Bring noch einmal lange Wörter, Stadtnamen und Personennamen ans Licht.",
+          "briefing": "Das ist der letzte und tiefste Tauchplatz. Bring lange Wörter, Stadtnamen und Personennamen ans Licht.",
           "find": {
             "title": "Die letzte Seite",
             "text": "Hier endet Dr. Brandts Tauchbuch. Die letzte Seite ist noch leer. Sie gehört jetzt deinem eigenen Fundarchiv."
           },
-          "debrief": "Die Expedition ist vermessen. Öffne das Tauchbuch und sieh dir deinen Sprachschatz an.",
+          "debrief": "Der Marianengraben ist vermessen. Öffne das Tauchbuch und sieh dir deinen Sprachschatz an.",
           "card": {
-            "type": "legende",
-            "title": "Die Stadt unter der Stadt",
-            "text": "„Ralswiek hatte zwei Archive. Eines bewahrte die Wörter der Stadt. Das andere bewahrte die Wörter der Besucher. Keines der Bücher hatte einen festen Titel.“",
-            "source": "Fiktive Spielquelle: eine Hafenlegende über das versunkene Ralswiek.",
-            "license": "Eigener Text; die Quelle gehört ausdrücklich zur Spielhandlung.",
-            "questions": ["Wie viele Archive hatte Ralswiek?", "Was bewahrte das zweite Archiv?"]
+            "type": "landgang",
+            "title": "Der tiefste Graben im Meer",
+            "text": "Der Marianengraben liegt im westlichen Pazifik, östlich der Marianen. Seine tiefste bekannte Stelle heißt Challengertief. Dort ist es dunkel und der Druck ist sehr hoch.",
+            "source": "Eigener Lerntext über den Marianengraben; kein Originaltext übernommen.",
+            "license": "Eigener Lerntext für DeutschDive.",
+            "questions": ["In welchem Ozean liegt der Marianengraben?", "Wie heißt die tiefste bekannte Stelle?"]
           }
         }
       ]

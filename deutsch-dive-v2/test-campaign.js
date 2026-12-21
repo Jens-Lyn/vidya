@@ -13,8 +13,14 @@ const clone = (value) => JSON.parse(JSON.stringify(value));
 const answers = (correct) => Array.from({ length: core.PROMPTS_PER_DAY }, (_, index) => ({ points: index < correct ? 10 : 0 }));
 
 assert.deepEqual(campaign.contentIssues(content, categorySlugs), []);
-assert.equal(campaign.flatSites(content).length, 12);
+const sites = campaign.flatSites(content);
+assert.equal(sites.length, 11);
 assert.equal(content.segments.length, 5);
+const siteIds = new Set(sites.map(({ site }) => site.id));
+for (const id of ["atlantis", "seegras-muehle", "marianengraben"]) assert.ok(siteIds.has(id));
+for (const id of ["versunkenes-dorf", "muehle-am-meeresgrund", "wortfossil-hoehle", "archiv-von-ralswiek"]) assert.ok(!siteIds.has(id));
+assert.equal(content.segments.find((segment) => segment.id === "hadopelagial").sites.length, 1);
+assert.equal(content.ending.title, "Der Marianengraben");
 
 for (const { site } of campaign.flatSites(content)) {
   const first = campaign.pickSiteSlugs(site, manifest);
@@ -92,6 +98,9 @@ const bank = loadGameBank(__dirname);
 const easterEggKey = normalize(content.easterEgg.word);
 assert.ok(bank.categories.some((category) => category.parsed.answers[easterEggKey] === 100), "Easter-egg word must be a real 100-point bank answer");
 
+const gameSource = fs.readFileSync(path.join(__dirname, "game.js"), "utf8");
+assert.ok(!gameSource.includes("\"Realistisches Szenario\""));
+assert.ok(!gameSource.includes("\"Legende\""));
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const footer = html.match(/<footer class="console-footer">[\s\S]*?<\/footer>/)[0];
 assert.ok(footer.indexOf("btn-expedition") < footer.indexOf("btn-mode-switch"), "Expedition belongs opposite the Cruise button");
