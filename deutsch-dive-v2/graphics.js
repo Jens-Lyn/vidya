@@ -118,8 +118,8 @@ window.DD.graphics = (function () {
     ],
   ];
   const SPRITE_SETS = {
-    dive: ["Type IX", "Gato-class", "Kaichū", "V-class", "M-class"],
-    cruise: ["KM Bismarck", "USS Iowa", "HMS Dreadnought", "CSS Virginia", "USS Monitor"],
+    dive: ["Type IX", "Gato-class", "Kaichū", "V-class", "M-class", "Yellow Submarine", "Sperm Whale"],
+    cruise: ["KM Bismarck", "USS Iowa", "HMS Dreadnought", "CSS Virginia", "USS Monitor", "Rubber Duck", "Flimsy Raft"],
   };
   const spriteIndexes = { dive: 0, cruise: 0 };
   const FONT = {
@@ -498,6 +498,221 @@ window.DD.graphics = (function () {
     paint(rect, line);
   }
 
+  function pixelEllipse(rect, cx, cy, rx, ry, color) {
+    for (let y = -ry; y <= ry; y++) {
+      const span = Math.floor(rx * Math.sqrt(Math.max(0, 1 - (y * y) / (ry * ry))));
+      rect(cx - span, cy + y, span * 2 + 1, 1, color);
+    }
+  }
+
+  function pixelPolygon(rect, points, color) {
+    const minY = Math.floor(Math.min(...points.map((point) => point[1])));
+    const maxY = Math.ceil(Math.max(...points.map((point) => point[1])));
+    for (let y = minY; y < maxY; y++) {
+      const scanY = y + 0.5;
+      const intersections = [];
+      for (let i = 0; i < points.length; i++) {
+        const a = points[i];
+        const b = points[(i + 1) % points.length];
+        if ((a[1] <= scanY && b[1] > scanY) || (b[1] <= scanY && a[1] > scanY)) {
+          intersections.push(a[0] + ((scanY - a[1]) / (b[1] - a[1])) * (b[0] - a[0]));
+        }
+      }
+      intersections.sort((a, b) => a - b);
+      for (let i = 0; i + 1 < intersections.length; i += 2) {
+        const x0 = Math.ceil(intersections[i]);
+        const x1 = Math.floor(intersections[i + 1]);
+        if (x1 >= x0) rect(x0, y, x1 - x0 + 1, 1, color);
+      }
+    }
+  }
+
+  function drawYellowSubmarine() {
+    if (!submarineCtx) return;
+    const ctx = submarineCtx;
+    const colors = {
+      outline: "#3a2328", yellow: "#f4d35e", light: "#ffe58a", shade: "#d9a83d",
+      cream: "#fff1c7", red: "#c94c4c", pink: "#ef8fa3", port: "#4a2c28",
+      white: "#fff4d6", orange: "#e88b3a", hatch: "#b98532",
+    };
+    ctx.clearRect(0, 0, 192, 72);
+    paintVariant(ctx, colors, (rect, line) => {
+      pixelPolygon(rect, [[40,28],[150,28],[170,32],[182,40],[182,52],[172,58],[42,58],[28,54],[18,46],[20,38],[30,32]], "outline");
+      pixelPolygon(rect, [[42,31],[148,31],[166,34],[178,41],[178,51],[169,55],[43,55],[31,52],[22,45],[24,39],[33,34]], "yellow");
+      pixelPolygon(rect, [[24,48],[178,48],[178,51],[169,55],[43,55],[31,52]], "shade");
+      pixelPolygon(rect, [[28,35],[158,35],[170,38],[158,40],[30,40],[22,38]], "red");
+      const tubes = [
+        [[70,18],[70,9],[64,5]],
+        [[80,17],[80,7],[78,2]],
+        [[90,17],[90,7],[92,2]],
+        [[100,18],[100,9],[106,5]],
+      ];
+      for (const tube of tubes) {
+        for (let i = 0; i < tube.length - 1; i++) {
+          line(tube[i][0], tube[i][1], tube[i + 1][0], tube[i + 1][1], "outline", 3);
+          line(tube[i][0], tube[i][1], tube[i + 1][0], tube[i + 1][1], "yellow", 1);
+        }
+        const tip = tube[tube.length - 1];
+        pixelEllipse(rect, tip[0], tip[1], 3, 2, "white");
+        pixelEllipse(rect, tip[0], tip[1], 2, 1, "red");
+      }
+      pixelPolygon(rect, [[60,35],[62,19],[68,14],[98,14],[106,20],[108,35]], "outline");
+      pixelPolygon(rect, [[64,33],[66,21],[71,17],[96,17],[102,22],[104,33]], "cream");
+      rect(60, 32, 48, 4, "red");
+      line(62, 12, 104, 12, "red", 1);
+      for (const x of [64, 74, 94, 104]) rect(x, 12, 1, 5, "red");
+      pixelEllipse(rect, 84, 24, 7, 7, "red");
+      pixelEllipse(rect, 84, 20, 3, 3, "pink");
+      pixelEllipse(rect, 79, 24, 3, 3, "pink");
+      pixelEllipse(rect, 89, 24, 3, 3, "pink");
+      pixelEllipse(rect, 84, 28, 3, 3, "pink");
+      pixelEllipse(rect, 84, 24, 2, 2, "yellow");
+      const porthole = (x, y) => {
+        pixelEllipse(rect, x, y, 4, 3, "red");
+        pixelEllipse(rect, x, y, 2, 2, "port");
+        rect(x - 1, y - 1, 1, 1, "white");
+      };
+      for (const x of [42, 58, 122, 140]) porthole(x, 42);
+      for (const x of [48, 76, 104, 132]) porthole(x, 49);
+      for (const x of [60, 146]) {
+        rect(x, 54, 16, 3, "hatch");
+        rect(x + 2, 55, 12, 1, "yellow");
+      }
+      pixelEllipse(rect, 172, 44, 6, 4, "outline");
+      pixelEllipse(rect, 172, 44, 5, 3, "orange");
+      rect(150, 32, 12, 2, "light");
+    });
+  }
+
+  function drawSpermWhale() {
+    if (!submarineCtx) return;
+    const ctx = submarineCtx;
+    const colors = {
+      outline: "#2d2927", dark: "#4a4340", mid: "#6f6258", light: "#91816f",
+      belly: "#b0a18d", jaw: "#3a2525", tooth: "#e6ddc4", eye: "#171414",
+    };
+    ctx.clearRect(0, 0, 192, 72);
+    paintVariant(ctx, colors, (rect, line) => {
+      pixelPolygon(rect, [[142,36],[164,37],[176,30],[184,24],[188,26],[184,37],[188,48],[184,54],[176,50],[164,43],[142,44]], "outline");
+      pixelPolygon(rect, [[150,38],[165,39],[177,33],[183,29],[185,29],[181,39],[184,47],[182,50],[176,47],[164,41],[150,42]], "mid");
+      pixelPolygon(rect, [[14,38],[18,29],[28,24],[46,22],[76,23],[98,26],[112,29],[120,25],[130,29],[140,33],[158,37],[170,40],[158,44],[138,45],[118,51],[92,55],[58,58],[34,55],[20,50],[14,44]], "outline");
+      pixelPolygon(rect, [[19,38],[23,31],[31,27],[47,25],[75,26],[97,29],[112,32],[121,29],[128,32],[139,36],[155,40],[162,41],[153,42],[136,42],[116,48],[91,52],[58,55],[36,52],[23,48],[18,43]], "mid");
+      pixelPolygon(rect, [[24,45],[46,47],[74,49],[100,48],[116,45],[136,42],[116,49],[92,53],[58,55],[36,52]], "belly");
+      rect(136, 33, 5, 2, "dark");
+      rect(145, 35, 4, 2, "dark");
+      rect(153, 37, 4, 2, "dark");
+      line(26, 30, 26, 43, "dark", 1);
+      line(31, 28, 31, 39, "dark", 1);
+      rect(32, 31, 5, 4, "light");
+      rect(34, 32, 2, 2, "eye");
+      pixelPolygon(rect, [[18,43],[40,42],[64,45],[86,50],[62,52],[36,49],[20,48]], "jaw");
+      pixelPolygon(rect, [[18,47],[40,48],[64,52],[86,50],[70,58],[46,62],[26,58],[16,52]], "outline");
+      pixelPolygon(rect, [[22,50],[42,51],[64,54],[78,53],[66,56],[46,59],[29,56],[20,53]], "dark");
+      const teeth = [
+        [[29,45],[33,45],[31,49]], [[39,45],[43,46],[41,50]],
+        [[49,47],[53,47],[51,51]], [[59,48],[63,49],[61,52]],
+        [[35,51],[39,51],[37,48]], [[46,52],[50,52],[48,49]],
+        [[57,53],[61,53],[59,50]],
+      ];
+      for (const tooth of teeth) pixelPolygon(rect, tooth, "tooth");
+      pixelPolygon(rect, [[68,47],[82,48],[94,57],[90,63],[80,61],[70,54]], "outline");
+      pixelPolygon(rect, [[73,50],[81,51],[90,57],[88,60],[81,58],[73,53]], "light");
+      line(34, 35, 44, 34, "dark", 1);
+      line(38, 38, 48, 37, "dark", 1);
+    });
+  }
+
+  function drawRubberDuck() {
+    if (!submarineCtx) return;
+    const ctx = submarineCtx;
+    const colors = {
+      outline: "#8a5a16", yellow: "#f6c945", light: "#ffe47a", shade: "#d99a2b",
+      orange: "#e87f2d", orangeLight: "#ffab45", eye: "#171410",
+      water: "#d8f0ef", wake: "#8fb8c0",
+    };
+    ctx.clearRect(0, 0, 192, 72);
+    paintVariant(ctx, colors, (rect) => {
+      pixelPolygon(rect, [[136,39],[148,29],[158,23],[163,26],[158,38],[164,45],[158,49],[142,50]], "outline");
+      pixelPolygon(rect, [[142,40],[151,31],[158,27],[160,28],[155,39],[160,44],[156,46],[143,47]], "yellow");
+      pixelEllipse(rect, 108, 44, 48, 14, "outline");
+      pixelEllipse(rect, 108, 43, 45, 11, "yellow");
+      for (let y = 51; y <= 54; y++) {
+        const dy = y - 43;
+        const span = Math.floor(45 * Math.sqrt(Math.max(0, 1 - (dy * dy) / 121)));
+        rect(108 - span, y, span * 2 + 1, 1, "shade");
+      }
+      pixelPolygon(rect, [[58,27],[40,29],[36,33],[42,37],[60,36]], "outline");
+      pixelPolygon(rect, [[56,30],[43,31],[40,33],[44,35],[57,34]], "orange");
+      rect(42, 35, 16, 2, "orangeLight");
+      pixelEllipse(rect, 72, 28, 18, 16, "outline");
+      pixelEllipse(rect, 72, 27, 15, 13, "yellow");
+      pixelEllipse(rect, 66, 20, 6, 4, "light");
+      pixelEllipse(rect, 110, 43, 20, 8, "shade");
+      pixelEllipse(rect, 108, 42, 16, 5, "light");
+      rect(96, 44, 22, 2, "shade");
+      rect(66, 23, 3, 3, "eye");
+      rect(66, 23, 1, 1, "light");
+      rect(26, 50, 34, 1, "water");
+      rect(64, 50, 88, 1, "water");
+      rect(156, 50, 20, 1, "water");
+      rect(20, 53, 24, 2, "wake");
+      rect(164, 53, 20, 2, "wake");
+      rect(30, 57, 18, 1, "water");
+      rect(154, 57, 22, 1, "water");
+    });
+  }
+
+  function drawFlimsyRaft() {
+    if (!submarineCtx) return;
+    const ctx = submarineCtx;
+    const colors = {
+      outline: "#2b2523", log: "#76513a", logLight: "#a47750", logDark: "#4c352b",
+      rope: "#d0b67a", sail: "#a9d4df", sailLight: "#d5edf0", sailPattern: "#5f8fa3",
+      skin: "#d8a077", cloth: "#343b45", clothAlt: "#4a3c45",
+      water: "#d8f0ef", wake: "#8fb8c0",
+    };
+    ctx.clearRect(0, 0, 192, 72);
+    paintVariant(ctx, colors, (rect, line) => {
+      rect(22, 56, 28, 2, "wake");
+      rect(14, 59, 44, 1, "water");
+      rect(152, 57, 26, 2, "wake");
+      rect(172, 60, 12, 1, "water");
+      pixelPolygon(rect, [[36,44],[150,42],[166,48],[160,56],[46,59],[32,53]], "outline");
+      pixelPolygon(rect, [[40,46],[148,45],[161,49],[156,53],[48,56],[37,52]], "log");
+      rect(42, 47, 112, 2, "logLight");
+      rect(38, 50, 120, 2, "log");
+      rect(44, 53, 110, 2, "logDark");
+      rect(52, 55, 96, 1, "logLight");
+      pixelEllipse(rect, 42, 50, 5, 6, "outline");
+      pixelEllipse(rect, 42, 50, 3, 4, "logLight");
+      pixelEllipse(rect, 156, 49, 5, 5, "outline");
+      pixelEllipse(rect, 156, 49, 3, 3, "logLight");
+      for (const x of [58, 84, 132]) {
+        line(x, 44, x, 57, "rope", 1);
+        line(x - 4, 48, x + 4, 53, "rope", 1);
+      }
+      line(132, 45, 142, 58, "rope", 1);
+      rect(99, 9, 2, 37, "outline");
+      pixelPolygon(rect, [[102,11],[102,39],[145,35]], "outline");
+      pixelPolygon(rect, [[105,15],[105,35],[137,33]], "sail");
+      line(106, 16, 106, 34, "sailLight", 1);
+      rect(109, 20, 4, 3, "sailPattern");
+      rect(116, 25, 5, 3, "sailPattern");
+      rect(109, 30, 4, 2, "sailPattern");
+      rect(123, 30, 4, 2, "sailPattern");
+      pixelEllipse(rect, 74, 33, 4, 4, "outline");
+      pixelEllipse(rect, 74, 33, 3, 3, "skin");
+      rect(69, 38, 11, 8, "cloth");
+      line(70, 45, 62, 47, "cloth", 2);
+      pixelEllipse(rect, 124, 34, 4, 4, "outline");
+      pixelEllipse(rect, 124, 34, 3, 3, "skin");
+      rect(119, 39, 11, 7, "clothAlt");
+      line(128, 45, 137, 47, "clothAlt", 2);
+      rect(24, 50, 14, 1, "water");
+      rect(164, 50, 20, 1, "water");
+    });
+  }
+
   function variantBoundary(points, y) {
     for (let i = 0; i < points.length - 1; i++) {
       const a = points[i];
@@ -835,12 +1050,18 @@ window.DD.graphics = (function () {
   }
 
   function drawDiveSprite() {
-    if (spriteIndexes.dive === 0) drawSubmarine();
+    const name = SPRITE_SETS.dive[spriteIndexes.dive];
+    if (name === "Yellow Submarine") drawYellowSubmarine();
+    else if (name === "Sperm Whale") drawSpermWhale();
+    else if (spriteIndexes.dive === 0) drawSubmarine();
     else drawDiveVariant(spriteIndexes.dive);
   }
 
   function drawCruiseSprite() {
-    if (spriteIndexes.cruise === 0) drawShip();
+    const name = SPRITE_SETS.cruise[spriteIndexes.cruise];
+    if (name === "Rubber Duck") drawRubberDuck();
+    else if (name === "Flimsy Raft") drawFlimsyRaft();
+    else if (spriteIndexes.cruise === 0) drawShip();
     else drawCruiseVariant(spriteIndexes.cruise);
   }
 
