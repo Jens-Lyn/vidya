@@ -110,22 +110,33 @@ Relative hull lengths are stylized for readability, not exact meter scaling.
   directions; its turret has one completely flat roof and two ports with no
   protruding barrels, plus a tiny pilothouse, short stack, two vent boxes, and
   three signal flags.
-- **Joke Dive:** Yellow Submarine faces right with a yellow hull, cream tower,
-  red rail and stripe, a flower porthole, eight dark portholes, four red-tipped
-  tubes, two lower-hull hatches, and an orange bow oval. Sperm Whale faces left
-  with a squared gray-brown head, small eye, open toothed jaw, one pectoral
-  flipper, a low dorsal hump with knuckle bumps, and broad right-side flukes.
-- **Joke Cruise:** Rubber Duck faces left with a yellow body and head, orange
-  beak, black eye, and raised right tail. Flimsy Raft uses uneven lashed logs,
-  rope bindings and a loose end, one patched pale-blue triangular sail, two tiny
-  passengers, and a small wake. Both joke Cruise sprites use the shared y=50
-  internal waterline.
+- **Joke Dive:** Yellow Submarine faces right with a stubby rounded yellow
+  capsule hull, one horizontal red stripe, a simple highlight, a white midships
+  tower with a pink-and-blue circle, exactly three red-white stacks, and one
+  evenly spaced row of six red-brown portholes. It has no guns, periscopes,
+  masts, railings, or marked waterline. Sperm Whale faces left with a massive
+  blunt rectangular head making up roughly a third of its body, an S-shaped
+  blowhole at the front-left, a narrow underslung jaw with a pale patch line,
+  and a small paddle-shaped flipper. Its low rounded dorsal hump sits about
+  two-thirds back, followed by knuckles, a narrow tail stock, and broad notched
+  flukes. Dark gray-brown skin uses darker wrinkle rows along the flanks and
+  tail stock, with limited pale patches around the jaw and belly.
+- **Joke Cruise:** Rubber Duck has a chunky yellow blob body with a broad flat
+  base, a centered round head, two high black dot eyes, a broad centered orange
+  beak with a mouth line, two raised rounded wing bumps, and a small pointed
+  tail flick. Flimsy Raft uses a low square rectangle of tan bamboo logs with
+  dark lashings, one slender central wooden mast, a large slightly baggy
+  off-white rectangular sail with circular patches, a rear wooden platform, a
+  barrel and container, and only two simple rigging lines. Both joke Cruise
+  sprites use the shared y=50 internal waterline and subtle wave pixels.
 
-Reference conflicts are resolved in favor of the attached pictures: Iowa shows
-two funnels rather than one, and Dreadnought's top-down view supports one forward,
-two aft, and two wing turrets rather than three forward. Monitor's small stack,
-pilothouse, and second vent box follow the written description where the picture
-is ambiguous. Flags are neutral signal shapes rather than national insignia.
+For the historical skins, reference conflicts are resolved in favor of the
+attached pictures: Iowa shows two funnels rather than one, and Dreadnought's
+top-down view supports one forward, two aft, and two wing turrets rather than
+three forward. Monitor's small stack, pilothouse, and second vent box follow the
+written description where the picture is ambiguous. Flags are neutral signal
+shapes rather than national insignia. For the four joke skins, the newer written
+descriptions take precedence over the earlier reference pictures.
 
 Surface-ship placement is waterline-aligned rather than using a fixed top offset.
 At zero progress, each sprite's internal waterline meets the 52% ocean horizon;
