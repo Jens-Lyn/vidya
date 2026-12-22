@@ -114,13 +114,13 @@ Relative hull lengths are stylized for readability, not exact meter scaling.
   capsule hull, one horizontal red stripe, a simple highlight, a white midships
   tower with a pink-and-blue circle, exactly three red-white stacks, and one
   evenly spaced row of six red-brown portholes. It has no guns, periscopes,
-  masts, railings, or marked waterline. Sperm Whale faces left with a massive
-  blunt rectangular head making up roughly a third of its body, an S-shaped
-  blowhole at the front-left, a narrow underslung jaw with a pale patch line,
-  and a small paddle-shaped flipper. Its low rounded dorsal hump sits about
-  two-thirds back, followed by knuckles, a narrow tail stock, and broad notched
-  flukes. Dark gray-brown skin uses darker wrinkle rows along the flanks and
-  tail stock, with limited pale patches around the jaw and belly.
+  masts, railings, or marked waterline. Sperm Whale faces right with a massive
+  square head, a small side eye, and a thin closed mouth with no teeth. Its
+  blowhole is hidden in profile. A low rounded hump and knuckles sit near the
+  rear, followed by a narrow tail stock and raised notched flukes at left; a
+  broad paddle flipper angles backward. Cool grey tones darken the head and
+  lighten toward the silvery tail, with short rear crease pixels rather than
+  horizontal whisker rows.
 - **Joke Cruise:** Rubber Duck has a chunky yellow blob body with a broad flat
   base, a centered round head, two high black dot eyes, a broad centered orange
   beak with a mouth line, two raised rounded wing bumps, and a small pointed
@@ -135,8 +135,8 @@ attached pictures: Iowa shows two funnels rather than one, and Dreadnought's
 top-down view supports one forward, two aft, and two wing turrets rather than
 three forward. Monitor's small stack, pilothouse, and second vent box follow the
 written description where the picture is ambiguous. Flags are neutral signal
-shapes rather than national insignia. For the four joke skins, the newer written
-descriptions take precedence over the earlier reference pictures.
+shapes rather than national insignia. For the four joke skins, the latest
+supplied description or reference takes precedence over earlier material.
 
 Surface-ship placement is waterline-aligned rather than using a fixed top offset.
 At zero progress, each sprite's internal waterline meets the 52% ocean horizon;
