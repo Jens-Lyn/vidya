@@ -357,11 +357,13 @@ async function createRuntime() {
 
     unlock(3);
     await test.startCampaignSite("hafenkeller");
-    assert.equal(test.state.prompts[0].text, "Ergänze: ich ___ (sein).");
-    test.submitAnswer("bin");
-    assert.equal(test.state.score, 30);
+    assert.equal(test.state.prompts[0].slug, "modalverb");
+    const bankAnswer = Object.keys(test.state.prompts[0].answers)[0];
+    test.submitAnswer(bankAnswer);
+    assert.ok(test.state.score > 0);
     languageRuntime.runTimeout(1400);
     assert.equal(test.state.index, 1);
+    assert.equal(test.state.prompts[1].text, "Ergänze: ich ___ (sein).");
 
     unlock(6);
     await test.startCampaignSite("wortfabrik");
@@ -394,6 +396,125 @@ async function createRuntime() {
     assert.ok(test.state.prompts[0].passage.includes("Challengertief"));
     assert.ok(test.state.prompts.every((prompt) => Array.isArray(prompt.options)));
     assert.ok(sites[10].focus.startsWith("Story-Climax"));
+  }
+
+  {
+    const interactionRuntime = await createRuntime();
+    const { test, elements } = interactionRuntime;
+    const content = interactionRuntime.window.DD_CAMPAIGN;
+    const campaignStore = interactionRuntime.window.DD.campaignStore;
+    const sites = content.segments.flatMap((segment) => segment.sites);
+    const unlock = (index) => {
+      for (const site of sites.slice(0, index)) {
+        if (campaignStore.get().sites[site.id] && campaignStore.get().sites[site.id].surveyed) continue;
+        campaignStore.recordSurvey(site.id, Array.from({ length: core.PROMPTS_PER_DAY }, () => ({ points: 10 })));
+      }
+    };
+    const submitForm = () => elements["answer-form"].dispatch("submit", { preventDefault() {} });
+    const lastResult = () => test.state.results[test.state.results.length - 1];
+
+    unlock(3);
+    await test.startCampaignSite("hafenkeller");
+    assert.deepEqual(test.state.prompts.map((prompt) => prompt.slug), [
+      "modalverb", "campaign-typed", "campaign-typed", "campaign-find", "campaign-find", "campaign-find", "campaign-categorize",
+    ]);
+    test.submitAnswer(Object.keys(test.state.prompts[0].answers)[0]);
+    interactionRuntime.runTimeout(1400);
+    test.submitAnswer("bin");
+    interactionRuntime.runTimeout(1400);
+    test.submitAnswer("alt");
+    interactionRuntime.runTimeout(1400);
+
+    let prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.interaction, "find");
+    assert.equal(prompt.target, "verb");
+    assert.equal(elements["interaction-options"].classList.contains("hidden"), false);
+    assert.equal(elements["answer-input"].classList.contains("hidden"), true);
+    assert.equal(test.state.interactionButtons.length, prompt.tokens.length);
+    const beforeEmptyFind = test.state.results.length;
+    await submitForm();
+    assert.equal(test.state.results.length, beforeEmptyFind, "An empty find selection is not graded");
+    assert.match(elements.feedback.textContent, /Wähle/);
+    await test.state.interactionButtons[prompt.answerIndices[0]].click();
+    await submitForm();
+    assert.equal(lastResult().points, 30);
+    assert.equal(lastResult().answer, "liegt");
+    assert.ok(test.state.interactionButtons.every((button) => button.disabled));
+    interactionRuntime.runTimeout(1400);
+
+    prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.target, "noun");
+    test.submitAnswer([0]);
+    assert.equal(lastResult().points, 0);
+    assert.equal(lastResult().answer, "Du");
+    interactionRuntime.runTimeout(1800);
+
+    prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.target, "adjective");
+    test.submitAnswer(prompt.answerIndices);
+    assert.equal(lastResult().points, 30);
+    interactionRuntime.runTimeout(1400);
+
+    prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.interaction, "categorize");
+    const beforeIncomplete = test.state.results.length;
+    await submitForm();
+    assert.equal(test.state.results.length, beforeIncomplete, "Incomplete categorization is not graded");
+    assert.match(elements.feedback.textContent, /Kategorisiere/);
+    const rows = elements["interaction-options"].children;
+    assert.equal(rows.length, prompt.items.length);
+    for (const [index, item] of prompt.items.entries()) {
+      const button = rows[index].children[1].children.find((candidate) => candidate.dataset.category === item.category);
+      await button.click();
+    }
+    await submitForm();
+    assert.equal(lastResult().points, 30);
+    assert.equal(lastResult().answer, prompt.answerDisplay);
+    interactionRuntime.runTimeout(1400);
+    assert.equal(test.state.screen, "campaign");
+
+    unlock(5);
+    await test.startCampaignSite("alte-bruecke");
+    test.submitAnswer(Object.keys(test.state.prompts[0].answers)[0]);
+    interactionRuntime.runTimeout(1400);
+    test.submitAnswer("wirst");
+    interactionRuntime.runTimeout(1400);
+
+    prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.interaction, "find");
+    assert.equal(prompt.answerIndices.length, 2);
+    assert.ok(prompt.sentence.includes("musst"));
+    await test.state.interactionButtons[prompt.answerIndices[0]].click();
+    await submitForm();
+    assert.equal(lastResult().points, 0, "A partial modal verb phrase is not correct");
+    interactionRuntime.runTimeout(1800);
+
+    prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.answerDisplay, "sind gegangen");
+    for (const index of prompt.answerIndices) await test.state.interactionButtons[index].click();
+    await submitForm();
+    assert.equal(lastResult().points, 30);
+    assert.equal(lastResult().answer, "sind gegangen");
+    interactionRuntime.runTimeout(1400);
+  }
+
+  {
+    const articleRuntime = await createRuntime();
+    const { test, elements } = articleRuntime;
+    test.startGame("solo", "");
+    test.state.prompts[0] = {
+      text: "Nenne das Nomen mit Artikel.",
+      slug: "der",
+      answers: { "der tisch": 30 },
+      show: { "der tisch": "der Tisch" },
+      aliases: {},
+      article: "der",
+    };
+    test.submitAnswer("tisch");
+    assert.equal(elements["answer-input"].disabled, false);
+    assert.equal(elements["answer-submit"].disabled, false, "Article hints leave the submit button available");
+    test.submitAnswer("der tisch");
+    assert.equal(test.state.results[0].points, 30);
   }
 
   {

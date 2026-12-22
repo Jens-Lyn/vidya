@@ -14,6 +14,8 @@
   const PROMPTS_PER_SITE = core.PROMPTS_PER_DAY;
   const VERSION = 1;
   const POINT_VALUES = new Set([10, 15, 30, 60, 85, 100]);
+  const WORD_CATEGORIES = new Set(["verb", "noun", "adjective"]);
+  const CATEGORY_LABELS = Object.freeze({ verb: "Verb", noun: "Substantiv", adjective: "Adjektiv" });
 
   function answerKey(value) {
     return String(value === undefined || value === null ? "" : value)
@@ -25,6 +27,20 @@
       .replace(/ä/g, "ae")
       .replace(/ö/g, "oe")
       .replace(/ü/g, "ue");
+  }
+
+  function tokenKey(value) {
+    return answerKey(String(value === undefined || value === null ? "" : value)
+      .replace(/^[^\p{L}\p{N}]+/u, "")
+      .replace(/[^\p{L}\p{N}]+$/u, ""));
+  }
+
+  function sentenceTokens(sentence) {
+    return String(sentence || "").trim().split(/\s+/).filter(Boolean).map((text, index) => ({
+      text,
+      key: tokenKey(text),
+      index,
+    }));
   }
 
   function clone(value) {
@@ -43,6 +59,59 @@
       }
     }
     return sites;
+  }
+
+  function validateFindQuestion(question, label, issues, text) {
+    text(question.sentence, label + " sentence");
+    if (question.instruction !== undefined) text(question.instruction, label + " instruction");
+    if (!WORD_CATEGORIES.has(question.target)) issues.push(label + " has an invalid find target");
+    if (!Array.isArray(question.answer) || question.answer.length === 0) {
+      issues.push(label + " needs at least one find answer");
+      return;
+    }
+    if (question.answer.length > 4) issues.push(label + " has too many find answer words");
+    if (question.target !== "verb" && question.answer.length !== 1) issues.push(label + " needs one noun or adjective answer");
+    const tokens = sentenceTokens(question.sentence);
+    let previous = -1;
+    const used = new Set();
+    for (const answer of question.answer) {
+      text(answer, label + " find answer");
+      const key = tokenKey(answer);
+      const matches = tokens.filter((token) => token.key === key);
+      if (matches.length !== 1) {
+        issues.push(label + " find answer must occur exactly once in the sentence: " + answer);
+        continue;
+      }
+      const index = matches[0].index;
+      if (used.has(index)) issues.push(label + " has a duplicate find answer: " + answer);
+      if (index <= previous) issues.push(label + " find answers must follow sentence order");
+      previous = index;
+      used.add(index);
+    }
+  }
+
+  function validateCategorizeQuestion(question, label, issues, text) {
+    if (question.instruction !== undefined) text(question.instruction, label + " instruction");
+    if (!Array.isArray(question.words) || question.words.length < 3 || question.words.length > 6) {
+      issues.push(label + " needs three to six categorization words");
+      return;
+    }
+    const keys = new Set();
+    const categories = new Set();
+    for (const [index, entry] of question.words.entries()) {
+      const entryLabel = label + ", word " + (index + 1);
+      if (!plainObject(entry)) {
+        issues.push(entryLabel + " must be an object");
+        continue;
+      }
+      text(entry.word, entryLabel + " word");
+      if (!WORD_CATEGORIES.has(entry.category)) issues.push(entryLabel + " has an invalid category");
+      else categories.add(entry.category);
+      const key = answerKey(entry.word);
+      if (keys.has(key)) issues.push(entryLabel + " has a duplicate word: " + entry.word);
+      keys.add(key);
+    }
+    if (categories.size !== WORD_CATEGORIES.size) issues.push(label + " must include verbs, nouns, and adjectives");
   }
 
   function validateQuestions(site, label, allowed, issues, text) {
@@ -95,6 +164,10 @@
         }
         text(question.answer, questionLabel + " answer");
         if (!question.options.includes(question.answer)) issues.push(questionLabel + " answer must exactly match one option");
+      } else if (question.type === "find") {
+        validateFindQuestion(question, questionLabel, issues, text);
+      } else if (question.type === "categorize") {
+        validateCategorizeQuestion(question, questionLabel, issues, text);
       } else {
         issues.push(questionLabel + " has unknown type: " + question.type);
       }
@@ -370,5 +443,8 @@
     memoryStorage,
     createCampaignStore,
     pickSiteSlugs,
+    tokenKey,
+    sentenceTokens,
+    CATEGORY_LABELS,
   };
 });

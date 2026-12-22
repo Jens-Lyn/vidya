@@ -118,13 +118,13 @@
     {
       "id": "daemmerzone",
       "name": "Dämmerzone",
-      "depth": "Konjugierte Verben und Adjektive in der Grundform",
+      "depth": "Konjugierte Verben, Adjektivgrundform und Wortarten",
       "explanations": {},
       "sites": [
         {
           "id": "hafenkeller",
           "illustration": "hafenkeller",
-          "focus": "Konjugierte Hilfsverben und Adjektivgrundform",
+          "focus": "Konjugierte Verben, Adjektivgrundform und Wortarten",
           "name": "Die Hafenkeller von Bremen",
           "kind": "realistic",
           "depthMeters": 180,
@@ -134,12 +134,12 @@
             { "word": "haben", "hint": "ein Hilfsverb" },
             { "word": "alt", "hint": "ein Adjektiv in der Grundform" }
           ],
-          "briefing": "Setze Hilfs- und Modalverben ein und schreib Adjektive ohne Endung.",
+          "briefing": "Nenne Wörter, setze Verbformen ein und finde Verb, Substantiv und Adjektiv. Kategoriziere zum Schluss die Grundformen.",
           "find": {
             "title": "Der Kistenaufdruck",
             "text": "„Ich bin im Keller. Du hast den Schlüssel. Der Keller ist alt.“ Die Verben stehen in passenden Formen. „Alt“ ist die Grundform des Adjektivs."
           },
-          "debrief": "Du hast Verben konjugiert und Adjektive in ihrer Grundform erkannt. Deine Funde bleiben im Protokoll.",
+          "debrief": "Du hast Verben konjugiert, Wortarten erkannt und Grundformen kategorisiert. Deine Funde bleiben im Protokoll.",
           "card": {
             "type": "landgang",
             "title": "Schilder im Hafen",
@@ -152,7 +152,7 @@
         {
           "id": "atlantis",
           "illustration": "atlantis",
-          "focus": "Konjugierte Modal- und Vollverben; Adjektivgrundform",
+          "focus": "Modal- und Vollverben, Adjektivgrundform und Wortarten",
           "name": "Atlantis",
           "kind": "mythic",
           "depthMeters": 420,
@@ -162,12 +162,12 @@
             { "word": "müssen", "hint": "ein Modalverb" },
             { "word": "groß", "hint": "ein Adjektiv in der Grundform" }
           ],
-          "briefing": "Übe sein, haben, werden, müssen und schwimmen in passenden Formen.",
+          "briefing": "Übe Modal- und Vollverben, finde die Wortarten und kategorisiere die Grundformen.",
           "find": {
             "title": "Der Stein am Turm",
             "text": "„Du bist im Turm. Ihr habt den Schlüssel. Sie werden den Markt finden.“ Die Verben stehen in passenden Formen."
           },
-          "debrief": "Du hast Verben konjugiert und Adjektive in ihrer Grundform erkannt. Atlantis ist jetzt ein Wortfeld.",
+          "debrief": "Du hast Verben konjugiert, Wortarten erkannt und Grundformen kategorisiert. Atlantis ist jetzt ein Wortfeld.",
           "card": {
             "type": "legende",
             "title": "Der Bericht über Atlantis",
@@ -180,22 +180,22 @@
         {
           "id": "alte-bruecke",
           "illustration": "alte-bruecke",
-          "focus": "Konjugierte Modal- und Vollverben; Adjektivgrundform",
+          "focus": "Verbphrasen, Adjektivgrundform und Wortarten",
           "name": "Die alte Brücke",
           "kind": "realistic",
           "depthMeters": 650,
           "report": "Die Brücke geht über eine tiefe Schlucht. Ein Teil liegt im Wasser. Auf der anderen Seite steht ein Haus. Unter der Brücke schwimmen Fische. An einem Stein ist eine Inschrift.",
           "glossary": [
-            { "word": "lesen", "hint": "ein Vollverb" },
-            { "word": "wollen", "hint": "ein Modalverb" },
-            { "word": "kalt", "hint": "ein Adjektiv in der Grundform" }
+            { "word": "müssen", "hint": "ein Modalverb" },
+            { "word": "sein", "hint": "ein Hilfsverb" },
+            { "word": "klein", "hint": "ein Adjektiv in der Grundform" }
           ],
-          "briefing": "Übe sein, haben, werden, wollen und gehen in passenden Formen.",
+          "briefing": "Finde auch ganze Verbphrasen mit Modal- und Hilfsverben und kategorisiere die Grundformen.",
           "find": {
             "title": "Die Brückentafel",
             "text": "„Wir sind an der Brücke. Ich habe die Inschrift gelesen. Du wirst den Weg finden.“ Die Verben stehen in passenden Formen."
           },
-          "debrief": "Du hast Verben konjugiert und Adjektivgrundformen erkannt. Die Brücke trägt jetzt deine Wörter.",
+          "debrief": "Du hast auch Verbphrasen mit Modal- und Hilfsverben erkannt. Die Brücke trägt jetzt deine Wörter.",
           "card": {
             "type": "landgang",
             "title": "Eine Tafel an einer Brücke",

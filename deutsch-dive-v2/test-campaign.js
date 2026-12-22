@@ -35,15 +35,34 @@ for (const { site } of sites) {
 }
 assert.ok(sites.slice(0, 3).every(({ site }) => site.focus === "Grundwortschatz und Infinitive"));
 assert.ok(sites.slice(0, 3).every(({ site }) => site.questions.some((question) => question.type === "bank") && site.questions.some((question) => question.type === "typed")));
-assert.ok(sites.slice(3, 6).every(({ site }) => site.focus.startsWith("Konjugierte") && site.questions.every((question) => question.type === "typed")));
+for (const { site } of sites.slice(3, 6)) {
+  assert.equal(site.questions.filter((question) => question.type === "bank").length, 1, site.id + " keeps a Krillion bank task");
+  assert.ok(site.questions.some((question) => question.type === "typed"), site.id + " keeps typed practice");
+  assert.ok(site.questions.some((question) => question.type === "find"), site.id + " has find-word practice");
+  assert.ok(site.questions.some((question) => question.type === "categorize"), site.id + " has categorization practice");
+}
+const middleQuestions = sites.slice(3, 6).flatMap(({ site }) => site.questions);
+for (const target of ["verb", "noun", "adjective"]) {
+  assert.ok(middleQuestions.some((question) => question.type === "find" && question.target === target), "Missing find target: " + target);
+}
+const complexVerbs = sites[5].site.questions.filter((question) => question.type === "find" && question.target === "verb" && question.answer.length > 1);
+assert.equal(complexVerbs.length, 2, "Site 6 has modal and auxiliary verb phrases");
+assert.ok(complexVerbs.some((question) => question.answer.includes("musst") && question.answer.includes("finden")));
+assert.ok(complexVerbs.some((question) => question.answer.includes("sind") && question.answer.includes("gegangen")));
+for (const question of middleQuestions.filter((question) => question.type === "categorize")) {
+  assert.deepEqual(new Set(question.words.map((entry) => entry.category)), new Set(["verb", "noun", "adjective"]));
+}
 assert.ok(sites.slice(6, 8).every(({ site }) => site.focus === "Lesen und Verstehen" && site.readingPassage && site.questions.every((question) => question.type === "choice")));
 assert.ok(sites.slice(8, 10).every(({ site }) => site.focus.startsWith("Etymologie") && site.questions.every((question) => question.type === "choice" && question.points === 60)));
 assert.ok(sites[10].site.focus.startsWith("Story-Climax") && sites[10].site.readingPassage);
 const typedAnswers = sites.flatMap(({ site }) => site.questions).filter((question) => question.type === "typed").flatMap((question) => question.answers);
-for (const answer of ["schwimmen", "können", "fischen", "müssen", "wachsen", "wollen", "bin", "hast", "wird", "bist", "habt", "musst", "schwimmt", "sind", "habe", "wirst", "will", "geht", "alt", "neu", "groß", "schön", "klein", "kalt"]) {
+for (const answer of ["schwimmen", "können", "fischen", "müssen", "wachsen", "wollen", "bin", "musst", "wirst", "alt", "groß"]) {
   assert.ok(typedAnswers.includes(answer), "Missing required verb or adjective form: " + answer);
 }
 const questionText = JSON.stringify(sites.map(({ site }) => site.questions));
+for (const word of ["sein", "haben", "werden", "lesen", "gehen"]) {
+  assert.ok(questionText.includes(word), "Missing full or auxiliary verb: " + word);
+}
 assert.ok(!questionText.includes("trennbar") && !questionText.includes("aufstehen"), "Separable verbs stay out of the campaign");
 assert.ok(sites[8].site.questions.some((question) => question.prompt.includes("verwandt")), "Etymology uses related-word multiple choice");
 assert.ok(sites[9].site.questions.some((question) => question.prompt.includes("Herkunft") || question.prompt.includes("griechischen") || question.prompt.includes("lateinischen")), "Etymology also checks word origins");
@@ -122,6 +141,17 @@ assert.match(campaign.contentIssues(shortSite, categorySlugs).join("\n"), /needs
 const separableSite = clone(content);
 separableSite.segments[0].sites[0].categoryPool.push("trennbar");
 assert.match(campaign.contentIssues(separableSite, categorySlugs).join("\n"), /excluded separable verbs/);
+const badFind = clone(content);
+const findSite = badFind.segments.flatMap((segment) => segment.sites).find((site) => site.id === "hafenkeller");
+findSite.questions.find((question) => question.type === "find").answer = ["nicht"];
+assert.match(campaign.contentIssues(badFind, categorySlugs).join("\n"), /occur exactly once in the sentence/);
+const badCategorize = clone(content);
+const categorizeSite = badCategorize.segments.flatMap((segment) => segment.sites).find((site) => site.id === "hafenkeller");
+const categorizeQuestion = categorizeSite.questions.find((question) => question.type === "categorize");
+categorizeQuestion.words = categorizeQuestion.words.map((entry) => ({ ...entry, category: "verb" }));
+assert.match(campaign.contentIssues(badCategorize, categorySlugs).join("\n"), /must include verbs, nouns, and adjectives/);
+assert.equal(campaign.tokenKey("„Schlüssel.“"), "schluessel");
+assert.deepEqual(campaign.sentenceTokens("Du musst finden.").map((token) => token.key), ["du", "musst", "finden"]);
 
 const generated = {};
 new Function("window", fs.readFileSync(path.join(__dirname, "data", "campaign.js"), "utf8"))(generated);

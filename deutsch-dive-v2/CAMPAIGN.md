@@ -15,12 +15,12 @@ Every player who surveys every current site receives the same ending. The bonus 
 | Sites | Focus | Task forms |
 |---|---|---|
 | **1–3** | Basic vocabulary and unconjugated verbs | Existing word-bank prompts plus typed infinitives of full and modal verbs |
-| **4–6** | Conjugated verbs and unconjugated adjectives | Typed forms of full, modal, and auxiliary verbs (**sein**, **haben**, **werden**), plus adjective base forms without endings |
+| **4–6** | Conjugated verbs, adjective base forms, and word-class recognition | One Krillion bank prompt, typed practice, clickable **Finde das Verb / Substantiv / Adjektiv** sentences, and **Verb, Substantiv oder Adjektiv?** categorization |
 | **7–8** | Reading and understanding | Short bundled passages with three-option multiple-choice questions |
 | **9–10** | Etymology | Multiple-choice related-word pairs, Germanic word families, and Greek/Latin word origins |
 | **11** | Story climax at the Mariana Trench | Reading comprehension, one related-word task, and the shared Fundarchiv ending |
 
-Full verbs and modal/auxiliary verbs are included. **Trennbare Verben are excluded from the campaign for now**; the daily game's existing categories are unchanged. Authored tasks have a fixed deterministic order, so every player receives the same seven tasks on a replay.
+Full verbs and modal/auxiliary verbs are included. **Trennbare Verben are excluded from the campaign for now**; the daily game's existing categories are unchanged. In the find-word tasks, players click sentence tokens and submit; multiple selected tokens can form one noncontiguous verb phrase. Site 6 includes both a modal-verb phrase (**musst … finden**) and an auxiliary-verb phrase (**sind … gegangen**). Categorization tasks show three to six base-form words with Verb/Substantiv/Adjektiv controls and are graded only after every word has a category. Authored tasks have a fixed deterministic order, so every player receives the same seven tasks on a replay.
 
 ## Replace segments or sites
 
@@ -40,7 +40,7 @@ The controller does **not** hard-code five segments, their names, or their site 
 - a linguistic `focus` and either seven authored tasks in `questions.json` or a fallback `categoryPool` containing existing game-category slugs;
 - a report, briefing, debrief, story find, exactly three glossary entries, and a sourced reading card with comprehension questions.
 
-Question sets are keyed by site ID. `bank` tasks use an existing category, `typed` tasks provide accepted `answers` and `points`, and `choice` tasks provide `options`, one exact `answer`, and `points`. A set may also provide a bundled `readingPassage`. The build rejects missing or duplicate answers, invalid option answers, wrong task counts, unknown categories, and separable-verb campaign content.
+Question sets are keyed by site ID. `bank` tasks use an existing category, `typed` tasks provide accepted `answers` and `points`, and `choice` tasks provide `options`, one exact `answer`, and `points`. `find` tasks provide a `target` (`verb`, `noun`, or `adjective`), a `sentence`, an ordered `answer` array of sentence words, and an optional `instruction`; multiple answer words represent one phrase. `categorize` tasks provide three to six `words` objects with `word` and `category` fields and must include all three categories. A set may also provide a bundled `readingPassage`. The build rejects missing or duplicate answers, invalid option answers, find answers that do not occur exactly once in sentence order, incomplete category sets, wrong task counts, unknown categories, and separable-verb campaign content.
 
 Fallback pools are reused deterministically until seven prompts are selected. Larger pools select without replacement and use a seed derived from `deutschdive2:campaign:<site-id>`, independent of the daily date. Authored question sets retain their authored order.
 
@@ -66,4 +66,4 @@ node deutsch-dive-v2/validate-game-bank.js --max-warnings 0
 npm test
 ```
 
-The tests cover content and question validation, the linguistic progression, required full/modal/auxiliary forms, separable-verb exclusion, arbitrary segment counts, deterministic selection, weak-survey unlocking, retries, best-score retention, the shared ending, the easter-egg threshold, generated-data synchronization, typed and multiple-choice runtime grading, reading passages, the story climax, Fundarchiv review, and Dive-only mode behavior.
+The tests cover content and question validation, the linguistic progression, required full/modal/auxiliary forms, separable-verb exclusion, arbitrary segment counts, deterministic selection, weak-survey unlocking, retries, best-score retention, the shared ending, the easter-egg threshold, generated-data synchronization, typed and multiple-choice runtime grading, clickable find-word and categorization interactions, complex verb phrases, reading passages, the story climax, Fundarchiv review, and Dive-only mode behavior.

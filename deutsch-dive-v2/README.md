@@ -24,7 +24,7 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `game-core.js` — shared seeded selection, scoring curves, progress, and milestone constants
 - `campaign.js` / `CAMPAIGN.md` — deterministic story-site selection, progress, retries, and content-replacement guide
 - `campaign-art.js` — original code-drawn pixel silhouettes for every campaign site
-- `campaign-source.js` / `src/campaign/questions.json` — authored typed, reading, and etymology tasks merged at build time
+- `campaign-source.js` / `src/campaign/questions.json` — authored bank, typed, find-word, categorization, reading, and etymology tasks merged at build time
 - `src/campaign/content.json` / `data/campaign.js` — reviewable campaign source and its generated static output
 - `save.js` / `SAVE_DATA.md` — versioned local saves, migrations, checksums, backup recovery, and export/import
 - `game-bank.js` / `validate-game-bank.js` — strict generated-bank parser and CI validator

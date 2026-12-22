@@ -225,6 +225,8 @@ const state = {
   campaignDebrief: null,
   campaignLoading: false,
   campaignRequest: 0,
+  interactionDraft: { find: new Set(), categories: {} },
+  interactionButtons: [],
 };
 
 function updateSave(mutator) {
@@ -415,6 +417,9 @@ const el = {
   promptText: document.getElementById("prompt-text"),
   promptPassage: document.getElementById("prompt-passage"),
   choiceOptions: document.getElementById("choice-options"),
+  interactionHint: document.getElementById("interaction-hint"),
+  interactionOptions: document.getElementById("interaction-options"),
+  answerSubmit: document.getElementById("answer-submit"),
   form: document.getElementById("answer-form"),
   input: document.getElementById("answer-input"),
   feedback: document.getElementById("feedback"),
@@ -775,15 +780,27 @@ async function startUeben() {
 function renderPrompt() {
   const p = state.prompts[state.index];
   const choice = Array.isArray(p.options);
+  const find = p.interaction === "find";
+  const categorize = p.interaction === "categorize";
+  const custom = find || categorize;
+  state.interactionDraft = { find: new Set(), categories: {} };
+  state.interactionButtons = [];
   el.hudRound.textContent = "Aufgabe " + (state.index + 1) + "/" + state.prompts.length;
   el.hudScore.textContent = state.score + " Punkte";
   el.hudPlayer.textContent = state.race ? "> " + state.race[state.index % 2].name : "";
   el.promptPassage.textContent = p.passage || "";
   el.promptPassage.classList.toggle("hidden", !p.passage);
   el.promptText.textContent = p.text;
+  el.interactionHint.textContent = p.instruction || "";
+  el.interactionHint.classList.toggle("hidden", !p.instruction);
   el.choiceOptions.innerHTML = "";
   el.choiceOptions.classList.toggle("hidden", !choice);
+  el.interactionOptions.innerHTML = "";
+  el.interactionOptions.classList.toggle("hidden", !custom);
   el.form.classList.toggle("hidden", choice);
+  el.input.classList.toggle("hidden", custom);
+  el.answerSubmit.disabled = false;
+  el.answerSubmit.textContent = categorize ? "Kategorien prüfen" : "Abschicken";
   el.feedback.textContent = "";
   el.feedback.className = "feedback";
   el.feedback.style.color = "";
@@ -807,6 +824,62 @@ function renderPrompt() {
       el.choiceOptions.appendChild(button);
     }
     if (el.choiceOptions.children.length > 0) el.choiceOptions.children[0].focus();
+  } else if (find) {
+    const words = document.createElement("div");
+    words.className = "find-words";
+    for (const token of p.tokens) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn find-word";
+      button.textContent = token.text;
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        if (el.input.disabled) return;
+        const selected = state.interactionDraft.find;
+        if (selected.has(token.index)) selected.delete(token.index);
+        else selected.add(token.index);
+        const active = selected.has(token.index);
+        button.classList.toggle("selected", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      state.interactionButtons.push(button);
+      words.appendChild(button);
+    }
+    el.interactionOptions.appendChild(words);
+    if (state.interactionButtons.length > 0) state.interactionButtons[0].focus();
+  } else if (categorize) {
+    for (const [index, item] of p.items.entries()) {
+      const row = document.createElement("div");
+      row.className = "categorize-row";
+      const word = document.createElement("span");
+      word.className = "categorize-word";
+      word.textContent = item.word;
+      const choices = document.createElement("div");
+      choices.className = "categorize-choices";
+      row.appendChild(word);
+      row.appendChild(choices);
+      for (const category of Object.keys(CAMPAIGN.CATEGORY_LABELS)) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn btn-small categorize-choice";
+        button.textContent = CAMPAIGN.CATEGORY_LABELS[category];
+        button.dataset.category = category;
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => {
+          if (el.input.disabled) return;
+          state.interactionDraft.categories[index] = category;
+          for (const sibling of choices.children) {
+            const active = sibling.dataset.category === category;
+            sibling.classList.toggle("selected", active);
+            sibling.setAttribute("aria-pressed", String(active));
+          }
+        });
+        state.interactionButtons.push(button);
+        choices.appendChild(button);
+      }
+      el.interactionOptions.appendChild(row);
+    }
+    if (state.interactionButtons.length > 0) state.interactionButtons[0].focus();
   } else {
     el.input.focus();
   }
@@ -849,7 +922,9 @@ function updateTimerBar() {
 
 function lockInput() {
   el.input.disabled = true;
+  el.answerSubmit.disabled = true;
   for (const button of el.choiceOptions.children) button.disabled = true;
+  for (const button of state.interactionButtons) button.disabled = true;
   if (state.race) {
     const pl = state.race[state.index % 2];
     pl.time += Math.max(0, SECONDS_PER_PROMPT - state.timeLeft);
@@ -927,10 +1002,40 @@ function closestAnswer(p, norm) {
 
 const EXACT_ONLY_SLUGS = new Set(["verben", "steigerung", "modalverb", "verbpraep", "dativplural", "fundarchiv"]);
 
+function interactionAnswer(p) {
+  if (p.interaction === "find") return [...state.interactionDraft.find];
+  if (p.interaction === "categorize") return { ...state.interactionDraft.categories };
+  return el.input.value;
+}
+
+function promptResultText(p) {
+  return p.resultText || p.text;
+}
+
 function gradeAnswer(raw) {
   const p = state.prompts[state.index];
-  const norm = normalize(raw);
   const curve = state.gameMode === "cruise" ? cruisePoints : (x) => x;
+  if (p.interaction === "find") {
+    const selected = raw instanceof Set ? [...raw] : Array.isArray(raw) ? raw : [];
+    if (selected.length === 0) return { points: 0, accepted: null, reason: "incomplete", message: "Wähle zuerst ein Wort aus." };
+    const indices = [...new Set(selected)].filter((index) => Number.isInteger(index) && p.tokens[index]).sort((a, b) => a - b);
+    const correct = p.answerIndices;
+    const match = indices.length === correct.length && indices.every((index, position) => index === correct[position]);
+    const given = indices.map((index) => p.tokens[index].text).join(" ") || "—";
+    if (match) return { points: curve(p.points), accepted: p.answerKey };
+    return { points: 0, accepted: null, reason: "find", given };
+  }
+  if (p.interaction === "categorize") {
+    const selected = p.items.map((item, index) => Array.isArray(raw) ? raw[index] : raw && raw[index]);
+    if (selected.some((category) => !CAMPAIGN.CATEGORY_LABELS[category])) {
+      return { points: 0, accepted: null, reason: "incomplete", message: "Kategorisiere zuerst alle Wörter." };
+    }
+    const given = p.items.map((item, index) => item.word + " = " + CAMPAIGN.CATEGORY_LABELS[selected[index]]).join("; ");
+    const match = selected.every((category, index) => category === p.items[index].category);
+    if (match) return { points: curve(p.points), accepted: p.answerKey };
+    return { points: 0, accepted: null, reason: "categorize", given };
+  }
+  const norm = normalize(raw);
   if (!norm) return { points: 0, accepted: null, reason: "empty" };
   if (p.options) {
     const correct = normalize(p.answer);
@@ -973,6 +1078,11 @@ function sampleAnswer() {
 function submitAnswer(raw) {
   const p = state.prompts[state.index];
   const g = gradeAnswer(raw);
+  if (g.reason === "incomplete") {
+    el.feedback.textContent = g.message;
+    el.feedback.className = "feedback bad";
+    return;
+  }
   lockInput();
   if (g.points > 0) {
     state.score += g.points;
@@ -985,7 +1095,7 @@ function submitAnswer(raw) {
     el.feedback.className = "feedback good";
     const color = tierColor(g.points);
     el.feedback.style.color = color;
-    state.results.push({ prompt: p.text, answer: showFor(p, g.accepted), points: g.points, slug: p.slug, explanation: p.explanation });
+    state.results.push({ prompt: promptResultText(p), answer: showFor(p, g.accepted), points: g.points, slug: p.slug, explanation: p.explanation });
     showScorePop(g.points, color);
     seaFx.burst(Math.max(4, Math.round(g.points / 10)), { color, shape: g.points >= 85 ? "diamond" : "cross" });
     impact("good");
@@ -998,6 +1108,7 @@ function submitAnswer(raw) {
     el.feedback.textContent = "Fast! Bitte mit Artikel: „" + p.article + " …“";
     el.feedback.className = "feedback bad";
     el.input.disabled = false;
+    el.answerSubmit.disabled = false;
     el.input.classList.add("shake");
     setTimeout(() => el.input.classList.remove("shake"), 350);
     el.input.focus();
@@ -1008,7 +1119,7 @@ function submitAnswer(raw) {
     const hint = g.suggestion ? " Vielleicht hast du „" + showFor(p, g.suggestion) + "“ gemeint?" : "";
     el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + showFor(p, example) + "“";
     el.feedback.className = "feedback bad";
-    state.results.push({ prompt: p.text, answer: "—", points: 0, slug: p.slug, explanation: p.explanation, example: showFor(p, example) });
+    state.results.push({ prompt: promptResultText(p), answer: g.given || "—", points: 0, slug: p.slug, explanation: p.explanation, example: showFor(p, example) });
     seaFx.burst(8, { element: el.input, color: "#ff8b82", shape: "glitch", gravity: 0 });
     impact("bad");
     if (window.DD && DD.audio) {
@@ -1025,7 +1136,7 @@ function onTimeout() {
   const example = sampleAnswer();
   el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + showFor(p, example) + "“";
   el.feedback.className = "feedback bad";
-  state.results.push({ prompt: p.text, answer: "ZEIT", points: 0, slug: p.slug, explanation: p.explanation, example: showFor(p, example) });
+  state.results.push({ prompt: promptResultText(p), answer: "ZEIT", points: 0, slug: p.slug, explanation: p.explanation, example: showFor(p, example) });
   seaFx.burst(12, { element: el.input, color: "#ff8b82", shape: "glitch", gravity: 0 });
   impact("bad");
   if (window.DD && DD.audio) {
@@ -1355,26 +1466,77 @@ function campaignQuestionPrompt(question, site, bankPrompt) {
       explanation: question.explanation,
     };
   }
-  const values = question.type === "choice" ? [question.answer] : question.answers;
-  const answers = {};
-  const show = {};
-  for (const value of values) {
-    const key = normalize(value);
-    answers[key] = question.points;
-    show[key] = value;
-  }
-  return {
+  const base = {
     text: question.prompt,
     passage: question.passage || site.readingPassage || "",
-    slug: question.type === "choice" ? "campaign-choice" : "campaign-typed",
-    options: question.type === "choice" ? question.options.slice() : undefined,
-    answer: question.type === "choice" ? question.answer : undefined,
-    answers,
-    show,
+    slug: "campaign-" + question.type,
+    points: question.points,
+    answers: {},
+    show: {},
     aliases: {},
     exact: true,
     explanation: question.explanation,
+    instruction: question.instruction || "",
   };
+  if (question.type === "typed" || question.type === "choice") {
+    const values = question.type === "choice" ? [question.answer] : question.answers;
+    for (const value of values) {
+      const key = normalize(value);
+      base.answers[key] = question.points;
+      base.show[key] = value;
+    }
+    return {
+      ...base,
+      slug: question.type === "choice" ? "campaign-choice" : "campaign-typed",
+      options: question.type === "choice" ? question.options.slice() : undefined,
+      answer: question.type === "choice" ? question.answer : undefined,
+    };
+  }
+  if (question.type === "find") {
+    const tokens = CAMPAIGN.sentenceTokens(question.sentence);
+    const answerIndices = [];
+    const used = new Set();
+    for (const answer of question.answer) {
+      const key = CAMPAIGN.tokenKey(answer);
+      const token = tokens.find((candidate) => !used.has(candidate.index) && candidate.key === key);
+      if (token) {
+        answerIndices.push(token.index);
+        used.add(token.index);
+      }
+    }
+    if (answerIndices.length !== question.answer.length) throw new Error("Die Markierung passt nicht zum Satz: " + question.prompt);
+    const display = question.answer.join(" ");
+    const key = normalize(display);
+    base.answers[key] = question.points;
+    base.show[key] = display;
+    return {
+      ...base,
+      interaction: "find",
+      target: question.target,
+      sentence: question.sentence,
+      tokens,
+      answerIndices,
+      answerKey: key,
+      answerDisplay: display,
+      resultText: question.prompt + " „" + question.sentence + "“",
+    };
+  }
+  if (question.type === "categorize") {
+    const items = question.words.map((entry) => ({ word: entry.word, category: entry.category }));
+    const display = items.map((item) => item.word + " = " + CAMPAIGN.CATEGORY_LABELS[item.category]).join("; ");
+    const key = normalize(display);
+    base.answers[key] = question.points;
+    base.show[key] = display;
+    return {
+      ...base,
+      interaction: "categorize",
+      items,
+      answerKey: key,
+      answerDisplay: display,
+      resultText: question.prompt + " " + items.map((item) => item.word).join(", "),
+    };
+  }
+  return base;
 }
 
 async function startCampaignSite(siteId) {
@@ -1599,7 +1761,7 @@ if (el.btnExpedition) {
 el.form.addEventListener("submit", (e) => {
   e.preventDefault();
   if (el.input.disabled) return;
-  submitAnswer(el.input.value);
+  submitAnswer(interactionAnswer(state.prompts[state.index]));
 });
 
 function renderMuteBtn() {

@@ -83,10 +83,12 @@
           <div class="section-label">EINGABE // ANTWORT</div>
           <p id="prompt-passage" class="prompt-passage hidden"></p>
           <p id="prompt-text" class="prompt"></p>
+          <p id="interaction-hint" class="interaction-hint hidden"></p>
+          <div id="interaction-options" class="interaction-options hidden"></div>
           <div id="choice-options" class="choice-options hidden"></div>
           <form id="answer-form" autocomplete="off">
             <input id="answer-input" type="text" placeholder="Deine Antwort…" autofocus>
-            <button type="submit" class="btn">Abschicken</button>
+            <button id="answer-submit" type="submit" class="btn">Abschicken</button>
           </form>
           <div class="card-actions">
             <button id="btn-vault" class="btn btn-small" type="button">Tiefstand</button>
