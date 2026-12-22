@@ -300,7 +300,8 @@ async function createRuntime() {
     assert.equal(test.state.screen, "game");
     assert.equal(test.state.campaignRun, true);
     assert.equal(test.state.prompts.length, core.PROMPTS_PER_DAY);
-    assert.ok(test.state.prompts.every((prompt) => firstSite.categoryPool.includes(prompt.slug)));
+    assert.deepEqual(test.state.prompts.slice(0, 5).map((prompt) => prompt.slug), ["tiere", "obst", "lebensmittel", "b", "s"]);
+    assert.ok(test.state.prompts.slice(5).every((prompt) => prompt.slug === "campaign-typed" && prompt.exact));
     assert.equal(elements["campaign-dive-briefing"].classList.contains("hidden"), false);
     for (let index = 0; index < core.PROMPTS_PER_DAY; index++) {
       const prompt = test.state.prompts[test.state.index];
@@ -339,6 +340,60 @@ async function createRuntime() {
     assert.equal(test.state.screen, "start");
     test.toggleGameMode();
     assert.equal(elements["btn-expedition"].classList.contains("hidden"), false);
+  }
+
+  {
+    const languageRuntime = await createRuntime();
+    const { test, elements } = languageRuntime;
+    const content = languageRuntime.window.DD_CAMPAIGN;
+    const campaignStore = languageRuntime.window.DD.campaignStore;
+    const sites = content.segments.flatMap((segment) => segment.sites);
+    const unlock = (index) => {
+      for (const site of sites.slice(0, index)) {
+        if (campaignStore.get().sites[site.id] && campaignStore.get().sites[site.id].surveyed) continue;
+        campaignStore.recordSurvey(site.id, Array.from({ length: core.PROMPTS_PER_DAY }, () => ({ points: 10 })));
+      }
+    };
+
+    unlock(3);
+    await test.startCampaignSite("hafenkeller");
+    assert.equal(test.state.prompts[0].text, "Ergänze: ich ___ (sein).");
+    test.submitAnswer("bin");
+    assert.equal(test.state.score, 30);
+    languageRuntime.runTimeout(1400);
+    assert.equal(test.state.index, 1);
+
+    unlock(6);
+    await test.startCampaignSite("wortfabrik");
+    const reading = test.state.prompts[0];
+    assert.equal(reading.options.length, 3);
+    assert.ok(reading.passage.includes("Wortfabrik"));
+    assert.equal(elements["choice-options"].children.length, 3);
+    assert.equal(elements["answer-form"].classList.contains("hidden"), true);
+    assert.equal(elements["prompt-passage"].classList.contains("hidden"), false);
+    test.submitAnswer(reading.options.find((option) => option !== reading.answer));
+    assert.equal(test.state.results[0].points, 0);
+    assert.equal(test.state.results[0].example, reading.answer);
+    languageRuntime.runTimeout(1800);
+    const secondReading = test.state.prompts[test.state.index];
+    test.submitAnswer(secondReading.answer);
+    assert.equal(test.state.results[1].points, 30);
+    languageRuntime.runTimeout(1400);
+
+    unlock(8);
+    await test.startCampaignSite("maschinenraum");
+    const etymology = test.state.prompts[0];
+    assert.equal(etymology.options.length, 4);
+    assert.ok(etymology.text.includes("etymologisch"));
+    test.submitAnswer(etymology.answer);
+    assert.equal(test.state.score, 60);
+    languageRuntime.runTimeout(1400);
+
+    unlock(10);
+    await test.startCampaignSite("marianengraben");
+    assert.ok(test.state.prompts[0].passage.includes("Challengertief"));
+    assert.ok(test.state.prompts.every((prompt) => Array.isArray(prompt.options)));
+    assert.ok(sites[10].focus.startsWith("Story-Climax"));
   }
 
   {

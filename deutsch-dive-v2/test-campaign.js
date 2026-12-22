@@ -5,8 +5,9 @@ const campaign = require("./campaign");
 const core = require("./game-core");
 const { loadGameBank, readManifest } = require("./game-bank");
 const { normalize } = require("./entry-pipeline");
+const { loadCampaignSource } = require("./campaign-source");
 
-const content = JSON.parse(fs.readFileSync(path.join(__dirname, "src", "campaign", "content.json"), "utf8"));
+const content = loadCampaignSource(__dirname);
 const manifest = readManifest(__dirname);
 const categorySlugs = new Set(manifest.map((entry) => entry.slug));
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -22,13 +23,30 @@ for (const id of ["versunkenes-dorf", "muehle-am-meeresgrund", "wortfossil-hoehl
 assert.equal(content.segments.find((segment) => segment.id === "hadopelagial").sites.length, 1);
 assert.equal(content.ending.title, "Der Marianengraben");
 
-for (const { site } of campaign.flatSites(content)) {
-  const first = campaign.pickSiteSlugs(site, manifest);
-  const second = campaign.pickSiteSlugs(site, manifest);
-  assert.deepEqual(first, second, "Site seed must be deterministic: " + site.id);
-  assert.equal(first.length, core.PROMPTS_PER_DAY);
-  assert.ok(first.every((slug) => site.categoryPool.includes(slug)));
+for (const { site } of sites) {
+  assert.equal(site.questions.length, core.PROMPTS_PER_DAY, site.id + " has seven authored tasks");
+  if (site.categoryPool) {
+    const first = campaign.pickSiteSlugs(site, manifest);
+    const second = campaign.pickSiteSlugs(site, manifest);
+    assert.deepEqual(first, second, "Site seed must be deterministic: " + site.id);
+    assert.equal(first.length, core.PROMPTS_PER_DAY);
+    assert.ok(first.every((slug) => site.categoryPool.includes(slug)));
+  }
 }
+assert.ok(sites.slice(0, 3).every(({ site }) => site.focus === "Grundwortschatz und Infinitive"));
+assert.ok(sites.slice(0, 3).every(({ site }) => site.questions.some((question) => question.type === "bank") && site.questions.some((question) => question.type === "typed")));
+assert.ok(sites.slice(3, 6).every(({ site }) => site.focus.startsWith("Konjugierte") && site.questions.every((question) => question.type === "typed")));
+assert.ok(sites.slice(6, 8).every(({ site }) => site.focus === "Lesen und Verstehen" && site.readingPassage && site.questions.every((question) => question.type === "choice")));
+assert.ok(sites.slice(8, 10).every(({ site }) => site.focus.startsWith("Etymologie") && site.questions.every((question) => question.type === "choice" && question.points === 60)));
+assert.ok(sites[10].site.focus.startsWith("Story-Climax") && sites[10].site.readingPassage);
+const typedAnswers = sites.flatMap(({ site }) => site.questions).filter((question) => question.type === "typed").flatMap((question) => question.answers);
+for (const answer of ["schwimmen", "können", "fischen", "müssen", "wachsen", "wollen", "bin", "hast", "wird", "bist", "habt", "musst", "schwimmt", "sind", "habe", "wirst", "will", "geht", "alt", "neu", "groß", "schön", "klein", "kalt"]) {
+  assert.ok(typedAnswers.includes(answer), "Missing required verb or adjective form: " + answer);
+}
+const questionText = JSON.stringify(sites.map(({ site }) => site.questions));
+assert.ok(!questionText.includes("trennbar") && !questionText.includes("aufstehen"), "Separable verbs stay out of the campaign");
+assert.ok(sites[8].site.questions.some((question) => question.prompt.includes("verwandt")), "Etymology uses related-word multiple choice");
+assert.ok(sites[9].site.questions.some((question) => question.prompt.includes("Herkunft") || question.prompt.includes("griechischen") || question.prompt.includes("lateinischen")), "Etymology also checks word origins");
 
 const wideSite = { id: "wide-test", categoryPool: manifest.map((entry) => entry.slug) };
 const widePick = campaign.pickSiteSlugs(wideSite, manifest);
@@ -91,6 +109,20 @@ assert.match(issueText, /exactly three glossary entries/);
 assert.match(issueText, /card type must be landgang/);
 assert.match(issueText, /Duplicate site id/);
 
+const badChoice = clone(content);
+const readingSite = badChoice.segments.flatMap((segment) => segment.sites).find((site) => site.id === "wortfabrik");
+readingSite.questions[0].options = ["A", "A"];
+readingSite.questions[0].answer = "B";
+const choiceIssues = campaign.contentIssues(badChoice, categorySlugs).join("\n");
+assert.match(choiceIssues, /duplicate normalized option/);
+assert.match(choiceIssues, /answer must exactly match one option/);
+const shortSite = clone(content);
+shortSite.segments[0].sites[0].questions = shortSite.segments[0].sites[0].questions.slice(0, 6);
+assert.match(campaign.contentIssues(shortSite, categorySlugs).join("\n"), /needs exactly 7 questions/);
+const separableSite = clone(content);
+separableSite.segments[0].sites[0].categoryPool.push("trennbar");
+assert.match(campaign.contentIssues(separableSite, categorySlugs).join("\n"), /excluded separable verbs/);
+
 const generated = {};
 new Function("window", fs.readFileSync(path.join(__dirname, "data", "campaign.js"), "utf8"))(generated);
 assert.deepEqual(generated.DD_CAMPAIGN, content, "Generated campaign data must match its JSON source");
@@ -101,6 +133,8 @@ assert.ok(bank.categories.some((category) => category.parsed.answers[easterEggKe
 const gameSource = fs.readFileSync(path.join(__dirname, "game.js"), "utf8");
 assert.ok(!gameSource.includes("\"Realistisches Szenario\""));
 assert.ok(!gameSource.includes("\"Legende\""));
+assert.ok(!gameSource.includes("nach dem vorherigen Fund") && !gameSource.includes("stateLabel"));
+assert.ok(gameSource.includes("toLocaleString(\"de-DE\") + \" M\""), "Scenario depth uses a capital M");
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const footer = html.match(/<footer class="console-footer">[\s\S]*?<\/footer>/)[0];
 assert.ok(footer.indexOf("btn-expedition") < footer.indexOf("btn-mode-switch"), "Expedition belongs opposite the Cruise button");

@@ -13,6 +13,19 @@
   const STORAGE_KEY = "deutschdive2:campaign";
   const PROMPTS_PER_SITE = core.PROMPTS_PER_DAY;
   const VERSION = 1;
+  const POINT_VALUES = new Set([10, 15, 30, 60, 85, 100]);
+
+  function answerKey(value) {
+    return String(value === undefined || value === null ? "" : value)
+      .toLowerCase()
+      .normalize("NFC")
+      .trim()
+      .replace(/\s+/g, " ")
+      .replace(/ß/g, "ss")
+      .replace(/ä/g, "ae")
+      .replace(/ö/g, "oe")
+      .replace(/ü/g, "ue");
+  }
 
   function clone(value) {
     return JSON.parse(JSON.stringify(value));
@@ -30,6 +43,62 @@
       }
     }
     return sites;
+  }
+
+  function validateQuestions(site, label, allowed, issues, text) {
+    if (site.questions === undefined) {
+      if (!Array.isArray(site.categoryPool) || site.categoryPool.length === 0) issues.push(label + " needs a categoryPool or questions");
+      return;
+    }
+    if (!Array.isArray(site.questions) || site.questions.length !== PROMPTS_PER_SITE) {
+      issues.push(label + " needs exactly " + PROMPTS_PER_SITE + " questions");
+      return;
+    }
+    if (site.readingPassage !== undefined) text(site.readingPassage, label + " readingPassage");
+    for (const [index, question] of site.questions.entries()) {
+      const questionLabel = label + ", question " + (index + 1);
+      if (!plainObject(question)) {
+        issues.push(questionLabel + " must be an object");
+        continue;
+      }
+      text(question.prompt, questionLabel + " prompt");
+      text(question.explanation, questionLabel + " explanation");
+      if (question.type === "bank") {
+        if (typeof question.category !== "string" || (allowed.size > 0 && !allowed.has(question.category))) issues.push(questionLabel + " has unknown bank category: " + question.category);
+        if (question.category === "trennbar") issues.push(questionLabel + " uses excluded separable verbs");
+        continue;
+      }
+      if (!POINT_VALUES.has(question.points)) issues.push(questionLabel + " has invalid points");
+      if (question.type === "typed") {
+        if (!Array.isArray(question.answers) || question.answers.length === 0) {
+          issues.push(questionLabel + " needs typed answers");
+          continue;
+        }
+        const keys = new Set();
+        for (const answer of question.answers) {
+          text(answer, questionLabel + " answer");
+          const key = answerKey(answer);
+          if (keys.has(key)) issues.push(questionLabel + " has duplicate normalized answer: " + answer);
+          keys.add(key);
+        }
+      } else if (question.type === "choice") {
+        if (!Array.isArray(question.options) || question.options.length < 2 || question.options.length > 4) {
+          issues.push(questionLabel + " needs two to four options");
+          continue;
+        }
+        const keys = new Set();
+        for (const option of question.options) {
+          text(option, questionLabel + " option");
+          const key = answerKey(option);
+          if (keys.has(key)) issues.push(questionLabel + " has duplicate normalized option: " + option);
+          keys.add(key);
+        }
+        text(question.answer, questionLabel + " answer");
+        if (!question.options.includes(question.answer)) issues.push(questionLabel + " answer must exactly match one option");
+      } else {
+        issues.push(questionLabel + " has unknown type: " + question.type);
+      }
+    }
   }
 
   function contentIssues(content, categorySlugs) {
@@ -95,15 +164,20 @@
         else siteIds.add(site.id);
         text(site.name, siteLabel + " name");
         text(site.illustration, siteLabel + " illustration");
+        text(site.focus, siteLabel + " focus");
         if (!["realistic", "mythic"].includes(site.kind)) issues.push(siteLabel + " kind must be realistic or mythic");
         if (!Number.isFinite(site.depthMeters) || site.depthMeters < 0) issues.push(siteLabel + " has invalid depthMeters");
         text(site.report, siteLabel + " report");
         text(site.briefing, siteLabel + " briefing");
         text(site.debrief, siteLabel + " debrief");
-        if (!Array.isArray(site.categoryPool) || site.categoryPool.length === 0) issues.push(siteLabel + " needs a categoryPool");
-        else for (const slug of site.categoryPool) {
-          if (typeof slug !== "string" || (allowed.size > 0 && !allowed.has(slug))) issues.push(siteLabel + " has unknown category: " + slug);
+        if (site.categoryPool !== undefined) {
+          if (!Array.isArray(site.categoryPool) || site.categoryPool.length === 0) issues.push(siteLabel + " has an invalid categoryPool");
+          else for (const slug of site.categoryPool) {
+            if (typeof slug !== "string" || (allowed.size > 0 && !allowed.has(slug))) issues.push(siteLabel + " has unknown category: " + slug);
+            if (slug === "trennbar") issues.push(siteLabel + " uses excluded separable verbs");
+          }
         }
+        validateQuestions(site, siteLabel, allowed, issues, text);
         if (!Array.isArray(site.glossary) || site.glossary.length !== 3) issues.push(siteLabel + " needs exactly three glossary entries");
         else for (const entry of site.glossary) {
           if (!plainObject(entry)) issues.push(siteLabel + " has an invalid glossary entry");

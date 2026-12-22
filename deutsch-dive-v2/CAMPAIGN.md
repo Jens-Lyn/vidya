@@ -8,11 +8,23 @@ Each site uses the existing Dive loop: a Lagebericht and German-only glossary, a
 
 There are no lives, fail states, daily locks, or skill gates. Any completed seven-answer survey unlocks the next site, including a survey with zero correct answers. A weak survey shows additional scaffolding and offers a second dive. Replays keep the best per-site correct-answer count.
 
-Every player who surveys every current site receives the same ending. The bonus page requires at least 90% correct assignments across the best attempt at each site. Sites do not display realism or legend labels. Glossaries are German-only.
+Every player who surveys every current site receives the same ending. The bonus page requires at least 90% correct assignments across the best attempt at each site. Sites do not display realism or legend labels. Glossaries are German-only. Scenario overview rows show only depth in metres with a capital **M**; readiness and progress labels are omitted.
+
+## Linguistic progression
+
+| Sites | Focus | Task forms |
+|---|---|---|
+| **1–3** | Basic vocabulary and unconjugated verbs | Existing word-bank prompts plus typed infinitives of full and modal verbs |
+| **4–6** | Conjugated verbs and unconjugated adjectives | Typed forms of full, modal, and auxiliary verbs (**sein**, **haben**, **werden**), plus adjective base forms without endings |
+| **7–8** | Reading and understanding | Short bundled passages with three-option multiple-choice questions |
+| **9–10** | Etymology | Multiple-choice related-word pairs, Germanic word families, and Greek/Latin word origins |
+| **11** | Story climax at the Mariana Trench | Reading comprehension, one related-word task, and the shared Fundarchiv ending |
+
+Full verbs and modal/auxiliary verbs are included. **Trennbare Verben are excluded from the campaign for now**; the daily game's existing categories are unchanged. Authored tasks have a fixed deterministic order, so every player receives the same seven tasks on a replay.
 
 ## Replace segments or sites
 
-Edit `src/campaign/content.json`, then run:
+Edit `src/campaign/content.json` and/or `src/campaign/questions.json`, then run:
 
 ```sh
 npm run build
@@ -25,10 +37,12 @@ The controller does **not** hard-code five segments, their names, or their site 
 - a unique, stable `id` using lowercase letters, digits, and hyphens;
 - an `illustration` key registered in `campaign-art.js`, with unknown keys using the generic wreck fallback;
 - an internal `kind` and matching card type for content validation; these genre labels are not shown in the player UI;
-- a non-empty `categoryPool` containing existing game-category slugs;
+- a linguistic `focus` and either seven authored tasks in `questions.json` or a fallback `categoryPool` containing existing game-category slugs;
 - a report, briefing, debrief, story find, exactly three glossary entries, and a sourced reading card with comprehension questions.
 
-Small pools are reused deterministically until seven prompts are selected. Larger pools select without replacement. Every site has its own seed derived from `deutschdive2:campaign:<site-id>`, independent of the daily date.
+Question sets are keyed by site ID. `bank` tasks use an existing category, `typed` tasks provide accepted `answers` and `points`, and `choice` tasks provide `options`, one exact `answer`, and `points`. A set may also provide a bundled `readingPassage`. The build rejects missing or duplicate answers, invalid option answers, wrong task counts, unknown categories, and separable-verb campaign content.
+
+Fallback pools are reused deterministically until seven prompts are selected. Larger pools select without replacement and use a seed derived from `deutschdive2:campaign:<site-id>`, independent of the daily date. Authored question sets retain their authored order.
 
 Use a **new site ID for a new site**. Keeping an ID deliberately keeps its progress when editing text or categories. Removing sites or segments recalculates completion and the easter-egg denominator from the current content. Old records for unknown IDs are ignored.
 
@@ -52,4 +66,4 @@ node deutsch-dive-v2/validate-game-bank.js --max-warnings 0
 npm test
 ```
 
-The tests cover content validation, arbitrary segment counts, deterministic selection, weak-survey unlocking, retries, best-score retention, the shared ending, the easter-egg threshold, generated-data synchronization, a complete runtime survey, Fundarchiv review, and Dive-only mode behavior.
+The tests cover content and question validation, the linguistic progression, required full/modal/auxiliary forms, separable-verb exclusion, arbitrary segment counts, deterministic selection, weak-survey unlocking, retries, best-score retention, the shared ending, the easter-egg threshold, generated-data synchronization, typed and multiple-choice runtime grading, reading passages, the story climax, Fundarchiv review, and Dive-only mode behavior.

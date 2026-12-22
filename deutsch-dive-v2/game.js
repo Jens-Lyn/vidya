@@ -413,6 +413,8 @@ const el = {
   hudScore: document.getElementById("hud-score"),
   timerFill: document.getElementById("timer-fill"),
   promptText: document.getElementById("prompt-text"),
+  promptPassage: document.getElementById("prompt-passage"),
+  choiceOptions: document.getElementById("choice-options"),
   form: document.getElementById("answer-form"),
   input: document.getElementById("answer-input"),
   feedback: document.getElementById("feedback"),
@@ -772,10 +774,16 @@ async function startUeben() {
 
 function renderPrompt() {
   const p = state.prompts[state.index];
+  const choice = Array.isArray(p.options);
   el.hudRound.textContent = "Aufgabe " + (state.index + 1) + "/" + state.prompts.length;
   el.hudScore.textContent = state.score + " Punkte";
   el.hudPlayer.textContent = state.race ? "> " + state.race[state.index % 2].name : "";
+  el.promptPassage.textContent = p.passage || "";
+  el.promptPassage.classList.toggle("hidden", !p.passage);
   el.promptText.textContent = p.text;
+  el.choiceOptions.innerHTML = "";
+  el.choiceOptions.classList.toggle("hidden", !choice);
+  el.form.classList.toggle("hidden", choice);
   el.feedback.textContent = "";
   el.feedback.className = "feedback";
   el.feedback.style.color = "";
@@ -786,7 +794,22 @@ function renderPrompt() {
   if (el.oceanView) el.oceanView.classList.remove("impact-good", "impact-bad");
   el.input.value = "";
   el.input.disabled = false;
-  el.input.focus();
+  if (choice) {
+    for (const [index, option] of p.options.entries()) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn choice-option";
+      button.textContent = String.fromCharCode(65 + index) + ") " + option;
+      button.addEventListener("click", () => {
+        if (el.input.disabled) return;
+        submitAnswer(option);
+      });
+      el.choiceOptions.appendChild(button);
+    }
+    if (el.choiceOptions.children.length > 0) el.choiceOptions.children[0].focus();
+  } else {
+    el.input.focus();
+  }
   startTimer();
 }
 
@@ -826,6 +849,7 @@ function updateTimerBar() {
 
 function lockInput() {
   el.input.disabled = true;
+  for (const button of el.choiceOptions.children) button.disabled = true;
   if (state.race) {
     const pl = state.race[state.index % 2];
     pl.time += Math.max(0, SECONDS_PER_PROMPT - state.timeLeft);
@@ -908,6 +932,11 @@ function gradeAnswer(raw) {
   const norm = normalize(raw);
   const curve = state.gameMode === "cruise" ? cruisePoints : (x) => x;
   if (!norm) return { points: 0, accepted: null, reason: "empty" };
+  if (p.options) {
+    const correct = normalize(p.answer);
+    if (norm === correct) return { points: curve(p.answers[correct]), accepted: correct };
+    return { points: 0, accepted: null, reason: "choice" };
+  }
   const answerKey = p.aliases && Object.prototype.hasOwnProperty.call(p.aliases, norm) ? p.aliases[norm] : norm;
   if (Object.prototype.hasOwnProperty.call(p.answers, answerKey)) {
     const result = { points: curve(p.answers[answerKey]), accepted: answerKey };
@@ -928,7 +957,7 @@ function gradeAnswer(raw) {
       }
     }
   }
-  if (!p.article && !EXACT_ONLY_SLUGS.has(p.slug)) {
+  if (!p.article && !p.exact && !EXACT_ONLY_SLUGS.has(p.slug)) {
     const stem = stemMatch(p, norm);
     if (stem) return { points: curve(p.answers[stem]), accepted: norm, stem: stem };
   }
@@ -956,7 +985,7 @@ function submitAnswer(raw) {
     el.feedback.className = "feedback good";
     const color = tierColor(g.points);
     el.feedback.style.color = color;
-    state.results.push({ prompt: p.text, answer: showFor(p, g.accepted), points: g.points, slug: p.slug });
+    state.results.push({ prompt: p.text, answer: showFor(p, g.accepted), points: g.points, slug: p.slug, explanation: p.explanation });
     showScorePop(g.points, color);
     seaFx.burst(Math.max(4, Math.round(g.points / 10)), { color, shape: g.points >= 85 ? "diamond" : "cross" });
     impact("good");
@@ -979,7 +1008,7 @@ function submitAnswer(raw) {
     const hint = g.suggestion ? " Vielleicht hast du „" + showFor(p, g.suggestion) + "“ gemeint?" : "";
     el.feedback.textContent = "Nicht erkannt." + hint + " Ein gültiges Beispiel: „" + showFor(p, example) + "“";
     el.feedback.className = "feedback bad";
-    state.results.push({ prompt: p.text, answer: "—", points: 0, slug: p.slug, example: showFor(p, example) });
+    state.results.push({ prompt: p.text, answer: "—", points: 0, slug: p.slug, explanation: p.explanation, example: showFor(p, example) });
     seaFx.burst(8, { element: el.input, color: "#ff8b82", shape: "glitch", gravity: 0 });
     impact("bad");
     if (window.DD && DD.audio) {
@@ -996,7 +1025,7 @@ function onTimeout() {
   const example = sampleAnswer();
   el.feedback.textContent = "Zeit abgelaufen! Ein gültiges Beispiel: „" + showFor(p, example) + "“";
   el.feedback.className = "feedback bad";
-  state.results.push({ prompt: p.text, answer: "ZEIT", points: 0, slug: p.slug, example: showFor(p, example) });
+  state.results.push({ prompt: p.text, answer: "ZEIT", points: 0, slug: p.slug, explanation: p.explanation, example: showFor(p, example) });
   seaFx.burst(12, { element: el.input, color: "#ff8b82", shape: "glitch", gravity: 0 });
   impact("bad");
   if (window.DD && DD.audio) {
@@ -1262,13 +1291,8 @@ function renderCampaignMap() {
       const button = campaignAction(status.site.name, () => openCampaignBriefing(status.site.id), !status.unlocked);
       button.classList.add("campaign-site-button");
       row.appendChild(button);
-      const stateLabel = !status.unlocked
-        ? "nach dem vorherigen Fund"
-        : status.record.surveyed
-          ? "vermessen · beste Quote " + status.record.bestCorrect + "/" + CAMPAIGN.PROMPTS_PER_SITE + " · " + status.record.attempts + " Versuche"
-          : "bereit";
-      row.appendChild(campaignNode("p", "muted", status.site.depthMeters.toLocaleString("de-DE") + " m · " + stateLabel));
-      row.appendChild(campaignNode("p", "campaign-site-exercise", status.site.briefing));
+      row.appendChild(campaignNode("p", "muted", status.site.depthMeters.toLocaleString("de-DE") + " M"));
+      row.appendChild(campaignNode("p", "campaign-site-exercise", status.site.focus + " — " + status.site.briefing));
       list.appendChild(row);
     }
     section.appendChild(list);
@@ -1280,8 +1304,9 @@ function renderCampaignBriefing(site) {
   resetCampaignContent();
   const entry = CAMPAIGN.flatSites(CAMPAIGN_CONTENT).find((candidate) => candidate.site.id === site.id);
   el.campaignContent.appendChild(campaignNode("h2", "", site.name));
-  el.campaignContent.appendChild(campaignNode("p", "campaign-site-meta", entry.segment.name + " · " + site.depthMeters.toLocaleString("de-DE") + " m"));
+  el.campaignContent.appendChild(campaignNode("p", "campaign-site-meta", entry.segment.name + " · " + site.depthMeters.toLocaleString("de-DE") + " M"));
   el.campaignContent.appendChild(campaignIllustration(site, "campaign-site-art campaign-site-art-large"));
+  el.campaignContent.appendChild(campaignNode("p", "campaign-focus", "Sprachfokus: " + site.focus));
   const report = campaignNode("section", "campaign-briefing-section");
   report.appendChild(campaignNode("h3", "", "Lagebericht"));
   report.appendChild(campaignNode("p", "lead", site.report));
@@ -1321,6 +1346,37 @@ function renderCampaignBriefing(site) {
   ]));
 }
 
+function campaignQuestionPrompt(question, site, bankPrompt) {
+  if (question.type === "bank") {
+    return {
+      ...bankPrompt,
+      text: question.prompt || bankPrompt.text,
+      passage: question.passage || site.readingPassage || "",
+      explanation: question.explanation,
+    };
+  }
+  const values = question.type === "choice" ? [question.answer] : question.answers;
+  const answers = {};
+  const show = {};
+  for (const value of values) {
+    const key = normalize(value);
+    answers[key] = question.points;
+    show[key] = value;
+  }
+  return {
+    text: question.prompt,
+    passage: question.passage || site.readingPassage || "",
+    slug: question.type === "choice" ? "campaign-choice" : "campaign-typed",
+    options: question.type === "choice" ? question.options.slice() : undefined,
+    answer: question.type === "choice" ? question.answer : undefined,
+    answers,
+    show,
+    aliases: {},
+    exact: true,
+    explanation: question.explanation,
+  };
+}
+
 async function startCampaignSite(siteId) {
   if (state.campaignLoading || state.gameMode !== "dive") return;
   const status = CAMPAIGN.siteStatuses(CAMPAIGN_CONTENT, CAMPAIGN_STORE.get()).find((entry) => entry.site.id === siteId);
@@ -1329,14 +1385,23 @@ async function startCampaignSite(siteId) {
   state.campaignLoading = true;
   el.campaignStatus.textContent = "Wortschatz für den Tauchplatz wird geladen …";
   try {
-    const slugs = CAMPAIGN.pickSiteSlugs(status.site, window.DD_MANIFEST || []);
+    const questions = status.site.questions;
+    if (questions && questions.length !== CORE.PROMPTS_PER_DAY) throw new Error("Ein Tauchplatz braucht genau " + CORE.PROMPTS_PER_DAY + " Aufgaben");
+    const slugs = questions
+      ? questions.filter((question) => question.type === "bank").map((question) => question.category)
+      : CAMPAIGN.pickSiteSlugs(status.site, window.DD_MANIFEST || []);
     window.PROMPTS = [];
     await Promise.all([...new Set(slugs)].map(loadCategory));
     if (request !== state.campaignRequest) return;
     const loaded = window.PROMPTS || [];
     parsePacks(loaded);
     const bySlug = new Map(loaded.map((prompt) => [prompt.slug, prompt]));
-    const prompts = slugs.map((slug) => bySlug.get(slug));
+    const prompts = questions
+      ? questions.map((question) => {
+        if (question.type === "bank" && !bySlug.has(question.category)) throw new Error("Die Kategorie " + question.category + " konnte nicht geladen werden");
+        return campaignQuestionPrompt(question, status.site, bySlug.get(question.category));
+      })
+      : slugs.map((slug) => bySlug.get(slug));
     if (prompts.some((prompt) => !prompt)) throw new Error("Ein Kategoriepool konnte nicht geladen werden");
     state.ueben = false;
     startGame("solo", "", { site: status.site, prompts });
@@ -1365,7 +1430,7 @@ function renderCampaignDebrief(data) {
     const item = campaignNode("li");
     const left = campaignNode("span");
     left.textContent = result.prompt + " → " + result.answer + (result.points === 0 && result.example ? " · Fund: " + result.example : "");
-    const explanation = site.explanations && site.explanations[result.slug] || segment.explanations[result.slug] || site.debrief;
+    const explanation = result.explanation || site.explanations && site.explanations[result.slug] || segment.explanations && segment.explanations[result.slug] || site.debrief;
     left.appendChild(campaignNode("span", "campaign-explanation", explanation));
     const right = campaignNode("span", "pts", "+" + result.points);
     right.appendChild(campaignNode("span", "tier", result.points > 0 ? tierFor(result.points) : "im Fundarchiv"));

@@ -19,6 +19,7 @@ jobs:
           node --check deutsch-dive-v2/game.js
           node --check deutsch-dive-v2/game-core.js
           node --check deutsch-dive-v2/campaign.js
+          node --check deutsch-dive-v2/campaign-source.js
           node --check deutsch-dive-v2/save.js
           node --check deutsch-dive-v2/game-bank.js
           node --check deutsch-dive-v2/validate-game-bank.js

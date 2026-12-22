@@ -7,6 +7,7 @@ const { bareKey, displayBare, letterLength, createLengthScorer, hasActualUmlaut,
 const { categoryViolation } = require("./game-bank");
 const { readManualEntries, groupManualEntries } = require("./manual-entries");
 const CAMPAIGN = require("./campaign");
+const { loadCampaignSource } = require("./campaign-source");
 
 const SRC = path.join(__dirname, "src");
 const DATA = path.join(__dirname, "data");
@@ -907,7 +908,7 @@ for (const cat of CATEGORIES) {
   console.log(cat.slug + ": " + count + " answers, " + Object.keys(aliases).length + " aliases (+" + added + " from CSV, show exceptions: " + Object.keys(showObj).length + ")");
 }
 fs.writeFileSync(path.join(DATA, "manifest.js"), "window.DD_MANIFEST = " + JSON.stringify(manifest) + ";\n");
-const campaignContent = JSON.parse(fs.readFileSync(path.join(SRC, "campaign", "content.json"), "utf8"));
+const campaignContent = loadCampaignSource(__dirname);
 const campaignIssues = CAMPAIGN.contentIssues(campaignContent, new Set(CATEGORIES.map((category) => category.slug)));
 const easterEggKey = normalize(campaignContent.easterEgg && campaignContent.easterEgg.word);
 const easterEggFound = [...builtBanks.values()].some((bank) => bank.answers[easterEggKey] === 100);

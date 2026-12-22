@@ -287,6 +287,21 @@ h1 {
   border-color: #02070a #3c4d56 #3c4d56 #02070a;
 }
 .prompt { margin: 0 0 18px; color: #fff; font-size: 1.08rem; font-weight: 700; line-height: 1.55; }
+.prompt-passage {
+  max-height: 150px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  overflow-y: auto;
+  color: var(--text);
+  background: #0b1821;
+  border-left: 3px solid var(--amber);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  text-align: left;
+}
+.choice-options { display: grid; gap: 8px; margin-bottom: 14px; }
+.choice-option { width: 100%; margin: 0; text-align: left; text-transform: none; line-height: 1.45; }
+.campaign-focus { color: var(--amber); font-size: 0.74rem; font-weight: 700; line-height: 1.5; }
 #answer-form { display: flex; gap: 8px; }
 #answer-form .btn { flex: 0 0 auto; margin: 0; }
 #answer-input { flex: 1; padding: 12px; font-size: 0.9rem; }
