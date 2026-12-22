@@ -78,6 +78,22 @@ async function createRuntime() {
       if (tag === "a") {
         stub.click = () => { runtime.downloads.push({ href: stub.href, download: stub.download }); };
       }
+      if (tag === "canvas") {
+        const calls = [];
+        const context = {
+          fillStyle: "",
+          imageSmoothingEnabled: true,
+          fillRect(...args) { calls.push(["fillRect", ...args, context.fillStyle]); },
+          beginPath() { calls.push(["beginPath"]); },
+          moveTo(...args) { calls.push(["moveTo", ...args]); },
+          lineTo(...args) { calls.push(["lineTo", ...args]); },
+          closePath() { calls.push(["closePath"]); },
+          fill() { calls.push(["fill", context.fillStyle]); },
+        };
+        stub.getContext = () => context;
+        stub.contextCalls = calls;
+        runtime.canvases.push(stub);
+      }
       return stub;
     },
   };
@@ -131,6 +147,7 @@ async function createRuntime() {
     timeouts,
     downloads: [],
     clipboard: [],
+    canvases: [],
   };
   document.head.appendChild = (script) => {
     if (script.tagName === "SCRIPT" && script.src) {
@@ -147,6 +164,7 @@ async function createRuntime() {
   };
   window.localStorage = localStorage;
   new Function("window", fs.readFileSync(path.join(__dirname, "data", "campaign.js"), "utf8"))(window);
+  new Function("window", "module", fs.readFileSync(path.join(__dirname, "campaign-art.js"), "utf8"))(window, undefined);
   new Function("window", "module", fs.readFileSync(path.join(__dirname, "campaign.js"), "utf8"))(window, undefined);
   const navigator = { clipboard: { writeText: async (text) => { runtime.clipboard.push(text); } } };
   class BlobStub {
@@ -159,7 +177,7 @@ async function createRuntime() {
   const performanceStub = { now: () => 0 };
   let gameCode = fs.readFileSync(path.join(__dirname, "game.js"), "utf8");
   gameCode = gameCode.replace("(async function init() {", "window.__initPromise = (async function init() {");
-  gameCode += "\n;window.__test = { state, el, startGame, submitAnswer, toggleGameMode, renderResults, saveTeamScore, rankingForMode, loadRanking, renderMuteBtn, showFor, openCampaign, startCampaignSite, startUeben, fundarchivPrompts };";
+  gameCode += "\n;window.__test = { state, el, startGame, submitAnswer, toggleGameMode, renderResults, saveTeamScore, rankingForMode, loadRanking, renderMuteBtn, showFor, openCampaign, openCampaignBriefing, startCampaignSite, startUeben, fundarchivPrompts };";
   new Function(
     "window", "document", "localStorage", "navigator", "Blob", "URL", "DD",
     "setTimeout", "setInterval", "clearInterval", "performance", "requestAnimationFrame",
@@ -266,6 +284,17 @@ async function createRuntime() {
     assert.equal(test.state.screen, "campaign");
     assert.equal(test.state.campaignView, "map");
     assert.ok(elements["campaign-content"].children.length > 0);
+    assert.ok(campaignRuntime.canvases.length >= content.segments.reduce((sum, segment) => sum + segment.sites.length, 0));
+    assert.ok(campaignRuntime.canvases.every((canvas) => canvas.contextCalls.length > 0));
+
+    test.openCampaignBriefing(firstSite.id);
+    const briefingChildren = elements["campaign-content"].children;
+    const artIndex = briefingChildren.findIndex((child) => child.className.includes("campaign-site-art-large"));
+    const reportIndex = briefingChildren.findIndex((child) => child.className.includes("campaign-briefing-section"));
+    assert.ok(artIndex >= 0 && reportIndex > artIndex, "Briefing artwork appears above its report and exercise");
+    assert.equal(briefingChildren[artIndex].getAttribute("role"), "img");
+    assert.ok(briefingChildren[artIndex].getAttribute("aria-label").includes(firstSite.name));
+    assert.ok(briefingChildren[reportIndex].children.some((child) => child.textContent === firstSite.report));
 
     await test.startCampaignSite(firstSite.id);
     assert.equal(test.state.screen, "game");

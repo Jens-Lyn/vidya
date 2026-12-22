@@ -35,6 +35,7 @@
       "sites": [
         {
           "id": "ms-gutfrieden",
+          "illustration": "ms-gutfrieden",
           "name": "Das Wrack der MS Gutfrieden",
           "kind": "realistic",
           "depthMeters": 20,
@@ -62,6 +63,7 @@
         },
         {
           "id": "fischkutter",
+          "illustration": "fischkutter",
           "name": "Der versunkene Fischkutter",
           "kind": "realistic",
           "depthMeters": 35,
@@ -89,6 +91,7 @@
         },
         {
           "id": "seegras-feld",
+          "illustration": "seegras-feld",
           "name": "Das Seegras-Feld",
           "kind": "realistic",
           "depthMeters": 12,
@@ -130,6 +133,7 @@
       "sites": [
         {
           "id": "hafenkeller",
+          "illustration": "hafenkeller",
           "name": "Die Hafenkeller von Bremen",
           "kind": "realistic",
           "depthMeters": 180,
@@ -157,6 +161,7 @@
         },
         {
           "id": "atlantis",
+          "illustration": "atlantis",
           "name": "Atlantis",
           "kind": "mythic",
           "depthMeters": 420,
@@ -184,6 +189,7 @@
         },
         {
           "id": "alte-bruecke",
+          "illustration": "alte-bruecke",
           "name": "Die alte Brücke",
           "kind": "realistic",
           "depthMeters": 650,
@@ -223,6 +229,7 @@
       "sites": [
         {
           "id": "wortfabrik",
+          "illustration": "wortfabrik",
           "name": "Die Wortfabrik",
           "kind": "mythic",
           "depthMeters": 1400,
@@ -250,6 +257,7 @@
         },
         {
           "id": "seegras-muehle",
+          "illustration": "seegras-muehle",
           "name": "Die Seegras-Mühle",
           "kind": "mythic",
           "depthMeters": 2800,
@@ -291,6 +299,7 @@
       "sites": [
         {
           "id": "maschinenraum",
+          "illustration": "maschinenraum",
           "name": "Der Maschinenraum",
           "kind": "mythic",
           "depthMeters": 4200,
@@ -318,6 +327,7 @@
         },
         {
           "id": "sprach-observatorium",
+          "illustration": "sprach-observatorium",
           "name": "Das Sprach-Observatorium",
           "kind": "mythic",
           "depthMeters": 5600,
@@ -357,6 +367,7 @@
       "sites": [
         {
           "id": "marianengraben",
+          "illustration": "marianengraben",
           "name": "Der Marianengraben",
           "kind": "realistic",
           "depthMeters": 10994,

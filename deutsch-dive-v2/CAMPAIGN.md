@@ -4,7 +4,7 @@
 
 **Wracks und Wörter** is a solo story mode for **DeutschDive only**. Its button sits in the lower-left footer, opposite **Zu DeutschCruise** in the lower-right footer. It is hidden in DeutschCruise, and switching modes leaves the story screen.
 
-Each site uses the existing Dive loop: a Lagebericht and German-only glossary, a Fundbriefing, seven deterministic prompts with the existing 25-second timer and scoring, then a Bergungs-Debriefing. The optional reading card is bundled static content; the game makes no runtime downloads.
+Each site uses the existing Dive loop: a Lagebericht and German-only glossary, a Fundbriefing, seven deterministic prompts with the existing 25-second timer and scoring, then a Bergungs-Debriefing. An original code-drawn pixel silhouette appears above the site name, report, and exercise on the map and briefing screen. The tan-framed scenes use the existing console dimensions and limited RPG-style palettes; no artwork or other assets are downloaded. The optional reading card is also bundled static content.
 
 There are no lives, fail states, daily locks, or skill gates. Any completed seven-answer survey unlocks the next site, including a survey with zero correct answers. A weak survey shows additional scaffolding and offers a second dive. Replays keep the best per-site correct-answer count.
 
@@ -23,6 +23,7 @@ npm run build
 The controller does **not** hard-code five segments, their names, or their site IDs. `segments` and each segment's `sites` can be replaced, reordered, expanded, or reduced. Each site needs:
 
 - a unique, stable `id` using lowercase letters, digits, and hyphens;
+- an `illustration` key registered in `campaign-art.js`, with unknown keys using the generic wreck fallback;
 - an internal `kind` and matching card type for content validation; these genre labels are not shown in the player UI;
 - a non-empty `categoryPool` containing existing game-category slugs;
 - a report, briefing, debrief, story find, exactly three glossary entries, and a sourced reading card with comprehension questions.

@@ -532,6 +532,16 @@ body[data-game-mode="cruise"] .gauge-rail {
 }
 #campaign-content { text-align: left; }
 #campaign-content h2, #campaign-content > h3 { text-align: center; }
+.campaign-site-art {
+  display: block;
+  height: auto;
+  background: #07101f;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.campaign-site-art-small { width: 180px; max-width: 100%; margin: 0 auto 10px; }
+.campaign-site-art-large { width: min(100%, 480px); margin: 0 auto 16px; }
+.campaign-site-exercise { color: var(--text); font-size: 0.72rem; line-height: 1.55; text-align: left; }
 .campaign-progress { color: var(--cyan); font-size: 0.8rem; font-weight: 700; line-height: 1.6; }
 .campaign-actions { justify-content: flex-start; }
 .campaign-segment { margin-top: 22px; }

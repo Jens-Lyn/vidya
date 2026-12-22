@@ -94,6 +94,7 @@
         else if (siteIds.has(site.id)) issues.push("Duplicate site id: " + site.id);
         else siteIds.add(site.id);
         text(site.name, siteLabel + " name");
+        text(site.illustration, siteLabel + " illustration");
         if (!["realistic", "mythic"].includes(site.kind)) issues.push(siteLabel + " kind must be realistic or mythic");
         if (!Number.isFinite(site.depthMeters) || site.depthMeters < 0) issues.push(siteLabel + " has invalid depthMeters");
         text(site.report, siteLabel + " report");

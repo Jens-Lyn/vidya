@@ -1116,6 +1116,14 @@ function campaignNode(tag, className, text) {
   return node;
 }
 
+function campaignIllustration(site, className) {
+  const canvas = campaignNode("canvas", className);
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", "Silhouette: " + site.name);
+  if (window.DD && DD.campaignArt) DD.campaignArt.drawSite(canvas, site);
+  return canvas;
+}
+
 function campaignAction(label, handler, disabled) {
   const button = campaignNode("button", "btn", label);
   button.type = "button";
@@ -1250,6 +1258,7 @@ function renderCampaignMap() {
     const list = campaignNode("div", "campaign-site-list");
     for (const status of statuses.filter((entry) => entry.segment.id === segment.id)) {
       const row = campaignNode("div", "campaign-site");
+      row.appendChild(campaignIllustration(status.site, "campaign-site-art campaign-site-art-small"));
       const button = campaignAction(status.site.name, () => openCampaignBriefing(status.site.id), !status.unlocked);
       button.classList.add("campaign-site-button");
       row.appendChild(button);
@@ -1259,6 +1268,7 @@ function renderCampaignMap() {
           ? "vermessen · beste Quote " + status.record.bestCorrect + "/" + CAMPAIGN.PROMPTS_PER_SITE + " · " + status.record.attempts + " Versuche"
           : "bereit";
       row.appendChild(campaignNode("p", "muted", status.site.depthMeters.toLocaleString("de-DE") + " m · " + stateLabel));
+      row.appendChild(campaignNode("p", "campaign-site-exercise", status.site.briefing));
       list.appendChild(row);
     }
     section.appendChild(list);
@@ -1271,6 +1281,7 @@ function renderCampaignBriefing(site) {
   const entry = CAMPAIGN.flatSites(CAMPAIGN_CONTENT).find((candidate) => candidate.site.id === site.id);
   el.campaignContent.appendChild(campaignNode("h2", "", site.name));
   el.campaignContent.appendChild(campaignNode("p", "campaign-site-meta", entry.segment.name + " · " + site.depthMeters.toLocaleString("de-DE") + " m"));
+  el.campaignContent.appendChild(campaignIllustration(site, "campaign-site-art campaign-site-art-large"));
   const report = campaignNode("section", "campaign-briefing-section");
   report.appendChild(campaignNode("h3", "", "Lagebericht"));
   report.appendChild(campaignNode("p", "lead", site.report));
