@@ -1,0 +1,375 @@
+{
+  "version": 1,
+  "title": "Wracks und Wörter",
+  "easterEggThreshold": 0.9,
+  "intro": {
+    "title": "Der Brief von Dr. Luise Brandt",
+    "text": "Ein Brief mit einer alten Karte führt dich zu den Tauchplätzen von Dr. Luise Brandt. Sie ist verschwunden. Nur ihr Tauchbuch und viele Wörter sind geblieben. Tauche von Ort zu Ort und bringe die Funde ins Archiv."
+  },
+  "ending": {
+    "title": "Der Marianengraben",
+    "text": "Am Grund des Marianengrabens findest du nicht Dr. Brandt, sondern deine eigene Sammlung. Der Sprachschatz ist dein Fundarchiv: jedes Wort, das du auf der Expedition gerettet hast. Alle Taucherinnen und Taucher erreichen dieses Ende."
+  },
+  "easterEgg": {
+    "word": "Ohrwurm",
+    "etymology": "Das Wort bezeichnet zunächst das Insekt. Der Name kommt von einem alten Irrtum. Man glaubte, dass das Tier in die Ohren der Menschen kriecht. Später wurde „Ohrwurm“ auch für eine Melodie benutzt, die im Kopf bleibt.",
+    "line": "Es gibt immer ein tieferes Wort. Die Expedition geht weiter.",
+    "teaser": "Sechster Tauchplatz: die Bibliothek unter dem Polareis. Das ist nur eine Koordinatenkarte, noch kein spielbarer Ort.",
+    "source": "Wolfgang Pfeifer et al., Etymologisches Wörterbuch des Deutschen, DWDS: „Ohrwurm“; eigene kurze Zusammenfassung.",
+    "license": "Fakten und eigene Zusammenfassung; Originaltext nicht übernommen. Rechte am Original: BBAW.",
+    "url": "https://www.dwds.de/wb/etymwb/Ohrwurm"
+  },
+  "segments": [
+    {
+      "id": "sonnenlichtzone",
+      "name": "Sonnenlichtzone",
+      "depth": "Grundwortschatz und Verben im Infinitiv",
+      "explanations": {},
+      "sites": [
+        {
+          "id": "ms-gutfrieden",
+          "illustration": "ms-gutfrieden",
+          "focus": "Grundwortschatz und Infinitive",
+          "name": "Das Wrack der MS Gutfrieden",
+          "kind": "realistic",
+          "depthMeters": 20,
+          "categoryPool": ["tiere", "obst", "lebensmittel", "b", "s", "sch"],
+          "report": "Das Schiff liegt im hellen Wasser. An Deck wachsen Algen. In den Kisten sind Obst und Lebensmittel. Du hörst leise Fische. Auf einer Kiste steht der Name MS Gutfrieden.",
+          "glossary": [
+            { "word": "das Wrack", "hint": "ein versunkenes Schiff" },
+            { "word": "schwimmen", "hint": "die Grundform eines Vollverbs" },
+            { "word": "sein", "hint": "ein Hilfsverb im Infinitiv" }
+          ],
+          "briefing": "Nenne Wörter aus dem Wrack und die Grundform von Voll- und Modalverben.",
+          "find": {
+            "title": "Das Tauchbuch",
+            "text": "Unter einer Kiste liegt das Tauchbuch von Dr. Brandt. Der letzte Eintrag lautet: „Ich habe den Sprachschatz gefunden. Er liegt in den Wörtern.“"
+          },
+          "debrief": "Du hast die Ladung gelesen. Jede richtige Antwort ist ein Fund für dein Archiv.",
+          "card": {
+            "type": "landgang",
+            "title": "Wörter von einer Speisekarte",
+            "text": "Brot · Butter · Käse · Apfel · Birne · Wasser. Diese kurzen Wörter stehen auf vielen deutschen Speisekarten. Du kannst sie auch an einem Marktstand lesen.",
+            "source": "Eigene Zusammenstellung alltäglicher deutscher Speisekartenwörter; kein Originaldokument kopiert.",
+            "license": "Eigener Lerntext für DeutschDive.",
+            "questions": ["Welche Wörter kannst du essen?", "Welches Wort kannst du trinken?"]
+          }
+        },
+        {
+          "id": "fischkutter",
+          "illustration": "fischkutter",
+          "focus": "Grundwortschatz und Infinitive",
+          "name": "Der versunkene Fischkutter",
+          "kind": "realistic",
+          "depthMeters": 35,
+          "categoryPool": ["tiere", "lebensmittel", "s", "sch", "b"],
+          "report": "Der kleine Kutter liegt schräg im Sand. Ein Netz hängt an der Reling. Du siehst Fische und eine Krabbe. Draußen weht ein starker Wind. Auf dem Deck steht eine Kiste mit Salz.",
+          "glossary": [
+            { "word": "das Netz", "hint": "damit fängt man Fische" },
+            { "word": "fischen", "hint": "ein Vollverb im Infinitiv" },
+            { "word": "haben", "hint": "ein Hilfsverb im Infinitiv" }
+          ],
+          "briefing": "Übe Wörter vom Kutter sowie das Vollverb fischen und das Modalverb müssen.",
+          "find": {
+            "title": "Der Stempel auf der Fischkiste",
+            "text": "Auf dem Holz stehen drei Wörter: „FRISCH · FISCH · FAST“. Darunter hat Dr. Brandt geschrieben: „Auch ein altes Wort kann noch frisch sein.“"
+          },
+          "debrief": "Der Kutter ist vermessen. Die Wörter aus dem Netz und von der Ladung bleiben in deinem Protokoll.",
+          "card": {
+            "type": "landgang",
+            "title": "Ein Anschlag am Hafen",
+            "text": "Fisch · Netz · Leine · Wind · Regen. Diese Wörter hören und lesen Fischer an der Küste. „Die Leine ist nass.“ „Der Wind ist stark.“",
+            "source": "Eigener Lerntext mit alltäglichen Wörtern aus der deutschen Fischerei; kein Originalanschlag kopiert.",
+            "license": "Eigener Lerntext für DeutschDive.",
+            "questions": ["Was ist bei starkem Wind nass?", "Womit fängt man Fische?"]
+          }
+        },
+        {
+          "id": "seegras-feld",
+          "illustration": "seegras-feld",
+          "focus": "Grundwortschatz und Infinitive",
+          "name": "Das Seegras-Feld",
+          "kind": "realistic",
+          "depthMeters": 12,
+          "categoryPool": ["tiere", "b", "s", "sch"],
+          "report": "Hier wächst langes Seegras auf dem Sand. Kleine Fische schwimmen zwischen den Blättern. Eine Krabbe geht langsam über den Boden. Das Wasser ist klar und noch warm.",
+          "glossary": [
+            { "word": "das Seegras", "hint": "eine Pflanze im Meer" },
+            { "word": "wachsen", "hint": "ein Vollverb im Infinitiv" },
+            { "word": "werden", "hint": "ein Hilfsverb im Infinitiv" }
+          ],
+          "briefing": "Nenne Naturwörter und die Grundformen von wachsen und wollen.",
+          "find": {
+            "title": "Die Tafel im Seegras",
+            "text": "An einem alten Pfahl hängt eine kleine Tafel: „Hier wohnen viele. Schau genau.“ Dr. Brandt hat einen Fisch dazugezeichnet."
+          },
+          "debrief": "Du hast das kleine Ökosystem beschrieben. Auch ein ruhiger Tauchgang bringt neue Wörter.",
+          "card": {
+            "type": "landgang",
+            "title": "Kurzer Naturführer",
+            "text": "Seegras · Fisch · Krabbe · Sand · Wasser. „Das Seegras ist grün.“ „Die Krabbe lebt auf dem Sand.“ So beschreibt man einen Ort mit wenigen Sätzen.",
+            "source": "Eigener Lerntext über ein norddeutsches Seegras-Feld; keine fremde Publikation übernommen.",
+            "license": "Eigener Lerntext für DeutschDive.",
+            "questions": ["Welche Farbe hat das Seegras im Text?", "Wo lebt die Krabbe?"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "daemmerzone",
+      "name": "Dämmerzone",
+      "depth": "Konjugierte Verben, Adjektivgrundform und Wortarten",
+      "explanations": {},
+      "sites": [
+        {
+          "id": "hafenkeller",
+          "illustration": "hafenkeller",
+          "focus": "Konjugierte Verben, Adjektivgrundform und Wortarten",
+          "name": "Die Hafenkeller von Bremen",
+          "kind": "realistic",
+          "depthMeters": 180,
+          "report": "Unter dem alten Hafen liegen mehrere Keller. Das Wasser steht hoch in den Räumen. Auf den Kisten sind noch Wörter zu lesen. Eine Lampe zeigt dir den Weg. An der Wand hängt ein alter Schlüssel.",
+          "glossary": [
+            { "word": "sein", "hint": "ein Hilfsverb" },
+            { "word": "haben", "hint": "ein Hilfsverb" },
+            { "word": "alt", "hint": "ein Adjektiv in der Grundform" }
+          ],
+          "briefing": "Nenne Wörter, setze Verbformen ein und finde Verb, Substantiv und Adjektiv. Kategoriziere zum Schluss die Grundformen.",
+          "find": {
+            "title": "Der Kistenaufdruck",
+            "text": "„Ich bin im Keller. Du hast den Schlüssel. Der Keller ist alt.“ Die Verben stehen in passenden Formen. „Alt“ ist die Grundform des Adjektivs."
+          },
+          "debrief": "Du hast Verben konjugiert, Wortarten erkannt und Grundformen kategorisiert. Deine Funde bleiben im Protokoll.",
+          "card": {
+            "type": "landgang",
+            "title": "Schilder im Hafen",
+            "text": "Ausgang → rechts. Bäckerei → links. Hafen → geradeaus. Vorsicht: nasse Treppe! „Der Weg ist nass.“ „Die Treppe ist alt.“",
+            "source": "Eigene Zusammenstellung typischer deutscher Hafen- und Ladenbeschriftungen; kein konkretes Schild kopiert.",
+            "license": "Eigener Lerntext für DeutschDive.",
+            "questions": ["Was ist nass?", "Was ist alt?"]
+          }
+        },
+        {
+          "id": "atlantis",
+          "illustration": "atlantis",
+          "focus": "Modal- und Vollverben, Adjektivgrundform und Wortarten",
+          "name": "Atlantis",
+          "kind": "mythic",
+          "depthMeters": 420,
+          "report": "Vor dir liegen die Reste von Atlantis. Breite Straßen führen zu runden Häusern. Auf einem Markt stehen noch Kisten und Tassen. An einem Turm hängt ein Schild. Das Wasser bewegt die alten Türen.",
+          "glossary": [
+            { "word": "werden", "hint": "ein Hilfsverb" },
+            { "word": "müssen", "hint": "ein Modalverb" },
+            { "word": "groß", "hint": "ein Adjektiv in der Grundform" }
+          ],
+          "briefing": "Übe Modal- und Vollverben, finde die Wortarten und kategorisiere die Grundformen.",
+          "find": {
+            "title": "Der Stein am Turm",
+            "text": "„Du bist im Turm. Ihr habt den Schlüssel. Sie werden den Markt finden.“ Die Verben stehen in passenden Formen."
+          },
+          "debrief": "Du hast Verben konjugiert, Wortarten erkannt und Grundformen kategorisiert. Atlantis ist jetzt ein Wortfeld.",
+          "card": {
+            "type": "legende",
+            "title": "Der Bericht über Atlantis",
+            "text": "„Atlantis hat breite Straßen und große Häuser. Die Menschen kommen mit Schiffen zum Markt. Später bedeckt das Wasser die Stadt.“",
+            "source": "Fiktive Spielquelle: ein alter Bericht über Atlantis.",
+            "license": "Eigener Text; die Quelle gehört ausdrücklich zur Spielhandlung.",
+            "questions": ["Was bedeckte später die Stadt?", "Wohin kamen die Menschen mit Schiffen?"]
+          }
+        },
+        {
+          "id": "alte-bruecke",
+          "illustration": "alte-bruecke",
+          "focus": "Verbphrasen, Adjektivgrundform und Wortarten",
+          "name": "Die alte Brücke",
+          "kind": "realistic",
+          "depthMeters": 650,
+          "report": "Die Brücke geht über eine tiefe Schlucht. Ein Teil liegt im Wasser. Auf der anderen Seite steht ein Haus. Unter der Brücke schwimmen Fische. An einem Stein ist eine Inschrift.",
+          "glossary": [
+            { "word": "müssen", "hint": "ein Modalverb" },
+            { "word": "sein", "hint": "ein Hilfsverb" },
+            { "word": "klein", "hint": "ein Adjektiv in der Grundform" }
+          ],
+          "briefing": "Finde auch ganze Verbphrasen mit Modal- und Hilfsverben und kategorisiere die Grundformen.",
+          "find": {
+            "title": "Die Brückentafel",
+            "text": "„Wir sind an der Brücke. Ich habe die Inschrift gelesen. Du wirst den Weg finden.“ Die Verben stehen in passenden Formen."
+          },
+          "debrief": "Du hast auch Verbphrasen mit Modal- und Hilfsverben erkannt. Die Brücke trägt jetzt deine Wörter.",
+          "card": {
+            "type": "landgang",
+            "title": "Eine Tafel an einer Brücke",
+            "text": "Alte Brücke · Fußweg · Fluss · Vorsicht. „Wir sind an der Brücke.“ „Der Fußweg ist gesperrt.“ „Der Fluss ist kalt.“",
+            "source": "Eigener Lerntext nach dem Stil deutscher Brücken- und Wegweiser; keine reale Inschrift behauptet.",
+            "license": "Eigener Lerntext für DeutschDive.",
+            "questions": ["Was ist gesperrt?", "Was ist kalt?"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitternachtzone",
+      "name": "Mitternachtzone",
+      "depth": "Lesen und Verstehen",
+      "explanations": {},
+      "sites": [
+        {
+          "id": "wortfabrik",
+          "illustration": "wortfabrik",
+          "focus": "Lesen und Verstehen",
+          "name": "Die Wortfabrik",
+          "kind": "mythic",
+          "depthMeters": 1400,
+          "report": "In der Dunkelheit siehst du große Räder aus Buchstaben. An einem Band liegen Wortteile. Sie werden zu neuen Wörtern verbunden. Eine Maschine poliert ein altes Adjektiv. Auf einem Schild steht: Wortfabrik.",
+          "glossary": [
+            { "word": "das Rad", "hint": "ein rundes Teil einer Maschine" },
+            { "word": "das Band", "hint": "hier bewegt es die Wortteile" },
+            { "word": "verbinden", "hint": "zwei Teile zusammenbringen" }
+          ],
+          "briefing": "Lies den Text über die Wortfabrik und wähle die passende Antwort.",
+          "find": {
+            "title": "Das Rezept der Wortfabrik",
+            "text": "An der Maschine steht: „Erst die Teile, dann das Wort.“ Im Protokoll steht: „Arbeit und Zeit werden zu Arbeitszeit. Die fertigen Wörter liegen in Kisten.“"
+          },
+          "debrief": "Die Werkstatt läuft wieder. Du hast den Text gelesen und die wichtigsten Informationen gefunden.",
+          "card": {
+            "type": "legende",
+            "title": "Das Werkstattprotokoll",
+            "text": "„Heute verbinden die Arbeiter Wort und Schatz zu Wortschatz. Dann polieren sie die Wörter und legen sie in Kisten.“ So lautet der Bericht von der ersten Schicht.",
+            "source": "Fiktive Spielquelle: Werkstattprotokoll der Wortfabrik, Jahr unbekannt.",
+            "license": "Eigener Text; die Quelle gehört ausdrücklich zur Spielhandlung.",
+            "questions": ["Welche zwei Wörter werden verbunden?", "Was machen die Arbeiter mit den fertigen Wörtern?"]
+          }
+        },
+        {
+          "id": "seegras-muehle",
+          "illustration": "seegras-muehle",
+          "focus": "Lesen und Verstehen",
+          "name": "Die Seegras-Mühle",
+          "kind": "mythic",
+          "depthMeters": 2800,
+          "report": "Meeresleute bauen eine echte Mühle am Meeresgrund. Sie ziehen Seegras auf kleinen Feldern. Sie ernten die Pflanzen und füllen die Säcke. Die Mühle mahlt das Seegras zu feinem Pulver. Aus dem Pulver backen die Meeresleute Brot.",
+          "glossary": [
+            { "word": "die Meeresleute", "hint": "Menschen, die im Meer leben" },
+            { "word": "das Seegrasfeld", "hint": "ein Feld mit Seegras" },
+            { "word": "mahlen", "hint": "zu kleinen Stücken oder Pulver machen" }
+          ],
+          "briefing": "Lies den Arbeitsablauf in der Mühle und wähle die passende Antwort.",
+          "find": {
+            "title": "Das Mühlbuch",
+            "text": "Im Buch stehen die Arbeitsschritte: „Feld – Ernte – Sack – Mühle – Brot.“ Daneben steht: „Zuerst pflanzen, dann ernten, mahlen und backen.“"
+          },
+          "debrief": "Die Mühle mahlt jetzt Seegras. Du hast den Weg vom Feld bis zum Brot mit deutschen Wörtern begleitet.",
+          "card": {
+            "type": "legende",
+            "title": "Vom Seegrasfeld zum Brot",
+            "text": "„Zuerst pflanzen wir das Seegras. Dann ernten wir es und tragen die Säcke zur Mühle. Das Pulver wird zu Teig. Am Ende backen wir Brot.“",
+            "source": "Eigener Lerntext über die fiktiven Meeresleute; keine reale Kultur behauptet.",
+            "license": "Eigener Text für DeutschDive.",
+            "questions": ["Was machen die Meeresleute mit dem Seegras?", "Was backen sie aus dem Pulver?"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "abyssalzone",
+      "name": "Abyssalzone",
+      "depth": "Wortherkunft und Etymologie",
+      "explanations": {},
+      "sites": [
+        {
+          "id": "maschinenraum",
+          "illustration": "maschinenraum",
+          "focus": "Etymologie: Wortfamilien und germanische Verwandtschaft",
+          "name": "Der Maschinenraum",
+          "kind": "mythic",
+          "depthMeters": 4200,
+          "report": "Der Raum ist groß und still. In der Mitte steht eine Maschine aus alten Tasten. Ihre Rohre tragen kleine Wörter. Du drückst eine Taste. Ein Licht geht an. Dann hörst du eine Stimme.",
+          "glossary": [
+            { "word": "die Etymologie", "hint": "die Lehre von der Wortherkunft" },
+            { "word": "die Wortfamilie", "hint": "Wörter mit gemeinsamer Herkunft" },
+            { "word": "das Suffix", "hint": "ein Wortteil am Ende, zum Beispiel -er" }
+          ],
+          "briefing": "Wähle das Wortpaar oder Wort, das zur gleichen Wortfamilie gehört.",
+          "find": {
+            "title": "Die letzte Aufnahme",
+            "text": "Dr. Brandts Stimme sagt: „Die Maschine läuft mit Wörtern. Du hast ihre Verwandten gefunden. Ich habe den Sprachschatz fast erreicht. Such weiter.“"
+          },
+          "debrief": "Die Maschine hat lange genug gelaufen. Du hast Wortfamilien erkannt und die letzte Nachricht vollständig gehört.",
+          "card": {
+            "type": "legende",
+            "title": "Das Handbuch der Wortmaschine",
+            "text": "„Ohr und Ohrwurm gehören zusammen. Auch Mutter und mother haben eine gemeinsame Herkunft. Wer die Verwandten kennt, versteht die alten Wörter besser.“",
+            "source": "Fiktive Spielquelle: Handbuch des Maschinenraums von Dr. Luise Brandt.",
+            "license": "Eigener Text; die Quelle gehört ausdrücklich zur Spielhandlung.",
+            "questions": ["Welche zwei Wörter gehören zusammen?", "Was haben Mutter und mother gemeinsam?"]
+          }
+        },
+        {
+          "id": "sprach-observatorium",
+          "illustration": "sprach-observatorium",
+          "focus": "Etymologie: griechische und lateinische Wortherkunft",
+          "name": "Das Sprach-Observatorium",
+          "kind": "mythic",
+          "depthMeters": 5600,
+          "report": "Eine Kuppel aus Glas steht auf dem Boden. Durch sie siehst du keine Sterne, sondern schwebende Wörter. Ein Fernrohr zeigt auf ein kleines Licht. Neben der Tür steht ein Notizbuch. Drinnen ist es warm.",
+          "glossary": [
+            { "word": "griechisch", "hint": "die Sprache vieler Fachwörter" },
+            { "word": "lateinisch", "hint": "eine weitere klassische Sprache" },
+            { "word": "das Lehnwort", "hint": "ein Wort aus einer anderen Sprache" }
+          ],
+          "briefing": "Entscheide, welche griechische oder lateinische Herkunft zum Wort passt.",
+          "find": {
+            "title": "Die Notiz am Fernrohr",
+            "text": "„Teleskop kommt aus dem Griechischen. Auch Archiv hat eine griechische Wurzel. Die alten Wörter zeigen dir den Weg nach unten.“"
+          },
+          "debrief": "Das Observatorium hat den Weg zum Archiv gezeigt. Du hast die Herkunft der Wörter erkannt.",
+          "card": {
+            "type": "legende",
+            "title": "Der Sternkatalog der Wörter",
+            "text": "„Teleskop bedeutet fern sehen. Observatorium kommt von beobachten. Etymologie erzählt, woher ein Wort kommt.“",
+            "source": "Fiktive Spielquelle: Sternkatalog des Sprach-Observatoriums.",
+            "license": "Eigener Text; die Quelle gehört ausdrücklich zur Spielhandlung.",
+            "questions": ["Was bedeutet Teleskop?", "Was erzählt die Etymologie?"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hadopelagial",
+      "name": "Hadopelagial",
+      "depth": "Der Höhepunkt der Expedition",
+      "explanations": {},
+      "sites": [
+        {
+          "id": "marianengraben",
+          "illustration": "marianengraben",
+          "focus": "Story-Climax: Leseverstehen und Etymologie",
+          "name": "Der Marianengraben",
+          "kind": "realistic",
+          "depthMeters": 10994,
+          "report": "Der Marianengraben liegt im Pazifik. Er ist der tiefste bekannte Graben im Meer. Dein Licht erreicht den Boden. Zwischen den Steinen liegen alte Wörter. Auf einem Tisch steht Dr. Brandts Tauchbuch.",
+          "glossary": [
+            { "word": "der Graben", "hint": "eine tiefe Senke im Meeresboden" },
+            { "word": "der Pazifik", "hint": "ein großer Ozean" },
+            { "word": "der Boden", "hint": "die unterste Fläche" }
+          ],
+          "briefing": "Verbinde den Marianengraben, den Sprachschatz und die letzte Seite des Tauchbuchs.",
+          "find": {
+            "title": "Die letzte Seite",
+            "text": "Hier endet Dr. Brandts Tauchbuch. Die letzte Seite ist noch leer. Sie gehört jetzt deinem eigenen Fundarchiv."
+          },
+          "debrief": "Der Marianengraben ist vermessen. Öffne das Tauchbuch und sieh dir deinen Sprachschatz an.",
+          "card": {
+            "type": "landgang",
+            "title": "Der tiefste Graben im Meer",
+            "text": "Der Marianengraben liegt im westlichen Pazifik, östlich der Marianen. Seine tiefste bekannte Stelle heißt Challengertief. Dort ist es dunkel und der Druck ist sehr hoch.",
+            "source": "Eigener Lerntext über den Marianengraben; kein Originaltext übernommen.",
+            "license": "Eigener Lerntext für DeutschDive.",
+            "questions": ["In welchem Ozean liegt der Marianengraben?", "Wie heißt die tiefste bekannte Stelle?"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "ms-gutfrieden": {
+    "questions": [
+      { "type": "bank", "category": "tiere", "prompt": "Nenne ein Tier, das im Meer lebt.", "explanation": "Meerstiere gehören zum Grundwortschatz am Wrack." },
+      { "type": "bank", "category": "obst", "prompt": "Nenne eine Obstsorte aus der Ladung.", "explanation": "Obst war ein Teil der Ladung der MS Gutfrieden." },
+      { "type": "bank", "category": "lebensmittel", "prompt": "Nenne ein Lebensmittel aus der Ladung.", "explanation": "Brot, Käse und Butter sind Beispiele für Lebensmittel." },
+      { "type": "bank", "category": "b", "prompt": "Nenne ein deutsches Wort mit B.", "explanation": "Achte auf den Anfangsbuchstaben B." },
+      { "type": "bank", "category": "s", "prompt": "Nenne ein deutsches Wort mit S.", "explanation": "Achte auf den Anfangsbuchstaben S." },
+      { "type": "typed", "prompt": "Nenne den Infinitiv von „schwimmt“.", "answers": ["schwimmen"], "points": 15, "explanation": "Schwimmen ist ein Vollverb. Der Infinitiv ist seine unveränderte Grundform." },
+      { "type": "typed", "prompt": "Nenne den Infinitiv von „kann“.", "answers": ["können"], "points": 15, "explanation": "Können ist ein Modalverb. Im Infinitiv heißt es können." }
+    ]
+  },
+  "fischkutter": {
+    "questions": [
+      { "type": "bank", "category": "tiere", "prompt": "Nenne ein Tier, das ein Fischer fangen könnte.", "explanation": "Fische und andere Meerstiere passen zum Fischkutter." },
+      { "type": "bank", "category": "lebensmittel", "prompt": "Nenne ein Lebensmittel, das an Bord sein könnte.", "explanation": "Zur Arbeit auf dem Kutter gehören auch Wörter für Essen und Trinken." },
+      { "type": "bank", "category": "s", "prompt": "Nenne ein Wort mit S, das zum Hafen passt.", "explanation": "Salz und Schiff sind Beispiele für Wörter mit S." },
+      { "type": "bank", "category": "sch", "prompt": "Nenne ein Wort mit „sch“.", "explanation": "Fisch und Schiff enthalten die Buchstaben „sch“." },
+      { "type": "bank", "category": "b", "prompt": "Nenne ein Wort mit B, das zum Boot passt.", "explanation": "Boot und Boden sind Beispiele für Wörter mit B." },
+      { "type": "typed", "prompt": "Nenne den Infinitiv von „fischt“.", "answers": ["fischen"], "points": 15, "explanation": "Fischen ist ein Vollverb im Infinitiv." },
+      { "type": "typed", "prompt": "Nenne den Infinitiv von „muss“.", "answers": ["müssen"], "points": 15, "explanation": "Müssen ist ein Modalverb. Die Grundform lautet müssen." }
+    ]
+  },
+  "seegras-feld": {
+    "questions": [
+      { "type": "bank", "category": "tiere", "prompt": "Nenne ein Tier aus dem Seegras-Feld.", "explanation": "Fische und Krabben leben im Seegras." },
+      { "type": "bank", "category": "b", "prompt": "Nenne ein Wort mit B aus der Natur.", "explanation": "Blume und Baum sind Beispiele für Naturwörter mit B." },
+      { "type": "bank", "category": "s", "prompt": "Nenne ein Wort mit S aus dem Meer.", "explanation": "Seegras und Sand passen zum Ort." },
+      { "type": "bank", "category": "sch", "prompt": "Nenne ein Wort mit „sch“ aus dem Wasser.", "explanation": "Fisch und Schiff passen zum Wasser." },
+      { "type": "bank", "category": "tiere", "prompt": "Nenne noch ein anderes Tier aus dem Meer.", "explanation": "Wiederhole den Wortschatz mit einem neuen Tier." },
+      { "type": "typed", "prompt": "Nenne den Infinitiv von „wächst“.", "answers": ["wachsen"], "points": 15, "explanation": "Wachsen ist ein Vollverb. Seine Grundform ist wachsen." },
+      { "type": "typed", "prompt": "Nenne den Infinitiv von „will“.", "answers": ["wollen"], "points": 15, "explanation": "Wollen ist ein Modalverb im Infinitiv." }
+    ]
+  },
+  "hafenkeller": {
+    "questions": [
+      { "type": "bank", "category": "modalverb", "prompt": "Nenne ein Modalverb in der Grundform.", "explanation": "Können, müssen und wollen sind Modalverben in der Grundform." },
+      { "type": "typed", "prompt": "Ergänze: ich ___ (sein).", "answers": ["bin"], "points": 30, "explanation": "Sein ist ein Hilfsverb: ich bin." },
+      { "type": "typed", "prompt": "Schreib die Grundform des Adjektivs „alte“.", "answers": ["alt"], "points": 15, "explanation": "Die Grundform ohne Deklinationsendung lautet alt." },
+      { "type": "find", "target": "verb", "prompt": "Finde das Verb", "instruction": "Klicke das konjugierte Verb an.", "sentence": "Die alte Kiste liegt im Keller.", "answer": ["liegt"], "points": 30, "explanation": "„Liegt“ ist das konjugierte Verb. „Alt“ beschreibt die Kiste." },
+      { "type": "find", "target": "noun", "prompt": "Finde das Substantiv", "instruction": "Klicke das Substantiv an.", "sentence": "Du hast den Schlüssel.", "answer": ["Schlüssel"], "points": 30, "explanation": "„Schlüssel“ ist das Substantiv. „Hast“ ist das Verb." },
+      { "type": "find", "target": "adjective", "prompt": "Finde das Adjektiv", "instruction": "Klicke das Adjektiv an.", "sentence": "Der Keller ist kalt.", "answer": ["kalt"], "points": 30, "explanation": "„Kalt“ beschreibt den Keller und ist hier ein Adjektiv in der Grundform." },
+      { "type": "categorize", "prompt": "Verb, Substantiv oder Adjektiv?", "instruction": "Wähle für jedes Wort eine Kategorie.", "words": [
+        { "word": "lesen", "category": "verb" },
+        { "word": "haben", "category": "verb" },
+        { "word": "Kiste", "category": "noun" },
+        { "word": "alt", "category": "adjective" }
+      ], "points": 30, "explanation": "Lesen und haben sind Verben; Kiste ist ein Substantiv; alt ist ein Adjektiv." }
+    ]
+  },
+  "atlantis": {
+    "questions": [
+      { "type": "bank", "category": "adjektive", "prompt": "Nenne ein Adjektiv in der Grundform.", "explanation": "Groß, schön und breit sind Adjektive in der Grundform." },
+      { "type": "typed", "prompt": "Ergänze: du ___ (müssen).", "answers": ["musst"], "points": 30, "explanation": "Müssen ist ein Modalverb: du musst." },
+      { "type": "typed", "prompt": "Schreib die Grundform des Adjektivs „großes“.", "answers": ["groß"], "points": 15, "explanation": "Die Grundform ohne Deklinationsendung lautet groß." },
+      { "type": "find", "target": "verb", "prompt": "Finde das Verb", "instruction": "Klicke das konjugierte Verb an.", "sentence": "Du bist im alten Turm.", "answer": ["bist"], "points": 30, "explanation": "„Bist“ ist die konjugierte Form von sein. „Alten“ ist ein Adjektiv." },
+      { "type": "find", "target": "noun", "prompt": "Finde das Substantiv", "instruction": "Klicke das Substantiv an.", "sentence": "Du siehst den Markt.", "answer": ["Markt"], "points": 30, "explanation": "„Markt“ ist das Substantiv. „Siehst“ ist das Verb." },
+      { "type": "find", "target": "adjective", "prompt": "Finde das Adjektiv", "instruction": "Klicke das Adjektiv an.", "sentence": "Die Straßen sind breit.", "answer": ["breit"], "points": 30, "explanation": "„Breit“ beschreibt die Straßen und steht hier in der Grundform." },
+      { "type": "categorize", "prompt": "Verb, Substantiv oder Adjektiv?", "instruction": "Wähle für jedes Wort eine Kategorie.", "words": [
+        { "word": "schwimmen", "category": "verb" },
+        { "word": "werden", "category": "verb" },
+        { "word": "König", "category": "noun" },
+        { "word": "schön", "category": "adjective" }
+      ], "points": 30, "explanation": "Schwimmen und werden sind Verben; König ist ein Substantiv; schön ist ein Adjektiv." }
+    ]
+  },
+  "alte-bruecke": {
+    "questions": [
+      { "type": "bank", "category": "modalverb", "prompt": "Nenne ein Modalverb, das in einer Verbphrase vorkommen kann.", "explanation": "Modalverben wie müssen, können und wollen können zusammen mit einem Vollverb stehen." },
+      { "type": "typed", "prompt": "Ergänze: du ___ (werden).", "answers": ["wirst"], "points": 30, "explanation": "Werden ist ein Hilfsverb: du wirst." },
+      { "type": "find", "target": "verb", "prompt": "Finde das Verb", "instruction": "Klicke die ganze Verbphrase mit dem Modalverb an.", "sentence": "Du musst die alte Brücke finden.", "answer": ["musst", "finden"], "points": 30, "explanation": "„Musst … finden“ ist die Verbphrase mit dem Modalverb müssen und dem Vollverb finden." },
+      { "type": "find", "target": "verb", "prompt": "Finde das Verb", "instruction": "Klicke die ganze Verbphrase mit dem Hilfsverb an.", "sentence": "Wir sind über den Fluss gegangen.", "answer": ["sind", "gegangen"], "points": 30, "explanation": "„Sind … gegangen“ besteht aus dem Hilfsverb sein und dem Partizip gegangen." },
+      { "type": "find", "target": "noun", "prompt": "Finde das Substantiv", "instruction": "Klicke das Substantiv an.", "sentence": "Die Inschrift bleibt lesbar.", "answer": ["Inschrift"], "points": 30, "explanation": "„Inschrift“ ist das Substantiv. „Lesbar“ ist ein Adjektiv." },
+      { "type": "find", "target": "adjective", "prompt": "Finde das Adjektiv", "instruction": "Klicke das Adjektiv an.", "sentence": "Der Fluss ist tief.", "answer": ["tief"], "points": 30, "explanation": "„Tief“ beschreibt den Fluss und steht hier in der Grundform." },
+      { "type": "categorize", "prompt": "Verb, Substantiv oder Adjektiv?", "instruction": "Wähle für jedes Wort eine Kategorie.", "words": [
+        { "word": "gehen", "category": "verb" },
+        { "word": "haben", "category": "verb" },
+        { "word": "Brücke", "category": "noun" },
+        { "word": "klein", "category": "adjective" }
+      ], "points": 30, "explanation": "Gehen und haben sind Verben; Brücke ist ein Substantiv; klein ist ein Adjektiv." }
+    ]
+  },
+  "wortfabrik": {
+    "readingPassage": "Die Wortfabrik liegt tief im Meer. An einem Band liegen Wortteile. Die Arbeiter verbinden Arbeit und Zeit zu Arbeitszeit. Aus klein wird kleiner. Am Ende polieren sie die Wörter und legen sie in Kisten.",
+    "questions": [
+      { "type": "choice", "prompt": "Wo liegt die Wortfabrik?", "options": ["Tief im Meer", "Auf einem Berg", "In einer Wüste"], "answer": "Tief im Meer", "points": 30, "explanation": "Der erste Satz sagt: Die Wortfabrik liegt tief im Meer." },
+      { "type": "choice", "prompt": "Was liegt auf dem Band?", "options": ["Fische", "Wortteile", "Steine"], "answer": "Wortteile", "points": 30, "explanation": "Auf dem Band liegen Wortteile." },
+      { "type": "choice", "prompt": "Welches Wort entsteht aus „Arbeit“ und „Zeit“?", "options": ["Arbeitslosigkeit", "Zeitarbeit", "Arbeitszeit"], "answer": "Arbeitszeit", "points": 30, "explanation": "Arbeit und Zeit werden zu Arbeitszeit verbunden." },
+      { "type": "choice", "prompt": "Was passiert mit „klein“ im Text?", "options": ["Es wird kleiner", "Es wird größer", "Es verschwindet"], "answer": "Es wird kleiner", "points": 30, "explanation": "Im Text steht: Aus klein wird kleiner." },
+      { "type": "choice", "prompt": "Was machen die Arbeiter am Ende?", "options": ["Sie verkaufen die Wörter.", "Sie polieren die Wörter und legen sie in Kisten.", "Sie verbrennen die Wörter."], "answer": "Sie polieren die Wörter und legen sie in Kisten.", "points": 30, "explanation": "Am Ende polieren die Arbeiter die Wörter und legen sie in Kisten." },
+      { "type": "choice", "prompt": "Was liegt am Ende in den Kisten?", "options": ["Die polierten Wörter", "Die alten Räder", "Die leeren Säcke"], "answer": "Die polierten Wörter", "points": 30, "explanation": "Am Ende legen die Arbeiter die polierten Wörter in Kisten." },
+      { "type": "choice", "prompt": "Worum geht es in dem Text?", "options": ["Um den Fang von Fischen", "Um den Bau von Schiffen", "Um die Herstellung von Wörtern"], "answer": "Um die Herstellung von Wörtern", "points": 30, "explanation": "Der Text beschreibt, wie in der Fabrik Wörter verbunden und poliert werden." }
+    ]
+  },
+  "seegras-muehle": {
+    "readingPassage": "Die Meeresleute pflanzen Seegras auf kleinen Feldern. Sie ernten es und tragen die Säcke zur Mühle. Dort wird das Seegras zu feinem Pulver gemahlen. Aus dem Pulver machen sie Teig. Am Ende backen sie Brot.",
+    "questions": [
+      { "type": "choice", "prompt": "Was pflanzen die Meeresleute?", "options": ["Brot", "Seegras", "Steine"], "answer": "Seegras", "points": 30, "explanation": "Die Meeresleute pflanzen Seegras auf kleinen Feldern." },
+      { "type": "choice", "prompt": "Wohin tragen sie die Säcke?", "options": ["Zur Mühle", "Zum Hafen", "Ins Archiv"], "answer": "Zur Mühle", "points": 30, "explanation": "Nach der Ernte tragen sie die Säcke zur Mühle." },
+      { "type": "choice", "prompt": "Was entsteht in der Mühle?", "options": ["Neues Glas", "Feines Pulver", "Kleine Fische"], "answer": "Feines Pulver", "points": 30, "explanation": "Das Seegras wird zu feinem Pulver gemahlen." },
+      { "type": "choice", "prompt": "Was machen die Meeresleute aus dem Pulver?", "options": ["Teig", "Salz", "Ein Netz"], "answer": "Teig", "points": 30, "explanation": "Aus dem Pulver machen die Meeresleute Teig." },
+      { "type": "choice", "prompt": "Was backen sie am Ende?", "options": ["Steine", "Seegras", "Brot"], "answer": "Brot", "points": 30, "explanation": "Am Ende backen die Meeresleute Brot." },
+      { "type": "choice", "prompt": "Welcher Schritt kommt vor dem Mahlen?", "options": ["Das Backen", "Die Ernte", "Das Lesen"], "answer": "Die Ernte", "points": 30, "explanation": "Erst wird das Seegras geerntet, dann in der Mühle gemahlen." },
+      { "type": "choice", "prompt": "Welche Reihenfolge stimmt?", "options": ["Backen – pflanzen – ernten – mahlen", "Pflanzen – ernten – mahlen – backen", "Mahlen – backen – pflanzen – ernten"], "answer": "Pflanzen – ernten – mahlen – backen", "points": 30, "explanation": "Der Text folgt der Reihenfolge Pflanzen, Ernten, Mahlen und Backen." }
+    ]
+  },
+  "maschinenraum": {
+    "questions": [
+      { "type": "choice", "prompt": "Welche zwei Wörter sind etymologisch miteinander verwandt?", "options": ["Ohr – Ohrwurm", "Ohr – Fenster", "Wurm – Tisch", "Ohr – Lampe"], "answer": "Ohr – Ohrwurm", "points": 60, "explanation": "Ohrwurm enthält Ohr. Der Name beruht auf dem alten Irrtum, das Insekt krieche ins Ohr." },
+      { "type": "choice", "prompt": "Welches Wortpaar gehört zur gleichen germanischen Wortfamilie?", "options": ["Mutter – Vater", "Mutter – mother", "Mutter – Wasser", "Mutter – Tag"], "answer": "Mutter – mother", "points": 60, "explanation": "Deutsch Mutter und englisch mother haben eine gemeinsame germanische Herkunft." },
+      { "type": "choice", "prompt": "Welches Wortpaar gehört zur gleichen germanischen Wortfamilie?", "options": ["Wasser – Wald", "Wasser – Feuer", "Wasser – water", "Wasser – Stein"], "answer": "Wasser – water", "points": 60, "explanation": "Deutsch Wasser und englisch water sind germanische Verwandte." },
+      { "type": "choice", "prompt": "Welches Wortpaar gehört zur gleichen germanischen Wortfamilie?", "options": ["Haus – Maus", "Haus – house", "Haus – Tisch", "Haus – Baum"], "answer": "Haus – house", "points": 60, "explanation": "Deutsch Haus und englisch house sind germanische Verwandte; Haus und Maus sind es nicht." },
+      { "type": "choice", "prompt": "Welches Wortpaar gehört zur gleichen germanischen Wortfamilie?", "options": ["Brot – Tisch", "Brot – Wasser", "Brot – bread", "Brot – Fenster"], "answer": "Brot – bread", "points": 60, "explanation": "Deutsch Brot und englisch bread haben eine gemeinsame germanische Herkunft." },
+      { "type": "choice", "prompt": "Welches Wortpaar gehört zur gleichen germanischen Wortfamilie?", "options": ["Tag – Fenster", "Tag – Wasser", "Tag – day", "Tag – Lampe"], "answer": "Tag – day", "points": 60, "explanation": "Deutsch Tag und englisch day sind germanische Verwandte." },
+      { "type": "choice", "prompt": "Welches Wort gehört zur Wortfamilie von „arbeiten“?", "options": ["Fenster", "Meer", "schnell", "Arbeiter"], "answer": "Arbeiter", "points": 60, "explanation": "Arbeiter wird mit dem Suffix -er vom Verb arbeiten abgeleitet." }
+    ]
+  },
+  "sprach-observatorium": {
+    "questions": [
+      { "type": "choice", "prompt": "Welche Bedeutung steckt im Wort „Teleskop“?", "options": ["Klein sehen", "Laut hören", "Fern sehen", "Schnell laufen"], "answer": "Fern sehen", "points": 60, "explanation": "Teleskop kommt aus dem Griechischen: tele bedeutet fern, skopein bedeutet schauen." },
+      { "type": "choice", "prompt": "Von welchem lateinischen Verb kommt „Observatorium“?", "options": ["observare – beobachten", "aedificare – bauen", "oblivisci – vergessen", "natare – schwimmen"], "answer": "observare – beobachten", "points": 60, "explanation": "Observatorium geht auf lateinisch observare, beobachten, zurück." },
+      { "type": "choice", "prompt": "Welche Herkunft hat „Maschine“?", "options": ["lateinisch aqua – Wasser", "griechisch bios – Leben", "lateinisch nox – Nacht", "griechisch mēchanē – Vorrichtung"], "answer": "griechisch mēchanē – Vorrichtung", "points": 60, "explanation": "Maschine kommt über lateinisch machina aus griechisch mēchanē." },
+      { "type": "choice", "prompt": "Welches griechische Wort steht hinter „Archiv“?", "options": ["fenestra – Fenster", "archeion – Amtsgebäude und Archiv", "aqua – Wasser", "nox – Nacht"], "answer": "archeion – Amtsgebäude und Archiv", "points": 60, "explanation": "Archiv kommt über lateinisch archivum aus griechisch archeion." },
+      { "type": "choice", "prompt": "Aus welchen griechischen Wortteilen besteht „Etymologie“?", "options": ["aqua + ignis", "nox + lux", "etymon + logos", "mare + sol"], "answer": "etymon + logos", "points": 60, "explanation": "Etymologie verbindet griechisch etymon, die ursprüngliche Bedeutung, und logos, Wort oder Lehre." },
+      { "type": "choice", "prompt": "Von welchem lateinischen Verb kommt „Kompositum“?", "options": ["componere – zusammenlegen", "dormire – schlafen", "legere – lesen", "audire – hören"], "answer": "componere – zusammenlegen", "points": 60, "explanation": "Kompositum geht auf lateinisch componere, zusammenlegen, zurück." },
+      { "type": "choice", "prompt": "Welches lateinische Verb steckt in „Adjektiv“?", "options": ["abire – weggehen", "amare – lieben", "audire – hören", "adicere – hinzufügen"], "answer": "adicere – hinzufügen", "points": 60, "explanation": "Adjektiv geht auf lateinisch adiectivum und adicere, hinzufügen, zurück." }
+    ]
+  },
+  "marianengraben": {
+    "readingPassage": "Der Marianengraben liegt im westlichen Pazifik, östlich der Marianen. Seine tiefste bekannte Stelle heißt Challengertief. Am Grund findest du nicht Dr. Brandt, sondern deine eigene Sammlung. Der Sprachschatz ist dein Fundarchiv: jedes Wort, das du auf der Expedition gerettet hast. Auf der letzten Seite steht: „Es gibt immer ein tieferes Wort. Die Expedition geht weiter.“",
+    "questions": [
+      { "type": "choice", "prompt": "Wo liegt der Marianengraben?", "options": ["Im westlichen Pazifik", "Im Atlantik", "Im Indischen Ozean"], "answer": "Im westlichen Pazifik", "points": 30, "explanation": "Der Marianengraben liegt im westlichen Pazifik, östlich der Marianen." },
+      { "type": "choice", "prompt": "Wie heißt die tiefste bekannte Stelle?", "options": ["Ralswiek", "Challengertief", "Bremen"], "answer": "Challengertief", "points": 30, "explanation": "Die tiefste bekannte Stelle des Marianengrabens heißt Challengertief." },
+      { "type": "choice", "prompt": "Was findest du am Grund?", "options": ["Dr. Brandt", "Eine neue Karte", "Deine eigene Sammlung"], "answer": "Deine eigene Sammlung", "points": 30, "explanation": "Du findest nicht Dr. Brandt, sondern deine eigene Sammlung." },
+      { "type": "choice", "prompt": "Was ist der Sprachschatz?", "options": ["Dein Fundarchiv", "Das Schiff MS Gutfrieden", "Die Wortfabrik"], "answer": "Dein Fundarchiv", "points": 30, "explanation": "Der Sprachschatz ist dein persönliches Fundarchiv." },
+      { "type": "choice", "prompt": "Welche zwei Wörter sind etymologisch miteinander verwandt?", "options": ["Ohr – Fenster", "Ohr – Ohrwurm", "Wurm – Tisch"], "answer": "Ohr – Ohrwurm", "points": 60, "explanation": "Ohrwurm enthält Ohr und gehört damit zur selben Wortfamilie." },
+      { "type": "choice", "prompt": "Was steht auf der letzten Seite?", "options": ["Hier endet alle Deutsch.", "Es gibt immer ein tieferes Wort.", "Die Mühle ist leer."], "answer": "Es gibt immer ein tieferes Wort.", "points": 30, "explanation": "Der Schlusssatz lautet: Es gibt immer ein tieferes Wort." },
+      { "type": "choice", "prompt": "Was bedeutet der Schlusssatz für die Expedition?", "options": ["Sie geht weiter.", "Sie ist für immer verboten.", "Nur Profis dürfen weitertauchen."], "answer": "Sie geht weiter.", "points": 30, "explanation": "Der Schlusssatz sagt ausdrücklich: Die Expedition geht weiter." }
+    ]
+  }
+}

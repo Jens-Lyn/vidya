@@ -17,11 +17,15 @@ Open `index.html` in any modern browser. No server, no dependencies.
 
 ## Files
 
-- `index.html` — screens (start / game / results) and dive/cruise console
-- `style.css` — pixel-art metal console theme, cruise variant, responsive layout
+- `index.html` — screens (start / campaign / game / results) and dive/cruise console
+- `style.css` — pixel-art metal console theme, cruise variant, campaign cards, responsive layout
 - `graphics.js` — seven Dive and seven Cruise sprites, pixel ocean/sea, minimaps, answer effects
 - `game.js` — prompt bank, timer, answer validation, mode switching, feedback, and save UI
 - `game-core.js` — shared seeded selection, scoring curves, progress, and milestone constants
+- `campaign.js` / `CAMPAIGN.md` — deterministic story-site selection, progress, retries, and content-replacement guide
+- `campaign-art.js` — original code-drawn pixel silhouettes for every campaign site
+- `campaign-source.js` / `src/campaign/questions.json` — authored bank, typed, find-word, categorization, reading, and etymology tasks merged at build time
+- `src/campaign/content.json` / `data/campaign.js` — reviewable campaign source and its generated static output
 - `save.js` / `SAVE_DATA.md` — versioned local saves, migrations, checksums, backup recovery, and export/import
 - `game-bank.js` / `validate-game-bank.js` — strict generated-bank parser and CI validator
 - `audit-game-bank.js` — full structural, scoring, overlap, and content-review audit
@@ -46,7 +50,8 @@ Open `index.html` in any modern browser. No server, no dependencies.
 - `test-game-bank.js` — adversarial validator, audit, CLI, and legacy-regression fixtures
 - `test-balance-simulator.js` — deterministic simulation, sampling, and real-bank tests
 - `test-save.js` — migration, corruption recovery, failed-write, and import/export tests
-- `test-game-runtime.js` — executed controller, generated-data, feedback, mode, and save-UI smoke tests
+- `test-campaign.js` — campaign content, deterministic selection, progress, retry, and ending tests
+- `test-game-runtime.js` — executed controller, generated-data, feedback, mode, campaign, Fundarchiv, and save-UI smoke tests
 
 ## Pixel-art console
 
@@ -551,6 +556,9 @@ actual game alias grader.
   alternate prompts; higher score wins, tie broken by faster total answer time.
 - **Schnuppertauchen / Tieftauchen** (or **Küstenfahrt / Hochsee**) — beginner
   subset (15 categories) vs all 22.
+- **Wracks und Wörter** — a solo narrative campaign available only in Dive from
+  the lower-left footer button, opposite the Cruise switch. See [CAMPAIGN.md](CAMPAIGN.md)
+  for the site flow, Fundarchiv review loop, and instructions for replacing segments.
 
 Depth milestones at 1000 m, 4000 m and 10 000 m show a numbered grammar card
 and pause the timer until dismissed.
@@ -608,7 +616,9 @@ Settings, vault entries, and rankings use the versioned, checksummed store
 documented in [SAVE_DATA.md](SAVE_DATA.md). Legacy local data is migrated
 without deleting the old keys. A backup restores a rejected primary save, and
 failed writes/imports leave the previous stored data untouched. The start
-screen can export and import a complete save; active rounds are not resumed.
+screen can export and import settings, vault/Fundarchiv entries, and rankings;
+active rounds and the separate campaign-progress record are not resumed. See
+[CAMPAIGN.md](CAMPAIGN.md) for the campaign storage key.
 
 ## Class report export
 

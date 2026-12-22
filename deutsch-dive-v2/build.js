@@ -6,6 +6,8 @@ const { applyAliasMap, approvedGemKey, normalize, reviewedPoints } = require("./
 const { bareKey, displayBare, letterLength, createLengthScorer, hasActualUmlaut, spellingRank, preferredDisplay, displayForm, showFor } = require("./scoring");
 const { categoryViolation } = require("./game-bank");
 const { readManualEntries, groupManualEntries } = require("./manual-entries");
+const CAMPAIGN = require("./campaign");
+const { loadCampaignSource } = require("./campaign-source");
 
 const SRC = path.join(__dirname, "src");
 const DATA = path.join(__dirname, "data");
@@ -124,7 +126,7 @@ function parsePack(p) {
 function loadBase() {
   const dataDir = path.join(__dirname, "data");
   if (fs.existsSync(dataDir)) {
-    const files = fs.readdirSync(dataDir).filter((f) => f.endsWith(".js") && f !== "vault.js" && f !== "manifest.js");
+    const files = fs.readdirSync(dataDir).filter((f) => f.endsWith(".js") && !["vault.js", "manifest.js", "campaign.js"].includes(f));
     if (files.length > 0) {
       const sandbox = { window: {} };
       for (const f of files) {
@@ -258,6 +260,7 @@ function buildPlurals() {
 
 let grandTotal = 0;
 const manifest = [];
+const builtBanks = new Map();
 const pluralEntries = buildPlurals();
 
 // --- Item 7: Komposita detection (split nouns into two known nouns) ---
@@ -860,6 +863,7 @@ for (const cat of CATEGORIES) {
     if (!Object.prototype.hasOwnProperty.call(answers, gemKey)) throw new Error("Gem target is missing in " + cat.slug + ": " + gemKey);
     answers[gemKey] = 100;
   }
+  builtBanks.set(cat.slug, { answers: { ...answers }, aliases: { ...aliases } });
   const count = Object.keys(answers).length;
   grandTotal += count;
   const manifestEntry = { slug: cat.slug, text: cat.text, count };
@@ -904,4 +908,12 @@ for (const cat of CATEGORIES) {
   console.log(cat.slug + ": " + count + " answers, " + Object.keys(aliases).length + " aliases (+" + added + " from CSV, show exceptions: " + Object.keys(showObj).length + ")");
 }
 fs.writeFileSync(path.join(DATA, "manifest.js"), "window.DD_MANIFEST = " + JSON.stringify(manifest) + ";\n");
+const campaignContent = loadCampaignSource(__dirname);
+const campaignIssues = CAMPAIGN.contentIssues(campaignContent, new Set(CATEGORIES.map((category) => category.slug)));
+const easterEggKey = normalize(campaignContent.easterEgg && campaignContent.easterEgg.word);
+const easterEggFound = [...builtBanks.values()].some((bank) => bank.answers[easterEggKey] === 100);
+if (!easterEggFound) campaignIssues.push("Easter-egg word must be a 100-point answer in the generated game bank");
+if (campaignIssues.length > 0) throw new Error("Invalid campaign content:\n- " + campaignIssues.join("\n- "));
+fs.writeFileSync(path.join(DATA, "campaign.js"), "window.DD_CAMPAIGN = " + JSON.stringify(campaignContent) + ";\n");
+console.log("campaign: " + CAMPAIGN.flatSites(campaignContent).length + " sites in " + campaignContent.segments.length + " segments");
 console.log("TOTAL: " + grandTotal);

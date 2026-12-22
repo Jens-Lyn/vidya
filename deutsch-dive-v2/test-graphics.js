@@ -13,9 +13,15 @@ function assert(condition, name) {
 
 function makeContext() {
   return {
-    calls: { fillRect: [], clearRect: [], drawImage: [] },
+    calls: { fillRect: [], clearRect: [], drawImage: [], polygons: [] },
     fillStyle: "",
     imageSmoothingEnabled: true,
+    currentPath: [],
+    beginPath() { this.currentPath = []; },
+    moveTo(x, y) { this.currentPath.push([x, y]); },
+    lineTo(x, y) { this.currentPath.push([x, y]); },
+    closePath() {},
+    fill() { this.calls.polygons.push({ points: this.currentPath.slice(), color: this.fillStyle }); },
     fillRect(x, y, w, h) {
       this.calls.fillRect.push({ x, y, w, h, color: this.fillStyle });
     },
@@ -299,6 +305,30 @@ assert(!css.includes("rotate(-0.5deg)") && !css.includes("rotate(0.5deg)"), "shi
 const readme = fs.readFileSync(path.join(__dirname, "README.md"), "utf8");
 assert(html.includes("TYPE IX"), "console uses Type IX branding");
 assert([html, game, graphicsCode, readme].every((source) => !source.includes("U-96")), "old U-96 branding is removed");
+
+const campaignArt = require("./campaign-art");
+const campaignContent = JSON.parse(fs.readFileSync(path.join(__dirname, "src", "campaign", "content.json"), "utf8"));
+const campaignSites = campaignContent.segments.flatMap((segment) => segment.sites);
+const campaignSignatures = new Set();
+for (const site of campaignSites) {
+  assert(campaignArt.ILLUSTRATIONS.includes(site.illustration), site.id + " has a registered silhouette");
+  const canvas = makeCanvas(0, 0);
+  assert(campaignArt.drawSite(canvas, site) === true, site.id + " silhouette renders");
+  assert(canvas.width === 320 && canvas.height === 144, site.id + " uses the shared low-resolution frame");
+  assert(canvas.ctx.imageSmoothingEnabled === false, site.id + " disables smoothed scaling");
+  assert(canvas.ctx.calls.fillRect.length > 80 && canvas.ctx.calls.polygons.length > 0, site.id + " has a complete pixel scene");
+  assert(canvas.ctx.calls.fillRect.every((call) => [call.x, call.y, call.w, call.h].every(Number.isInteger)), site.id + " stays on the integer pixel grid");
+  assert(canvas.ctx.calls.fillRect.every((call) => call.x >= 0 && call.y >= 0 && call.x + call.w <= 320 && call.y + call.h <= 144), site.id + " stays inside its frame");
+  const signature = JSON.stringify(canvas.ctx.calls);
+  campaignSignatures.add(signature);
+  canvas.ctx.calls.fillRect = [];
+  canvas.ctx.calls.polygons = [];
+  campaignArt.drawSite(canvas, site);
+  assert(JSON.stringify(canvas.ctx.calls) === signature, site.id + " renders deterministically");
+}
+assert(campaignSignatures.size === campaignSites.length, "every campaign site has distinct pixel output");
+assert(html.indexOf('src="campaign-art.js"') < html.indexOf('src="game.js"'), "campaign artwork loads before the game controller");
+assert(game.includes("campaignIllustration(site") && game.includes("campaign-site-art-large"), "briefing places campaign artwork in the scenario flow");
 
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

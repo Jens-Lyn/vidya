@@ -78,6 +78,22 @@ async function createRuntime() {
       if (tag === "a") {
         stub.click = () => { runtime.downloads.push({ href: stub.href, download: stub.download }); };
       }
+      if (tag === "canvas") {
+        const calls = [];
+        const context = {
+          fillStyle: "",
+          imageSmoothingEnabled: true,
+          fillRect(...args) { calls.push(["fillRect", ...args, context.fillStyle]); },
+          beginPath() { calls.push(["beginPath"]); },
+          moveTo(...args) { calls.push(["moveTo", ...args]); },
+          lineTo(...args) { calls.push(["lineTo", ...args]); },
+          closePath() { calls.push(["closePath"]); },
+          fill() { calls.push(["fill", context.fillStyle]); },
+        };
+        stub.getContext = () => context;
+        stub.contextCalls = calls;
+        runtime.canvases.push(stub);
+      }
       return stub;
     },
   };
@@ -131,6 +147,7 @@ async function createRuntime() {
     timeouts,
     downloads: [],
     clipboard: [],
+    canvases: [],
   };
   document.head.appendChild = (script) => {
     if (script.tagName === "SCRIPT" && script.src) {
@@ -145,6 +162,10 @@ async function createRuntime() {
     getItem: (key) => storage.getItem(key),
     setItem: (key, value) => storage.setItem(key, value),
   };
+  window.localStorage = localStorage;
+  new Function("window", fs.readFileSync(path.join(__dirname, "data", "campaign.js"), "utf8"))(window);
+  new Function("window", "module", fs.readFileSync(path.join(__dirname, "campaign-art.js"), "utf8"))(window, undefined);
+  new Function("window", "module", fs.readFileSync(path.join(__dirname, "campaign.js"), "utf8"))(window, undefined);
   const navigator = { clipboard: { writeText: async (text) => { runtime.clipboard.push(text); } } };
   class BlobStub {
     constructor(parts, options) { this.parts = parts; this.type = options.type; }
@@ -156,7 +177,7 @@ async function createRuntime() {
   const performanceStub = { now: () => 0 };
   let gameCode = fs.readFileSync(path.join(__dirname, "game.js"), "utf8");
   gameCode = gameCode.replace("(async function init() {", "window.__initPromise = (async function init() {");
-  gameCode += "\n;window.__test = { state, el, startGame, submitAnswer, toggleGameMode, renderResults, saveTeamScore, rankingForMode, loadRanking, renderMuteBtn, showFor };";
+  gameCode += "\n;window.__test = { state, el, startGame, submitAnswer, toggleGameMode, renderResults, saveTeamScore, rankingForMode, loadRanking, renderMuteBtn, showFor, openCampaign, openCampaignBriefing, startCampaignSite, startUeben, fundarchivPrompts };";
   new Function(
     "window", "document", "localStorage", "navigator", "Blob", "URL", "DD",
     "setTimeout", "setInterval", "clearInterval", "performance", "requestAnimationFrame",
@@ -184,6 +205,7 @@ async function createRuntime() {
   assert.equal(elements["btn-team"].disabled, false);
   assert.equal(elements["btn-ueben"].disabled, false);
   assert.equal(elements["btn-race"].disabled, false);
+  assert.equal(elements["btn-expedition"].disabled, false);
   assert.ok(storage.getItem(save.SAVE_KEY));
   assert.equal(test.showFor({ caps: true, show: { achim: "Achim von Arnim" } }, "achim"), "Achim von Arnim");
   assert.equal(test.showFor({ caps: true }, "bad muenstereifel"), "Bad Münstereifel");
@@ -252,7 +274,268 @@ async function createRuntime() {
   assert.equal(test.loadRanking().length, 2);
   assert.equal(test.rankingForMode(test.loadRanking())[0].gameMode, "cruise");
 
-  console.log("Game controller initialization, answers, effects, modes, and save UI tests passed");
+  {
+    const campaignRuntime = await createRuntime();
+    const { test, elements, saveStore } = campaignRuntime;
+    const content = campaignRuntime.window.DD_CAMPAIGN;
+    const campaignStore = campaignRuntime.window.DD.campaignStore;
+    const firstSite = content.segments[0].sites[0];
+    test.openCampaign();
+    assert.equal(test.state.screen, "campaign");
+    assert.equal(test.state.campaignView, "map");
+    assert.ok(elements["campaign-content"].children.length > 0);
+    assert.ok(campaignRuntime.canvases.length >= content.segments.reduce((sum, segment) => sum + segment.sites.length, 0));
+    assert.ok(campaignRuntime.canvases.every((canvas) => canvas.contextCalls.length > 0));
+
+    test.openCampaignBriefing(firstSite.id);
+    const briefingChildren = elements["campaign-content"].children;
+    const artIndex = briefingChildren.findIndex((child) => child.className.includes("campaign-site-art-large"));
+    const reportIndex = briefingChildren.findIndex((child) => child.className.includes("campaign-briefing-section"));
+    assert.ok(artIndex >= 0 && reportIndex > artIndex, "Briefing artwork appears above its report and exercise");
+    assert.equal(briefingChildren[artIndex].getAttribute("role"), "img");
+    assert.ok(briefingChildren[artIndex].getAttribute("aria-label").includes(firstSite.name));
+    assert.ok(briefingChildren[reportIndex].children.some((child) => child.textContent === firstSite.report));
+
+    await test.startCampaignSite(firstSite.id);
+    assert.equal(test.state.screen, "game");
+    assert.equal(test.state.campaignRun, true);
+    assert.equal(test.state.prompts.length, core.PROMPTS_PER_DAY);
+    assert.deepEqual(test.state.prompts.slice(0, 5).map((prompt) => prompt.slug), ["tiere", "obst", "lebensmittel", "b", "s"]);
+    assert.ok(test.state.prompts.slice(5).every((prompt) => prompt.slug === "campaign-typed" && prompt.exact));
+    assert.equal(elements["campaign-dive-briefing"].classList.contains("hidden"), false);
+    for (let index = 0; index < core.PROMPTS_PER_DAY; index++) {
+      const prompt = test.state.prompts[test.state.index];
+      test.submitAnswer(Object.keys(prompt.answers)[0]);
+      campaignRuntime.runTimeout(1400);
+    }
+    assert.equal(test.state.screen, "campaign");
+    assert.equal(test.state.campaignView, "debrief");
+    assert.equal(campaignStore.get().sites[firstSite.id].bestCorrect, core.PROMPTS_PER_DAY);
+    assert.equal(campaignStore.get().sites[firstSite.id].attempts, 1);
+
+    await test.startCampaignSite(firstSite.id);
+    for (let index = 0; index < core.PROMPTS_PER_DAY; index++) {
+      test.submitAnswer("not-a-valid-german-answer");
+      campaignRuntime.runTimeout(1800);
+    }
+    assert.equal(campaignStore.get().sites[firstSite.id].attempts, 2);
+    assert.equal(campaignStore.get().sites[firstSite.id].lastCorrect, 0);
+    assert.equal(campaignStore.get().sites[firstSite.id].bestCorrect, core.PROMPTS_PER_DAY);
+    const missed = saveStore.get().vault.filter((entry) => entry.gameMode === "dive" && entry.points === 0);
+    assert.ok(missed.length > 0);
+
+    await test.startUeben();
+    const reviews = test.state.prompts.filter((prompt) => prompt.slug === "fundarchiv");
+    assert.equal(reviews.length, Math.min(missed.length, core.PROMPTS_PER_DAY));
+    const beforeReview = saveStore.get().vault.filter((entry) => entry.points === 0).length;
+    test.submitAnswer(reviews[0].reviewKey);
+    const afterReview = saveStore.get().vault.filter((entry) => entry.points === 0).length;
+    assert.equal(afterReview, beforeReview - 1);
+
+    test.toggleGameMode();
+    assert.equal(test.state.gameMode, "cruise");
+    assert.equal(test.state.campaignRun, false);
+    assert.equal(elements["btn-expedition"].classList.contains("hidden"), true);
+    test.openCampaign();
+    assert.equal(test.state.screen, "start");
+    test.toggleGameMode();
+    assert.equal(elements["btn-expedition"].classList.contains("hidden"), false);
+  }
+
+  {
+    const languageRuntime = await createRuntime();
+    const { test, elements } = languageRuntime;
+    const content = languageRuntime.window.DD_CAMPAIGN;
+    const campaignStore = languageRuntime.window.DD.campaignStore;
+    const sites = content.segments.flatMap((segment) => segment.sites);
+    const unlock = (index) => {
+      for (const site of sites.slice(0, index)) {
+        if (campaignStore.get().sites[site.id] && campaignStore.get().sites[site.id].surveyed) continue;
+        campaignStore.recordSurvey(site.id, Array.from({ length: core.PROMPTS_PER_DAY }, () => ({ points: 10 })));
+      }
+    };
+
+    unlock(3);
+    await test.startCampaignSite("hafenkeller");
+    assert.equal(test.state.prompts[0].slug, "modalverb");
+    const bankAnswer = Object.keys(test.state.prompts[0].answers)[0];
+    test.submitAnswer(bankAnswer);
+    assert.ok(test.state.score > 0);
+    languageRuntime.runTimeout(1400);
+    assert.equal(test.state.index, 1);
+    assert.equal(test.state.prompts[1].text, "Ergänze: ich ___ (sein).");
+
+    unlock(6);
+    await test.startCampaignSite("wortfabrik");
+    const reading = test.state.prompts[0];
+    assert.equal(reading.options.length, 3);
+    assert.ok(reading.passage.includes("Wortfabrik"));
+    assert.equal(elements["choice-options"].children.length, 3);
+    assert.equal(elements["answer-form"].classList.contains("hidden"), true);
+    assert.equal(elements["prompt-passage"].classList.contains("hidden"), false);
+    test.submitAnswer(reading.options.find((option) => option !== reading.answer));
+    assert.equal(test.state.results[0].points, 0);
+    assert.equal(test.state.results[0].example, reading.answer);
+    languageRuntime.runTimeout(1800);
+    const secondReading = test.state.prompts[test.state.index];
+    test.submitAnswer(secondReading.answer);
+    assert.equal(test.state.results[1].points, 30);
+    languageRuntime.runTimeout(1400);
+
+    unlock(8);
+    await test.startCampaignSite("maschinenraum");
+    const etymology = test.state.prompts[0];
+    assert.equal(etymology.options.length, 4);
+    assert.ok(etymology.text.includes("etymologisch"));
+    test.submitAnswer(etymology.answer);
+    assert.equal(test.state.score, 60);
+    languageRuntime.runTimeout(1400);
+
+    unlock(10);
+    await test.startCampaignSite("marianengraben");
+    assert.ok(test.state.prompts[0].passage.includes("Challengertief"));
+    assert.ok(test.state.prompts.every((prompt) => Array.isArray(prompt.options)));
+    assert.ok(sites[10].focus.startsWith("Story-Climax"));
+  }
+
+  {
+    const interactionRuntime = await createRuntime();
+    const { test, elements } = interactionRuntime;
+    const content = interactionRuntime.window.DD_CAMPAIGN;
+    const campaignStore = interactionRuntime.window.DD.campaignStore;
+    const sites = content.segments.flatMap((segment) => segment.sites);
+    const unlock = (index) => {
+      for (const site of sites.slice(0, index)) {
+        if (campaignStore.get().sites[site.id] && campaignStore.get().sites[site.id].surveyed) continue;
+        campaignStore.recordSurvey(site.id, Array.from({ length: core.PROMPTS_PER_DAY }, () => ({ points: 10 })));
+      }
+    };
+    const submitForm = () => elements["answer-form"].dispatch("submit", { preventDefault() {} });
+    const lastResult = () => test.state.results[test.state.results.length - 1];
+
+    unlock(3);
+    await test.startCampaignSite("hafenkeller");
+    assert.deepEqual(test.state.prompts.map((prompt) => prompt.slug), [
+      "modalverb", "campaign-typed", "campaign-typed", "campaign-find", "campaign-find", "campaign-find", "campaign-categorize",
+    ]);
+    test.submitAnswer(Object.keys(test.state.prompts[0].answers)[0]);
+    interactionRuntime.runTimeout(1400);
+    test.submitAnswer("bin");
+    interactionRuntime.runTimeout(1400);
+    test.submitAnswer("alt");
+    interactionRuntime.runTimeout(1400);
+
+    let prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.interaction, "find");
+    assert.equal(prompt.target, "verb");
+    assert.equal(elements["interaction-options"].classList.contains("hidden"), false);
+    assert.equal(elements["answer-input"].classList.contains("hidden"), true);
+    assert.equal(test.state.interactionButtons.length, prompt.tokens.length);
+    const beforeEmptyFind = test.state.results.length;
+    await submitForm();
+    assert.equal(test.state.results.length, beforeEmptyFind, "An empty find selection is not graded");
+    assert.match(elements.feedback.textContent, /Wähle/);
+    await test.state.interactionButtons[prompt.answerIndices[0]].click();
+    await submitForm();
+    assert.equal(lastResult().points, 30);
+    assert.equal(lastResult().answer, "liegt");
+    assert.ok(test.state.interactionButtons.every((button) => button.disabled));
+    interactionRuntime.runTimeout(1400);
+
+    prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.target, "noun");
+    test.submitAnswer([0]);
+    assert.equal(lastResult().points, 0);
+    assert.equal(lastResult().answer, "Du");
+    interactionRuntime.runTimeout(1800);
+
+    prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.target, "adjective");
+    test.submitAnswer(prompt.answerIndices);
+    assert.equal(lastResult().points, 30);
+    interactionRuntime.runTimeout(1400);
+
+    prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.interaction, "categorize");
+    const beforeIncomplete = test.state.results.length;
+    await submitForm();
+    assert.equal(test.state.results.length, beforeIncomplete, "Incomplete categorization is not graded");
+    assert.match(elements.feedback.textContent, /Kategorisiere/);
+    const rows = elements["interaction-options"].children;
+    assert.equal(rows.length, prompt.items.length);
+    for (const [index, item] of prompt.items.entries()) {
+      const button = rows[index].children[1].children.find((candidate) => candidate.dataset.category === item.category);
+      await button.click();
+    }
+    await submitForm();
+    assert.equal(lastResult().points, 30);
+    assert.equal(lastResult().answer, prompt.answerDisplay);
+    interactionRuntime.runTimeout(1400);
+    assert.equal(test.state.screen, "campaign");
+
+    unlock(5);
+    await test.startCampaignSite("alte-bruecke");
+    test.submitAnswer(Object.keys(test.state.prompts[0].answers)[0]);
+    interactionRuntime.runTimeout(1400);
+    test.submitAnswer("wirst");
+    interactionRuntime.runTimeout(1400);
+
+    prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.interaction, "find");
+    assert.equal(prompt.answerIndices.length, 2);
+    assert.ok(prompt.sentence.includes("musst"));
+    await test.state.interactionButtons[prompt.answerIndices[0]].click();
+    await submitForm();
+    assert.equal(lastResult().points, 0, "A partial modal verb phrase is not correct");
+    interactionRuntime.runTimeout(1800);
+
+    prompt = test.state.prompts[test.state.index];
+    assert.equal(prompt.answerDisplay, "sind gegangen");
+    for (const index of prompt.answerIndices) await test.state.interactionButtons[index].click();
+    await submitForm();
+    assert.equal(lastResult().points, 30);
+    assert.equal(lastResult().answer, "sind gegangen");
+    interactionRuntime.runTimeout(1400);
+  }
+
+  {
+    const articleRuntime = await createRuntime();
+    const { test, elements } = articleRuntime;
+    test.startGame("solo", "");
+    test.state.prompts[0] = {
+      text: "Nenne das Nomen mit Artikel.",
+      slug: "der",
+      answers: { "der tisch": 30 },
+      show: { "der tisch": "der Tisch" },
+      aliases: {},
+      article: "der",
+    };
+    test.submitAnswer("tisch");
+    assert.equal(elements["answer-input"].disabled, false);
+    assert.equal(elements["answer-submit"].disabled, false, "Article hints leave the submit button available");
+    test.submitAnswer("der tisch");
+    assert.equal(test.state.results[0].points, 30);
+  }
+
+  {
+    const cancellationRuntime = await createRuntime();
+    const { test } = cancellationRuntime;
+    const firstSite = cancellationRuntime.window.DD_CAMPAIGN.segments[0].sites[0];
+    await test.startCampaignSite(firstSite.id);
+    const pendingIndex = test.state.index;
+    test.submitAnswer(Object.keys(test.state.prompts[pendingIndex].answers)[0]);
+    test.openCampaign();
+    cancellationRuntime.runTimeout(1400);
+    assert.equal(test.state.screen, "campaign");
+    assert.equal(test.state.index, pendingIndex, "Leaving a dive must cancel its delayed next prompt");
+    const loading = test.startUeben();
+    test.toggleGameMode();
+    await loading;
+    assert.equal(test.state.gameMode, "cruise");
+    assert.equal(test.state.screen, "start", "A cancelled practice load must not start in Cruise");
+  }
+
+  console.log("Game controller initialization, answers, effects, modes, campaign, Fundarchiv, and save UI tests passed");
 })().catch((error) => {
   console.error(error);
   process.exit(1);
