@@ -531,56 +531,31 @@ window.DD.graphics = (function () {
     if (!submarineCtx) return;
     const ctx = submarineCtx;
     const colors = {
-      outline: "#3a2328", yellow: "#f4d35e", light: "#ffe58a", shade: "#d9a83d",
-      cream: "#fff1c7", red: "#c94c4c", pink: "#ef8fa3", port: "#4a2c28",
-      white: "#fff4d6", orange: "#e88b3a", hatch: "#b98532",
+      outline: "#b98532", yellow: "#f4d35e", light: "#ffe58a", red: "#c94c4c",
+      white: "#fff4d6", pink: "#ef8fa3", blue: "#5f8fa3", port: "#4a2c28",
     };
     ctx.clearRect(0, 0, 192, 72);
-    paintVariant(ctx, colors, (rect, line) => {
-      pixelPolygon(rect, [[40,28],[150,28],[170,32],[182,40],[182,52],[172,58],[42,58],[28,54],[18,46],[20,38],[30,32]], "outline");
-      pixelPolygon(rect, [[42,31],[148,31],[166,34],[178,41],[178,51],[169,55],[43,55],[31,52],[22,45],[24,39],[33,34]], "yellow");
-      pixelPolygon(rect, [[24,48],[178,48],[178,51],[169,55],[43,55],[31,52]], "shade");
-      pixelPolygon(rect, [[28,35],[158,35],[170,38],[158,40],[30,40],[22,38]], "red");
-      const tubes = [
-        [[70,18],[70,9],[64,5]],
-        [[80,17],[80,7],[78,2]],
-        [[90,17],[90,7],[92,2]],
-        [[100,18],[100,9],[106,5]],
-      ];
-      for (const tube of tubes) {
-        for (let i = 0; i < tube.length - 1; i++) {
-          line(tube[i][0], tube[i][1], tube[i + 1][0], tube[i + 1][1], "outline", 3);
-          line(tube[i][0], tube[i][1], tube[i + 1][0], tube[i + 1][1], "yellow", 1);
-        }
-        const tip = tube[tube.length - 1];
-        pixelEllipse(rect, tip[0], tip[1], 3, 2, "white");
-        pixelEllipse(rect, tip[0], tip[1], 2, 1, "red");
+    paintVariant(ctx, colors, (rect) => {
+      pixelPolygon(rect, [[46,28],[132,28],[150,31],[160,37],[164,44],[160,52],[150,58],[46,58],[34,54],[28,48],[30,38],[36,32]], "outline");
+      pixelPolygon(rect, [[48,31],[130,31],[146,34],[156,39],[159,44],[156,50],[147,55],[47,55],[37,52],[32,47],[34,39],[39,34]], "yellow");
+      rect(50, 33, 28, 2, "light");
+      pixelPolygon(rect, [[36,38],[154,38],[160,41],[154,44],[36,44],[30,41]], "red");
+      for (const x of [78, 92, 106]) {
+        rect(x + 1, 4, 6, 2, "red");
+        rect(x, 6, 8, 10, "white");
+        rect(x, 9, 8, 2, "red");
+        rect(x + 1, 15, 6, 2, "red");
       }
-      pixelPolygon(rect, [[60,35],[62,19],[68,14],[98,14],[106,20],[108,35]], "outline");
-      pixelPolygon(rect, [[64,33],[66,21],[71,17],[96,17],[102,22],[104,33]], "cream");
-      rect(60, 32, 48, 4, "red");
-      line(62, 12, 104, 12, "red", 1);
-      for (const x of [64, 74, 94, 104]) rect(x, 12, 1, 5, "red");
-      pixelEllipse(rect, 84, 24, 7, 7, "red");
-      pixelEllipse(rect, 84, 20, 3, 3, "pink");
-      pixelEllipse(rect, 79, 24, 3, 3, "pink");
-      pixelEllipse(rect, 89, 24, 3, 3, "pink");
-      pixelEllipse(rect, 84, 28, 3, 3, "pink");
-      pixelEllipse(rect, 84, 24, 2, 2, "yellow");
+      pixelPolygon(rect, [[72,34],[74,18],[80,14],[108,14],[116,19],[118,34]], "outline");
+      pixelPolygon(rect, [[76,32],[78,20],[83,17],[105,17],[112,21],[114,32]], "white");
+      pixelEllipse(rect, 95, 25, 7, 7, "pink");
+      pixelEllipse(rect, 95, 25, 4, 4, "blue");
+      pixelEllipse(rect, 95, 25, 2, 2, "pink");
       const porthole = (x, y) => {
         pixelEllipse(rect, x, y, 4, 3, "red");
         pixelEllipse(rect, x, y, 2, 2, "port");
-        rect(x - 1, y - 1, 1, 1, "white");
       };
-      for (const x of [42, 58, 122, 140]) porthole(x, 42);
-      for (const x of [48, 76, 104, 132]) porthole(x, 49);
-      for (const x of [60, 146]) {
-        rect(x, 54, 16, 3, "hatch");
-        rect(x + 2, 55, 12, 1, "yellow");
-      }
-      pixelEllipse(rect, 172, 44, 6, 4, "outline");
-      pixelEllipse(rect, 172, 44, 5, 3, "orange");
-      rect(150, 32, 12, 2, "light");
+      for (const x of [50, 68, 86, 104, 122, 140]) porthole(x, 50);
     });
   }
 
@@ -588,37 +563,40 @@ window.DD.graphics = (function () {
     if (!submarineCtx) return;
     const ctx = submarineCtx;
     const colors = {
-      outline: "#2d2927", dark: "#4a4340", mid: "#6f6258", light: "#91816f",
-      belly: "#b0a18d", jaw: "#3a2525", tooth: "#e6ddc4", eye: "#171414",
+      outline: "#2d2927", dark: "#3d3734", mid: "#5b5148", light: "#6f6258",
+      belly: "#a79a86", eye: "#171414",
     };
     ctx.clearRect(0, 0, 192, 72);
     paintVariant(ctx, colors, (rect, line) => {
-      pixelPolygon(rect, [[142,36],[164,37],[176,30],[184,24],[188,26],[184,37],[188,48],[184,54],[176,50],[164,43],[142,44]], "outline");
-      pixelPolygon(rect, [[150,38],[165,39],[177,33],[183,29],[185,29],[181,39],[184,47],[182,50],[176,47],[164,41],[150,42]], "mid");
-      pixelPolygon(rect, [[14,38],[18,29],[28,24],[46,22],[76,23],[98,26],[112,29],[120,25],[130,29],[140,33],[158,37],[170,40],[158,44],[138,45],[118,51],[92,55],[58,58],[34,55],[20,50],[14,44]], "outline");
-      pixelPolygon(rect, [[19,38],[23,31],[31,27],[47,25],[75,26],[97,29],[112,32],[121,29],[128,32],[139,36],[155,40],[162,41],[153,42],[136,42],[116,48],[91,52],[58,55],[36,52],[23,48],[18,43]], "mid");
-      pixelPolygon(rect, [[24,45],[46,47],[74,49],[100,48],[116,45],[136,42],[116,49],[92,53],[58,55],[36,52]], "belly");
-      rect(136, 33, 5, 2, "dark");
-      rect(145, 35, 4, 2, "dark");
-      rect(153, 37, 4, 2, "dark");
-      line(26, 30, 26, 43, "dark", 1);
-      line(31, 28, 31, 39, "dark", 1);
-      rect(32, 31, 5, 4, "light");
-      rect(34, 32, 2, 2, "eye");
-      pixelPolygon(rect, [[18,43],[40,42],[64,45],[86,50],[62,52],[36,49],[20,48]], "jaw");
-      pixelPolygon(rect, [[18,47],[40,48],[64,52],[86,50],[70,58],[46,62],[26,58],[16,52]], "outline");
-      pixelPolygon(rect, [[22,50],[42,51],[64,54],[78,53],[66,56],[46,59],[29,56],[20,53]], "dark");
-      const teeth = [
-        [[29,45],[33,45],[31,49]], [[39,45],[43,46],[41,50]],
-        [[49,47],[53,47],[51,51]], [[59,48],[63,49],[61,52]],
-        [[35,51],[39,51],[37,48]], [[46,52],[50,52],[48,49]],
-        [[57,53],[61,53],[59,50]],
-      ];
-      for (const tooth of teeth) pixelPolygon(rect, tooth, "tooth");
-      pixelPolygon(rect, [[68,47],[82,48],[94,57],[90,63],[80,61],[70,54]], "outline");
-      pixelPolygon(rect, [[73,50],[81,51],[90,57],[88,60],[81,58],[73,53]], "light");
-      line(34, 35, 44, 34, "dark", 1);
-      line(38, 38, 48, 37, "dark", 1);
+      pixelPolygon(rect, [[160,38],[172,39],[182,28],[188,26],[188,34],[184,40],[188,46],[188,54],[182,52],[172,43],[160,44]], "outline");
+      pixelPolygon(rect, [[164,40],[173,41],[182,32],[185,30],[185,34],[181,40],[185,46],[185,50],[182,48],[173,42],[164,42]], "mid");
+      pixelEllipse(rect, 118, 34, 11, 6, "outline");
+      pixelEllipse(rect, 118, 34, 9, 4, "mid");
+      pixelPolygon(rect, [[14,25],[58,25],[82,28],[104,31],[130,33],[146,36],[166,39],[174,39],[174,43],[164,44],[144,47],[122,52],[96,56],[60,59],[14,58],[10,53],[10,31]], "outline");
+      pixelPolygon(rect, [[17,28],[57,28],[82,31],[104,34],[129,36],[145,39],[164,41],[170,41],[170,42],[162,42],[143,44],[121,49],[95,53],[60,56],[17,55],[14,52],[14,32]], "mid");
+      pixelPolygon(rect, [[42,53],[70,54],[92,52],[72,56],[48,56]], "belly");
+      for (const [x, y, w] of [[38,34,18],[44,38,22],[36,42,16],[74,35,20],[82,39,24],[90,43,18],[132,38,18],[142,41,18],[154,42,12],[164,41,8]]) {
+        rect(x, y, w, 1, "dark");
+      }
+      pixelEllipse(rect, 136, 35, 4, 2, "dark");
+      pixelEllipse(rect, 146, 38, 4, 2, "dark");
+      pixelEllipse(rect, 156, 40, 3, 2, "dark");
+      rect(20, 22, 12, 4, "belly");
+      rect(18, 24, 6, 8, "belly");
+      rect(22, 28, 12, 4, "belly");
+      rect(30, 30, 6, 6, "belly");
+      rect(22, 23, 8, 2, "outline");
+      rect(20, 25, 4, 4, "outline");
+      rect(24, 29, 8, 2, "outline");
+      rect(30, 31, 4, 4, "outline");
+      rect(38, 33, 5, 4, "light");
+      rect(40, 34, 2, 2, "eye");
+      line(14, 45, 62, 48, "outline", 2);
+      pixelPolygon(rect, [[12,47],[38,47],[64,50],[58,54],[32,56],[12,53]], "outline");
+      pixelPolygon(rect, [[15,49],[38,49],[59,51],[55,52],[32,54],[15,52]], "mid");
+      line(16, 50, 54, 52, "belly", 1);
+      pixelPolygon(rect, [[70,48],[80,49],[90,56],[86,61],[78,59],[70,53]], "outline");
+      pixelPolygon(rect, [[74,51],[80,52],[86,56],[84,58],[79,57],[74,54]], "light");
     });
   }
 
@@ -626,37 +604,34 @@ window.DD.graphics = (function () {
     if (!submarineCtx) return;
     const ctx = submarineCtx;
     const colors = {
-      outline: "#8a5a16", yellow: "#f6c945", light: "#ffe47a", shade: "#d99a2b",
-      orange: "#e87f2d", orangeLight: "#ffab45", eye: "#171410",
+      outline: "#8a5a16", yellow: "#f6c945", light: "#ffe47a",
+      orange: "#e87f2d", orangeDark: "#b8541f", eye: "#171410",
       water: "#d8f0ef", wake: "#8fb8c0",
     };
     ctx.clearRect(0, 0, 192, 72);
     paintVariant(ctx, colors, (rect) => {
-      pixelPolygon(rect, [[136,39],[148,29],[158,23],[163,26],[158,38],[164,45],[158,49],[142,50]], "outline");
-      pixelPolygon(rect, [[142,40],[151,31],[158,27],[160,28],[155,39],[160,44],[156,46],[143,47]], "yellow");
-      pixelEllipse(rect, 108, 44, 48, 14, "outline");
-      pixelEllipse(rect, 108, 43, 45, 11, "yellow");
-      for (let y = 51; y <= 54; y++) {
-        const dy = y - 43;
-        const span = Math.floor(45 * Math.sqrt(Math.max(0, 1 - (dy * dy) / 121)));
-        rect(108 - span, y, span * 2 + 1, 1, "shade");
-      }
-      pixelPolygon(rect, [[58,27],[40,29],[36,33],[42,37],[60,36]], "outline");
-      pixelPolygon(rect, [[56,30],[43,31],[40,33],[44,35],[57,34]], "orange");
-      rect(42, 35, 16, 2, "orangeLight");
-      pixelEllipse(rect, 72, 28, 18, 16, "outline");
-      pixelEllipse(rect, 72, 27, 15, 13, "yellow");
-      pixelEllipse(rect, 66, 20, 6, 4, "light");
-      pixelEllipse(rect, 110, 43, 20, 8, "shade");
-      pixelEllipse(rect, 108, 42, 16, 5, "light");
-      rect(96, 44, 22, 2, "shade");
-      rect(66, 23, 3, 3, "eye");
-      rect(66, 23, 1, 1, "light");
-      rect(26, 50, 34, 1, "water");
-      rect(64, 50, 88, 1, "water");
-      rect(156, 50, 20, 1, "water");
-      rect(20, 53, 24, 2, "wake");
-      rect(164, 53, 20, 2, "wake");
+      pixelPolygon(rect, [[132,41],[148,32],[154,34],[146,45]], "outline");
+      pixelPolygon(rect, [[137,41],[148,35],[151,36],[145,43]], "yellow");
+      pixelEllipse(rect, 52, 43, 11, 8, "outline");
+      pixelEllipse(rect, 52, 42, 8, 5, "yellow");
+      pixelEllipse(rect, 140, 43, 11, 8, "outline");
+      pixelEllipse(rect, 140, 42, 8, 5, "yellow");
+      pixelPolygon(rect, [[54,42],[62,34],[80,31],[112,31],[130,34],[138,42],[140,53],[134,58],[58,58],[52,53]], "outline");
+      pixelPolygon(rect, [[57,43],[65,36],[81,34],[111,34],[127,37],[135,43],[136,52],[131,55],[61,55],[56,52]], "yellow");
+      pixelEllipse(rect, 96, 27, 20, 17, "outline");
+      pixelEllipse(rect, 96, 26, 17, 14, "yellow");
+      pixelEllipse(rect, 88, 17, 5, 3, "light");
+      rect(86, 21, 2, 2, "eye");
+      rect(104, 21, 2, 2, "eye");
+      rect(80, 30, 32, 7, "orangeDark");
+      rect(82, 31, 28, 5, "orange");
+      rect(82, 33, 28, 1, "orangeDark");
+      rect(26, 50, 26, 1, "water");
+      rect(58, 50, 18, 1, "water");
+      rect(116, 50, 18, 1, "water");
+      rect(140, 50, 34, 1, "water");
+      rect(20, 53, 24, 1, "wake");
+      rect(164, 53, 20, 1, "wake");
       rect(30, 57, 18, 1, "water");
       rect(154, 57, 22, 1, "water");
     });
@@ -666,50 +641,53 @@ window.DD.graphics = (function () {
     if (!submarineCtx) return;
     const ctx = submarineCtx;
     const colors = {
-      outline: "#2b2523", log: "#76513a", logLight: "#a47750", logDark: "#4c352b",
-      rope: "#d0b67a", sail: "#a9d4df", sailLight: "#d5edf0", sailPattern: "#5f8fa3",
-      skin: "#d8a077", cloth: "#343b45", clothAlt: "#4a3c45",
-      water: "#d8f0ef", wake: "#8fb8c0",
+      outline: "#2b2523", log: "#a47750", logLight: "#c49a6a", logDark: "#76513a",
+      rope: "#5f433a", sail: "#e5e1d3", sailLight: "#f4f0e6", sailEdge: "#8d9394",
+      sailPattern: "#b5b7ae", water: "#d8f0ef", wake: "#8fb8c0",
     };
     ctx.clearRect(0, 0, 192, 72);
     paintVariant(ctx, colors, (rect, line) => {
-      rect(22, 56, 28, 2, "wake");
-      rect(14, 59, 44, 1, "water");
-      rect(152, 57, 26, 2, "wake");
-      rect(172, 60, 12, 1, "water");
-      pixelPolygon(rect, [[36,44],[150,42],[166,48],[160,56],[46,59],[32,53]], "outline");
-      pixelPolygon(rect, [[40,46],[148,45],[161,49],[156,53],[48,56],[37,52]], "log");
-      rect(42, 47, 112, 2, "logLight");
-      rect(38, 50, 120, 2, "log");
-      rect(44, 53, 110, 2, "logDark");
-      rect(52, 55, 96, 1, "logLight");
-      pixelEllipse(rect, 42, 50, 5, 6, "outline");
-      pixelEllipse(rect, 42, 50, 3, 4, "logLight");
-      pixelEllipse(rect, 156, 49, 5, 5, "outline");
-      pixelEllipse(rect, 156, 49, 3, 3, "logLight");
-      for (const x of [58, 84, 132]) {
-        line(x, 44, x, 57, "rope", 1);
-        line(x - 4, 48, x + 4, 53, "rope", 1);
+      rect(20, 50, 10, 1, "water");
+      rect(162, 50, 18, 1, "water");
+      rect(24, 54, 14, 1, "wake");
+      rect(164, 55, 16, 1, "wake");
+      rect(28, 58, 12, 1, "water");
+      rect(160, 59, 14, 1, "water");
+      line(98, 12, 80, 44, "rope", 1);
+      line(148, 14, 160, 44, "rope", 1);
+      rect(32, 44, 128, 13, "outline");
+      rect(35, 45, 122, 11, "log");
+      rect(35, 46, 122, 2, "logLight");
+      rect(35, 49, 122, 1, "logDark");
+      rect(35, 50, 122, 2, "log");
+      rect(35, 52, 122, 1, "logDark");
+      rect(35, 53, 122, 2, "logLight");
+      rect(35, 55, 122, 1, "logDark");
+      for (const x of [54, 96, 138]) {
+        rect(x, 44, 2, 13, "rope");
+        rect(x - 2, 47, 6, 1, "rope");
+        rect(x - 2, 53, 6, 1, "rope");
       }
-      line(132, 45, 142, 58, "rope", 1);
-      rect(99, 9, 2, 37, "outline");
-      pixelPolygon(rect, [[102,11],[102,39],[145,35]], "outline");
-      pixelPolygon(rect, [[105,15],[105,35],[137,33]], "sail");
-      line(106, 16, 106, 34, "sailLight", 1);
-      rect(109, 20, 4, 3, "sailPattern");
-      rect(116, 25, 5, 3, "sailPattern");
-      rect(109, 30, 4, 2, "sailPattern");
-      rect(123, 30, 4, 2, "sailPattern");
-      pixelEllipse(rect, 74, 33, 4, 4, "outline");
-      pixelEllipse(rect, 74, 33, 3, 3, "skin");
-      rect(69, 38, 11, 8, "cloth");
-      line(70, 45, 62, 47, "cloth", 2);
-      pixelEllipse(rect, 124, 34, 4, 4, "outline");
-      pixelEllipse(rect, 124, 34, 3, 3, "skin");
-      rect(119, 39, 11, 7, "clothAlt");
-      line(128, 45, 137, 47, "clothAlt", 2);
-      rect(24, 50, 14, 1, "water");
-      rect(164, 50, 20, 1, "water");
+      rect(40, 40, 26, 4, "outline");
+      rect(42, 40, 22, 2, "logLight");
+      rect(43, 44, 3, 4, "logDark");
+      rect(60, 44, 3, 4, "logDark");
+      rect(67, 38, 12, 9, "outline");
+      rect(69, 40, 8, 6, "logLight");
+      rect(69, 41, 8, 1, "rope");
+      rect(69, 44, 8, 1, "rope");
+      rect(82, 41, 12, 6, "outline");
+      rect(84, 42, 8, 4, "log");
+      rect(84, 44, 8, 1, "rope");
+      rect(95, 8, 3, 38, "logDark");
+      pixelPolygon(rect, [[102,10],[146,10],[150,14],[150,36],[146,40],[102,40],[100,36],[100,14]], "sailEdge");
+      pixelPolygon(rect, [[104,13],[143,13],[147,16],[147,34],[143,37],[104,37],[103,34],[103,16]], "sail");
+      rect(143, 16, 4, 18, "sail");
+      rect(104, 13, 38, 2, "sailLight");
+      pixelEllipse(rect, 120, 23, 5, 5, "sailPattern");
+      pixelEllipse(rect, 120, 23, 3, 3, "sail");
+      pixelEllipse(rect, 135, 31, 3, 3, "sailPattern");
+      pixelEllipse(rect, 135, 31, 1, 1, "sail");
     });
   }
 
